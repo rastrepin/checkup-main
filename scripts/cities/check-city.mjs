@@ -46,9 +46,11 @@ if (!/^https?:\/\//.test(BASE) || CITY_SLUGS.length === 0) {
 }
 
 // ---------- конфіг міст (lib/cities/checkup-cities.ts) ----------
+let AGE_PAGE_REVIEWERS;
 let CHECKUP_CITIES;
 try {
   ({ CHECKUP_CITIES } = await import(join(ROOT, 'lib', 'cities', 'checkup-cities.ts')));
+  ({ AGE_PAGE_REVIEWERS } = await import(join(ROOT, 'lib', 'cities', 'hub-reviewers.ts')));
 } catch (e) {
   console.error(`Не вдалося прочитати lib/cities/checkup-cities.ts (потрібен Node ≥ 22.18 з type stripping): ${e.message}`);
   process.exit(2);
@@ -728,14 +730,22 @@ async function checkPage(page, city, db) {
     const reviewedBy = pages.map((p) => p.reviewedBy).filter(Boolean).flat();
     const names = reviewedBy.map((r) => ws(r.name)).filter(Boolean);
     const visible = /Медичний рецензент:|Медичні відповіді (переглянула|переглянув)/.test(text);
+    // Вікові сторінки: рецензент спільний для всіх міст (hub-reviewers.ts, AGE_PAGE_REVIEWERS); рядок «Медичний рецензент» є завжди,
+    // reviewedBy – лише коли в нього є дата перегляду (порожня дата – як на хабах).
+    const ageRev = page.kind === 'age' ? AGE_PAGE_REVIEWERS[page.gender] : null;
+    if (ageRev) {
+      const wantBy = Boolean(ageRev.reviewedAt);
+      const okVisible = visible && text.includes(ws(ageRev.name));
+      const okBy = wantBy ? names.includes(ws(ageRev.name)) : names.length === 0;
+      sub.push(okVisible && okBy
+        ? { s: YES, t: `рецензент ${ageRev.name}: рядок є, reviewedBy ${wantBy ? 'є' : 'немає (дата перегляду порожня)'}` }
+        : { s: NO, t: `очікується рецензент ${ageRev.name} (рядок: ${okVisible ? 'є' : 'немає'}; reviewedBy: ${names.join(', ') || 'немає'}, дата перегляду ${wantBy ? 'є' : 'порожня'})` });
+      put(10, sub);
+      return result;
+    }
     if (names.length && visible && names.every((n) => text.includes(n))) sub.push({ s: YES, t: `блок рецензента і reviewedBy: ${names.join(', ')}` });
     else if (!names.length && !visible) sub.push({ s: YES, t: 'рецензента немає: ні блоку, ні reviewedBy' });
-    else sub.push({ s: NO, t: `reviewedBy: ${names.join(', ') || 'немає'}; блок на сторінці: ${visible ? 'є' : 'немає'}${names.length && !names.every((n) => text.includes(n)) ? '; ім\'я з reviewedBy не видно на сторінці' : ''}` });
-    if (page.kind === 'age') {
-      const cfg = page.gender === 'female' ? city.reviewer : null;
-      const cfgOk = cfg ? names.includes(ws(cfg.name)) : true;
-      if (!cfgOk) sub.push({ s: NO, t: `у конфігу міста рецензент ${cfg.name}, у reviewedBy – ${names.join(', ') || 'немає'}` });
-    }
+    else sub.push({ s: NO, t: `reviewedBy: ${names.join(', ') || 'немає'}; блок на сторінці: ${visible ? 'є' : 'немає'}` });
     put(10, sub);
   }
   return result;

@@ -49,6 +49,36 @@ export const HUB_REVIEWERS: Record<'city' | 'female' | 'male', HubReviewer> = {
   male: BONDARENKO,
 };
 
+/** Рецензенти вікових сторінок – спільні для всіх міст (рішення Ігоря 28.11): жіночі – Балан, чоловічі – Бондаренко, як на хабах статі.
+ *  Дата перегляду вікових сторінок – окреме поле reviewedAt, НЕ дата хабу (31.10): порожня – рядка «переглянув(ла)» і reviewedBy
+ *  немає (як на хабах), ім'я, посада й клініка в рядку «Медичний рецензент» лишаються. Дату вносить Координатор. */
+export const AGE_PAGE_REVIEWERS: Record<'female' | 'male', HubReviewer> = {
+  female: { ...BALAN, reviewedAt: '' },
+  male: { ...BONDARENKO, reviewedAt: '' },
+};
+
+/** Рядок вікової сторінки: «{name}, {посада}, {клініка}.» і, лише коли є дата перегляду, « Переглянула ДД.ММ.РРРР.». */
+export function ageReviewerText(r: HubReviewer): string {
+  const base = `${r.name}, ${r.specialty}, ${r.org}.`;
+  if (!r.reviewedAt) return base;
+  return `${base} ${r.verb.charAt(0).toUpperCase()}${r.verb.slice(1)} ${dateLabel(r.reviewedAt)}.`;
+}
+
+/** reviewedBy і lastReviewed для JSON-LD вікової сторінки – лише коли є дата перегляду. */
+export function ageReviewerLd(r: HubReviewer): Record<string, unknown> {
+  if (!r.reviewedAt) return {};
+  return {
+    reviewedBy: {
+      '@type': 'Physician',
+      name: r.name,
+      medicalSpecialty: r.schemaSpecialty,
+      ...(r.url ? { url: r.url } : {}),
+      worksFor: { '@type': 'MedicalClinic', name: r.org },
+    },
+    lastReviewed: r.reviewedAt,
+  };
+}
+
 export const HUB_AUTHOR = { name: 'Ігор Растрепін' } as const;
 
 export const ORGANIZATION_ID = 'https://check-up.in.ua/#organization';

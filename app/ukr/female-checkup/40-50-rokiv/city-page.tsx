@@ -17,12 +17,10 @@ import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import {
   pageDatesText,
   ANY_CLINIC_TEXT,
-  DISCLOSURE_TEXT,
   DISCLOSURE_TEXT_NO_REVIEWER,
   DISCLOSURE_TITLE,
   DOCTOR_DECIDES_TEXT,
   EDITORIAL_TEXT_V2,
-  EDITORIAL_TEXT_V2_NO_REVIEWER,
   FIRST_VISIT_TEXT,
   SECOND_VISIT_TEXT_V2,
   faqOtherClinic,
@@ -33,6 +31,7 @@ import {
   programAgeShort,
   visitsText,
 } from '@/lib/programs/age-page-shared';
+import { AGE_PAGE_REVIEWERS, ageReviewerLd, ageReviewerText } from '@/lib/cities/hub-reviewers';
 import MyPlan from '@/components/plan/MyPlan';
 import SiteFooter from '@/components/frame/SiteFooter';
 import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/components/city/AgeProgramsZone';
@@ -50,6 +49,9 @@ import { fetchMyPlan } from '@/lib/plan/data';
 // Тексти спільних блоків і правила виводу – lib/programs/age-page-shared.ts; опис складу – lib/programs/composition.ts.
 
 // Шаблон сторінки: revalidate і адреса задаються в {місто}/page.tsx (тонка обгортка, scripts/cities/new-city-pages.mjs).
+
+// Рецензент вікових сторінок – спільний для всіх міст (lib/cities/hub-reviewers.ts, рішення Ігоря 28.11).
+const REVIEWER = AGE_PAGE_REVIEWERS.female;
 
 const PAGE_BASE = '/ukr/female-checkup/40-50-rokiv';
 const PLATFORM_PROGRAM = 'female-checkup-40-50';
@@ -293,17 +295,8 @@ export default async function FemaleAge4050CityPage({ citySlug }: { citySlug: st
       name: `Чекап для жінок 40–50 років – що перевіряти і де пройти в ${city.loc}`,
       url: PAGE_URL,
       dateModified: UPDATED_ISO,
-      // Рецензента міста може не бути (city.reviewer = null) – тоді reviewedBy не виводиться.
-      ...(city.reviewer
-        ? {
-            reviewedBy: {
-              '@type': 'Person',
-              name: city.reviewer.name,
-              jobTitle: city.reviewer.jobTitle,
-              worksFor: { '@type': 'MedicalClinic', name: city.reviewer.org },
-            },
-          }
-        : {}),
+      // reviewedBy і lastReviewed – лише коли в рецензента вікових сторінок є дата перегляду (порожня – як на хабах).
+      ...ageReviewerLd(REVIEWER),
     },
     {
       '@context': 'https://schema.org',
@@ -552,15 +545,12 @@ export default async function FemaleAge4050CityPage({ citySlug }: { citySlug: st
             {/* 10. Автор, рецензент, розкриття, джерела */}
             <div className="px-5 sm:px-6 lg:px-0 pt-8 pb-12">
               <div className="max-w-3xl text-[#374151] leading-relaxed space-y-3">
-                <p className="text-[#0b1a24]">{city.reviewer ? EDITORIAL_TEXT_V2 : EDITORIAL_TEXT_V2_NO_REVIEWER}</p>
-                {city.reviewer && (
-                  <p className="text-[15px]">
-                    <span className="font-semibold text-[#0b1a24]">Медичний рецензент:</span> {city.reviewer.name}, {city.reviewer.jobTitle},{' '}
-                    {city.reviewer.org}.
-                  </p>
-                )}
+                <p className="text-[#0b1a24]">{EDITORIAL_TEXT_V2}</p>
+                <p className="text-[15px]">
+                  <span className="font-semibold text-[#0b1a24]">Медичний рецензент:</span> {ageReviewerText(REVIEWER)}
+                </p>
                 <GroupLabel className="pt-2">{DISCLOSURE_TITLE}</GroupLabel>
-                <p className="text-sm text-gray-500">{city.reviewer ? DISCLOSURE_TEXT : DISCLOSURE_TEXT_NO_REVIEWER}</p>
+                <p className="text-sm text-gray-500">{DISCLOSURE_TEXT_NO_REVIEWER}</p>
                 <p className="font-bold text-[#0b1a24] pt-2">Джерела</p>
                 <ol className="space-y-1.5 list-none text-sm">
                   {SOURCES.map((s, i) => (
