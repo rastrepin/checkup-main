@@ -11,6 +11,7 @@ import { ageClinicSlugsFor, getCheckupCity, type CheckupCity } from '@/lib/citie
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import Header from '@/components/frame/Header';
 import { HERO_DISCLAIMER, programsItemListLd } from '@/lib/programs/age-page-shared';
+import { AGE_PAGE_REVIEWERS, ageReviewerLd, ageReviewerText } from '@/lib/cities/hub-reviewers';
 import MyPlan from '@/components/plan/MyPlan';
 import SiteFooter from '@/components/frame/SiteFooter';
 import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/components/city/AgeProgramsZone';
@@ -23,11 +24,15 @@ import { fetchMyPlan } from '@/lib/plan/data';
 // Програма, ціна, дата ціни, склад, філії – тільки з Supabase (fetchClinicOffers):
 // platform_program_offers → checkup_programs (program_type = 'clinic') → onclinic-kharkiv.
 // Hero, «Двері», GEO, автор – верстка в сторінці (рішення спринту, без нових спільних компонентів).
-// Рецензента чоловічих сторінок немає – блок рецензента і reviewedBy не рендеряться.
+// Рецензент – спільний для вікових сторінок (REVIEWER, рішення Ігоря 28.11): рядок «Медичний рецензент» у блоці автора;
+// reviewedBy у JSON-LD – лише коли є дата перегляду.
 // Склад програми може бути порожнім у даних (program_services) – тоді складу в блоці 4 немає.
 // Р61, PLATFORM-LINE 1.2.5 §6.1: план і програму клініки не зіставляємо – без мосту і без блоку «Що варто додати».
 
 // Шаблон сторінки: revalidate і адреса задаються в {місто}/page.tsx (тонка обгортка, scripts/cities/new-city-pages.mjs).
+
+// Рецензент вікових сторінок – спільний для всіх міст (lib/cities/hub-reviewers.ts, рішення Ігоря 28.11).
+const REVIEWER = AGE_PAGE_REVIEWERS.male;
 
 const PAGE_BASE = '/ukr/male-checkup/do-40-rokiv';
 const PLATFORM_PROGRAM = 'male-checkup-30-40';
@@ -234,6 +239,7 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
       name: `Чекап для чоловіків 30–40 років – що перевіряти і де пройти в ${city.loc}`,
       url: PAGE_URL,
       dateModified: UPDATED_ISO,
+      ...ageReviewerLd(REVIEWER),
     },
     {
       '@context': 'https://schema.org',
@@ -421,7 +427,7 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
           </section>
         )}
 
-        {/* 12. Автор – спершу «ми не лікарі». Рецензента немає. */}
+        {/* 12. Автор – спершу «ми не лікарі»; далі рецензент (спільний для вікових сторінок). */}
         <section style={{ backgroundColor: BG_GRAY, borderTop: BORDER }}>
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-12">
             <div className="max-w-3xl text-xs text-gray-500 leading-relaxed space-y-2">
@@ -432,6 +438,9 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
               <p>
                 Розкриття: check-up.in.ua отримує комісію від клінік-партнерів за факт запису. Перелік обстежень на цій
                 сторінці складений за клінічними настановами, а не за складом програм партнерів.
+              </p>
+              <p>
+                <span className="font-semibold text-gray-600">Медичний рецензент:</span> {ageReviewerText(REVIEWER)}
               </p>
               <p className="font-semibold text-gray-600 pt-2">Джерела</p>
               <ol className="space-y-1.5 list-none">
