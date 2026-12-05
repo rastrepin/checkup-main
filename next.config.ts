@@ -109,6 +109,7 @@ const nextConfig: NextConfig = {
   // Необов'язкові блоки сторінок міста читаються з content/ під час рендеру (lib/content/city-md.ts);
   // при ревалідації (ISR) файли мають бути в серверній збірці.
   outputFileTracingIncludes: {
+    '/ukr': ['./content/home/*.md', './content/city-template/*.md'],
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
   },
   // Проксі на Tilda під час міграції живе в middleware.ts (allow-list
