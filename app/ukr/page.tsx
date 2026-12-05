@@ -11,7 +11,7 @@ import type { HubReviewer } from '@/lib/cities/hub-reviewers';
 
 // Головна /ukr – версія 3 (тред «Запустити нову головну», 05.12.2026).
 // Усі тексти – у content/home/ukr.md: правка тексту не потребує зміни коду. Тут – лише вигляд і порядок блоків.
-// Склад (ui-kit §5.7, §6.13б): темний hero з eyebrow, H1, лідом і двома «дверима» → чекап у місті → як пройти чекап →
+// Склад (ui-kit §5.7, §6.13б): темний hero з H1 (без eyebrow – правка Ігоря 05.12 «чистіший hero»), лідом і двома «дверима» → чекап у місті → як пройти чекап →
 // лікарі → FAQ → клінікам і лікарям → хто веде сервіс. Форм, кнопок запису і телефонів немає.
 // Двері – рамка з верхньою смугою і підписами «Для кого / Що всередині» (рішення Ігоря 05.12); варіант до перевірки чату UX.
 
@@ -68,10 +68,10 @@ function Door({
   return (
     <a
       href={href}
-      className="group flex flex-col rounded-[12px] border border-[var(--hero-card-border)] border-t-4 border-t-[var(--brand-secondary)] bg-[var(--hero-card-bg)] px-5 pt-5 pb-5 md:px-6 md:pt-6 text-[var(--hero-text)] transition-colors hover:bg-[var(--hero-chip-hover)] hover:border-[var(--hero-chip-border)] hover:border-t-[var(--brand-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-decor)]"
+      className="group flex flex-col rounded-[12px] border border-[var(--hero-card-border)] border-t-4 border-t-[var(--brand-secondary)] bg-[var(--hero-card-bg)] p-6 md:p-8 text-[var(--hero-text)] transition-colors hover:bg-[var(--hero-chip-hover)] hover:border-[var(--hero-chip-border)] hover:border-t-[var(--brand-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-decor)]"
     >
       <span className="block text-[20px] md:text-[22px] font-semibold leading-[1.25]">{title}</span>
-      <dl className="mt-4 space-y-3 text-[15px] leading-[1.45]">
+      <dl className="mt-5 space-y-4 text-[15px] leading-[1.5]">
         {who && (
           <div>
             <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--hero-decor)]">{labels[0]}</dt>
@@ -79,14 +79,14 @@ function Door({
           </div>
         )}
         {inside && (
-          <div className="pt-3 border-t border-[var(--hero-line)]">
+          <div>
             <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--hero-decor)]">{labels[1]}</dt>
             <dd className="mt-1 text-[var(--hero-muted)]">{inside}</dd>
           </div>
         )}
       </dl>
       {go && (
-        <span className="mt-auto pt-5 text-[16px] font-semibold text-[var(--hero-text)] group-hover:underline underline-offset-[3px]">
+        <span className="mt-auto pt-6 text-[16px] font-semibold text-[var(--hero-text)] group-hover:underline underline-offset-[3px]">
           {go} <span aria-hidden="true">→</span>
         </span>
       )}
@@ -161,9 +161,8 @@ export default function HomePage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Hero
           tone="dark"
-          eyebrow={docText(doc, 'eyebrow') ?? undefined}
           h1={h1}
-          lead={lead ? <p>{lead}</p> : undefined}
+          lead={lead ? <p className="max-w-[620px]">{lead}</p> : undefined}
           content={
             <>
               {/* Застереження одразу після ліду – на першому екрані телефона (ui-kit §5.7 v1.19, S1 перевірки UX). */}
@@ -172,7 +171,7 @@ export default function HomePage() {
                   {disclaimer}
                 </div>
               )}
-              <div data-hero="card" className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+              <div data-hero="card" className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 pt-4 md:pt-8">
               <Door
                 href="#chekapy"
                 title={docText(doc, 'door1_title') ?? ''}
