@@ -143,7 +143,8 @@ export const GEO_BLOCKS: { city: string; title: string; text: string }[] = [
 
 /** Пропозиція в області пропозицій: лікар у клініці з переліком методів. */
 export interface HubOfferMethod {
-  key: MethodKey;
+  /** Ключ методу хабу (MethodKey пролапсу або ключ іншого хабу). */
+  key: string;
   short: string;
   linkLabel: string;
   href: string;
