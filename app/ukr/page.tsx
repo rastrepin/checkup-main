@@ -101,6 +101,7 @@ export default function HomePage() {
 
   const h1 = docText(doc, 'h1') ?? '';
   const lead = docText(doc, 'lead');
+  const disclaimer = docText(doc, 'disclaimer');
   const labels = (docText(doc, 'door_labels') ?? 'Для кого | Що всередині').split('|').map((x) => x.trim()) as [string, string];
 
   const cities = linkItems(s.checkups);
@@ -164,7 +165,14 @@ export default function HomePage() {
           h1={h1}
           lead={lead ? <p>{lead}</p> : undefined}
           content={
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+            <>
+              {/* Застереження одразу після ліду – на першому екрані телефона (ui-kit §5.7 v1.19, S1 перевірки UX). */}
+              {disclaimer && (
+                <div data-hero="caption" className="text-[13px] text-[var(--hero-muted)]">
+                  {disclaimer}
+                </div>
+              )}
+              <div data-hero="card" className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
               <Door
                 href="#chekapy"
                 title={docText(doc, 'door1_title') ?? ''}
@@ -181,9 +189,9 @@ export default function HomePage() {
                 inside={docText(doc, 'door2_inside')}
                 go={docText(doc, 'door2_go')}
               />
-            </div>
+              </div>
+            </>
           }
-          reassurance={docText(doc, 'disclaimer') ?? undefined}
         />
 
         <Section tone="white" id="chekapy">
