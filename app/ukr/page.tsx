@@ -94,6 +94,12 @@ function Door({
   );
 }
 
+/** Підпис над H2 розділу дверей: назва дверей з hero – щоб при прокрутці було видно, де починається інша історія. */
+function SectionKicker({ children }: { children: string | null }) {
+  if (!children) return null;
+  return <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-link">{children}</p>;
+}
+
 export default function HomePage() {
   const doc = loadDoc();
   const s = doc.sections;
@@ -167,7 +173,7 @@ export default function HomePage() {
             <>
               {/* Застереження одразу після ліду – на першому екрані телефона (ui-kit §5.7 v1.19, S1 перевірки UX). */}
               {disclaimer && (
-                <div data-hero="caption" className="text-[13px] text-[var(--hero-muted)]">
+                <div data-hero="caption" className="pt-2 text-[13px] text-[var(--hero-muted)] opacity-70">
                   {disclaimer}
                 </div>
               )}
@@ -193,8 +199,9 @@ export default function HomePage() {
           }
         />
 
-        <Section tone="white" id="chekapy">
+        <Section tone="white" id="chekapy" className="border-t-4 !border-t-[var(--link)]">
           <div className="max-w-[720px]">
+            <SectionKicker>{docText(doc, 'door1_title')}</SectionKicker>
             <MdSectionBody section={s.checkups} paragraphsOnly />
           </div>
           <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-section-border">
@@ -232,7 +239,8 @@ export default function HomePage() {
           </Section>
         )}
 
-        <Section tone="white" width="read" id="likari">
+        <Section tone="white" width="read" id="likari" className="border-t-4 !border-t-[var(--link)]">
+          <SectionKicker>{docText(doc, 'door2_title')}</SectionKicker>
           {sectionHeading(s.doctors) && <H2>{sectionHeading(s.doctors)}</H2>}
           <CityMdBlocks blocks={doctorsParas.slice(0, 1)} />
           <ul className="mt-6 border-t border-section-border">
