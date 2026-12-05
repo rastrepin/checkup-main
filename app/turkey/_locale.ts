@@ -150,7 +150,8 @@ const UK: TurkeyLocale = {
   seo: seoUk,
   t: (s) => UK_STRINGS[s] ?? s,
   programName: (p) => p.name_ua || p.name_ru,
-  branchAddress: (b) => ({ address: b.address_ua || b.address_ru, metro: b.metro_ua ?? b.metro_ru }),
+  // address_ua у базі для Туреччини містить «Турция» – адресу теж проводимо через словник.
+  branchAddress: (b) => ({ address: UK.t(b.address_ua || b.address_ru), metro: b.metro_ua ?? b.metro_ru }),
 };
 
 export function turkeyLocale(lang: TurkeyLang): TurkeyLocale {
