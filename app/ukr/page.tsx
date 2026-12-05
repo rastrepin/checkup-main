@@ -12,7 +12,7 @@ import type { HubReviewer } from '@/lib/cities/hub-reviewers';
 // Головна /ukr – версія 3 (тред «Запустити нову головну», 05.12.2026).
 // Усі тексти – у content/home/ukr.md: правка тексту не потребує зміни коду. Тут – лише вигляд і порядок блоків.
 // Склад (ui-kit §5.7, §6.13б): темний hero з H1 (без eyebrow – правка Ігоря 05.12 «чистіший hero»), лідом і двома «дверима» → чекап у місті → як пройти чекап →
-// лікарі → FAQ → клінікам і лікарям → хто веде сервіс. Форм, кнопок запису і телефонів немає.
+// лікарі → хірургія → FAQ → клінікам і лікарям → хто веде сервіс. Форм, кнопок запису і телефонів немає.
 // Двері – рамка з верхньою смугою і підписами «Для кого / Що всередині» (рішення Ігоря 05.12); варіант до перевірки чату UX.
 
 const SITE = 'https://check-up.in.ua';
@@ -119,6 +119,7 @@ export default function HomePage() {
   });
   const doctorsParas = resolvedBlocks(s.doctors).filter((b) => b.type === 'p');
   const helpLabel = docText(doc, 'doctors_help_label');
+  const surgery = linkItems(s.surgery);
   const faq = faqItems(s.faq);
   const partnersLink = firstLink(s.partners);
   const teamLink = firstLink(s.team);
@@ -267,9 +268,16 @@ export default function HomePage() {
           <CityMdBlocks blocks={doctorsParas.slice(1)} />
         </Section>
 
-        {faq.length > 0 && <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={NO_REVIEWER} tone="muted" />}
+        {surgery.length > 0 && (
+          <Section tone="muted" width="read" id="khirurhiia">
+            <MdSectionBody section={s.surgery} paragraphsOnly />
+            <LinkRows items={surgery} />
+          </Section>
+        )}
 
-        <Section tone="white" width="read" id="klinikam">
+        {faq.length > 0 && <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={NO_REVIEWER} tone="white" />}
+
+        <Section tone="muted" width="read" id="klinikam">
           <MdSectionBody section={{ ...s.partners, blocks: s.partners.blocks.filter((b) => !(b.type === 'p' && b.content.length === 1 && b.content[0].type === 'link')) }} />
           {partnersLink && (
             <p className="mt-4">
@@ -280,7 +288,7 @@ export default function HomePage() {
           )}
         </Section>
 
-        <Section tone="muted" width="read" id="komanda">
+        <Section tone="white" width="read" id="komanda">
           <MdSectionBody section={{ ...s.team, blocks: s.team.blocks.filter((b) => !(b.type === 'p' && b.content.length === 1 && b.content[0].type === 'link')) }} />
           <AuthorAndRating doc={doc} />
           {teamLink && (
