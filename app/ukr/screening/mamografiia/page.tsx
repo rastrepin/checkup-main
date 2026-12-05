@@ -285,7 +285,8 @@ export default function ScreeningMamografiiaPage() {
           {SOURCES.map((s, i) => (
             <li key={i} id={`source-${i + 1}`} className="flex gap-3 text-sm text-gray-600 leading-relaxed scroll-mt-24">
               <span className="font-semibold text-[#0b1a24] shrink-0">{i + 1}.</span>
-              <span>
+              {/* overflow-wrap: anywhere – довгі адреси джерел переносяться (screening-page §4, S1). */}
+              <span className="[overflow-wrap:anywhere]">
                 {s.url ? (
                   <a href={s.url} target="_blank" rel="noopener" className="text-[#005485] underline hover:no-underline">
                     {s.text}

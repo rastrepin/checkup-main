@@ -8,15 +8,6 @@
 // lib/nav/header.ts → перевірка на прев'ю (?drafts=1) → адреси в lib/seo/approved-routes.json
 // (останнє вмикає сторінки на домені, тому лише після погодження).
 
-export interface CityReviewer {
-  name: string;
-  jobTitle: string;
-  org: string;
-  category: string;
-  experience: string;
-  reviewDate: string;
-}
-
 /** Клініка-партнер міста для хабу і сторінок статі (тип 5). Порядок у масиві – порядок показу
  *  (PLATFORM-LINE 2.2: з конфігурації, не за алфавітом і не за ціною). Назва, філії, графік, ліцензія – з бази. */
 export interface CityClinic {
@@ -56,9 +47,6 @@ export interface CheckupCity {
   clinics: CityClinic[];
   /** «Інші послуги» хабу: адреси тематичних сторінок міста на Tilda (CITY-HUB-TEXTS §7). */
   otherServices: Partial<Record<OtherServiceKey, string>>;
-  /** Медичний рецензент жіночих сторінок міста (лікар клініки міста). null – рецензента немає:
-   *  блок «Медичний рецензент» і reviewedBy у JSON-LD не рендеряться (як на скринінгових сторінках). */
-  reviewer: CityReviewer | null;
   /** Папка content/ з текстами хабу і сторінок статі (city.md, female-checkup.md, male-checkup.md).
    *  Хвиля 1 (Харків, Дніпро, Одеса, Ужгород) – 'city-template': тексти хабу міста – CITY-HUB-TEXTS v1.9 дослівно,
    *  з плейсхолдерами. Старі v0-тексти Харкова в content/kharkiv/ шаблони більше не читають. */
@@ -77,19 +65,11 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinicSlug: 'onclinic-kharkiv',
     clinics: [{ slug: 'onclinic-kharkiv', tildaPath: '/ukr/onclinic-kharkiv', shortName: 'ОН Клінік' }],
     otherServices: {},
-    reviewer: {
-      name: 'Удовиченко Олена Олександрівна',
-      jobTitle: 'лікар акушер-гінеколог',
-      org: 'ОН Клінік Харків',
-      category: '',
-      experience: '',
-      reviewDate: '',
-    },
     contentDir: 'city-template',
     ruSlug: 'kharkov',
   },
   // Дніпро й Одеса (31.10.2026): клініка – ОН Клінік міста (clinics.slug перевірено в базі і в
-  // checkup-tilda-content/{dnipro,odesa}.json → clinics[].db_slug). Рецензента не призначено.
+  // checkup-tilda-content/{dnipro,odesa}.json → clinics[].db_slug).
   dnipro: {
     slug: 'dnipro',
     name: 'Дніпро',
@@ -98,16 +78,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinicSlug: 'onclinic-dnipro',
     clinics: [{ slug: 'onclinic-dnipro', tildaPath: '/ukr/onclinic-dnipro', shortName: 'ОН Клінік' }],
     otherServices: {},
-    reviewer: {
-      // Рецензент жіночих вікових сторінок – рішення Ігоря 24.11.2026 («рецензенти ті ж самі», як на хабах).
-      // Дані – з lib/cities/hub-reviewers.ts (BALAN). Чоловічі вікові сторінки рецензента не мають: шаблон його не виводить.
-      name: 'Балан Анна Вікторівна',
-      jobTitle: 'лікар акушер-гінеколог',
-      org: 'КНП «КМЦРПМ»',
-      category: '',
-      experience: '',
-      reviewDate: '',
-    },
     contentDir: 'city-template',
     ruSlug: null,
   },
@@ -119,7 +89,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinicSlug: 'onclinic-odesa',
     clinics: [{ slug: 'onclinic-odesa', tildaPath: '/ukr/onclinic-odesa', shortName: 'ОН Клінік' }],
     otherServices: {},
-    reviewer: null,
     contentDir: 'city-template',
     ruSlug: null,
   },
@@ -138,7 +107,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       { slug: 'credoclinic', tildaPath: '/ukr/credoclinic', shortName: 'Кредоклінік' },
     ],
     otherServices: {},
-    reviewer: null,
     contentDir: 'city-template',
     ruSlug: null,
   },
@@ -152,7 +120,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinicSlug: 'rokl',
     clinics: [{ slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ' }],
     otherServices: {},
-    reviewer: null,
     contentDir: 'city-template',
     // /rovno на Tilda – 404 (02.11.2026).
     ruSlug: null,
@@ -169,16 +136,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       { slug: 'onclinic-poltava', tildaPath: '/ukr/onclinic-poltava', shortName: 'ОН Клінік' },
     ],
     otherServices: {},
-    reviewer: {
-      // Рецензент жіночих вікових сторінок – рішення Ігоря 24.11.2026 («рецензенти ті ж самі», як на хабах).
-      // Дані – з lib/cities/hub-reviewers.ts (BALAN). Чоловічі вікові сторінки рецензента не мають: шаблон його не виводить.
-      name: 'Балан Анна Вікторівна',
-      jobTitle: 'лікар акушер-гінеколог',
-      org: 'КНП «КМЦРПМ»',
-      category: '',
-      experience: '',
-      reviewDate: '',
-    },
     contentDir: 'city-template',
     ruSlug: 'poltava',
   },
@@ -191,16 +148,6 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinicSlug: 'onclinic-cherkasy',
     clinics: [{ slug: 'onclinic-cherkasy', tildaPath: '/ukr/onclinic-cherkasy', shortName: 'ОН Клінік' }],
     otherServices: {},
-    reviewer: {
-      // Рецензент жіночих вікових сторінок – рішення Ігоря 24.11.2026 («рецензенти ті самі», що в Дніпрі й Полтаві).
-      // Дані – з lib/cities/hub-reviewers.ts (BALAN). Чоловічі вікові сторінки рецензента не мають: шаблон його не виводить.
-      name: 'Балан Анна Вікторівна',
-      jobTitle: 'лікар акушер-гінеколог',
-      org: 'КНП «КМЦРПМ»',
-      category: '',
-      experience: '',
-      reviewDate: '',
-    },
     contentDir: 'city-template',
     ruSlug: 'cherkassy',
   },
