@@ -27,10 +27,10 @@ export default function CausesBlock() {
               Якщо рясні місячні + міома у висновку УЗД — у вас є чіткий план дій.
             </p>
             <Link
-              href="/cases/mioma-matky"
+              href="/ukr/mioma-matky"
               className="text-[13px] font-semibold text-[#005485] hover:underline"
             >
-              Міома матки — методи лікування, клініки, ціни →
+              Міома матки
             </Link>
           </div>
 
