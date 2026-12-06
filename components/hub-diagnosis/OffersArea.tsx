@@ -32,7 +32,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-function BookingForm({ offer }: { offer: HubOffer }) {
+function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: string; emergencyNote: string }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('+380');
   const [consent, setConsent] = useState(false);
@@ -59,6 +59,7 @@ function BookingForm({ offer }: { offer: HubOffer }) {
           name: name.trim(),
           phone,
           consent_given: true,
+          hub,
           clinic_slug: offer.clinicSlug,
           preferred_doctor: offer.doctorSlug,
           utm_source: params.get('utm_source'),
@@ -87,8 +88,7 @@ function BookingForm({ offer }: { offer: HubOffer }) {
           Адміністратор клініки зателефонує вам протягом робочого дня та підтвердить час прийому.
         </p>
         <p className="text-[14px] text-[#0b1a24] leading-relaxed mt-4 bg-[#fff4e5] border border-[#f5d9a8] rounded-[10px] px-4 py-3 text-left">
-          Якщо не вдається помочитися або на випинанні з&apos;явилася виразка, зверніться до лікаря терміново, не
-          чекаючи дзвінка.
+          {emergencyNote}
         </p>
       </div>
     );
@@ -165,12 +165,30 @@ function BookingForm({ offer }: { offer: HubOffer }) {
   );
 }
 
-export default function OffersArea({ offers }: { offers: HubOffer[] }) {
+// Текст екрана успіху за замовчуванням – хаб пролапсу (content v3.1, 6.4).
+const PROLAPS_EMERGENCY =
+  "Якщо не вдається помочитися або на випинанні з'явилася виразка, зверніться до лікаря терміново, не чекаючи дзвінка.";
+
+export default function OffersArea({
+  offers,
+  hub = 'prolaps',
+  cityOrder = CITY_ORDER,
+  cityLabels = CITY_LABELS,
+  emergencyNote = PROLAPS_EMERGENCY,
+}: {
+  offers: HubOffer[];
+  /** Ключ хабу для маршруту заявок /api/leads/hub (prolaps, mioma). */
+  hub?: string;
+  cityOrder?: string[];
+  cityLabels?: Record<string, string>;
+  /** success_emergency з MD хабу. */
+  emergencyNote?: string;
+}) {
   // Фільтр міст (v3, 6): жодне місто не обране – видно всіх; повторне натискання знімає вибір.
   const [city, setCity] = useState<string | null>(null);
   const [booking, setBooking] = useState<HubOffer | null>(null);
 
-  const cityOptions = useMemo(() => CITY_ORDER.filter((c) => offers.some((o) => o.cityKey === c)), [offers]);
+  const cityOptions = useMemo(() => cityOrder.filter((c) => offers.some((o) => o.cityKey === c)), [offers, cityOrder]);
   const visible = (o: HubOffer) => !city || o.cityKey === city;
 
   return (
@@ -180,7 +198,7 @@ export default function OffersArea({ offers }: { offers: HubOffer[] }) {
         <div className="flex flex-wrap gap-2">
           {cityOptions.map((c) => (
             <Chip key={c} active={city === c} onClick={() => setCity(city === c ? null : c)}>
-              {CITY_LABELS[c]}
+              {cityLabels[c]}
             </Chip>
           ))}
         </div>
@@ -207,7 +225,7 @@ export default function OffersArea({ offers }: { offers: HubOffer[] }) {
       </ul>
 
       <Modal open={booking !== null} onClose={() => setBooking(null)} title="Записатися на консультацію">
-        {booking && <BookingForm key={booking.id} offer={booking} />}
+        {booking && <BookingForm key={booking.id} offer={booking} hub={hub} emergencyNote={emergencyNote} />}
       </Modal>
     </div>
   );

@@ -142,7 +142,7 @@ const CAUSES = [
     paintypeColor: 'bg-orange-100 text-orange-700',
     body: 'Великі вузли, особливо на задній стінці матки або в шийці, можуть спричиняти глибокий біль під час сексу. Симптоми зазвичай поєднуються з рясними місячними, тиском внизу живота.',
     note: 'УЗД — перший крок діагностики.',
-    link: { href: '/cases/mioma-matky', label: 'Міома матки — методи лікування, клініки, ціни' },
+    link: { href: '/ukr/mioma-matky', label: 'Міома матки' },
   },
   {
     id: 'vaginismus',
@@ -690,7 +690,7 @@ export default function BilPidChasStatevohoAktuPage() {
             <div className="space-y-2">
               {[
                 { href: '/cases/endometrioz', label: 'Ендометріоз — методи лікування, клініки, ціни', soon: false },
-                { href: '/cases/mioma-matky', label: 'Міома матки — методи лікування, клініки, ціни', soon: false },
+                { href: '/ukr/mioma-matky', label: 'Міома матки', soon: false },
                 { href: '/careway/simptomy/ryasni-misyachni', label: 'Рясні місячні — що це може бути', soon: false },
                 { href: '#', label: 'Проблеми із зачаттям — план дій', soon: true },
                 { href: '/careway/dzherela', label: 'Наші джерела та медичні стандарти', soon: true },

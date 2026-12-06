@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { HUB_PATH, HUB_SOURCE_CTA, OFFER_SOURCES } from '@/lib/hub/prolaps-content';
+import * as prolaps from '@/lib/hub/prolaps-content';
+import * as mioma from '@/lib/hub/mioma-content';
+import * as septum from '@/lib/hub/septum-content';
+import * as adenoidy from '@/lib/hub/adenoidy-content';
 
 export const runtime = 'nodejs';
 
@@ -9,9 +12,19 @@ export const runtime = 'nodejs';
 // платформи не приймає запити з браузера іншого домену. У базу тут нічого не пишеться.
 // Наявний /api/leads (таблиця leads, потік чекапів) не змінюється.
 
+// Хаби діагнозу: адреса сторінки, source_cta і перелік клінік пропозицій. Без поля hub – пролапс
+// (так надсилала форма до появи другого хабу).
+const HUBS: Record<string, { path: string; sourceCta: string; clinicSlugs: string[] }> = {
+  prolaps: { path: prolaps.HUB_PATH, sourceCta: prolaps.HUB_SOURCE_CTA, clinicSlugs: prolaps.HUB_CLINIC_SLUGS },
+  mioma: { path: mioma.HUB_PATH, sourceCta: mioma.HUB_SOURCE_CTA, clinicSlugs: mioma.HUB_CLINIC_SLUGS },
+  septum: { path: septum.HUB_PATH, sourceCta: septum.HUB_SOURCE_CTA, clinicSlugs: septum.HUB_CLINIC_SLUGS },
+  adenoidy: { path: adenoidy.HUB_PATH, sourceCta: adenoidy.HUB_SOURCE_CTA, clinicSlugs: adenoidy.HUB_CLINIC_SLUGS },
+};
+
 const PLATFORM_ORIGIN = (process.env.LEADS_PLATFORM_ORIGIN ?? 'https://onclinic.check-up.in.ua').replace(/\/+$/, '');
 
 interface HubLeadPayload {
+  hub?: string;
   name?: string;
   phone?: string;
   consent_given?: boolean;
@@ -51,9 +64,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'validation failed' }, { status: 422 });
   }
 
+  const hub = HUBS[(body.hub ?? 'prolaps').trim()];
+  if (!hub) {
+    return NextResponse.json({ error: 'unknown hub' }, { status: 422 });
+  }
+
   // Клініка – лише з переліку пропозицій хабу.
   const clinicSlug = (body.clinic_slug ?? '').trim();
-  if (!OFFER_SOURCES.some((s) => s.clinicSlug === clinicSlug)) {
+  if (!hub.clinicSlugs.includes(clinicSlug)) {
     return NextResponse.json({ error: 'unknown clinic' }, { status: 422 });
   }
   const doctor = (body.preferred_doctor ?? '').trim();
@@ -72,8 +90,8 @@ export async function POST(req: NextRequest) {
     case_slug: null,
     preferred_doctor: doctor,
     clinic_slug: clinicSlug,
-    source_cta: HUB_SOURCE_CTA,
-    source_page: HUB_PATH,
+    source_cta: hub.sourceCta,
+    source_page: hub.path,
     // Домен сторінки-джерела: посилання в Telegram веде на хаб, а не на сайт клініки.
     source_origin: 'https://check-up.in.ua',
     session_id: body.session_id ?? null,

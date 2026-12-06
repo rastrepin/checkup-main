@@ -431,7 +431,7 @@ export default function RyasniMisyachniPage() {
             </h2>
             <div className="space-y-2">
               {[
-                { href: '/cases/mioma-matky', label: 'Міома матки — методи лікування, клініки, ціни', soon: false },
+                { href: '/ukr/mioma-matky', label: 'Міома матки', soon: false },
                 { href: '#', label: 'Аденоміоз — план дій', soon: true },
                 { href: '#', label: 'Поліпи ендометрія', soon: true },
                 { href: '#', label: 'Ендометріоз — план дій', soon: true },

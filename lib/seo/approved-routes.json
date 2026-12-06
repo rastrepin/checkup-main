@@ -48,6 +48,7 @@
   "/ukr/screening/pap-test",
   "/ukr/screening/psa",
   "/ukr/prolaps-tazovykh-orhaniv",
+  "/ukr/mioma-matky",
   "/turkey/livhospital",
   "/turkey/acibadem",
   "/turkey/anadolu",
@@ -56,5 +57,7 @@
   "/ukr/turkey/acibadem",
   "/ukr/turkey/anadolu",
   "/ukr/turkey",
-  "/ukr/about"
+  "/ukr/about",
+  "/ukr/vykryvlennia-nosovoi-perehorodky",
+  "/ukr/adenoidy"
 ]
