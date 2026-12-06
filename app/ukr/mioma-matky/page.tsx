@@ -24,7 +24,8 @@ import {
 // Контент: aggregator/hub-mioma-matky.md v0.2 (KB оркестратора) дослівно. Примітки «> …» з MD не рендеряться.
 // Каркас і компоненти – як у хабі пролапсу (app/ukr/prolaps-tazovykh-orhaniv). Інформаційна частина –
 // без імен лікарів і клінік, без цін. Лікарі і посилання на сторінки операцій – лише в зоні лікарів (реєстр).
-// Чернетка: noindex, адреси немає в approved-routes.json і sitemap-next.xml до згоди рецензента і тест-ліда.
+// Опубліковано 06.12.2026 (рішення Ігоря «публікуємо всі хаби»): index, адреса в approved-routes.json.
+// Рядок рецензента – лише після письмової згоди лікаря (REVIEWED_ISO).
 
 export const revalidate = 3600;
 
@@ -32,10 +33,10 @@ const BORDER = '1px solid var(--section-border)';
 const BG_GRAY = 'var(--bg-muted)';
 const BG_WHITE = '#ffffff';
 // Дати оновити в день релізу (дата публікації і дата останньої зміни видимого тексту).
-const PUBLISHED_ISO = '2026-12-05';
-const UPDATED_ISO = '2026-12-05';
-const PUBLISHED_LABEL = '05.12.2026';
-const UPDATED_LABEL = '05.12.2026';
+const PUBLISHED_ISO = '2026-12-06';
+const UPDATED_ISO = '2026-12-06';
+const PUBLISHED_LABEL = '06.12.2026';
+const UPDATED_LABEL = '06.12.2026';
 
 const TITLE = 'Міома матки: симптоми, види і лікування';
 const H1_MAIN = 'Міома матки';
@@ -56,7 +57,7 @@ const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   alternates: { canonical: HUB_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: HUB_URL, type: 'website' },
   twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
