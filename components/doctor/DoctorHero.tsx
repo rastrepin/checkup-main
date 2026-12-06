@@ -27,6 +27,8 @@ export interface DoctorHeroProps {
   cta: ReactNode;
   /** Ціна з датою і що станеться після заявки, до 120 знаків. */
   reassurance?: ReactNode;
+  /** Рядок над кнопкою: міста і ціна «від» (текст v2.4, hero_meta). */
+  meta?: ReactNode;
   /** Медичне застереження – окремий рядок з галочкою, ≥ 13 px (S1). */
   disclaimer: ReactNode;
   photo: { src: string; alt: string; width: number; height: number };
@@ -44,6 +46,7 @@ export default function DoctorHero({
   lead,
   cta,
   reassurance,
+  meta,
   disclaimer,
   photo,
   mobileCtaFirst = true,
@@ -51,8 +54,10 @@ export default function DoctorHero({
 }: DoctorHeroProps) {
   // Порядок: [mobile, desktop]. Без mobileCtaFirst – однаковий.
   // Класи – літерали (Tailwind бачить лише повні назви класів у коді).
-  const M = ['', 'order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6', 'order-7', 'order-8'];
-  const D = ['', 'lg:order-1', 'lg:order-2', 'lg:order-3', 'lg:order-4', 'lg:order-5', 'lg:order-6', 'lg:order-7', 'lg:order-8'];
+  const M = ['', 'order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6', 'order-7', 'order-8', 'order-9'];
+  const D = ['', 'lg:order-1', 'lg:order-2', 'lg:order-3', 'lg:order-4', 'lg:order-5', 'lg:order-6', 'lg:order-7', 'lg:order-8', 'lg:order-9'];
+  // mobile: H1 1 · підзаголовок 2 · meta 3 · кнопка 4 · reassurance 5 · застереження 6 · eyebrow 7 · досвід 8 · лід 9
+  // desktop: eyebrow 1 · H1 2 · підзаголовок 3 · досвід 4 · лід 5 · meta 6 · кнопка 7 · reassurance 8 · застереження 9
   const o = (m: number, d: number) => (mobileCtaFirst ? `${M[m]} ${D[d]}` : M[d]);
   return (
     <section id={id} style={{ background: 'var(--hero-bg-light)' }} className="relative">
@@ -79,7 +84,7 @@ export default function DoctorHero({
 
           <div className="flex flex-col lg:order-1 max-w-3xl">
             {eyebrow && (
-              <div className={`${o(6, 1)} mt-6 lg:mt-0`}>
+              <div className={`${o(7, 1)} mt-6 lg:mt-0`}>
                 <Eyebrow marker="dash" tone="hero-light">
                   {eyebrow}
                 </Eyebrow>
@@ -95,20 +100,23 @@ export default function DoctorHero({
               <p className={`${o(2, 3)} mt-[var(--space-hero-sub)] text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
             )}
             {experience && (
-              <p className={`${o(7, 4)} mt-[var(--space-hero-meta)] text-[15px] text-[var(--hero-muted-light)]`}>{experience}</p>
+              <p className={`${o(8, 4)} mt-[var(--space-hero-meta)] text-[15px] text-[var(--hero-muted-light)]`}>{experience}</p>
             )}
             {lead && (
-              <div className={`${o(8, 5)} mt-4 lg:mt-[var(--space-hero-lead)] text-[17px] leading-[1.6] text-[var(--hero-muted-light)]`}>
+              <div className={`${o(9, 5)} mt-4 lg:mt-[var(--space-hero-lead)] text-[17px] leading-[1.6] text-[var(--hero-muted-light)]`}>
                 {lead}
               </div>
             )}
-            <div className={`${o(3, 6)} mt-6 lg:mt-[var(--space-hero-cta)] flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
+            {meta && (
+              <p className={`${o(3, 6)} mt-4 lg:mt-[var(--space-hero-lead)] text-[15px] font-semibold text-[var(--hero-text-light)]`}>{meta}</p>
+            )}
+            <div className={`${o(4, 7)} ${meta ? 'mt-4 lg:mt-5' : 'mt-6 lg:mt-[var(--space-hero-cta)]'} flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
             {reassurance && (
-              <div className={`${o(4, 7)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
+              <div className={`${o(5, 8)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
                 {reassurance}
               </div>
             )}
-            <p className={`${o(5, 8)} mt-3 flex items-start gap-2 text-[13px] leading-snug text-[var(--hero-muted-light)]`}>
+            <p className={`${o(6, 9)} mt-3 flex items-start gap-2 text-[13px] leading-snug text-[var(--hero-muted-light)]`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-[1px] text-[var(--hero-decor-light)]">
                 <path d="M5 12l5 5 9-10" />
               </svg>
