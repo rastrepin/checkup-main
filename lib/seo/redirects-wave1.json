@@ -46,5 +46,21 @@
     "city": "all",
     "match": "path",
     "note": "Співпраця з клініками → вкладка «Партнерам» (рішення Ігоря 21.11.2026)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-755610071681-volyanskii-andri-yuriovich",
+    "destination": "/ukr/doctors/volianskyi-andrii",
+    "class": "tproduct-doctor",
+    "city": "all",
+    "match": "tproduct-id",
+    "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/online/doctors"
+  },
+  {
+    "source": "/ukr/doctors/kharkiv/tproduct/1573357831-755610071681-volyanskii-andri-yuriovich",
+    "destination": "/ukr/doctors/volianskyi-andrii",
+    "class": "tproduct-doctor",
+    "city": "kharkiv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/doctors/kharkiv (блок rec1573357831)"
   }
 ]

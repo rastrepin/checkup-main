@@ -111,6 +111,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/ukr': ['./content/home/*.md', './content/city-template/*.md'],
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
+    // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
+    '/ukr/doctors/*': ['./content/doctors/*.md'],
   },
   // Проксі на Tilda під час міграції живе в middleware.ts (allow-list
   // lib/seo/approved-routes.json, рішення Р42). Fallback rewrites тут свідомо

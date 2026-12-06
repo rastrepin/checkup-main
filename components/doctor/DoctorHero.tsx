@@ -1,0 +1,122 @@
+// Hero сторінки лікаря-консультанта (специфікація 2026-12-doctor-consultant §2; ui-kit §5.1 «профіль лікаря» – світлий).
+// Аналог DiagnosisHero variant="doctor" з checkup-platform (CM §1) для checkup-main: світлий hero П1 + фото.
+// Спільний Hero (components/frame/Hero.tsx) не змінюємо – у нього немає фото і mobileCtaFirst (специфікація §15, п. 2).
+//
+// mobileCtaFirst (за замовчуванням true): на mobile (< 1024 px) фото над текстом, далі H1 → формати → кнопка →
+// reassurance → застереження; спеціальність (eyebrow) і лід – після кнопки. Кнопка і застереження – на першому
+// екрані 390×844 (S1). З 1024 px – звичайний порядок hero, фото праворуч.
+// Кожен елемент у DOM один раз (SEO): порядок змінює CSS order, не дублювання.
+// Кольори – лише токени світлого hero (--hero-*-light), без нових hex.
+
+import type { ReactNode } from 'react';
+import Eyebrow from '@/components/frame/Eyebrow';
+
+export interface DoctorHeroProps {
+  /** Хлібні крихти (ui-kit §6.3: колір --text-secondary). */
+  breadcrumbs?: ReactNode;
+  /** Спеціальності капсом через «·», до 3. */
+  eyebrow?: ReactNode;
+  /** Повне ПІБ – текстом у серверному HTML. */
+  h1: string;
+  /** Формати прийому: «Київ · Харків · онлайн». */
+  subtitle?: ReactNode;
+  /** Рядок досвіду (лише з experience_since; немає даних – не передавати). */
+  experience?: ReactNode;
+  lead?: ReactNode;
+  /** Кнопка запису (booking lg). */
+  cta: ReactNode;
+  /** Ціна з датою і що станеться після заявки, до 120 знаків. */
+  reassurance?: ReactNode;
+  /** Медичне застереження – окремий рядок з галочкою, ≥ 13 px (S1). */
+  disclaimer: ReactNode;
+  photo: { src: string; alt: string; width: number; height: number };
+  /** true – на mobile кнопка запису одразу після H1 і форматів (специфікація §2). */
+  mobileCtaFirst?: boolean;
+  id?: string;
+}
+
+export default function DoctorHero({
+  breadcrumbs,
+  eyebrow,
+  h1,
+  subtitle,
+  experience,
+  lead,
+  cta,
+  reassurance,
+  disclaimer,
+  photo,
+  mobileCtaFirst = true,
+  id = 'hero',
+}: DoctorHeroProps) {
+  // Порядок: [mobile, desktop]. Без mobileCtaFirst – однаковий.
+  // Класи – літерали (Tailwind бачить лише повні назви класів у коді).
+  const M = ['', 'order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6', 'order-7', 'order-8'];
+  const D = ['', 'lg:order-1', 'lg:order-2', 'lg:order-3', 'lg:order-4', 'lg:order-5', 'lg:order-6', 'lg:order-7', 'lg:order-8'];
+  const o = (m: number, d: number) => (mobileCtaFirst ? `${M[m]} ${D[d]}` : M[d]);
+  return (
+    <section id={id} style={{ background: 'var(--hero-bg-light)' }} className="relative">
+      <div className="max-w-[1200px] mx-auto px-[var(--space-gutter)] pt-6 lg:pt-[var(--space-hero-top)] pb-[var(--space-hero-bottom)]">
+        {breadcrumbs && (
+          <div data-hero="crumbs" className="text-[13px] text-text-secondary [&_a]:text-text-secondary [&_a:hover]:underline">
+            {breadcrumbs}
+          </div>
+        )}
+        <div className="mt-5 lg:mt-[var(--space-hero-crumbs)] grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14 items-start">
+          {/* Фото: mobile – над текстом, desktop – праворуч */}
+          <div className="lg:order-2 lg:justify-self-end">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              fetchPriority="high"
+              decoding="async"
+              className="block w-[132px] sm:w-[160px] lg:w-full lg:max-w-[380px] h-auto aspect-[526/716] object-cover rounded-[var(--radius-lg)] border border-[var(--hero-line-light)]"
+            />
+          </div>
+
+          <div className="flex flex-col lg:order-1 max-w-3xl">
+            {eyebrow && (
+              <div className={`${o(6, 1)} mt-6 lg:mt-0`}>
+                <Eyebrow marker="dash" tone="hero-light">
+                  {eyebrow}
+                </Eyebrow>
+              </div>
+            )}
+            <h1
+              className={`${o(1, 2)} ${eyebrow ? 'lg:mt-[var(--space-hero-eyebrow)]' : ''} font-serif font-bold tracking-[-0.02em] text-[var(--hero-text-light)] [text-wrap:balance]`}
+              style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: 'clamp(30px, 4.4vw, 52px)', lineHeight: 1.06 }}
+            >
+              {h1}
+            </h1>
+            {subtitle && (
+              <p className={`${o(2, 3)} mt-[var(--space-hero-sub)] text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
+            )}
+            {experience && (
+              <p className={`${o(7, 4)} mt-[var(--space-hero-meta)] text-[15px] text-[var(--hero-muted-light)]`}>{experience}</p>
+            )}
+            {lead && (
+              <div className={`${o(8, 5)} mt-4 lg:mt-[var(--space-hero-lead)] text-[17px] leading-[1.6] text-[var(--hero-muted-light)]`}>
+                {lead}
+              </div>
+            )}
+            <div className={`${o(3, 6)} mt-6 lg:mt-[var(--space-hero-cta)] flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
+            {reassurance && (
+              <div className={`${o(4, 7)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
+                {reassurance}
+              </div>
+            )}
+            <p className={`${o(5, 8)} mt-3 flex items-start gap-2 text-[13px] leading-snug text-[var(--hero-muted-light)]`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-[1px] text-[var(--hero-decor-light)]">
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+              <span>{disclaimer}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
