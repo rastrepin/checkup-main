@@ -59,9 +59,12 @@ export interface DoctorContent {
   experience?: string[];
   credentials?: DoctorCredential[];
   career?: { year: string; event: string }[];
-  consultationOnline?: { title: string; text: string }[];
+  /** stage – етап до «·» у заголовку кроку («До консультації · Заявка»); без «·» – етап і є заголовком. */
+  consultationOnline?: { stage?: string; title?: string; text: string }[];
   consultationOffline?: string[];
   prepare?: string[];
+  /** Рядок під списком «Що підготувати». */
+  prepareNote?: string;
   prices?: DoctorPrice[];
   locations?: DoctorLocation[];
   faq?: { q: string; a: string }[];
@@ -184,12 +187,15 @@ export function readDoctor(slug: string): DoctorContent {
       const [year, event] = pipe(s);
       return { year, event };
     }),
-    consultationOnline: items('consultation_online')?.map((s) => {
-      const [title, ...rest] = pipe(s);
-      return { title, text: rest.join(' | ') };
-    }),
+    consultationOnline: stagify(items('consultation_online')?.map((s) => {
+      const [head, ...rest] = pipe(s);
+      const text = rest.join(' | ');
+      const dot = head.indexOf(' · ');
+      return dot >= 0 ? { stage: head.slice(0, dot).trim(), title: head.slice(dot + 3).trim(), text } : { title: head, text };
+    })),
     consultationOffline: paras('consultation_offline'),
     prepare: items('prepare'),
+    prepareNote: text('prepare_note'),
     prices: items('prices')?.map((s) => {
       const [format, price, duration, date] = pipe(s);
       return { format, price, duration, date };
@@ -203,6 +209,12 @@ export function readDoctor(slug: string): DoctorContent {
     cta: paras('cta')?.join(' '),
     author: text('author'),
   };
+}
+
+/** Якщо хоч один крок має етап («До консультації · Заявка»), крок без «·» («Під час консультації») – сам етап без заголовка. */
+function stagify(steps?: { stage?: string; title?: string; text: string }[]) {
+  if (!steps || !steps.some((s) => s.stage)) return steps;
+  return steps.map((s) => (s.stage ? s : { stage: s.title, text: s.text }));
 }
 
 /** Порядок форматів (специфікація §2, §5): міста за абеткою, онлайн останнім. */

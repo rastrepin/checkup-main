@@ -276,6 +276,7 @@ export default function DoctorConsultantPage({
           <Section tone={tone()} id={ID.prepare} width="read">
             <H2>Що підготувати</H2>
             <CheckList items={doc.prepare} />
+            {doc.prepareNote && <p className={`${P} mt-5`}>{doc.prepareNote}</p>}
           </Section>
         )}
 
