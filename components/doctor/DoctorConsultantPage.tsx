@@ -4,6 +4,9 @@
 // Фон секцій – по черзі білий / #f8fafc, починаючи з білого після hero (ui-kit §6.4). Eyebrow перед H2 немає.
 // Телефонів, відгуків, рейтингів, «ТОП», посилань на сайти клінік немає (§12).
 // Тексти – дослівно з content/doctors/{slug}.md; заголовки H2 – назви блоків зі специфікації §1.
+// Структура v2.4 (рішення Ігоря 06.12; є ключ services / consultation / expertise): hero без eyebrow і reassurance →
+// плитки послуг → консультація з таблицею форматів → експертиза і підхід → досвід (ключові факти + «Детальніше») →
+// питання → запис. Файли без нових ключів (Турова) – стара структура, без змін.
 
 import Link from 'next/link';
 import Header from '@/components/frame/Header';
@@ -22,6 +25,9 @@ import ConsultationPrice from './ConsultationPrice';
 import LocationCard, { LocationGrid } from './LocationCard';
 import DoctorBookingFlow, { DoctorBookCta, type DoctorBookingFormat } from './DoctorBookingFlow';
 import DoctorStickyCta from './DoctorStickyCta';
+import DoctorServiceTiles from './DoctorServiceTiles';
+import FormatsTable, { type FormatRow } from './FormatsTable';
+import ExpertiseBlock from './ExpertiseBlock';
 import { byFormatOrder, type DoctorContent, type TextBlock } from '@/lib/doctors/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
@@ -43,6 +49,8 @@ const ID = {
   price: 'tsina',
   faq: 'pytannia',
   cta: 'zapys',
+  services: 'z-chym-mozhna-zapysatysia',
+  expertise: 'ekspertyza',
 };
 
 const BOOK_LABEL = 'Записатися на консультацію';
@@ -98,7 +106,8 @@ export default function DoctorConsultantPage({
 }) {
   const { front } = doc;
   const url = `${SITE_URL}/ukr/doctors/${front.slug}`;
-  const specialty = front.eyebrow?.split('·')[0]?.trim().toLowerCase();
+  const v2 = Boolean(doc.services || doc.consultation || doc.expertise);
+  const specialty = (front.eyebrow ?? front.subtitle)?.split(/[·,]/)[0]?.trim().toLowerCase();
 
   const prices = doc.prices ? byFormatOrder(doc.prices, (p) => p.format) : [];
   const locations = doc.locations ? byFormatOrder(doc.locations, (l) => l.city) : [];
@@ -123,14 +132,35 @@ export default function DoctorConsultantPage({
   const hasConsultation = Boolean(doc.consultationOnline?.length || doc.consultationOffline?.length);
   const hasWhere = locations.length > 0 || prices.length > 0;
 
+  // v2.4: таблиця «Формат · Адреса · Ціна · Оплата» – рядок на місце прийому.
+  const formatRows: FormatRow[] = locations.map((l) => {
+    const p = priceOf(l.city);
+    return {
+      format: l.city,
+      place: l.name,
+      address: l.address,
+      price: p?.price,
+      duration: p?.duration,
+      payment: l.online ? 'Наперед' : 'Під час візиту',
+    };
+  });
+
   // Меню розділів – 5 пунктів (§9); немає блоку – немає пункту.
-  const nav = [
+  const navV2 = [
+    doc.services ? { id: ID.services, label: 'Послуги' } : null,
+    doc.consultation ? { id: ID.consultation, label: 'Консультація' } : null,
+    formatRows.length > 0 ? { id: ID.price, label: 'Ціни і адреси' } : null,
+    doc.expertise ? { id: ID.expertise, label: 'Експертиза' } : null,
+    doc.experienceKey || doc.credentials ? { id: ID.experience, label: 'Досвід' } : null,
+  ].filter((x): x is { id: string; label: string } => x !== null);
+  const navV1 = [
     doc.reasons ? { id: ID.reasons, label: 'З чим звертаються' } : null,
     hasConsultation ? { id: ID.consultation, label: 'Консультація' } : null,
     locations.length > 0 ? { id: ID.where, label: 'Коли і де' } : null,
     prices.length > 0 ? { id: ID.price, label: 'Ціна' } : null,
     doc.faq?.length ? { id: ID.faq, label: 'Питання' } : null,
   ].filter((x): x is { id: string; label: string } => x !== null);
+  const nav = v2 ? navV2 : navV1;
 
   // Фон секцій по черзі, починаючи з білого (ui-kit §6.4).
   let n = 0;
@@ -231,12 +261,13 @@ export default function DoctorConsultantPage({
               <span aria-current="page">{front.h1}</span>
             </nav>
           }
-          eyebrow={front.eyebrow}
+          eyebrow={v2 ? undefined : front.eyebrow}
           h1={front.h1}
-          subtitle={front.formats}
+          subtitle={v2 ? front.subtitle : front.formats}
+          meta={v2 ? front.hero_meta : undefined}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
           cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full sm:w-auto" />}
-          reassurance={doc.reassurance}
+          reassurance={v2 ? undefined : doc.reassurance}
           disclaimer={DISCLAIMER}
           photo={{ ...photo, alt: specialty ? `${front.h1} – ${specialty}` : front.h1 }}
         />
@@ -248,8 +279,92 @@ export default function DoctorConsultantPage({
           </div>
         )}
 
+        {v2 && (
+          <>
+            {/* v2.4 · З чим можна записатися – плитки відкривають заявку з послугою */}
+            {doc.services && (
+              <Section tone={tone()} id={ID.services}>
+                <div className="max-w-[720px]">
+                  <H2>З чим можна записатися</H2>
+                </div>
+                <DoctorServiceTiles items={doc.services} />
+              </Section>
+            )}
+
+            {/* v2.4 · Як проходить консультація + таблиця форматів */}
+            {(doc.consultation || formatRows.length > 0) && (
+              <Section tone={tone()} id={ID.consultation}>
+                <div className="max-w-[720px]">
+                  <H2>Як проходить консультація</H2>
+                  {doc.consultation && <ConsultationBlock online={doc.consultation} onlineTitle="" />}
+                </div>
+                {formatRows.length > 0 && (
+                  <div id={ID.price} className="mt-[var(--space-block)] scroll-mt-20">
+                    <h3 className="text-[19px] font-bold text-ink leading-snug">Формати, адреси і ціни</h3>
+                    <FormatsTable
+                      rows={formatRows}
+                      notes={[
+                        ...(priceDateLabel ? [priceDateLabel.charAt(0).toUpperCase() + priceDateLabel.slice(1)] : []),
+                        'Дату узгоджує менеджер після заявки',
+                      ]}
+                    />
+                  </div>
+                )}
+                {doc.prepareLine && (
+                  <p className="mt-[var(--space-block)] max-w-[720px] flex gap-3 items-start text-ink leading-relaxed">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-[3px] text-link">
+                      <path d="M5 12l5 5 9-10" />
+                    </svg>
+                    <span>{doc.prepareLine}</span>
+                  </p>
+                )}
+              </Section>
+            )}
+
+            {/* v2.4 · Експертиза і підхід */}
+            {(doc.expertise || doc.principles) && (
+              <Section tone={tone()} id={ID.expertise}>
+                <div className="max-w-[720px]">
+                  <H2>Експертиза і підхід</H2>
+                </div>
+                {doc.expertise && <ExpertiseBlock items={doc.expertise} />}
+                {doc.principles && (
+                  <div className="mt-[var(--space-block)] max-w-[960px]">
+                    <h3 className="text-[19px] font-bold text-ink leading-snug">Як працює лікар</h3>
+                    <CheckList items={doc.principles} />
+                  </div>
+                )}
+              </Section>
+            )}
+
+            {/* v2.4 · Досвід: ключові факти видно, решта – «Детальніше» (уся в HTML) */}
+            {(doc.experienceKey || doc.experienceMore || doc.credentials || doc.career) && (
+              <Section tone={tone()} id={ID.experience} width="read">
+                <H2>Досвід і спеціалізація</H2>
+                {doc.experienceKey && <CheckList items={doc.experienceKey} />}
+                {(doc.experienceMore || doc.credentials || doc.career) && (
+                  <div className="mt-[var(--space-block)] [&>.acc]:border-b [&>.acc]:border-section-border">
+                    <Accordion summary="Детальніше про досвід, регалії і професійний шлях">
+                      {doc.experienceMore?.map((b, i) => (
+                        <Block key={i} b={b} className={i > 0 ? 'mt-4' : ''} />
+                      ))}
+                      {doc.credentials && <CredentialsBlock items={doc.credentials} title="Регалії" visible={doc.credentials.length} />}
+                      {doc.career && (
+                        <div className="mt-[var(--space-block)]">
+                          <h3 className="text-[17px] font-semibold text-ink leading-snug">Професійний шлях</h3>
+                          <CareerTimeline items={doc.career} />
+                        </div>
+                      )}
+                    </Accordion>
+                  </div>
+                )}
+              </Section>
+            )}
+          </>
+        )}
+
         {/* 4. З чим звертаються */}
-        {doc.reasons && (
+        {!v2 && doc.reasons && (
           <Section tone={tone()} id={ID.reasons} width="read">
             <H2>З чим звертаються</H2>
             <CheckList items={doc.reasons} />
@@ -258,7 +373,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 5. Підхід */}
-        {doc.approach && (
+        {!v2 && doc.approach && (
           <Section tone={tone()} id={ID.approach} width="read">
             <H2>Підхід</H2>
             {doc.approach.map((b, i) => (
@@ -268,7 +383,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 6. Досвід і спеціалізація */}
-        {(doc.experience || doc.credentials) && (
+        {!v2 && (doc.experience || doc.credentials) && (
           <Section tone={tone()} id={ID.experience} width="read">
             <H2>Досвід і спеціалізація</H2>
             {doc.experience && (
@@ -290,7 +405,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 7. Професійний шлях */}
-        {doc.career && (
+        {!v2 && doc.career && (
           <Section tone={tone()} id={ID.career} width="read">
             <H2>Професійний шлях</H2>
             <CareerTimeline items={doc.career} />
@@ -298,7 +413,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 8. Як проходить консультація */}
-        {hasConsultation && (
+        {!v2 && hasConsultation && (
           <Section tone={tone()} id={ID.consultation} width="read">
             <H2>Як проходить консультація</H2>
             <ConsultationBlock online={doc.consultationOnline} offline={doc.consultationOffline} />
@@ -306,7 +421,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 9. Що підготувати */}
-        {doc.prepare && (
+        {!v2 && doc.prepare && (
           <Section tone={tone()} id={ID.prepare} width="read">
             <H2>Що підготувати</H2>
             <CheckList items={doc.prepare} />
@@ -315,7 +430,7 @@ export default function DoctorConsultantPage({
         )}
 
         {/* 10–11. Коли і де приймає + ціна першим рядком (§6) */}
-        {hasWhere && (
+        {!v2 && hasWhere && (
           <Section tone={tone()} id={locations.length > 0 ? ID.where : undefined}>
             <div className="max-w-[720px]">
               <H2>Коли і де приймає</H2>
@@ -351,7 +466,7 @@ export default function DoctorConsultantPage({
         {/* 12. Як потрапити на прийом */}
         {doc.faq && doc.faq.length > 0 && (
           <Section tone={tone()} id={ID.faq} width="read">
-            <H2>Як потрапити на прийом</H2>
+            <H2>{v2 ? 'Питання' : 'Як потрапити на прийом'}</H2>
             <div className="mt-[var(--space-block)] [&>.acc:last-child]:border-b [&>.acc:last-child]:border-section-border">
               {doc.faq.map((f) => (
                 <Accordion key={f.q} as="h3" summary={f.q}>
@@ -369,7 +484,7 @@ export default function DoctorConsultantPage({
           h2="Записатися на консультацію"
           text={doc.cta ? <p>{doc.cta}</p> : undefined}
           cta={<DoctorBookCta sourceCta="doctor_cta_banner" label={BOOK_LABEL} className="w-full sm:w-auto" />}
-          caption={doc.reassurance}
+          caption={v2 ? front.hero_meta : doc.reassurance}
         />
 
         {/* 14. Автор і дата (без рецензента, CM §13) */}

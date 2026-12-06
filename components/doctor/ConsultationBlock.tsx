@@ -4,6 +4,7 @@
 // Кроки можуть мати етап (stage: «До консультації», «Під час консультації», «Після консультації»): сусідні кроки
 // одного етапу групуються під підписом етапу, нумерація наскрізна. Крок без власного заголовка – номер і текст.
 // Очно – 2–4 речення текстом. Немає даних підрозділу – підрозділу немає.
+// onlineTitle='' – один спільний перелік етапів без H3 (текст v2.4: очно й онлайн разом).
 
 export interface ConsultationStep {
   /** Етап; кроки без етапу – кожен сам по собі. */
@@ -51,8 +52,8 @@ export default function ConsultationBlock({
     <div className="mt-[var(--space-heading)] space-y-[var(--space-block)]">
       {online && online.length > 0 && (
         <div>
-          <h3 className="text-[19px] font-bold text-ink leading-snug">{onlineTitle}</h3>
-          <div className="mt-5 space-y-6">
+          {onlineTitle && <h3 className="text-[19px] font-bold text-ink leading-snug">{onlineTitle}</h3>}
+          <div className={`${onlineTitle ? 'mt-5' : ''} space-y-6`}>
             {groupSteps(online).map((g) => (
               <div key={`${g.stage ?? ''}-${g.steps[0].n}`}>
                 {g.stage && <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-text-secondary mb-3">{g.stage}</p>}
