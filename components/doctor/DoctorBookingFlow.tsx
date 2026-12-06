@@ -17,6 +17,8 @@ import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
 
 export interface DoctorBookingFormat {
+  /** Унікальний ключ варіанта у формі (два місця в одному місті мають однаковий value). */
+  id: string;
   /** Значення для leads.city: 'kyiv' | 'kharkiv' | 'online' … */
   value: string;
   /** Підпис у формі: «Харків». */
@@ -145,7 +147,7 @@ export default function DoctorBookingFlow({
   const L = mergeLabels(DOCTOR_BOOKING_LABELS, labels);
   const [open, setOpen] = useState(false);
   const [sourceCta, setSourceCta] = useState('');
-  const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].value : '');
+  const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].id : '');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [messenger, setMessenger] = useState<Messenger>('telegram');
@@ -181,7 +183,7 @@ export default function DoctorBookingFlow({
 
   if (!open) return null;
 
-  const chosen = formats.find((f) => f.value === format) ?? null;
+  const chosen = formats.find((f) => f.id === format) ?? null;
   const phoneDigits = phone.replace(/\D/g, '');
   const canSubmit = name.trim().length >= 2 && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
   const close = () => setOpen(false);
@@ -267,8 +269,8 @@ export default function DoctorBookingFlow({
                 <legend className={LABEL}>{L.formatLabel}</legend>
                 <div className="space-y-2">
                   {formats.map((f) => (
-                    <label key={f.value} className={CHOICE(format === f.value)}>
-                      <input type="radio" name="doctor-format" checked={format === f.value} onChange={() => setFormat(f.value)} />
+                    <label key={f.id} className={CHOICE(format === f.id)}>
+                      <input type="radio" name="doctor-format" checked={format === f.id} onChange={() => setFormat(f.id)} />
                       <span className="text-[15px]">
                         <span className="font-semibold text-ink">{f.label}</span>
                         {f.hint && <span className="text-text-secondary"> · {f.hint}</span>}

@@ -22,7 +22,7 @@ import ConsultationPrice from './ConsultationPrice';
 import LocationCard, { LocationGrid } from './LocationCard';
 import DoctorBookingFlow, { DoctorBookCta, type DoctorBookingFormat } from './DoctorBookingFlow';
 import DoctorStickyCta from './DoctorStickyCta';
-import { byFormatOrder, type DoctorContent } from '@/lib/doctors/content';
+import { byFormatOrder, type DoctorContent, type TextBlock } from '@/lib/doctors/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 /** Канал заявок лікарів-консультантів: рядок clinics.slug (LEADS-TRANSPORT-STANDARD §5, SQL – supabase/sql/). */
@@ -58,6 +58,22 @@ function H2({ id, children }: { id?: string; children: React.ReactNode }) {
 
 const P = 'text-text-secondary leading-relaxed';
 
+/** Абзац або список з текстового ключа .md. clamped – список ховається разом з абзацами ClampMobile (mobile, до «Читати далі»). */
+function Block({ b, className = '', clamped = false }: { b: TextBlock; className?: string; clamped?: boolean }) {
+  if (typeof b === 'string') return <p className={`${P} ${className}`}>{b}</p>;
+  return (
+    <ul
+      className={`${className} space-y-2 list-disc pl-6 text-text-secondary leading-relaxed marker:text-link ${
+        clamped ? 'max-lg:[.clamp-mobile:not([data-open])_&]:hidden' : ''
+      }`}
+    >
+      {b.map((it) => (
+        <li key={it}>{it}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** «1 500 грн» → 1500; не число – null. */
 const priceNumber = (s: string) => {
   const n = Number(s.replace(/[^\d]/g, ''));
@@ -87,11 +103,14 @@ export default function DoctorConsultantPage({
   const priceDates = [...new Set(prices.map((p) => p.date).filter(Boolean))];
   const priceDateLabel = priceDates.length === 1 ? `ціни на ${priceDates[0]}` : undefined;
 
-  const formats: DoctorBookingFormat[] = locations.map((l) => {
+  // Кілька місць в одному місті (Київ – дві адреси): у формі підпис з назвою місця, id – унікальний.
+  const cityCount = (city: string) => locations.filter((x) => x.city === city).length;
+  const formats: DoctorBookingFormat[] = locations.map((l, i) => {
     const p = priceOf(l.city);
     return {
+      id: `${CITY_SLUG[l.city] ?? l.city.toLowerCase()}-${i}`,
       value: CITY_SLUG[l.city] ?? l.city.toLowerCase(),
-      label: l.city,
+      label: cityCount(l.city) > 1 && !l.online ? `${l.city} – ${l.name}` : l.city,
       address: [l.city, [l.name, l.address].filter(Boolean).join(', ')].filter(Boolean).join(' – '),
       price: p ? priceNumber(p.price) : null,
       hint: p ? [p.price, p.duration].filter(Boolean).join(' · ') : undefined,
@@ -223,10 +242,8 @@ export default function DoctorConsultantPage({
         {doc.approach && (
           <Section tone={tone()} id={ID.approach} width="read">
             <H2>Підхід</H2>
-            {doc.approach.map((p) => (
-              <p key={p} className={`${P} mt-4`}>
-                {p}
-              </p>
+            {doc.approach.map((b, i) => (
+              <Block key={i} b={b} className="mt-4" />
             ))}
           </Section>
         )}
@@ -237,14 +254,12 @@ export default function DoctorConsultantPage({
             <H2>Досвід і спеціалізація</H2>
             {doc.experience && (
               <>
-                <p className={`${P} mt-4`}>{doc.experience[0]}</p>
+                <Block b={doc.experience[0]} className="mt-4" />
                 {doc.experience.length > 1 && (
                   <div className="mt-4">
                     <ClampMobile>
-                      {doc.experience.slice(1).map((p, i) => (
-                        <p key={p} className={`${P} ${i > 0 ? 'mt-4' : ''}`}>
-                          {p}
-                        </p>
+                      {doc.experience.slice(1).map((b, i) => (
+                        <Block key={i} b={b} className={i > 0 ? 'mt-4' : ''} clamped />
                       ))}
                     </ClampMobile>
                   </div>
@@ -296,11 +311,11 @@ export default function DoctorConsultantPage({
             </div>
             {locations.length > 0 && (
               <LocationGrid>
-                {locations.map((l) => {
+                {locations.map((l, i) => {
                   const p = priceOf(l.city);
                   return (
                     <LocationCard
-                      key={l.city}
+                      key={`${l.city}-${i}`}
                       title={l.city}
                       name={l.name}
                       address={l.address}

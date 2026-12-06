@@ -49,14 +49,17 @@ export interface DoctorCredential {
   detail?: string;
 }
 
+/** Абзац (рядок) або список (масив пунктів) у текстовому ключі: рядки «- …» – список (вступний рядок перед ними – окремий абзац). */
+export type TextBlock = string | string[];
+
 export interface DoctorContent {
   front: DoctorFront;
   lead?: string;
   reassurance?: string;
   reasons?: string[];
   reasonsNote?: string;
-  approach?: string[];
-  experience?: string[];
+  approach?: TextBlock[];
+  experience?: TextBlock[];
   credentials?: DoctorCredential[];
   career?: { year: string; event: string }[];
   /** stage – етап до «·» у заголовку кроку («До консультації · Заявка»); без «·» – етап і є заголовком. */
@@ -82,6 +85,21 @@ const paragraphs = (s: string) =>
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
     .filter(Boolean);
+
+const textBlocks = (s: string): TextBlock[] =>
+  s
+    .split(/\n\s*\n/)
+    .map((p) => p.split('\n').map((l) => l.trim()).filter(Boolean))
+    .filter((lines) => lines.length > 0)
+    .flatMap((lines): TextBlock[] => {
+      // Абзац може починатися вступним рядком («…теми:») і далі мати список «- …» без порожнього рядка.
+      const first = lines.findIndex((l) => l.startsWith('- '));
+      if (first < 0) return [lines.join(' ')];
+      const intro = lines.slice(0, first);
+      const items = lines.slice(first);
+      if (!items.every((l) => l.startsWith('- '))) return [lines.join(' ')];
+      return [...(intro.length ? [intro.join(' ')] : []), items.map((l) => l.slice(2).trim())];
+    });
 
 type Raw = { text?: string; items?: string[]; faq?: { q: string; a: string }[] };
 
@@ -166,6 +184,10 @@ export function readDoctor(slug: string): DoctorContent {
 
   const text = (k: string) => body[k]?.text || undefined;
   const items = (k: string) => (body[k]?.items?.length ? body[k].items : undefined);
+  const blocks = (k: string) => {
+    const t = text(k);
+    return t ? textBlocks(t) : undefined;
+  };
   const paras = (k: string) => {
     const t = text(k);
     return t ? paragraphs(t) : undefined;
@@ -177,8 +199,8 @@ export function readDoctor(slug: string): DoctorContent {
     reassurance: paras('reassurance')?.join(' '),
     reasons: items('reasons'),
     reasonsNote: text('reasons_note'),
-    approach: paras('approach'),
-    experience: paras('experience'),
+    approach: blocks('approach'),
+    experience: blocks('experience'),
     credentials: items('credentials')?.map((s) => {
       const [label, kind, detail] = pipe(s);
       return { label, kind, ...(detail ? { detail } : {}) };
