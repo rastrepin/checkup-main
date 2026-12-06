@@ -69,6 +69,7 @@ export default function DoctorConsultantPage({
   photo,
   updatedLabel,
   knowsAbout,
+  medicalSpecialty,
 }: {
   doc: DoctorContent;
   photo: { src: string; width: number; height: number };
@@ -76,6 +77,8 @@ export default function DoctorConsultantPage({
   updatedLabel: string;
   /** Physician.knowsAbout – напрями з видимого eyebrow (SEO-аудит 06.12, п. 4: enum medicalSpecialty не має імунології). */
   knowsAbout?: string[];
+  /** Physician.medicalSpecialty – лише значення з переліку schema.org MedicalSpecialty (напр. 'Genetic'). */
+  medicalSpecialty?: string;
 }) {
   const { front } = doc;
   const url = `${SITE_URL}/ukr/doctors/${front.slug}`;
@@ -138,7 +141,23 @@ export default function DoctorConsultantPage({
       url,
       image: `${SITE_URL}${photo.src}`,
       ...(doc.lead ? { description: doc.lead } : {}),
+      ...(medicalSpecialty ? { medicalSpecialty: `https://schema.org/${medicalSpecialty}` } : {}),
       ...(knowsAbout?.length ? { knowsAbout } : {}),
+      // Ціни – лише видимі рядки блоку «Ціна» (числові), без рейтингів і відгуків.
+      ...(prices.some((p) => priceNumber(p.price) !== null)
+        ? {
+            makesOffer: prices
+              .filter((p) => priceNumber(p.price) !== null)
+              .map((p) => ({
+                '@type': 'Offer',
+                name: /^онлайн$/i.test(p.format) ? 'Онлайн-консультація' : `Консультація – ${p.format}`,
+                price: priceNumber(p.price),
+                priceCurrency: 'UAH',
+                ...(p.duration ? { description: `Консультація ${p.duration}` } : {}),
+                url: `${url}#${ID.price}`,
+              })),
+          }
+        : {}),
       ...(locations.some((l) => !l.online)
         ? {
             location: locations

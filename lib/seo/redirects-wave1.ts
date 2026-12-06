@@ -4,7 +4,8 @@ import { isApprovedRoute, normalizePath } from './approved-routes';
 // 301 хвилі 1 міграції міст (SEO-MIGRATION v2.4, §3–4). Дані – lib/seo/redirects-wave1.json:
 //   class 'thematic-no-traffic' – тематичні сторінки без трафіку (корпоративний, перевірка зору) → хаб міста;
 //   class 'tproduct-program'    – картки програм Tilda в каталозі статі міста → вікова сторінка міста;
-//   class 'tproduct-doctor'     – картки лікаря Tilda в каталогах лікарів → сторінка лікаря /ukr/doctors/{slug} (06.12.2026).
+//   class 'tproduct-doctor'     – картки лікаря Tilda в каталогах лікарів → сторінка лікаря /ukr/doctors/{slug} (06.12.2026);
+//   class 'tilda-doctor-page'   – окрема сторінка лікаря на Tilda → сторінка лікаря /ukr/doctors/{slug} (06.12.2026).
 // Рішення Ігоря 07.11.2026: «старі сторінки на Тільді не чіпаємо поки не зробимо заміну для них» – правила
 // 'thematic-no-traffic' (корпоративні, перевірка зору) прибрано з JSON; клас лишився в типі на майбутнє.
 // match: 'path-and-children' – адреса і все під нею (товари тематичної сторінки йдуть разом з нею, SEO-MIGRATION §3);
@@ -18,7 +19,7 @@ import { isApprovedRoute, normalizePath } from './approved-routes';
 export interface Wave1Redirect {
   source: string;
   destination: string;
-  class: 'thematic-no-traffic' | 'tproduct-program' | 'tproduct-doctor';
+  class: 'thematic-no-traffic' | 'tproduct-program' | 'tproduct-doctor' | 'tilda-doctor-page';
   city: string;
   match: 'path-and-children' | 'path' | 'tproduct-id';
   note?: string;
