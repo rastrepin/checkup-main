@@ -23,7 +23,8 @@ import {
 // Хаб діагнозу платформи (тип 1): викривлення носової перегородки.
 // Контент: aggregator/hub-vykryvlennia-nosovoi-perehorodky.md v0.2.1 (KB оркестратора) дослівно. Примітки «> …» не рендеряться.
 // Каркас – як у хабах пролапсу і міоми. Інформаційна частина – без імен лікарів і клінік, без цін.
-// Чернетка: noindex, адреси немає в approved-routes.json і sitemap-next.xml до згоди рецензента і тест-ліда.
+// Опубліковано 06.12.2026 (рішення Ігоря): index, адреса в approved-routes.json і sitemap-next.xml.
+// Рядок рецензента і reviewedBy – лише після письмової згоди лікаря (REVIEWED_ISO нижче).
 
 export const revalidate = 3600;
 
@@ -53,7 +54,7 @@ const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   alternates: { canonical: HUB_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: HUB_URL, type: 'website' },
   twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
