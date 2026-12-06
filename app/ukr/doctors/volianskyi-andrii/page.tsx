@@ -14,6 +14,8 @@ const SLUG = 'volianskyi-andrii';
 const PHOTO = { src: `/assets/doctors/pages/${SLUG}.webp`, width: 526, height: 716 };
 // Дата затвердження тексту Ігорем – оновити разом із текстом (специфікація §9, «Оновлено: …»).
 const UPDATED_LABEL = '06.12.2026';
+// Напрями для розмітки Physician.knowsAbout – з видимого eyebrow (SEO-аудит 06.12, п. 4).
+const KNOWS_ABOUT = ['імунологія', 'алергологія', 'дитяча імунологія'];
 
 const doc = readDoctor(SLUG);
 const URL = `${SITE_URL}/ukr/doctors/${SLUG}`;
@@ -34,5 +36,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} />;
+  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} knowsAbout={KNOWS_ABOUT} />;
 }

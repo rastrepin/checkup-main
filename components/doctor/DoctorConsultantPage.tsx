@@ -68,11 +68,14 @@ export default function DoctorConsultantPage({
   doc,
   photo,
   updatedLabel,
+  knowsAbout,
 }: {
   doc: DoctorContent;
   photo: { src: string; width: number; height: number };
   /** «Оновлено: …» – дата затвердження тексту (специфікація §9). */
   updatedLabel: string;
+  /** Physician.knowsAbout – напрями з видимого eyebrow (SEO-аудит 06.12, п. 4: enum medicalSpecialty не має імунології). */
+  knowsAbout?: string[];
 }) {
   const { front } = doc;
   const url = `${SITE_URL}/ukr/doctors/${front.slug}`;
@@ -135,6 +138,7 @@ export default function DoctorConsultantPage({
       url,
       image: `${SITE_URL}${photo.src}`,
       ...(doc.lead ? { description: doc.lead } : {}),
+      ...(knowsAbout?.length ? { knowsAbout } : {}),
       ...(locations.some((l) => !l.online)
         ? {
             location: locations
@@ -157,7 +161,7 @@ export default function DoctorConsultantPage({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: SITE_URL },
+        { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: `${SITE_URL}/ukr` },
         { '@type': 'ListItem', position: 2, name: front.h1, item: url },
       ],
     },
