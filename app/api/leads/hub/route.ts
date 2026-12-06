@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as prolaps from '@/lib/hub/prolaps-content';
 import * as mioma from '@/lib/hub/mioma-content';
+import * as septum from '@/lib/hub/septum-content';
+import * as adenoidy from '@/lib/hub/adenoidy-content';
 
 export const runtime = 'nodejs';
 
@@ -15,6 +17,8 @@ export const runtime = 'nodejs';
 const HUBS: Record<string, { path: string; sourceCta: string; clinicSlugs: string[] }> = {
   prolaps: { path: prolaps.HUB_PATH, sourceCta: prolaps.HUB_SOURCE_CTA, clinicSlugs: prolaps.HUB_CLINIC_SLUGS },
   mioma: { path: mioma.HUB_PATH, sourceCta: mioma.HUB_SOURCE_CTA, clinicSlugs: mioma.HUB_CLINIC_SLUGS },
+  septum: { path: septum.HUB_PATH, sourceCta: septum.HUB_SOURCE_CTA, clinicSlugs: septum.HUB_CLINIC_SLUGS },
+  adenoidy: { path: adenoidy.HUB_PATH, sourceCta: adenoidy.HUB_SOURCE_CTA, clinicSlugs: adenoidy.HUB_CLINIC_SLUGS },
 };
 
 const PLATFORM_ORIGIN = (process.env.LEADS_PLATFORM_ORIGIN ?? 'https://onclinic.check-up.in.ua').replace(/\/+$/, '');
