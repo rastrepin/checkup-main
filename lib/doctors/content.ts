@@ -25,6 +25,10 @@ export interface DoctorFront {
   h1: string;
   eyebrow?: string;
   formats?: string;
+  /** v2.4: спеціальність під H1 («Імунолог для дорослих і дітей, доктор медичних наук»). */
+  subtitle?: string;
+  /** v2.4: міста і ціна «від» у hero («Харків · Київ · онлайн · від 1 500 грн»). */
+  hero_meta?: string;
 }
 
 export interface DoctorPrice {
@@ -49,21 +53,56 @@ export interface DoctorCredential {
   detail?: string;
 }
 
+/** Абзац (рядок) або список (масив пунктів) у текстовому ключі: рядки «- …» – список (вступний рядок перед ними – окремий абзац). */
+export type TextBlock = string | string[];
+
+/** Плитка «З чим можна записатися»: група | назва | коли звертатися | формат. */
+export interface DoctorService {
+  group: string;
+  name: string;
+  when: string;
+  /** «очно · онлайн» | «тільки очно». */
+  format: string;
+  inPersonOnly: boolean;
+}
+
+/** Напрям «Експертиза і підхід»: що досліджує / що це дає на консультації. */
+export interface DoctorExpertise {
+  title: string;
+  research: string;
+  gives: string;
+}
+
 export interface DoctorContent {
   front: DoctorFront;
   lead?: string;
   reassurance?: string;
   reasons?: string[];
   reasonsNote?: string;
-  approach?: string[];
-  experience?: string[];
+  approach?: TextBlock[];
+  experience?: TextBlock[];
   credentials?: DoctorCredential[];
   career?: { year: string; event: string }[];
-  consultationOnline?: { title: string; text: string }[];
+  /** stage – етап до «·» у заголовку кроку («До консультації · Заявка»); без «·» – етап і є заголовком. */
+  consultationOnline?: { stage?: string; title?: string; text: string }[];
   consultationOffline?: string[];
   prepare?: string[];
+  /** Рядок під списком «Що підготувати». */
+  prepareNote?: string;
   prices?: DoctorPrice[];
   locations?: DoctorLocation[];
+  /** v2.4 – плитки послуг. */
+  services?: DoctorService[];
+  /** v2.4 – етапи консультації (до / під час / після), один перелік для очно й онлайн. */
+  consultation?: { stage?: string; title?: string; text: string }[];
+  /** v2.4 – рядок «що взяти» під таблицею форматів. */
+  prepareLine?: string;
+  expertise?: DoctorExpertise[];
+  principles?: string[];
+  /** v2.4 – ключові факти досвіду (видно одразу). */
+  experienceKey?: string[];
+  /** v2.4 – решта досвіду (згорнуто). */
+  experienceMore?: TextBlock[];
   faq?: { q: string; a: string }[];
   cta?: string;
   author?: string;
@@ -73,12 +112,30 @@ const unquote = (s: string) => {
   const t = s.trim();
   return (t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'")) ? t.slice(1, -1) : t;
 };
+/** Позначки «[УТОЧНИТИ: …]» – питання до лікаря, на сторінку не виходять (разом з пробілом перед ними). */
+const UNCLEAR = /\s*\[УТОЧНИТИ[^\]]*\]/g;
+const clean = (s: string) => s.replace(UNCLEAR, '').trim();
 const pipe = (s: string) => s.split('|').map((x) => x.trim());
 const paragraphs = (s: string) =>
   s
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
     .filter(Boolean);
+
+const textBlocks = (s: string): TextBlock[] =>
+  s
+    .split(/\n\s*\n/)
+    .map((p) => p.split('\n').map((l) => l.trim()).filter(Boolean))
+    .filter((lines) => lines.length > 0)
+    .flatMap((lines): TextBlock[] => {
+      // Абзац може починатися вступним рядком («…теми:») і далі мати список «- …» без порожнього рядка.
+      const first = lines.findIndex((l) => l.startsWith('- '));
+      if (first < 0) return [lines.join(' ')];
+      const intro = lines.slice(0, first);
+      const items = lines.slice(first);
+      if (!items.every((l) => l.startsWith('- '))) return [lines.join(' ')];
+      return [...(intro.length ? [intro.join(' ')] : []), items.map((l) => l.slice(2).trim())];
+    });
 
 type Raw = { text?: string; items?: string[]; faq?: { q: string; a: string }[] };
 
@@ -161,8 +218,27 @@ export function readDoctor(slug: string): DoctorContent {
   }
   if (front.slug !== slug) throw new Error(`[doctors] ${slug}.md: slug у файлі – «${front.slug}»`);
 
-  const text = (k: string) => body[k]?.text || undefined;
-  const items = (k: string) => (body[k]?.items?.length ? body[k].items : undefined);
+  const text = (k: string) => (body[k]?.text ? clean(body[k].text!) || undefined : undefined);
+  const items = (k: string) => {
+    const list = body[k]?.items?.map(clean).filter(Boolean);
+    return list?.length ? list : undefined;
+  };
+  const steps = (k: string) =>
+    stagify(
+      items(k)
+        ?.map((s) => {
+          const [head, ...rest] = pipe(s);
+          const text = rest.join(' | ');
+          const dot = head.indexOf(' · ');
+          return dot >= 0 ? { stage: head.slice(0, dot).trim(), title: head.slice(dot + 3).trim(), text } : { title: head, text };
+        })
+        // Крок, у якому був лише «[УТОЧНИТИ]», – без тексту: на сторінку не виходить.
+        .filter((st) => st.text),
+    );
+  const blocks = (k: string) => {
+    const t = text(k);
+    return t ? textBlocks(t) : undefined;
+  };
   const paras = (k: string) => {
     const t = text(k);
     return t ? paragraphs(t) : undefined;
@@ -174,8 +250,8 @@ export function readDoctor(slug: string): DoctorContent {
     reassurance: paras('reassurance')?.join(' '),
     reasons: items('reasons'),
     reasonsNote: text('reasons_note'),
-    approach: paras('approach'),
-    experience: paras('experience'),
+    approach: blocks('approach'),
+    experience: blocks('experience'),
     credentials: items('credentials')?.map((s) => {
       const [label, kind, detail] = pipe(s);
       return { label, kind, ...(detail ? { detail } : {}) };
@@ -184,12 +260,23 @@ export function readDoctor(slug: string): DoctorContent {
       const [year, event] = pipe(s);
       return { year, event };
     }),
-    consultationOnline: items('consultation_online')?.map((s) => {
-      const [title, ...rest] = pipe(s);
-      return { title, text: rest.join(' | ') };
+    consultationOnline: steps('consultation_online'),
+    consultation: steps('consultation'),
+    services: items('services')?.map((s) => {
+      const [group, name, when, format = ''] = pipe(s);
+      return { group, name, when, format, inPersonOnly: /тільки\s+очно/i.test(format) };
     }),
+    prepareLine: text('prepare_line'),
+    expertise: items('expertise')?.map((s) => {
+      const [title, research, gives] = pipe(s);
+      return { title, research, gives };
+    }),
+    principles: items('principles'),
+    experienceKey: items('experience_key'),
+    experienceMore: blocks('experience_more'),
     consultationOffline: paras('consultation_offline'),
     prepare: items('prepare'),
+    prepareNote: text('prepare_note'),
     prices: items('prices')?.map((s) => {
       const [format, price, duration, date] = pipe(s);
       return { format, price, duration, date };
@@ -199,10 +286,17 @@ export function readDoctor(slug: string): DoctorContent {
       const online = /^онлайн$/i.test(city);
       return { city, name, ...(address ? { address } : {}), online };
     }),
-    faq: body.faq?.faq?.filter((f) => f.q && f.a),
+    // Відповідь, яку ще уточнюють у лікаря («[УТОЧНИТИ]»), – питання на сторінку не виходить.
+    faq: body.faq?.faq?.map((f) => ({ q: f.q, a: clean(f.a) })).filter((f) => f.q && f.a),
     cta: paras('cta')?.join(' '),
     author: text('author'),
   };
+}
+
+/** Якщо хоч один крок має етап («До консультації · Заявка»), крок без «·» («Під час консультації») – сам етап без заголовка. */
+function stagify(steps?: { stage?: string; title?: string; text: string }[]) {
+  if (!steps || !steps.some((s) => s.stage)) return steps;
+  return steps.map((s) => (s.stage ? s : { stage: s.title, text: s.text }));
 }
 
 /** Порядок форматів (специфікація §2, §5): міста за абеткою, онлайн останнім. */

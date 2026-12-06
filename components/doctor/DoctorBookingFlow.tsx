@@ -17,6 +17,8 @@ import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
 
 export interface DoctorBookingFormat {
+  /** Унікальний ключ варіанта у формі (два місця в одному місті мають однаковий value). */
+  id: string;
   /** Значення для leads.city: 'kyiv' | 'kharkiv' | 'online' … */
   value: string;
   /** Підпис у формі: «Харків». */
@@ -32,6 +34,7 @@ export interface DoctorBookingFormat {
 export interface DoctorBookingLabels {
   title: string;
   doctorLabel: string;
+  serviceLabel: string;
   formatLabel: string;
   nameLabel: string;
   phoneLabel: string;
@@ -53,6 +56,7 @@ export interface DoctorBookingLabels {
 export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
   title: 'Запис на консультацію',
   doctorLabel: 'Лікар',
+  serviceLabel: 'Послуга',
   formatLabel: 'Формат',
   nameLabel: BOOKING_FLOW_LABELS.nameLabel,
   phoneLabel: 'Номер для месенджера',
@@ -75,6 +79,13 @@ export const DOCTOR_BOOKING_EVENT = 'open-doctor-booking';
 
 type Messenger = 'telegram' | 'viber';
 
+/** Деталі події відкриття форми. service – назва плитки послуги; inPersonOnly – у формі лише очні формати. */
+export interface DoctorBookingDetail {
+  sourceCta: string;
+  service?: string;
+  inPersonOnly?: boolean;
+}
+
 /** Кнопка запису: відкриває форму. sourceCta – doctor_hero | doctor_sticky | doctor_cta_banner. */
 export function DoctorBookCta({
   sourceCta,
@@ -82,7 +93,7 @@ export function DoctorBookCta({
   fullWidth = false,
   className = '',
 }: {
-  sourceCta: 'doctor_hero' | 'doctor_sticky' | 'doctor_cta_banner';
+  sourceCta: 'doctor_hero' | 'doctor_sticky' | 'doctor_cta_banner' | 'doctor_service';
   label: string;
   fullWidth?: boolean;
   className?: string;
@@ -145,7 +156,9 @@ export default function DoctorBookingFlow({
   const L = mergeLabels(DOCTOR_BOOKING_LABELS, labels);
   const [open, setOpen] = useState(false);
   const [sourceCta, setSourceCta] = useState('');
-  const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].value : '');
+  const [service, setService] = useState<string | null>(null);
+  const [inPersonOnly, setInPersonOnly] = useState(false);
+  const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].id : '');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [messenger, setMessenger] = useState<Messenger>('telegram');
@@ -158,15 +171,20 @@ export default function DoctorBookingFlow({
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const detail = (e as CustomEvent).detail as { sourceCta?: string };
+      const detail = (e as CustomEvent).detail as Partial<DoctorBookingDetail>;
       setSourceCta(detail?.sourceCta ?? '');
+      setService(detail?.service ?? null);
+      const only = Boolean(detail?.inPersonOnly);
+      setInPersonOnly(only);
+      // Онлайн-формат, обраний раніше, для послуги «тільки очно» скидаємо.
+      if (only) setFormat((cur) => (formats.find((f) => f.id === cur)?.value === 'online' ? '' : cur));
       setSubmitted(false);
       setError(null);
       setOpen(true);
     };
     window.addEventListener(DOCTOR_BOOKING_EVENT, handler);
     return () => window.removeEventListener(DOCTOR_BOOKING_EVENT, handler);
-  }, []);
+  }, [formats]);
 
   useEffect(() => {
     if (!open) return;
@@ -181,7 +199,8 @@ export default function DoctorBookingFlow({
 
   if (!open) return null;
 
-  const chosen = formats.find((f) => f.value === format) ?? null;
+  const shown = inPersonOnly ? formats.filter((f) => f.value !== 'online') : formats;
+  const chosen = shown.find((f) => f.id === format) ?? (shown.length === 1 ? shown[0] : null);
   const phoneDigits = phone.replace(/\D/g, '');
   const canSubmit = name.trim().length >= 2 && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
   const close = () => setOpen(false);
@@ -205,7 +224,8 @@ export default function DoctorBookingFlow({
           clinic_id: null,
           clinic_slug: clinicSlug,
           selected_program_slug: null,
-          program_name: `Консультація: ${doctorName}`,
+          // Послуга з плитки – у назві заявки (аналітика попиту), маршрут заявок не змінюється.
+          program_name: service ? `Консультація: ${doctorName} · ${service}` : `Консультація: ${doctorName}`,
           price: chosen.price,
           selected_branch_id: null,
           branch_address: chosen.address,
@@ -260,15 +280,21 @@ export default function DoctorBookingFlow({
             <div className="mt-4 bg-[var(--bg-muted)] border border-[var(--border)] rounded-[var(--radius-md)] px-4 py-3">
               <p className="text-[13px] text-text-secondary">{L.doctorLabel}</p>
               <p className="text-[15px] font-semibold text-ink">{doctorName}</p>
+              {service && (
+                <>
+                  <p className="mt-2 text-[13px] text-text-secondary">{L.serviceLabel}</p>
+                  <p className="text-[15px] font-semibold text-ink">{service}</p>
+                </>
+              )}
             </div>
 
-            {formats.length > 1 && (
+            {shown.length > 1 && (
               <fieldset className="mt-5">
                 <legend className={LABEL}>{L.formatLabel}</legend>
                 <div className="space-y-2">
-                  {formats.map((f) => (
-                    <label key={f.value} className={CHOICE(format === f.value)}>
-                      <input type="radio" name="doctor-format" checked={format === f.value} onChange={() => setFormat(f.value)} />
+                  {shown.map((f) => (
+                    <label key={f.id} className={CHOICE(format === f.id)}>
+                      <input type="radio" name="doctor-format" checked={format === f.id} onChange={() => setFormat(f.id)} />
                       <span className="text-[15px]">
                         <span className="font-semibold text-ink">{f.label}</span>
                         {f.hint && <span className="text-text-secondary"> · {f.hint}</span>}
