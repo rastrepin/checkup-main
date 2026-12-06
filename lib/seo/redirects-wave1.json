@@ -62,5 +62,13 @@
     "city": "kharkiv",
     "match": "tproduct-id",
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/doctors/kharkiv (блок rec1573357831)"
+  },
+  {
+    "source": "/ukr/vrach-genetik-turova-lyudmila",
+    "destination": "/ukr/doctors/turova-liudmyla",
+    "class": "tilda-doctor-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка лікаря Tilda (Турова) → нова сторінка лікаря (рішення Ігоря 05.12.2026)"
   }
 ]
