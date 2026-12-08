@@ -126,6 +126,7 @@ export default function DoctorConsultantPage({
       address: [l.city, [l.name, l.address].filter(Boolean).join(', ')].filter(Boolean).join(' – '),
       price: p ? priceNumber(p.price) : null,
       hint: p ? [p.price, p.duration].filter(Boolean).join(' · ') : undefined,
+      ...(!l.online && l.address ? { street: l.address } : {}),
     };
   });
 

@@ -29,6 +29,8 @@ export interface DoctorBookingFormat {
   price: number | null;
   /** Підказка під підписом: «1 500 грн · 30 хв». */
   hint?: string;
+  /** Адреса очного місця (вулиця, будинок) – окремим рядком під підписом; онлайн – немає. */
+  street?: string;
 }
 
 export interface DoctorBookingLabels {
@@ -298,6 +300,7 @@ export default function DoctorBookingFlow({
                       <span className="text-[15px]">
                         <span className="font-semibold text-ink">{f.label}</span>
                         {f.hint && <span className="text-text-secondary"> · {f.hint}</span>}
+                        {f.street && <span className="block text-[14px] text-text-secondary">{f.street}</span>}
                       </span>
                     </label>
                   ))}
