@@ -454,7 +454,7 @@ export default function DoctorConsultantPage({
                       title={l.city}
                       name={l.name}
                       address={l.address}
-                      noDaysLabel={v2 ? 'Дату узгоджує асистент лікаря після заявки' : 'Дату узгоджує менеджер після заявки'}
+                      noDaysLabel="Дату узгоджує асистент лікаря після заявки"
                       duration={p?.duration ? `Консультація ${p.duration}` : undefined}
                     />
                   );
