@@ -78,7 +78,7 @@ export default function DoctorHero({
               height={photo.height}
               fetchPriority="high"
               decoding="async"
-              className="block w-[132px] sm:w-[160px] lg:w-full lg:max-w-[380px] h-auto aspect-[526/716] object-cover rounded-[var(--radius-lg)] border border-[var(--hero-line-light)]"
+              className="block h-[clamp(160px,calc(100svh-400px),267px)] w-auto max-w-[200px] aspect-[3/4] object-cover object-top lg:h-auto lg:w-full lg:max-w-[380px] lg:aspect-[526/716] lg:object-center rounded-[var(--radius-lg)] border border-[var(--hero-line-light)]"
             />
           </div>
 
@@ -91,13 +91,13 @@ export default function DoctorHero({
               </div>
             )}
             <h1
-              className={`${o(1, 2)} ${eyebrow ? 'lg:mt-[var(--space-hero-eyebrow)]' : ''} font-serif font-bold tracking-[-0.02em] text-[var(--hero-text-light)] [text-wrap:balance]`}
-              style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: 'clamp(30px, 4.4vw, 52px)', lineHeight: 1.06 }}
+              className={`${o(1, 2)} ${eyebrow ? 'lg:mt-[var(--space-hero-eyebrow)]' : ''} font-serif font-bold tracking-[-0.02em] text-[28px] leading-[1.08] lg:text-[length:clamp(30px,4.4vw,52px)] lg:leading-[1.06] text-[var(--hero-text-light)] [text-wrap:balance]`}
+              style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
             >
               {h1}
             </h1>
             {subtitle && (
-              <p className={`${o(2, 3)} mt-[var(--space-hero-sub)] text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
+              <p className={`${o(2, 3)} mt-[10px] lg:mt-[var(--space-hero-sub)] text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
             )}
             {experience && (
               <p className={`${o(8, 4)} mt-[var(--space-hero-meta)] text-[15px] text-[var(--hero-muted-light)]`}>{experience}</p>
@@ -110,7 +110,7 @@ export default function DoctorHero({
             {meta && (
               <p className={`${o(3, 6)} mt-4 lg:mt-[var(--space-hero-lead)] text-[15px] font-semibold text-[var(--hero-text-light)]`}>{meta}</p>
             )}
-            <div className={`${o(4, 7)} ${meta ? 'mt-4 lg:mt-5' : 'mt-6 lg:mt-[var(--space-hero-cta)]'} flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
+            <div className={`${o(4, 7)} ${meta ? 'mt-[14px] lg:mt-5' : 'mt-[14px] lg:mt-[var(--space-hero-cta)]'} flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:[&>*]:w-full max-lg:[&>*]:min-h-[52px]`}>{cta}</div>
             {reassurance && (
               <div className={`${o(5, 8)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
                 {reassurance}

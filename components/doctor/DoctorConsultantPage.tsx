@@ -262,7 +262,6 @@ export default function DoctorConsultantPage({
               <span aria-current="page">{front.h1}</span>
             </nav>
           }
-          eyebrow={v2 ? undefined : front.eyebrow}
           h1={front.h1}
           subtitle={v2 ? front.subtitle : front.formats}
           meta={v2 ? front.hero_meta : undefined}
