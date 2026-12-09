@@ -23,7 +23,7 @@ import CareerTimeline from './CareerTimeline';
 import ConsultationBlock from './ConsultationBlock';
 import ConsultationPrice from './ConsultationPrice';
 import LocationCard, { LocationGrid } from './LocationCard';
-import DoctorBookingFlow, { DoctorBookCta, type DoctorBookingFormat } from './DoctorBookingFlow';
+import DoctorBookingFlow, { DoctorBookCta, type DoctorBookingFormat, type DoctorContact } from './DoctorBookingFlow';
 import DoctorStickyCta from './DoctorStickyCta';
 import DoctorServiceTiles from './DoctorServiceTiles';
 import FormatsTable, { type FormatRow } from './FormatsTable';
@@ -268,7 +268,7 @@ export default function DoctorConsultantPage({
           meta={v2 ? front.hero_meta : undefined}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
           cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full sm:w-auto" />}
-          reassurance={v2 ? undefined : doc.reassurance}
+          reassurance={doc.reassurance}
           disclaimer={DISCLAIMER}
           photo={{ ...photo, alt: specialty ? `${front.h1} – ${specialty}` : front.h1 }}
         />
@@ -306,7 +306,7 @@ export default function DoctorConsultantPage({
                       rows={formatRows}
                       notes={[
                         ...(priceDateLabel ? [priceDateLabel.charAt(0).toUpperCase() + priceDateLabel.slice(1)] : []),
-                        'Дату узгоджує менеджер після заявки',
+                        'Дату узгоджує асистент лікаря після заявки',
                       ]}
                     />
                   </div>
@@ -454,7 +454,7 @@ export default function DoctorConsultantPage({
                       title={l.city}
                       name={l.name}
                       address={l.address}
-                      noDaysLabel="Дату узгоджує менеджер після заявки"
+                      noDaysLabel={v2 ? 'Дату узгоджує асистент лікаря після заявки' : 'Дату узгоджує менеджер після заявки'}
                       duration={p?.duration ? `Консультація ${p.duration}` : undefined}
                     />
                   );
@@ -499,7 +499,22 @@ export default function DoctorConsultantPage({
       </main>
       <SiteFooter city={null} stickyPad />
       <DoctorStickyCta revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
-      <DoctorBookingFlow doctorName={front.h1} clinicSlug={DOCTORS_LEADS_CLINIC_SLUG} formats={formats} />
+      <DoctorBookingFlow
+        doctorName={front.h1}
+        clinicSlug={DOCTORS_LEADS_CLINIC_SLUG}
+        formats={formats}
+        // v2.6+: пише асистент лікаря – у месенджер або дзвонить, як обере пацієнт.
+        {...(v2
+          ? {
+              contactOptions: ['telegram', 'viber', 'call'] as DoctorContact[],
+              labels: {
+                phoneLabel: 'Номер телефону',
+                messengerLabel: "Як з вами зв'язатися",
+                successText: "Асистент лікаря зв'яжеться з вами зручним способом.",
+              },
+            }
+          : {})}
+      />
     </>
   );
 }
