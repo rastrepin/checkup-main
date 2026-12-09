@@ -10,6 +10,7 @@ import {
   reviewerDetails,
 } from '@/lib/programs/age-page-shared';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Контент: content/screening/mamografiia.md дослівно (v3.1, updated 2026-09-12)
 // Layout: layout-standards-v2 (py-14, borderTop, Eyebrow перед H2, чергування фонів)
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Мамографія: що показує і коли потрібна | check-up.in.ua' },
   description:
     'Мамографія – рентгенівський знімок молочних залоз: що показує і чого не показує, кому і як часто її роблять, як підготуватися. Джерела: МОЗ, USPSTF.',
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: 'Мамографія: що показує і коли потрібна | check-up.in.ua',

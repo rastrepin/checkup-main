@@ -5,6 +5,7 @@ import { GOOGLE_PROFILE, googleRatingText } from '@/lib/config/google-profile';
 import { jetbrainsMono, onest, unbounded } from './fonts';
 import AboutTabs from './AboutTabs';
 import s from './about.module.css';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Сторінка «Про сервіс» /ukr/about – замінює сторінку Tilda. Вигляд і текст – погоджений прототип (21.11.2026), дослівно.
 // Форм, запису і заявок на сторінці немає. Обидві вкладки – у серверному HTML (неактивна з атрибутом hidden).
@@ -20,7 +21,7 @@ const UPDATED = '2026-11-19';
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: URL, locale: 'uk_UA', type: 'website' },
 };

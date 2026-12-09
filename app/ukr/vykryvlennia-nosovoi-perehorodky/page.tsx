@@ -19,6 +19,7 @@ import {
   HUB_URL,
   OFFERS_ANCHOR,
 } from '@/lib/hub/septum-content';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Хаб діагнозу платформи (тип 1): викривлення носової перегородки.
 // Контент: aggregator/hub-vykryvlennia-nosovoi-perehorodky.md v0.2.1 (KB оркестратора) дослівно. Примітки «> …» не рендеряться.
@@ -54,7 +55,7 @@ const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: HUB_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: HUB_URL, type: 'website' },
   twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },

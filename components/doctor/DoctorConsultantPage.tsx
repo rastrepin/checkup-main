@@ -18,6 +18,7 @@ import { CheckList } from '@/components/frame/TextBlocks';
 import SiteFooter from '@/components/frame/SiteFooter';
 import InPageNav from '@/components/shared/InPageNav';
 import DoctorHero from './DoctorHero';
+import { doctorImageObjects, doctorPhotoCaption, type HeroPhoto } from '@/lib/doctors/photos';
 import CredentialsBlock from './CredentialsBlock';
 import CareerTimeline from './CareerTimeline';
 import ConsultationBlock from './ConsultationBlock';
@@ -96,7 +97,8 @@ export default function DoctorConsultantPage({
   medicalSpecialty,
 }: {
   doc: DoctorContent;
-  photo: { src: string; width: number; height: number };
+  /** Hero 3:4: найбільша ширина + srcset (lib/doctors/photos.ts → doctorHeroPhoto). */
+  photo: HeroPhoto;
   /** «Оновлено: …» – дата затвердження тексту (специфікація §9). */
   updatedLabel: string;
   /** Physician.knowsAbout – напрями з видимого eyebrow (SEO-аудит 06.12, п. 4: enum medicalSpecialty не має імунології). */
@@ -107,7 +109,6 @@ export default function DoctorConsultantPage({
   const { front } = doc;
   const url = `${SITE_URL}/ukr/doctors/${front.slug}`;
   const v2 = Boolean(doc.services || doc.consultation || doc.expertise);
-  const specialty = (front.eyebrow ?? front.subtitle)?.split(/[·,]/)[0]?.trim().toLowerCase();
 
   const prices = doc.prices ? byFormatOrder(doc.prices, (p) => p.format) : [];
   const locations = doc.locations ? byFormatOrder(doc.locations, (l) => l.city) : [];
@@ -171,6 +172,8 @@ export default function DoctorConsultantPage({
 
   // Розмітка – лише видимі дані: без телефонів, Review і рейтингів (SEO-INTENT-MAP §4а).
   const PAGE_ID = `${url}#webpage`;
+  const photoCaption = doctorPhotoCaption(doc);
+  const images = doctorImageObjects(front.slug, url, SITE_URL, photoCaption);
   const jsonLd: object[] = [
     {
       '@context': 'https://schema.org',
@@ -181,6 +184,7 @@ export default function DoctorConsultantPage({
       description: front.description,
       inLanguage: 'uk',
       mainEntity: { '@id': `${url}#physician` },
+      ...(images ? { primaryImageOfPage: { '@id': images.primaryId } } : {}),
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },
     {
@@ -189,7 +193,8 @@ export default function DoctorConsultantPage({
       '@id': `${url}#physician`,
       name: front.h1,
       url,
-      image: `${SITE_URL}${photo.src}`,
+      // Норма «Фото лікаря» §3: масив ImageObject 1:1, 4:3, 16:9; без похідних – одне фото, як було.
+      image: images ? images.images : `${SITE_URL}${photo.src}`,
       ...(doc.lead ? { description: doc.lead } : {}),
       ...(medicalSpecialty ? { medicalSpecialty: `https://schema.org/${medicalSpecialty}` } : {}),
       ...(knowsAbout?.length ? { knowsAbout } : {}),
@@ -262,15 +267,15 @@ export default function DoctorConsultantPage({
               <span aria-current="page">{front.h1}</span>
             </nav>
           }
-          eyebrow={v2 ? undefined : front.eyebrow}
+          eyebrow={v2 || front.subtitle ? undefined : front.eyebrow}
           h1={front.h1}
-          subtitle={v2 ? front.subtitle : front.formats}
-          meta={v2 ? front.hero_meta : undefined}
+          subtitle={v2 ? front.subtitle : (front.subtitle ?? front.formats)}
+          meta={v2 ? front.hero_meta : front.subtitle ? front.formats : undefined}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
-          cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full sm:w-auto" />}
+          cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full lg:w-auto" />}
           reassurance={doc.reassurance}
           disclaimer={DISCLAIMER}
-          photo={{ ...photo, alt: specialty ? `${front.h1} – ${specialty}` : front.h1 }}
+          photo={{ ...photo, alt: photoCaption }}
         />
 
         {/* 3. Меню розділів */}

@@ -2,14 +2,18 @@
 // Аналог DiagnosisHero variant="doctor" з checkup-platform (CM §1) для checkup-main: світлий hero П1 + фото.
 // Спільний Hero (components/frame/Hero.tsx) не змінюємо – у нього немає фото і mobileCtaFirst (специфікація §15, п. 2).
 //
-// mobileCtaFirst (за замовчуванням true): на mobile (< 1024 px) фото над текстом, далі H1 → формати → кнопка →
-// reassurance → застереження; спеціальність (eyebrow) і лід – після кнопки. Кнопка і застереження – на першому
-// екрані 390×844 (S1). З 1024 px – звичайний порядок hero, фото праворуч.
+// mobileCtaFirst (за замовчуванням true): на mobile (< 1024 px) – ui-kit §5.8 (v1.21): фото 3:4 над текстом
+// (висота clamp(160px, 100svh − 400px, 267px)), H1 28px → спеціальність → meta → кнопка на всю ширину →
+// reassurance → застереження; досвід і лід – після кнопки. Фото, ПІБ, спеціальність і кнопка – на першому
+// екрані 390×690 і 375×548. З 1024 px – звичайний порядок hero, фото праворуч (desktop без змін).
+// eyebrow – лише тимчасовий запасний варіант для сторінок, де спеціальність ще не перенесена в subtitle
+// (ui-kit §5.8: без eyebrow; переносить власник тексту). На mobile він стоїть одразу під H1.
 // Кожен елемент у DOM один раз (SEO): порядок змінює CSS order, не дублювання.
 // Кольори – лише токени світлого hero (--hero-*-light), без нових hex.
 
 import type { ReactNode } from 'react';
 import Eyebrow from '@/components/frame/Eyebrow';
+import { DOCTOR_HERO_SIZES } from '@/lib/doctors/photos';
 
 export interface DoctorHeroProps {
   /** Хлібні крихти (ui-kit §6.3: колір --text-secondary). */
@@ -31,7 +35,8 @@ export interface DoctorHeroProps {
   meta?: ReactNode;
   /** Медичне застереження – окремий рядок з галочкою, ≥ 13 px (S1). */
   disclaimer: ReactNode;
-  photo: { src: string; alt: string; width: number; height: number };
+  /** srcSet – ширини 3:4 (lib/doctors/photos.ts); sizes – під макет §5.8. */
+  photo: { src: string; alt: string; width: number; height: number; srcSet?: string };
   /** true – на mobile кнопка запису одразу після H1 і форматів (специфікація §2). */
   mobileCtaFirst?: boolean;
   id?: string;
@@ -56,48 +61,50 @@ export default function DoctorHero({
   // Класи – літерали (Tailwind бачить лише повні назви класів у коді).
   const M = ['', 'order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6', 'order-7', 'order-8', 'order-9'];
   const D = ['', 'lg:order-1', 'lg:order-2', 'lg:order-3', 'lg:order-4', 'lg:order-5', 'lg:order-6', 'lg:order-7', 'lg:order-8', 'lg:order-9'];
-  // mobile: H1 1 · підзаголовок 2 · meta 3 · кнопка 4 · reassurance 5 · застереження 6 · eyebrow 7 · досвід 8 · лід 9
+  // mobile: H1 1 · eyebrow (запасний) 2 · підзаголовок 3 · meta 4 · кнопка 5 · reassurance 6 · застереження 7 · досвід 8 · лід 9
   // desktop: eyebrow 1 · H1 2 · підзаголовок 3 · досвід 4 · лід 5 · meta 6 · кнопка 7 · reassurance 8 · застереження 9
   const o = (m: number, d: number) => (mobileCtaFirst ? `${M[m]} ${D[d]}` : M[d]);
   return (
     <section id={id} style={{ background: 'var(--hero-bg-light)' }} className="relative">
       <div className="max-w-[1200px] mx-auto px-[var(--space-gutter)] pt-6 lg:pt-[var(--space-hero-top)] pb-[var(--space-hero-bottom)]">
         {breadcrumbs && (
-          <div data-hero="crumbs" className="text-[13px] text-text-secondary [&_a]:text-text-secondary [&_a:hover]:underline">
+          <div data-hero="crumbs" className="truncate lg:overflow-visible lg:whitespace-normal text-[13px] text-text-secondary [&_a]:text-text-secondary [&_a:hover]:underline">
             {breadcrumbs}
           </div>
         )}
         <div className="mt-5 lg:mt-[var(--space-hero-crumbs)] grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14 items-start">
           {/* Фото: mobile – над текстом, desktop – праворуч */}
-          <div className="lg:order-2 lg:justify-self-end">
+          <div className="lg:order-2 justify-self-start lg:justify-self-end">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.src}
+              srcSet={photo.srcSet}
+              sizes={photo.srcSet ? DOCTOR_HERO_SIZES : undefined}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
               fetchPriority="high"
               decoding="async"
-              className="block w-[132px] sm:w-[160px] lg:w-full lg:max-w-[380px] h-auto aspect-[526/716] object-cover rounded-[var(--radius-lg)] border border-[var(--hero-line-light)]"
+              className="block h-[clamp(160px,calc(100svh-400px),267px)] w-auto max-w-[200px] aspect-[3/4] object-cover object-top lg:h-auto lg:w-full lg:max-w-[380px] lg:aspect-[526/716] lg:object-center rounded-[var(--radius-lg)] border border-[var(--hero-line-light)]"
             />
           </div>
 
           <div className="flex flex-col lg:order-1 max-w-3xl">
             {eyebrow && (
-              <div className={`${o(7, 1)} mt-6 lg:mt-0`}>
+              <div className={`${o(2, 1)} mt-[10px] lg:mt-0`}>
                 <Eyebrow marker="dash" tone="hero-light">
                   {eyebrow}
                 </Eyebrow>
               </div>
             )}
             <h1
-              className={`${o(1, 2)} ${eyebrow ? 'lg:mt-[var(--space-hero-eyebrow)]' : ''} font-serif font-bold tracking-[-0.02em] text-[var(--hero-text-light)] [text-wrap:balance]`}
-              style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: 'clamp(30px, 4.4vw, 52px)', lineHeight: 1.06 }}
+              className={`${o(1, 2)} ${eyebrow ? 'lg:mt-[var(--space-hero-eyebrow)]' : ''} font-serif font-bold tracking-[-0.02em] text-[var(--hero-text-light)] [text-wrap:balance] text-[28px] leading-[1.08] lg:text-[clamp(30px,4.4vw,52px)] lg:leading-[1.06]`}
+              style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
             >
               {h1}
             </h1>
             {subtitle && (
-              <p className={`${o(2, 3)} mt-[var(--space-hero-sub)] text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
+              <p className={`${o(3, 3)} mt-[10px] lg:mt-[var(--space-hero-sub)] text-[15px] lg:text-[17px] font-semibold text-[var(--hero-decor-light)]`}>{subtitle}</p>
             )}
             {experience && (
               <p className={`${o(8, 4)} mt-[var(--space-hero-meta)] text-[15px] text-[var(--hero-muted-light)]`}>{experience}</p>
@@ -108,15 +115,15 @@ export default function DoctorHero({
               </div>
             )}
             {meta && (
-              <p className={`${o(3, 6)} mt-4 lg:mt-[var(--space-hero-lead)] text-[15px] font-semibold text-[var(--hero-text-light)]`}>{meta}</p>
+              <p className={`${o(4, 6)} mt-4 lg:mt-[var(--space-hero-lead)] text-[15px] font-semibold text-[var(--hero-text-light)]`}>{meta}</p>
             )}
-            <div className={`${o(4, 7)} ${meta ? 'mt-4 lg:mt-5' : 'mt-6 lg:mt-[var(--space-hero-cta)]'} flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
+            <div className={`${o(5, 7)} mt-[14px] ${meta ? 'lg:mt-5' : 'lg:mt-[var(--space-hero-cta)]'} flex flex-wrap items-center gap-x-6 gap-y-3`}>{cta}</div>
             {reassurance && (
-              <div className={`${o(5, 8)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
+              <div className={`${o(6, 8)} mt-[var(--space-hero-caption)] text-[14px] leading-snug text-[var(--hero-muted-light)]`}>
                 {reassurance}
               </div>
             )}
-            <p className={`${o(6, 9)} mt-3 flex items-start gap-2 text-[13px] leading-snug text-[var(--hero-muted-light)]`}>
+            <p className={`${o(7, 9)} mt-3 flex items-start gap-2 text-[13px] leading-snug text-[var(--hero-muted-light)]`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-[1px] text-[var(--hero-decor-light)]">
                 <path d="M5 12l5 5 9-10" />
               </svg>

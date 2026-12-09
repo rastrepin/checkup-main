@@ -10,6 +10,7 @@ import {
   reviewerDetails,
 } from '@/lib/programs/age-page-shared';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Контент: content/screening/pap-test.md дослівно (v0, SPRINT-KHARKIV-v0, сторінка 2)
 // Структура і верстка – за app/ukr/screening/mamografiia/page.tsx (еталон скринінгової сторінки).
@@ -36,7 +37,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: PAGE_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: 'website' },
 };

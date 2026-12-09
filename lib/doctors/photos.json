@@ -1,0 +1,64 @@
+{
+  "volianskyi-andrii": {
+    "master": "526x716",
+    "version": "v1",
+    "hero": [
+      {
+        "src": "/assets/doctors/pages/volianskyi-andrii-imunolog-v1-3x4-400.webp",
+        "width": 400,
+        "height": 533
+      },
+      {
+        "src": "/assets/doctors/pages/volianskyi-andrii-imunolog-v1-3x4-526.webp",
+        "width": 526,
+        "height": 701
+      }
+    ],
+    "square": {
+      "src": "/assets/doctors/pages/volianskyi-andrii-imunolog-v1-1x1-526.webp",
+      "width": 526,
+      "height": 526
+    },
+    "landscape": {
+      "src": "/assets/doctors/pages/volianskyi-andrii-imunolog-v1-4x3-526.webp",
+      "width": 526,
+      "height": 395
+    },
+    "wide": {
+      "src": "/assets/doctors/pages/volianskyi-andrii-imunolog-v1-16x9-526.webp",
+      "width": 526,
+      "height": 296
+    }
+  },
+  "turova-liudmyla": {
+    "master": "526x716",
+    "version": "v1",
+    "hero": [
+      {
+        "src": "/assets/doctors/pages/turova-liudmyla-henetyk-v1-3x4-400.webp",
+        "width": 400,
+        "height": 533
+      },
+      {
+        "src": "/assets/doctors/pages/turova-liudmyla-henetyk-v1-3x4-526.webp",
+        "width": 526,
+        "height": 701
+      }
+    ],
+    "square": {
+      "src": "/assets/doctors/pages/turova-liudmyla-henetyk-v1-1x1-526.webp",
+      "width": 526,
+      "height": 526
+    },
+    "landscape": {
+      "src": "/assets/doctors/pages/turova-liudmyla-henetyk-v1-4x3-526.webp",
+      "width": 526,
+      "height": 395
+    },
+    "wide": {
+      "src": "/assets/doctors/pages/turova-liudmyla-henetyk-v1-16x9-526.webp",
+      "width": 526,
+      "height": 296
+    }
+  }
+}
