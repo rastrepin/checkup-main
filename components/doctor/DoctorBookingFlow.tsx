@@ -79,7 +79,10 @@ export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
 
 export const DOCTOR_BOOKING_EVENT = 'open-doctor-booking';
 
-type Messenger = 'telegram' | 'viber';
+/** Спосіб зв'язку (leads.preferred_contact): месенджер або дзвінок. */
+export type DoctorContact = 'telegram' | 'viber' | 'call';
+type Messenger = DoctorContact;
+const CONTACT_LABEL: Record<DoctorContact, string> = { telegram: 'Telegram', viber: 'Viber', call: 'Дзвінок' };
 
 /** Деталі події відкриття форми. service – назва плитки послуги; inPersonOnly – у формі лише очні формати. */
 export interface DoctorBookingDetail {
@@ -145,6 +148,7 @@ export default function DoctorBookingFlow({
   formats,
   labels,
   policyHref = '/ukr/policy',
+  contactOptions = ['telegram', 'viber'],
 }: {
   /** prefilledDoctor: ПІБ лікаря – у форму і в program_name. */
   doctorName: string;
@@ -154,6 +158,8 @@ export default function DoctorBookingFlow({
   formats: DoctorBookingFormat[];
   labels?: Partial<DoctorBookingLabels>;
   policyHref?: string;
+  /** Способи зв'язку у формі; за замовчуванням – Telegram і Viber. */
+  contactOptions?: DoctorContact[];
 }) {
   const L = mergeLabels(DOCTOR_BOOKING_LABELS, labels);
   const [open, setOpen] = useState(false);
@@ -163,7 +169,7 @@ export default function DoctorBookingFlow({
   const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].id : '');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [messenger, setMessenger] = useState<Messenger>('telegram');
+  const [messenger, setMessenger] = useState<Messenger>(contactOptions[0] ?? 'telegram');
   const [comment, setComment] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
@@ -335,11 +341,11 @@ export default function DoctorBookingFlow({
             <fieldset className="mt-4">
               <legend className={LABEL}>{L.messengerLabel}</legend>
               <div className="flex gap-2">
-                {(['telegram', 'viber'] as Messenger[]).map((m) => (
+                {contactOptions.map((m) => (
                   <label key={m} className={`flex-1 justify-center ${CHOICE(messenger === m)}`}>
                     <input type="radio" name="doctor-messenger" className="sr-only" checked={messenger === m} onChange={() => setMessenger(m)} />
                     <span className={`text-[15px] font-medium ${messenger === m ? 'text-link' : 'text-text-secondary'}`}>
-                      {m === 'telegram' ? 'Telegram' : 'Viber'}
+                      {CONTACT_LABEL[m]}
                     </span>
                   </label>
                 ))}
