@@ -39,6 +39,7 @@ import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
 import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Вікова сторінка міста – SPRINT-KHARKIV-v0, тип 5a. Шаблон для всіх міст з lib/cities/checkup-cities.ts (конвеєр міграції, 30.10.2026).
 // Контент: content/kharkiv/female-vid-50-rokiv.md дослівно.
@@ -110,7 +111,7 @@ export async function cityPageMetadata(citySlug: string): Promise<Metadata> {
   return {
     title: { absolute: TITLE },
     description,
-    robots: { index: true, follow: true },
+    robots: INDEX_ROBOTS,
     alternates: { canonical: PAGE_URL },
     openGraph: { title: TITLE, description, url: PAGE_URL, type: 'website' },
   };

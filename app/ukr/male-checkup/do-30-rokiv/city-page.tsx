@@ -18,6 +18,7 @@ import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
 import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Вікова сторінка міста – чернетка SPRINT-KHARKIV-v0, каркас 5.2 (12 блоків).
 // Контент: content/kharkiv/male-do-30-rokiv.md (v0) дослівно; файл згенеровано з того самого джерела, що й MD.
@@ -86,7 +87,7 @@ export async function cityPageMetadata(citySlug: string): Promise<Metadata> {
   return {
     title: { absolute: TITLE },
     description,
-    robots: { index: true, follow: true },
+    robots: INDEX_ROBOTS,
     alternates: { canonical: PAGE_URL },
     openGraph: { title: TITLE, description, url: PAGE_URL, type: 'website' },
   };

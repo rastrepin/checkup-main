@@ -31,6 +31,7 @@ import type { AgeSegment } from '@/lib/plan/age-groups';
 import { fillLabel } from '@/lib/format/labels';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Сторінка статі в місті /ukr/{female,male}-checkup/{slug} – спільний шаблон обох статей (хвиля 1, 01.11.2026).
 // Обгортки: app/ukr/{stat}-checkup/city-page.tsx → app/ukr/{stat}-checkup/{slug}/page.tsx.
@@ -102,7 +103,7 @@ export async function genderHubMetadataFor(gender: HubGender, citySlug: string):
   return {
     title: title ? { absolute: title } : undefined,
     description,
-    robots: { index: true, follow: true },
+    robots: INDEX_ROBOTS,
     alternates: { canonical: PAGE_URL },
     openGraph: { title, description, url: PAGE_URL, type: 'website' },
   };

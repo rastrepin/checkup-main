@@ -13,6 +13,7 @@
 
 import type { ReactNode } from 'react';
 import Eyebrow from '@/components/frame/Eyebrow';
+import { DOCTOR_HERO_SIZES } from '@/lib/doctors/photos';
 
 export interface DoctorHeroProps {
   /** Хлібні крихти (ui-kit §6.3: колір --text-secondary). */
@@ -34,7 +35,8 @@ export interface DoctorHeroProps {
   meta?: ReactNode;
   /** Медичне застереження – окремий рядок з галочкою, ≥ 13 px (S1). */
   disclaimer: ReactNode;
-  photo: { src: string; alt: string; width: number; height: number };
+  /** srcSet – ширини 3:4 (lib/doctors/photos.ts); sizes – під макет §5.8. */
+  photo: { src: string; alt: string; width: number; height: number; srcSet?: string };
   /** true – на mobile кнопка запису одразу після H1 і форматів (специфікація §2). */
   mobileCtaFirst?: boolean;
   id?: string;
@@ -76,6 +78,8 @@ export default function DoctorHero({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.src}
+              srcSet={photo.srcSet}
+              sizes={photo.srcSet ? DOCTOR_HERO_SIZES : undefined}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}

@@ -8,6 +8,7 @@ import { AuthorAndRating, FaqBlock, H2, LinkRows, MdSectionBody, docText, firstL
 import { faqItems, loadCityMdSections, resolvedBlocks, sectionHeading, type CityMdVars } from '@/lib/content/city-md';
 import { GOOGLE_PROFILE, googleRatingText } from '@/lib/config/google-profile';
 import type { HubReviewer } from '@/lib/cities/hub-reviewers';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Головна /ukr – версія 3 (тред «Запустити нову головну», 05.12.2026).
 // Усі тексти – у content/home/ukr.md: правка тексту не потребує зміни коду. Тут – лише вигляд і порядок блоків.
@@ -43,7 +44,7 @@ export function generateMetadata(): Metadata {
   return {
     title: { absolute: title },
     description,
-    robots: { index: true, follow: true },
+    robots: INDEX_ROBOTS,
     alternates: { canonical: URL },
     openGraph: { title, description, url: URL, locale: 'uk_UA', type: 'website' },
   };

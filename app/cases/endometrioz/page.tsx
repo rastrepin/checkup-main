@@ -9,6 +9,7 @@ import GeoBlock from '@/components/hub/GeoBlock';
 import Disclaimer from '@/components/shared/Disclaimer';
 import StickyMobileCTA from '@/components/shared/StickyMobileCTA';
 import LeadForm from '@/components/shared/LeadForm';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
@@ -27,10 +28,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: INDEX_ROBOTS,
 };
 
 // ─── Schema.org JSON-LD ──────────────────────────────────────────────────────

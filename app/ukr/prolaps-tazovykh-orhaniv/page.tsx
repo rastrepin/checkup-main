@@ -12,6 +12,7 @@ import OffersArea from '@/components/hub-diagnosis/OffersArea';
 import { fetchProlapsOffers } from '@/lib/hub/prolaps-offers';
 import { GEO_BLOCKS, HUB_URL, OFFERS_ANCHOR } from '@/lib/hub/prolaps-content';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Хаб діагнозу платформи (тип 1): опущення матки і піхви (пролапс), реліз 1.
 // Контент: content/hub/prolaps-tazovykh-orhaniv.md (v3.1) дослівно. Примітки «> …» з MD не рендеряться.
@@ -49,7 +50,7 @@ const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: HUB_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: HUB_URL, type: 'website' },
   twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },

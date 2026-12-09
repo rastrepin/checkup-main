@@ -1,0 +1,25 @@
+{
+  "_comment": "Похідні фото лікарів (норма «Фото лікаря» v1.0 §3). Вихідник – assets-src/doctors/<slug>-master.(jpg|webp). specialty – латиницею для імені файлу; version – нова зйомка = v2 (старі файли не видаляти, кеш immutable). Запуск: npm run photos:doctors",
+  "doctors": [
+    {
+      "slug": "volianskyi-andrii",
+      "specialty": "imunolog",
+      "version": "v1"
+    },
+    {
+      "slug": "turova-liudmyla",
+      "specialty": "henetyk",
+      "version": "v1"
+    },
+    {
+      "slug": "pinskyi-leonid",
+      "specialty": "hepatolog",
+      "version": "v1"
+    },
+    {
+      "slug": "rubish-nataliia",
+      "specialty": "hematolog",
+      "version": "v1"
+    }
+  ]
+}

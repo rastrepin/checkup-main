@@ -28,6 +28,7 @@ import { cityVariant, fetchCityClinics, minPriceFor, SITE, type HubClinic } from
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Хаб міста /ukr/{slug} – шаблон для всіх міст з lib/cities/checkup-cities.ts (хвиля 1: Харків, Дніпро, Одеса – варіант А,
 // Ужгород – варіант Б). Сторінка міста – тонка обгортка app/ukr/{slug}/page.tsx (scripts/cities/new-city-pages.mjs).
@@ -76,7 +77,7 @@ export async function cityHubMetadata(citySlug: string): Promise<Metadata> {
   return {
     title: title ? { absolute: title } : undefined,
     description,
-    robots: { index: true, follow: true },
+    robots: INDEX_ROBOTS,
     // Self-canonical; hreflang у хвилі 1 не виводиться (SEO-MIGRATION §4).
     alternates: { canonical: PAGE_URL },
     openGraph: { title, description, url: PAGE_URL, type: 'website' },
