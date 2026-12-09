@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Hub components — v4
 import InlineQuiz from '@/components/hub/InlineQuiz';
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   },
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
 };
 
 // ─── Schema.org JSON-LD ──────────────────────────────────────────────────────

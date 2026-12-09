@@ -139,6 +139,15 @@ const nextConfig: NextConfig = {
   // Виняток – корінь: Tilda сама віддає / як 301 → /ukr (production,
   // перевірено 06.09.2026), Next.js повторює це, щоб прев'ю не стрибало
   // на production-домен.
+  // Фото лікарів: нова версія = нове ім'я файлу (-v2), тож кеш на рік без перевірки (SEO-AUDIT п. 9).
+  async headers() {
+    return [
+      {
+        source: '/assets/doctors/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+  },
   async redirects() {
     const rules = [
       { source: '/', destination: '/ukr', permanent: true },

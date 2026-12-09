@@ -1,3 +1,4 @@
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   title: { default: 'check-up.in.ua — комплексне обстеження організму', template: '%s | check-up.in.ua' },
   description: 'Підбір програм комплексного обстеження організму. Харків та інші міста України.',
   metadataBase: new URL('https://check-up.in.ua'),
+  robots: INDEX_ROBOTS,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

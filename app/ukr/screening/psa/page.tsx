@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/frame/Header';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Контент: content/screening/psa.md дослівно (v0, SPRINT-KHARKIV-v0, сторінка 9)
 // Структура і верстка – як app/ukr/screening/pap-test/page.tsx (ті самі секції).
@@ -27,7 +28,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEX_ROBOTS,
   alternates: { canonical: PAGE_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: 'website' },
 };

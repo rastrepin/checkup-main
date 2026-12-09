@@ -6,7 +6,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/check-routes.mjs",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "photos:doctors": "node scripts/doctor-photos.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",
@@ -19,6 +20,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
