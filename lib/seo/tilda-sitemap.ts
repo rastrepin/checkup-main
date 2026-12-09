@@ -1,5 +1,6 @@
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import { isActiveRedirectSource } from '@/lib/seo/redirects-wave1';
+import { isSubdomainRedirectSource } from '@/lib/seo/redirects-subdomain';
 import { XML_HEADERS, emptyUrlset } from '@/lib/seo/xml';
 
 // Спільний фільтр Tilda-sitemap (/sitemap-tilda.xml і /sitemap-store.xml): з XML Tilda прибираються <url>-блоки,
@@ -19,7 +20,7 @@ export function filterTildaSitemap(xml: string): string {
   return xml.replace(/<url>[\s\S]*?<\/url>\s*/g, (block) => {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
     const path = loc ? pathOf(loc) : null;
-    return path && (isApprovedRoute(path) || isActiveRedirectSource(path)) ? '' : block;
+    return path && (isApprovedRoute(path) || isActiveRedirectSource(path) || isSubdomainRedirectSource(path)) ? '' : block;
   });
 }
 
