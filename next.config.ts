@@ -105,6 +105,21 @@ function abroadRules() {
   ];
 }
 
+// 301 карток лікарів Tilda на сторінки лікарів піддоменів клінік: дані – lib/seo/redirects-subdomain.json
+// (збіг для sitemap – lib/seo/redirects-subdomain.ts). Ціль – абсолютна адреса піддомену, статус 301.
+type SubdomainRedirect = { uid: string; destination: string };
+const SUBDOMAIN: SubdomainRedirect[] = JSON.parse(
+  readFileSync(join(process.cwd(), "lib/seo/redirects-subdomain.json"), "utf8"),
+);
+
+function subdomainRules() {
+  return SUBDOMAIN.map((r) => ({
+    source: `/:prefix*/tproduct/:p(\\d+-${r.uid}(?:-.*)?)`,
+    destination: r.destination,
+    statusCode: 301 as const,
+  }));
+}
+
 const nextConfig: NextConfig = {
   // Необов'язкові блоки сторінок міста читаються з content/ під час рендеру (lib/content/city-md.ts);
   // при ревалідації (ISR) файли мають бути в серверній збірці.
@@ -149,6 +164,7 @@ const nextConfig: NextConfig = {
       ...abroadRules(),
       ...rules.filter((r) => r.destination === '/ukr' || isApproved(r.destination)),
       ...wave1Rules(),
+      ...subdomainRules(),
     ];
   },
 };
