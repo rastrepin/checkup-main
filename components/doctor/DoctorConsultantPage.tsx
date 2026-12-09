@@ -262,12 +262,12 @@ export default function DoctorConsultantPage({
               <span aria-current="page">{front.h1}</span>
             </nav>
           }
-          eyebrow={v2 ? undefined : front.eyebrow}
+          eyebrow={v2 || front.subtitle ? undefined : front.eyebrow}
           h1={front.h1}
-          subtitle={v2 ? front.subtitle : front.formats}
-          meta={v2 ? front.hero_meta : undefined}
+          subtitle={v2 ? front.subtitle : (front.subtitle ?? front.formats)}
+          meta={v2 ? front.hero_meta : front.subtitle ? front.formats : undefined}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
-          cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full sm:w-auto" />}
+          cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full lg:w-auto" />}
           reassurance={doc.reassurance}
           disclaimer={DISCLAIMER}
           photo={{ ...photo, alt: specialty ? `${front.h1} – ${specialty}` : front.h1 }}
