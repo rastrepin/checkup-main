@@ -70,5 +70,21 @@
     "city": "all",
     "match": "path",
     "note": "Стара сторінка лікаря Tilda (Турова) → нова сторінка лікаря (рішення Ігоря 05.12.2026)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-659797738941-gepatolog-pnskii-leond-leondovich",
+    "destination": "/ukr/doctors/pinskyi-leonid",
+    "class": "tproduct-doctor",
+    "city": "kyiv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Пінський Л.Л., каталог /ukr/doctors/kyiv (блок rec799027467)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-532003115702-rubsh-natalya-vktorvna",
+    "destination": "/ukr/doctors/rubish-nataliia",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Рубіш Н.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
   }
 ]
