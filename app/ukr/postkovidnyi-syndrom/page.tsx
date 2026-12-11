@@ -16,7 +16,7 @@ import SiteFooter from '@/components/frame/SiteFooter';
 // На продакшні сторінка не існує (middleware віддає Tilda); перегляд – прев'ю Vercel з ?drafts=1.
 // Контент: aggregator/hub-postkovidnyi-stan.md v0.1 (крок 1, KB оркестратора) дослівно. Крок 2 – Контент, рецензія лікарів.
 // v0.1.1: блок «Що кажуть джерела» (MD §5а).
-// Кейси пацієнтів – ГІПОТЕТИЧНІ, лише приклад формату для лікарів; на кожній картці видима позначка. На прод не йдуть.
+// Кейси пацієнтів прибрано (Ігор 11.12: «поки прибери»).
 // Картки лікарів – дані з content/doctors/volianskyi-andrii.md і pinskyi-leonid.md (ціни 12.2026). Заявка – на сторінці лікаря.
 
 const HUB_URL = 'https://check-up.in.ua/ukr/postkovidnyi-syndrom';
@@ -107,38 +107,6 @@ const SITUATIONS: { text: string; doctors: { label: string; slug: string }[] }[]
   { text: 'Постковідний стан на тлі діабету чи іншої хронічної хвороби.', doctors: [{ label: P_, slug: 'pinskyi-leonid' }] },
 ];
 
-const CASES: { title: string; rows: [string, string][] }[] = [
-  {
-    title: 'Кейс А',
-    rows: [
-      ['З чим звернулася', 'Жінка, 30–40 років. Через 4 місяці після COVID-19 – втома, після роботи немає сил. Аналізи в сімейного лікаря в нормі.'],
-      ['Що зробили', 'Онлайн-консультація, розбір аналізів, поглиблене обстеження.'],
-      ['Що отримала', 'Пояснення можливих причин і план на 3 місяці.'],
-      ['Скільки зайняло', '2 консультації за 6 тижнів.'],
-      ['Бюджет', 'Консультації + аналізи за призначенням.'],
-    ],
-  },
-  {
-    title: 'Кейс Б',
-    rows: [
-      ['З чим звернувся', 'Чоловік, 40–50 років. Після COVID-19 – 5 застуд за пів року, частіше загострюється герпес.'],
-      ['Що зробили', 'Очна консультація, імунологічне обстеження, ПЛР на герпесвіруси.'],
-      ['Що отримав', 'План лікування і дату контролю через 2 місяці.'],
-      ['Скільки зайняло', '2 візити.'],
-      ['Бюджет', 'Консультації + аналізи за призначенням.'],
-    ],
-  },
-  {
-    title: 'Кейс В',
-    rows: [
-      ['З чим звернувся', 'Чоловік, 50–60 років, діабет 2 типу. Після COVID-19 змінились печінкові проби.'],
-      ['Що зробили', 'Очна консультація, обстеження печінки, узгодження плану з ендокринологом.'],
-      ['Що отримав', 'План і графік контролю.'],
-      ['Скільки зайняло', 'Консультація і повторний візит.'],
-      ['Бюджет', 'Консультації + аналізи за призначенням.'],
-    ],
-  },
-];
 
 
 // Блок «Що кажуть джерела» (рішення Ігоря 11.12: пробуємо на цьому хабі, потім – канон UX). Текст – MD §5а.
@@ -291,7 +259,7 @@ export default function PostcovidHubPage() {
 
         {/* Позначка закритого прев'ю */}
         <div className="bg-[var(--teal-soft)] text-ink text-[14px] text-center px-4 py-2" role="note">
-          Закрите прев&apos;ю для лікарів. Сторінка не індексується. Кейси пацієнтів – приклади формату.
+          Закрите прев&apos;ю для лікарів. Сторінка не індексується.
         </div>
 
         {/* 1. Hero */}
@@ -486,32 +454,6 @@ export default function PostcovidHubPage() {
               {DOCTORS.map((d) => (
                 <DoctorCard key={d.slug} d={d} />
               ))}
-            </div>
-
-            {/* 7. Кейси пацієнтів – гіпотетичні */}
-            <div className="mt-[var(--space-section)] max-w-4xl">
-              <h2 className="font-bold text-ink text-[22px] lg:text-[26px] leading-snug">Кейси пацієнтів</h2>
-              <p className="text-text-secondary leading-relaxed mt-2">
-                Так виглядатимуть кейси, коли лікарі поділяться своїм досвідом. Нижче – приклади формату.
-              </p>
-              <div className="grid gap-4 md:grid-cols-3 mt-[var(--space-block)]">
-                {CASES.map((c) => (
-                  <article key={c.title} className="bg-white border border-dashed border-section-border rounded-[var(--radius-lg)] p-[var(--space-card)]">
-                    <p className="text-[12px] font-semibold uppercase tracking-wide text-text-secondary">
-                      Приклад формату, не реальний пацієнт
-                    </p>
-                    <h3 className="text-[17px] font-bold text-ink mt-2">{c.title}</h3>
-                    <dl className="mt-3 space-y-3">
-                      {c.rows.map(([k, v]) => (
-                        <div key={k}>
-                          <dt className="text-[13px] font-semibold text-ink">{k}</dt>
-                          <dd className="text-[15px] text-text-secondary leading-relaxed">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </article>
-                ))}
-              </div>
             </div>
           </div>
         </div>
