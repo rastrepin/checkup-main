@@ -86,5 +86,93 @@
     "city": "uzhgorod",
     "match": "tproduct-id",
     "note": "Картка лікаря Рубіш Н.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/covid-19/post-covid/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/ukr/covid-19/post-covid/lviv",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "lviv",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kharkov",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kharkov",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/dnepr",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "dnepr",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/odessa",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "odessa",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/poltava",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "poltava",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/nikolaev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "nikolaev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/cherkassy",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "cherkassy",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/chernigov",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "chernigov",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kropivnickij",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kropivnickij",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
   }
 ]
