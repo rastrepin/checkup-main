@@ -27,12 +27,12 @@ const BG_GRAY = 'var(--bg-muted)';
 const BG_WHITE = '#ffffff';
 const UPDATED_LABEL = '11.12.2026';
 
-const TITLE = 'Постковідний синдром: симптоми, обстеження, лікування';
+const TITLE = 'Постковідний синдром: симптоми, обстеження, відновлення';
 const H1_MAIN = 'Постковідний стан';
 const H1_EM = '(постковідний синдром)';
 const H1 = `${H1_MAIN} ${H1_EM}`;
 const DESCRIPTION =
-  'Втома, задишка, «туман у голові» після COVID-19. Коли говорять про постковідний стан, як іде обстеження і лікування, з чого складається бюджет.';
+  'Втома, задишка, «туман у голові» після COVID-19. Що таке постковідний стан (long COVID), як іде обстеження, відновлення і лікування, з чого складається бюджет.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -184,11 +184,11 @@ function Ul({ items }: { items: React.ReactNode[] }) {
 
 const P = 'text-text-secondary leading-relaxed mt-4';
 
-const ID = { symptoms: 'symptomy', situations: 'z-chym-zvertaiutsia', exam: 'obstezhennia', treatment: 'likuvannia', sources: 'dzherela', budget: 'biudzhet' };
+const ID = { symptoms: 'symptomy', situations: 'z-chym-zvertaiutsia', exam: 'obstezhennia', treatment: 'likuvannia', doctor: 'yakyi-likar', sources: 'dzherela', budget: 'biudzhet' };
 const NAV = [
   { id: ID.symptoms, label: 'Симптоми' },
   { id: ID.exam, label: 'Обстеження' },
-  { id: ID.treatment, label: 'Лікування' },
+  { id: ID.treatment, label: 'Відновлення' },
   { id: ID.sources, label: 'Джерела' },
   { id: DOCTORS_ANCHOR, label: 'Лікарі' },
   { id: ID.budget, label: 'Бюджет' },
@@ -284,7 +284,7 @@ export default function PostcovidHubPage() {
           lead={
             <p>
               Постковідний стан – це симптоми, які з&apos;являються протягом 3 місяців після COVID-19 і тривають
-              щонайменше 2 місяці <S n={1} />. Найчастіше – втома, задишка, труднощі з концентрацією. Специфічних ліків
+              щонайменше 2 місяці <S n={1} />. Його ще називають long COVID або наслідками COVID-19. Найчастіше – втома, задишка, труднощі з концентрацією. Специфічних ліків
               немає, але симптоми можна полегшити. Почніть з сімейного лікаря, а якщо причину не знайдено – зверніться до
               імунолога.
             </p>
@@ -314,6 +314,12 @@ export default function PostcovidHubPage() {
               'змінився смак або нюх.',
             ]}
           />
+          <H3>Задишка після ковіду: коли перевіритися</H3>
+          <p className={P}>
+            Якщо задишка під час звичного навантаження не минає за 4 тижні після хвороби, зверніться до сімейного лікаря.
+            Лікар виміряє сатурацію – рівень кисню в крові – у спокої та після простого навантаження <S n={2} />. Якщо
+            задишка чи кашель тримаються до 12 тижнів, лікар може призначити рентген грудної клітки <S n={2} />.
+          </p>
           <div className="mt-[var(--space-block)] bg-[var(--danger-bg)] border-[1.5px] border-[var(--danger)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
             <h3 className="flex items-center gap-2.5 text-[18px] font-bold text-[var(--danger-text)] leading-snug">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-[var(--danger)]">
@@ -333,8 +339,22 @@ export default function PostcovidHubPage() {
           </div>
         </Section>
 
+        {/* 2а. Який лікар допомагає */}
+        <Section bg={BG_GRAY} id={ID.doctor}>
+          <H2>Який лікар допомагає</H2>
+          <Ul
+            items={[
+              <>
+                Сімейний лікар або терапевт – першим: виключає інші причини і призначає базові аналізи <S n={2} />.
+              </>,
+              'Імунолог – якщо симптоми тримаються, а причину не знайдено, або після хвороби почастішали інфекції.',
+              'Кардіолог, пульмонолог чи невролог – якщо переважають скарги на серце, дихання, пам’ять чи сон. Направляє сімейний лікар. Таких лікарів на платформі поки немає.',
+            ]}
+          />
+        </Section>
+
         {/* 3. З чим звертаються до імунолога */}
-        <Section bg={BG_GRAY} id={ID.situations}>
+        <Section bg={BG_WHITE} id={ID.situations}>
           <H2>З чим звертаються до імунолога</H2>
           <Lead>Ситуації, з якими приходять на консультацію. Під кожною – лікар, у якого це є серед напрямків.</Lead>
           <ol className="mt-[var(--space-block)] space-y-4">
@@ -360,7 +380,7 @@ export default function PostcovidHubPage() {
         </Section>
 
         {/* 4. Як іде обстеження */}
-        <Section bg={BG_WHITE} id={ID.exam}>
+        <Section bg={BG_GRAY} id={ID.exam}>
           <H2>Як іде обстеження</H2>
           <Lead>
             Обстеження починають не раніше ніж через 4 тижні після гострої хвороби. Багато хто одужує сам між 4-м і 12-м
@@ -398,10 +418,11 @@ export default function PostcovidHubPage() {
         </Section>
 
         {/* 5. Як іде лікування */}
-        <Section bg={BG_GRAY} id={ID.treatment}>
-          <H2>Як іде лікування</H2>
+        <Section bg={BG_WHITE} id={ID.treatment}>
+          <H2>Відновлення і лікування</H2>
           <Lead>
-            Специфічного лікування постковідного стану немає. Лікар складає план під ваші симптоми <S n={1} />.
+            Більшість людей відновлюються поступово <S n={1} />. Специфічного лікування постковідного стану немає: лікар
+            складає план під ваші симптоми <S n={1} />.
           </Lead>
           <Ul
             items={[
@@ -417,7 +438,7 @@ export default function PostcovidHubPage() {
         </Section>
 
         {/* 5а. Що кажуть джерела */}
-        <Section bg={BG_WHITE} id={ID.sources}>
+        <Section bg={BG_GRAY} id={ID.sources}>
           <H2>Що кажуть джерела</H2>
           <Lead>Джерела відповідають на ті самі питання по-різному. Порівняйте і обговоріть з лікарем.</Lead>
           <div className="mt-[var(--space-block)] [&>.acc:last-child]:border-b [&>.acc:last-child]:border-section-border">
@@ -487,10 +508,6 @@ export default function PostcovidHubPage() {
               items={['чи потрібні ще аналізи і які саме;', 'чого очікувати в найближчі тижні;', 'коли повторна консультація.']}
             />
           </div>
-          <p className={P}>
-            Якщо основні скарги – серце, дихання, пам&apos;ять чи сон, сімейний лікар може направити до кардіолога,
-            пульмонолога або невролога. Таких лікарів на платформі поки немає.
-          </p>
         </Section>
 
         {/* 9. Автор, джерела */}
