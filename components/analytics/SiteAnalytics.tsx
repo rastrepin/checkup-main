@@ -10,8 +10,7 @@ import { Analytics } from '@vercel/analytics/next'
  *
  * 1. Vercel Web Analytics – на всіх хостах. Без cookie. Домен Vercel пише сам
  *    (вкладка Hostnames у звіті).
- * 2. Microsoft Clarity (вебвізор) – лише якщо задано NEXT_PUBLIC_CLARITY_ID,
- *    лише на робочих доменах (не *.vercel.app) і не на pl.check-up.in.ua
+ * 2. Microsoft Clarity (вебвізор) – лише на робочих доменах (не *.vercel.app) і не на pl.check-up.in.ua
  *    (сайт для ЄС: потрібен банер згоди на cookie). Вантажиться після події
  *    load і в момент простою браузера – на швидкість першого показу не впливає.
  *    Маскування тексту і форм – режим Strict у налаштуваннях проекту Clarity.
@@ -19,7 +18,9 @@ import { Analytics } from '@vercel/analytics/next'
  * Свої пристрої: ?va=off вимикає обидва лічильники в цьому браузері, ?va=on
  * вмикає назад (localStorage 'va-disable', спосіб із документації Vercel).
  */
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID
+// ID проекту Clarity «check-up» (Ігор 11.12). Не секрет: він і так видний у коді сторінки.
+// Змінна NEXT_PUBLIC_CLARITY_ID у Vercel, якщо задана, має пріоритет.
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || 'wiq5wjj9hv'
 const CLARITY_EXCLUDED_HOSTS = ['pl.check-up.in.ua']
 
 function isDisabled(): boolean {
