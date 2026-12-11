@@ -15,6 +15,7 @@ import SiteFooter from '@/components/frame/SiteFooter';
 // ЗАКРИТЕ ПРЕВ'Ю для показу лікарям (рішення Ігоря 11.12): noindex, nofollow; адреси НЕМАЄ в approved-routes.json і sitemap.
 // На продакшні сторінка не існує (middleware віддає Tilda); перегляд – прев'ю Vercel з ?drafts=1.
 // Контент: aggregator/hub-postkovidnyi-stan.md v0.1 (крок 1, KB оркестратора) дослівно. Крок 2 – Контент, рецензія лікарів.
+// v0.1.1: блок «Що кажуть джерела» (MD §5а).
 // Кейси пацієнтів – ГІПОТЕТИЧНІ, лише приклад формату для лікарів; на кожній картці видима позначка. На прод не йдуть.
 // Картки лікарів – дані з content/doctors/volianskyi-andrii.md і pinskyi-leonid.md (ціни 12.2026). Заявка – на сторінці лікаря.
 
@@ -139,6 +140,51 @@ const CASES: { title: string; rows: [string, string][] }[] = [
   },
 ];
 
+
+// Блок «Що кажуть джерела» (рішення Ігоря 11.12: пробуємо на цьому хабі, потім – канон UX). Текст – MD §5а.
+const COMPARE: { q: string; status: string; rows: [string, string][]; diff?: string }[] = [
+  {
+    q: 'Коли говорять про постковідний стан і коли звертатися',
+    status: 'Збігаються',
+    rows: [
+      ['ВООЗ (2025)', 'Симптоми з’являються протягом 3 місяців після COVID-19 і тривають щонайменше 2 місяці.'],
+      ['NICE (2020)', 'Обстеження – від 4 тижнів після гострої хвороби; багато хто одужує сам між 4-м і 12-м тижнем.'],
+      ['МОЗ України', 'Протоколу з постковідного стану ми не знайшли; є наказ №771 (2021) про реабілітацію після COVID-19.'],
+      ['Mayo Clinic (книга 2018 року)', 'Про COVID-19 у книзі немає; втому, яка не минає, радять не ігнорувати і сказати лікарю.'],
+    ],
+  },
+  {
+    q: 'Які аналізи потрібні',
+    status: 'Розходяться',
+    rows: [
+      ['NICE (2020)', 'Базові аналізи за симптомами – загальний аналіз крові, печінка, нирки, СРБ, феритин, BNP, HbA1c, щитоподібна залоза.'],
+      ['ВООЗ (2025)', 'Конкретних аналізів довідка не називає.'],
+      ['Mayo Clinic (2018)', 'Переліку немає; при втомі – перевірити, чи немає причини, що лікується, наприклад анемії.'],
+      ['Лікарі платформи', 'Якщо базові аналізи нічого не пояснили – поглиблене обстеження імунітету і герпесвірусів.'],
+    ],
+    diff: 'Лікарі платформи йдуть далі, ніж міжнародні настанови. Запитайте лікаря, що саме дасть кожен аналіз.',
+  },
+  {
+    q: 'Чи є ліки від постковідного стану',
+    status: 'Збігаються',
+    rows: [
+      ['ВООЗ (2025)', 'Специфічних ліків немає; ліки для полегшення симптомів і реабілітація.'],
+      ['NICE (2020)', 'Специфічних ліків не називає; радить самодопомогу і реалістичні цілі.'],
+      ['Mayo Clinic (2018)', 'Немає в книзі.'],
+      ['Лікарі платформи', 'План під симптоми, лікування інфекцій чи інших станів, якщо їх знайшли.'],
+    ],
+  },
+  {
+    q: 'Як повертатися до навантаження',
+    status: 'Частково розходяться',
+    rows: [
+      ['ВООЗ (2025)', 'Відпочинок, сон, розподіл сил протягом дня, реабілітація.'],
+      ['Mayo Clinic (2018, про відновлення після лікування раку)', 'Починати повільно і поступово збільшувати, не перевантажуватись.'],
+    ],
+    diff: 'Порада Mayo – про інший стан. Після COVID-19 навантаження дозують за самопочуттям; план складає лікар.',
+  },
+];
+
 function S({ n }: { n: number }) {
   return (
     <a href={`#source-${n}`} data-source-ref className="text-link hover:underline whitespace-nowrap">
@@ -183,11 +229,12 @@ function Ul({ items }: { items: React.ReactNode[] }) {
 
 const P = 'text-text-secondary leading-relaxed mt-4';
 
-const ID = { symptoms: 'symptomy', situations: 'z-chym-zvertaiutsia', exam: 'obstezhennia', treatment: 'likuvannia', budget: 'biudzhet' };
+const ID = { symptoms: 'symptomy', situations: 'z-chym-zvertaiutsia', exam: 'obstezhennia', treatment: 'likuvannia', sources: 'dzherela', budget: 'biudzhet' };
 const NAV = [
   { id: ID.symptoms, label: 'Симптоми' },
   { id: ID.exam, label: 'Обстеження' },
   { id: ID.treatment, label: 'Лікування' },
+  { id: ID.sources, label: 'Джерела' },
   { id: DOCTORS_ANCHOR, label: 'Лікарі' },
   { id: ID.budget, label: 'Бюджет' },
 ];
@@ -412,6 +459,31 @@ export default function PostcovidHubPage() {
             ]}
           />
           <p className={P}>Тривалість залежить від симптомів. Лікар пояснить план на консультації.</p>
+        </Section>
+
+        {/* 5а. Що кажуть джерела */}
+        <Section bg={BG_WHITE} id={ID.sources}>
+          <H2>Що кажуть джерела</H2>
+          <Lead>Джерела відповідають на ті самі питання по-різному. Порівняйте і обговоріть з лікарем.</Lead>
+          <div className="mt-[var(--space-block)] [&>.acc:last-child]:border-b [&>.acc:last-child]:border-section-border">
+            {COMPARE.map((c) => (
+              <Accordion key={c.q} as="h3" summary={`${c.q} · ${c.status}`}>
+                <dl className="space-y-3">
+                  {c.rows.map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="text-[14px] font-semibold text-ink">{k}</dt>
+                      <dd className="text-[15px] text-text-secondary leading-relaxed">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {c.diff && (
+                  <p className="text-[15px] text-ink leading-relaxed mt-4">
+                    <span className="font-semibold">У чому різниця:</span> {c.diff}
+                  </p>
+                )}
+              </Accordion>
+            ))}
+          </div>
         </Section>
 
         {/* 6. Лікарі */}
