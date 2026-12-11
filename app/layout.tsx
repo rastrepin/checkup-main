@@ -1,6 +1,7 @@
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import './globals.css';
 
 // Fixel Text – основний шрифт тексту. next/font/local додає <link rel="preload">
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uk" className={`${fixelText.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }
