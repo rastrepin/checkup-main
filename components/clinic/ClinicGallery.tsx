@@ -1,5 +1,5 @@
 // Галерея простору клініки на основному домені (нове, 12.12.2026; на перевірку чату UX перед перемиканням).
-// Сітка-«цегла» (CSS columns): 2 колонки на mobile, 3 з 1024px; фото з рідними пропорціями, радіус --radius-lg, підпис 13px.
+// Сітка-«цегла» (CSS columns): 1 колонка на телефоні (фото на всю ширину), 2 з 640px, 3 з 1024px; підпис в один рядок; фото з рідними пропорціями, радіус --radius-lg, підпис 13px.
 // Перші `initial` фото – одразу; решта – у <details> (6.10: згорнутий вміст лишається в HTML). Без каруселі, свайпу і анімацій.
 // Підпис – caption (коротко, без назви клініки), інакше alt; гілка (філія) – дрібно після підпису, коли відома.
 
@@ -22,11 +22,11 @@ function Tile({ p, eager }: { p: GalleryPhoto; eager: boolean }) {
         alt={p.alt}
         width={p.w}
         height={p.h}
-        sizes="(min-width: 1024px) 380px, 50vw"
+        sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
         loading={eager ? 'eager' : 'lazy'}
         className="w-full h-auto rounded-[var(--radius-lg)] bg-bg-muted"
       />
-      <figcaption className="mt-1.5 text-[13px] leading-snug text-text-secondary">
+      <figcaption className="mt-1.5 text-[13px] leading-snug text-text-secondary truncate">
         {p.caption ?? p.alt}
         {p.branch && <span> · {p.branch}</span>}
       </figcaption>
@@ -39,7 +39,7 @@ export default function ClinicGallery({ photos, initial = 6, moreLabel }: { phot
   const rest = photos.slice(initial);
   return (
     <div className="mt-[var(--space-block)]">
-      <div className="columns-2 lg:columns-3 gap-[var(--space-grid)]">
+      <div className="columns-1 sm:columns-2 lg:columns-3 gap-[var(--space-grid)]">
         {first.map((p, i) => (
           <Tile key={p.src} p={p} eager={i < 2} />
         ))}
@@ -53,7 +53,7 @@ export default function ClinicGallery({ photos, initial = 6, moreLabel }: { phot
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <div className="mt-[var(--space-grid)] columns-2 lg:columns-3 gap-[var(--space-grid)]">
+          <div className="mt-[var(--space-grid)] columns-1 sm:columns-2 lg:columns-3 gap-[var(--space-grid)]">
             {rest.map((p) => (
               <Tile key={p.src} p={p} eager={false} />
             ))}
