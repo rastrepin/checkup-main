@@ -8,6 +8,11 @@ import SiteFooter from '@/components/frame/SiteFooter';
 import { ButtonLink } from '@/components/frame/Button';
 import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import Image from 'next/image';
+import ClinicGallery from '@/components/clinic/ClinicGallery';
+import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
+import ClinicFounder from '@/components/clinic/ClinicFounder';
+import { priceDiscount } from '@/lib/programs/price';
 import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -101,6 +106,9 @@ export default function Page() {
   const branches = S.branches.items;
   const mission = S.mission;
   const founder = mission.quote?.author;
+  const [founderName, ...founderRole] = (founder ?? '').split(', ');
+  const gallery = data.gallery ?? [];
+  const heroPhoto = gallery[0];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -111,11 +119,12 @@ export default function Page() {
         name: hero.title,
         url: URL,
         description: c.front.description,
+        ...(heroPhoto ? { image: heroPhoto.src.startsWith('/') ? `${SITE_URL}${heroPhoto.src}` : heroPhoto.src } : {}),
         department: branches.map((b) => ({
           '@type': 'MedicalClinic',
           name: b.title,
           address: { '@type': 'PostalAddress', streetAddress: b.fields['адреса'], addressLocality: 'Київ', addressCountry: 'UA' },
-          openingHours: 'Mo-Su 08:00-20:00',
+          openingHours: 'Mo-Su 07:30-21:00',
         })),
       },
       {
@@ -147,6 +156,19 @@ export default function Page() {
           h1Tail={hero.paragraphs[0]}
           lead={hero.paragraphs[1]}
           cta={<BookCta sourceCta="clinic_hero" label={BOOK} variant="hero" className="w-full lg:w-auto" />}
+          aside={
+            heroPhoto && (
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                width={heroPhoto.w}
+                height={heroPhoto.h}
+                priority
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="hidden lg:block w-full h-auto rounded-[var(--radius-lg)]"
+              />
+            )
+          }
         />
 
         <Section tone="white" width="read" id="pro-kliniku">
@@ -155,35 +177,46 @@ export default function Page() {
           <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[1]}</p>
         </Section>
 
+        {gallery.length > 0 && (
+          <Section tone="white" id="prostir">
+            <H2>Простір Файної Клініки</H2>
+            <ClinicGallery photos={gallery.slice(1)} initial={9} moreLabel={(n) => `Показати ще ${n} фото`} />
+          </Section>
+        )}
+
         <Section tone="muted" id="filii">
           <H2>{S.branches.title}</H2>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
             {branches.map((b) => (
-              <InfoCard key={b.title} title={b.title}>
-                <p className="text-ink leading-snug">{b.fields['адреса']}</p>
-                <p className="mt-1 text-[15px] text-text-secondary">{b.fields['графік']}</p>
-                <p className="mt-3 text-[15px] text-text-secondary leading-relaxed">
-                  <span className="font-semibold text-ink">Медичні напрямки: </span>
-                  {b.fields['напрямки']}
-                </p>
-                <p className="mt-2 text-[15px] text-text-secondary leading-relaxed">
-                  <span className="font-semibold text-ink">Діагностика: </span>
-                  {b.fields['діагностика']}
-                </p>
+              <ClinicBranchCard
+                key={b.title}
+                title={b.title}
+                address={b.fields['адреса']}
+                hours={b.fields['графік']}
+                photo={data.branch_photos?.[b.title]}
+                details={[
+                  ...(b.fields['напрямки'] ? [{ label: 'Медичні напрямки', value: b.fields['напрямки'] }] : []),
+                  ...(b.fields['діагностика'] ? [{ label: 'Діагностика', value: b.fields['діагностика'] }] : []),
+                ]}
+              >
                 {b.paragraphs.map((p) => (
                   <p key={p} className="mt-3 text-[15px] text-text-secondary leading-relaxed">
                     {p}
                   </p>
                 ))}
-              </InfoCard>
+              </ClinicBranchCard>
             ))}
           </div>
         </Section>
 
         <Section tone="white" width="read" id="misiia">
           <H2>{mission.title}</H2>
-          <Paragraphs items={mission.paragraphs} />
-          {founder && <p className="mt-4 text-[15px] font-semibold text-ink">{founder}</p>}
+          <ClinicFounder
+            name={founderName}
+            role={founderRole.join(', ')}
+            photo={data.founder ? { src: data.founder.photo, w: data.founder.w, h: data.founder.h } : undefined}
+            paragraphs={mission.paragraphs}
+          />
         </Section>
 
         <Section tone="muted" id="prohramy">
@@ -204,15 +237,26 @@ export default function Page() {
                     </ul>
                   )}
                   <div className="mt-auto pt-5">
-                    <p className="flex flex-wrap items-baseline gap-x-3">
-                      <span className="text-[22px] font-bold text-ink">{price(p.price)}</span>
-                      {p.price_old && p.price_old > p.price && (
-                        <s className="text-[15px] text-text-secondary">
-                          <span className="sr-only">Звичайна ціна: </span>
-                          {price(p.price_old)}
-                        </s>
-                      )}
-                    </p>
+                    {(() => {
+                      // Ціна зі знижкою – ui-kit 6.8: ціна (Source Serif 20/700), закреслена ціна в клініці 14px, бейдж «−N%».
+                      const disc = priceDiscount(p.price_old, p.price);
+                      return (
+                        <p className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="text-[20px] font-bold text-ink leading-tight" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>
+                            {price(p.price)}
+                          </span>
+                          {disc && (
+                            <>
+                              <s className="text-[14px] text-text-secondary">
+                                <span className="sr-only">Ціна в клініці без знижки: </span>
+                                {price(disc.regular)}
+                              </s>
+                              <span className="text-[13px] font-semibold text-ink bg-bg-subtle rounded-[var(--radius-sm)] px-1.5 py-0.5">−{disc.pct}%</span>
+                            </>
+                          )}
+                        </p>
+                      );
+                    })()}
                     <ButtonLink href={p.url} variant="secondary" size="md" fullWidth className="mt-3">
                       Детальніше про програму
                     </ButtonLink>
