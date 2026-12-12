@@ -5,7 +5,6 @@ import Section from '@/components/frame/Section';
 import GeoBlock from '@/components/frame/GeoBlock';
 import CtaBanner from '@/components/frame/CtaBanner';
 import SiteFooter from '@/components/frame/SiteFooter';
-import { ButtonLink } from '@/components/frame/Button';
 import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import Image from 'next/image';
@@ -15,6 +14,7 @@ import ClinicFounder from '@/components/clinic/ClinicFounder';
 import { priceDiscount } from '@/lib/programs/price';
 import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
+import type { CheckupProgram } from '@/lib/types';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Сторінка клініки на основному домені: Файна Клініка, Київ (SEO-INTENT-MAP v4.8 §4б; рішення Ігоря 12.12 – 1А 2А 3А).
@@ -44,6 +44,27 @@ export const metadata: Metadata = {
   openGraph: { title: c.front.title, description: c.front.description, url: URL, locale: 'uk_UA', type: 'website' },
 };
 
+// Програми клініки поки лише в Tilda (у checkup_programs їх немає): для форми запису будуємо мінімальні записи з data.json.
+// selected_program_slug у заявці – «fajna-<uid Tilda>», program_name і price – з картки.
+const programSlug = (uid: string | number) => `fajna-${uid}`;
+const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
+  id: String(p.uid),
+  clinic_id: CLINIC_ID,
+  slug: programSlug(p.uid),
+  name_ua: p.title,
+  name_ru: p.title,
+  gender: null,
+  age_group: null,
+  price_regular: p.price_old ?? p.price,
+  price_discount: p.price,
+  consultations_count: null,
+  analyses_count: null,
+  diagnostics_count: null,
+  composition: {},
+  is_specialized: false,
+  is_active: true,
+  sort_order: i,
+}));
 const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
@@ -257,9 +278,11 @@ export default function Page() {
                         </p>
                       );
                     })()}
-                    <ButtonLink href={p.url} variant="secondary" size="md" fullWidth className="mt-3">
+                    {/* Запис на програму – secondary-кнопка в картці (програм на сторінці 2+, ui-kit §6.1); форма відкривається з обраною програмою. */}
+                    <BookCta programSlug={programSlug(p.uid)} sourceCta="clinic_program_card" lead={{ entryPoint: 'page' }} label={BOOK} variant="secondary" className="mt-3" />
+                    <a href={p.url} className="mt-3 inline-block text-[15px] text-link underline underline-offset-[3px]">
                       Детальніше про програму
-                    </ButtonLink>
+                    </a>
                   </div>
                 </article>
               );
@@ -339,7 +362,7 @@ export default function Page() {
         <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label={BOOK} className="w-full sm:w-auto" />} />
       </main>
       <SiteFooter city={null} />
-      <BookingFlow programs={[]} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+      <BookingFlow programs={bookingPrograms} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
 }
