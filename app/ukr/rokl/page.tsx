@@ -6,14 +6,15 @@ import GeoBlock from '@/components/frame/GeoBlock';
 import CtaBanner from '@/components/frame/CtaBanner';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { ButtonLink } from '@/components/frame/Button';
-import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
+import { Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
+import { ClinicSectionHeading, ClinicParagraphs, ClinicInfoGrid } from '@/components/clinic/ClinicText';
 import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
 import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
-import { readClinic, readClinicData, type ClinicSection } from '@/lib/clinics/content';
+import { readClinic, readClinicData } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { CheckupProgram } from '@/lib/types';
@@ -67,49 +68,6 @@ const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
 }));
 const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
 
-function H2({ children, id }: { children: React.ReactNode; id?: string }) {
-  return (
-    <h2 id={id} className="text-[24px] lg:text-[28px] font-bold text-ink leading-tight">
-      {children}
-    </h2>
-  );
-}
-
-function Paragraphs({ items }: { items: string[] }) {
-  return (
-    <>
-      {items.map((p) => (
-        <p key={p} className="mt-4 text-text-secondary leading-relaxed">
-          {p}
-        </p>
-      ))}
-    </>
-  );
-}
-
-function ItemsGrid({ sec, cols = 2 }: { sec: ClinicSection; cols?: 2 | 3 }) {
-  return (
-    <div className={`mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2 ${cols === 3 ? 'xl:grid-cols-3' : ''}`}>
-      {sec.items.map((it) => (
-        <InfoCard key={it.title} title={it.title}>
-          {it.paragraphs.map((p) => (
-            <p key={p} className="text-[15px] text-text-secondary leading-relaxed">
-              {p}
-            </p>
-          ))}
-          {it.list.length > 0 && (
-            <ul className="mt-3 list-disc pl-5 space-y-1 text-[15px] text-text-secondary leading-relaxed">
-              {it.list.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          )}
-        </InfoCard>
-      ))}
-    </div>
-  );
-}
-
 export default function Page() {
   const hero = S.hero;
   const branch = S.branches.items[0];
@@ -161,16 +119,16 @@ export default function Page() {
         />
 
         <Section tone="white" width="read" id="pro-likarniu">
-          <H2>{S.about.title}</H2>
+          <ClinicSectionHeading>{S.about.title}</ClinicSectionHeading>
           <Lead>{S.about.paragraphs[0]}</Lead>
-          <Paragraphs items={S.about.paragraphs.slice(1, -1)} />
+          <ClinicParagraphs items={S.about.paragraphs.slice(1, -1)} />
           <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[S.about.paragraphs.length - 1]}</p>
         </Section>
 
         <Section tone="muted" id="prohramy">
-          <H2>{S.programs.title}</H2>
+          <ClinicSectionHeading>{S.programs.title}</ClinicSectionHeading>
           <div className="max-w-[720px]">
-            <Paragraphs items={S.programs.paragraphs} />
+            <ClinicParagraphs items={S.programs.paragraphs} />
           </div>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
             {data.programs.map((p) => (
@@ -189,21 +147,21 @@ export default function Page() {
         </Section>
 
         <Section tone="white" id="lokatsiia">
-          <H2>{S.branches.title}</H2>
+          <ClinicSectionHeading>{S.branches.title}</ClinicSectionHeading>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
             <ClinicBranchCard title={branch.title} address={branch.fields['адреса']} hours={branch.fields['графік']} details={[]} />
           </div>
         </Section>
 
         <Section tone="muted" width="read" id="dyrektor">
-          <H2>{mission.title}</H2>
+          <ClinicSectionHeading>{mission.title}</ClinicSectionHeading>
           <ClinicFounder name={directorName} role={directorRole.join(', ')} paragraphs={mission.paragraphs} />
         </Section>
 
         <Section tone="white" id="likari">
-          <H2>{S.doctors.title}</H2>
+          <ClinicSectionHeading>{S.doctors.title}</ClinicSectionHeading>
           <div className="max-w-[720px]">
-            <Paragraphs items={S.doctors.paragraphs} />
+            <ClinicParagraphs items={S.doctors.paragraphs} />
             {S.doctors.list.length > 0 && (
               <ul className="mt-4 list-disc pl-5 space-y-1 text-text-secondary leading-relaxed">
                 {S.doctors.list.map((l) => (
@@ -217,21 +175,21 @@ export default function Page() {
 
         <Section tone="muted" id="diahnostyka">
           <div className="max-w-[720px]">
-            <H2>{S.diagnostics.title}</H2>
-            <Paragraphs items={S.diagnostics.paragraphs} />
+            <ClinicSectionHeading>{S.diagnostics.title}</ClinicSectionHeading>
+            <ClinicParagraphs items={S.diagnostics.paragraphs} />
           </div>
-          <ItemsGrid sec={S.diagnostics} cols={3} />
+          <ClinicInfoGrid items={S.diagnostics.items} />
         </Section>
 
         <Section tone="white" width="read" id="profilaktyka">
-          <H2>{S.team.title}</H2>
+          <ClinicSectionHeading>{S.team.title}</ClinicSectionHeading>
           {S.team.items.map((it) => (
             <ClinicFounder key={it.title} name={it.title} role={it.fields['посада']} paragraphs={it.paragraphs} />
           ))}
         </Section>
 
         <Section tone="muted" width="read" id="yak-prokhodyt">
-          <H2>{S.steps.title}</H2>
+          <ClinicSectionHeading>{S.steps.title}</ClinicSectionHeading>
           <StageScale
             items={S.steps.items.map((it, i) => [
               String(i + 1),
