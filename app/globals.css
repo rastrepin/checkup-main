@@ -119,6 +119,7 @@
   --navy-dark: #003a5e;
   --teal: #04D3D9;
   --teal-soft: #e8f9fa;
+  --discount-badge-text: #0e7490; /* бейдж «−N%» на --teal-soft, 4.94 (ui-kit 6.8) */
   --crimson: #d60242;
   --crimson-hover: #b50139;
   --warm-bg: #fcfaf6;
