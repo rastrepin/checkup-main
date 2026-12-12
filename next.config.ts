@@ -138,6 +138,10 @@ function subdomainRules() {
 }
 
 const nextConfig: NextConfig = {
+  // Фото простору Файної Клініки з її сайту (рішення Ігоря 12.12, «2А»): оптимізує next/image на нашому домені.
+  images: {
+    remotePatterns: [new URL('https://back.fajna.clinic/wp-content/uploads/**')],
+  },
   // Необов'язкові блоки сторінок міста читаються з content/ під час рендеру (lib/content/city-md.ts);
   // при ревалідації (ISR) файли мають бути в серверній збірці.
   outputFileTracingIncludes: {
@@ -145,6 +149,7 @@ const nextConfig: NextConfig = {
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
+    '/ukr/fajna-clinic': ['./content/clinics/*'],
   },
   // Проксі на Tilda під час міграції живе в middleware.ts (allow-list
   // lib/seo/approved-routes.json, рішення Р42). Fallback rewrites тут свідомо

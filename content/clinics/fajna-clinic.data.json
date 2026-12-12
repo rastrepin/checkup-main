@@ -455,5 +455,139 @@
    "photo": "https://static.tildacdn.one/stor3966-3139-4264-b630-313032333163/23222185.jpg",
    "url": "/ukr/fajna-clinic/tproduct/871621467-402563246532-kushnr-oleg-vasilovich"
   }
- ]
+ ],
+ "gallery": [
+  {
+   "src": "/assets/clinics/fajna/voskresenka-retseptsiia.webp",
+   "w": 900,
+   "h": 600,
+   "alt": "Стійка рецепції Файної Клініки на Воскресенці",
+   "branch": "Воскресенка"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/gallery-coridor-768x1365.jpg",
+   "w": 768,
+   "h": 1365,
+   "alt": "Хол Файної Клініки зі сходами на другий поверх",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "/assets/clinics/fajna/vynohradar-hinekolohichnyi-kabinet.webp",
+   "w": 675,
+   "h": 450,
+   "alt": "Гінекологічний кабінет Файної Клініки на Виноградарі",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/2-poverkh-fajnoi-kliniky-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "2 поверх Файної Клініки",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "/assets/clinics/fajna/voskresenka-dytiachyi-kutochok.webp",
+   "w": 675,
+   "h": 450,
+   "alt": "Дитячий куточок у Файній Клініці на Воскресенці",
+   "branch": "Воскресенка"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/zona-ochikuvannia-1-poverkh-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "Зона очікування на першому поверсі клініки",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2024/05/bezkoshtovna-kava-u-fajnij-klinitsi-768x1152.jpg",
+   "w": 768,
+   "h": 1152,
+   "alt": "Безкоштовна кава у Файній Клініці",
+   "branch": null
+  },
+  {
+   "src": "/assets/clinics/fajna/vynohradar-likarskyi-kabinet.webp",
+   "w": 675,
+   "h": 450,
+   "alt": "Лікарський кабінет Файної Клініки на Виноградарі",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/kabinet-pediatra-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "Лікар-педіатр у кабінеті",
+   "branch": null
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2024/05/fajni-administratory-na-retseptsii-fajnoi-kliniky-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "Адміністратори на рецепції Файної Клініки",
+   "branch": null
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2024/12/khirurh-babij-iurij-u-operatsijnij-768x1152.jpg",
+   "w": 768,
+   "h": 1152,
+   "alt": "Операційна Файної Клініки",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "/assets/clinics/fajna/vynohradar-khol.webp",
+   "w": 675,
+   "h": 450,
+   "alt": "Хол Файної Клініки на Виноградарі",
+   "branch": "Виноградар"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/shvydki-testy-ta-analizy-768x1152.jpg",
+   "w": 768,
+   "h": 1152,
+   "alt": "Пробірки для аналізів",
+   "branch": null
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/pryjom-terapevta-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "Прийом терапевта",
+   "branch": null
+  },
+  {
+   "src": "/assets/clinics/fajna/voskresenka-kava.webp",
+   "w": 450,
+   "h": 675,
+   "alt": "Фірмовий стаканчик кави у Файній Клініці на Воскресенці",
+   "branch": "Воскресенка"
+  },
+  {
+   "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/fajna-komanda-768x512.jpg",
+   "w": 768,
+   "h": 512,
+   "alt": "Команда Файної Клініки",
+   "branch": null
+  }
+ ],
+ "branch_photos": {
+  "Файна Клініка Виноградар": {
+   "src": "/assets/clinics/fajna/vynohradar-fasad.webp",
+   "w": 600,
+   "h": 400,
+   "alt": "Будівля Файної Клініки на Виноградарі"
+  },
+  "Файна Клініка Воскресенка": {
+   "src": "/assets/clinics/fajna/voskresenka-fasad.webp",
+   "w": 600,
+   "h": 400,
+   "alt": "Будівля Файної Клініки на Воскресенці"
+  }
+ },
+ "founder": {
+  "photo": "/assets/clinics/fajna/volodymyr-yeshchenko.webp",
+  "w": 160,
+  "h": 160
+ },
+ "photos_source": "Фото: Tilda /ukr/fajna-clinic (знімок 12.12.2026, копії в public/assets/clinics/fajna) і fajna.clinic/contacts (back.fajna.clinic, рішення Ігоря 12.12 «2А»)"
 }

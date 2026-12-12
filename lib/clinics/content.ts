@@ -13,7 +13,14 @@ export interface ClinicContent { front: Record<string, string>; sections: Record
 
 export interface ClinicProgram { uid: string; title: string; price: number; price_old?: number | null; url: string; blocks: ({ text: string[] } | { list: string[] })[] }
 export interface ClinicDoctor { uid: string; name: string; roles: string[]; experience: string | null; focus: string[]; price: number; photo: string | null; url: string }
-export interface ClinicData { programs: ClinicProgram[]; doctors: ClinicDoctor[] }
+export interface ClinicPhoto { src: string; w: number; h: number; alt: string; branch?: string | null }
+export interface ClinicData {
+  programs: ClinicProgram[];
+  doctors: ClinicDoctor[];
+  gallery?: ClinicPhoto[];
+  branch_photos?: Record<string, ClinicPhoto>;
+  founder?: { photo: string; w: number; h: number };
+}
 
 function parseBody(lines: string[], target: { paragraphs: string[]; list: string[]; fields?: Record<string, string> }, onQuote?: (q: ClinicQuote) => void) {
   let para: string[] = [];
