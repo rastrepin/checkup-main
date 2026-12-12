@@ -151,6 +151,19 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: 'cherkassy',
   },
+  // Миколаїв (12.12.2026): ОН Клінік Миколаїв (clinics.slug onclinic-mykolaiv), варіант А. 4 програми записано 12.12
+  // (ціни сайту onclinic.ua, рішення Ігоря «Б»). Для чекапу – філія Велика Морська (рішення 28.11, 02.12).
+  mykolaiv: {
+    slug: 'mykolaiv',
+    name: 'Миколаїв',
+    loc: 'Миколаєві',
+    inCity: 'у Миколаєві',
+    clinicSlug: 'onclinic-mykolaiv',
+    clinics: [{ slug: 'onclinic-mykolaiv', tildaPath: '/ukr/onclinic-mykolaiv', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'nikolaev',
+  },
 };
 
 export function getCheckupCity(slug: string): CheckupCity | null {
