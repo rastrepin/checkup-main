@@ -1,0 +1,293 @@
+import type { Metadata } from 'next';
+import Header from '@/components/frame/Header';
+import Hero from '@/components/frame/Hero';
+import Section from '@/components/frame/Section';
+import GeoBlock from '@/components/frame/GeoBlock';
+import CtaBanner from '@/components/frame/CtaBanner';
+import SiteFooter from '@/components/frame/SiteFooter';
+import { ButtonLink } from '@/components/frame/Button';
+import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
+import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
+import { SITE_URL } from '@/lib/seo/approved-routes';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
+
+// Сторінка клініки на основному домені: Файна Клініка, Київ (SEO-INTENT-MAP v4.8 §4б; рішення Ігоря 12.12 – 1А 2А 3А).
+// Крок 1 (правило двох кроків): тексти Tilda дослівно – content/clinics/fajna-clinic.md;
+// картки 12 програм і 13 лікарів – знімок каталогів Tilda (content/clinics/fajna-clinic.data.json).
+// Програми і лікарі лишаються на Tilda за своїми адресами /ukr/fajna-clinic/tproduct/… (approved-routes – точний збіг),
+// картки ведуть туди. Запис – BookingFlow без програми: заявка з clinic_slug fayna-klinika (telegram_chat_id порожній →
+// контрольний чат, як для інших клінік без чату).
+// Перемикання = злиття в main з адресою в approved-routes.json; до того – чернетка (?drafts=1 на прев'ю).
+
+const SLUG = 'fajna-clinic';
+const URL = `${SITE_URL}/ukr/${SLUG}`;
+const CITY = 'kyiv';
+const BOOK = 'Записатися';
+
+const c = readClinic(SLUG);
+const data = readClinicData(SLUG);
+const S = c.sections;
+const CLINIC_SLUG = c.front.clinic_slug;
+const CLINIC_ID = '7fa61e08-c794-4997-9b57-6156da47a19a';
+
+export const metadata: Metadata = {
+  title: { absolute: c.front.title },
+  description: c.front.description,
+  robots: INDEX_ROBOTS,
+  alternates: { canonical: URL },
+  openGraph: { title: c.front.title, description: c.front.description, url: URL, locale: 'uk_UA', type: 'website' },
+};
+
+const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
+
+function H2({ children, id }: { children: React.ReactNode; id?: string }) {
+  return (
+    <h2 id={id} className="text-[24px] lg:text-[28px] font-bold text-ink leading-tight">
+      {children}
+    </h2>
+  );
+}
+
+function Quote({ q }: { q?: ClinicQuote }) {
+  if (!q?.text) return null;
+  return (
+    <figure className="mt-6 border-l-[3px] border-[var(--border)] pl-5">
+      <blockquote className="text-[18px] leading-[1.6] text-ink italic" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>
+        {q.text}
+      </blockquote>
+      {q.author && <figcaption className="mt-2 text-[15px] text-text-secondary">{q.author}</figcaption>}
+    </figure>
+  );
+}
+
+function Paragraphs({ items }: { items: string[] }) {
+  return (
+    <>
+      {items.map((p) => (
+        <p key={p} className="mt-4 text-text-secondary leading-relaxed">
+          {p}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function ItemsGrid({ sec }: { sec: ClinicSection }) {
+  return (
+    <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
+      {sec.items.map((it) => (
+        <InfoCard key={it.title} title={it.title}>
+          {it.paragraphs.map((p) => (
+            <p key={p} className="text-[15px] text-text-secondary leading-relaxed">
+              {p}
+            </p>
+          ))}
+          {it.list.length > 0 && (
+            <ul className="mt-3 list-disc pl-5 space-y-1 text-[15px] text-text-secondary leading-relaxed">
+              {it.list.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          )}
+        </InfoCard>
+      ))}
+    </div>
+  );
+}
+
+export default function Page() {
+  const hero = S.hero;
+  const branches = S.branches.items;
+  const mission = S.mission;
+  const founder = mission.quote?.author;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'MedicalClinic',
+        '@id': `${URL}#clinic`,
+        name: hero.title,
+        url: URL,
+        description: c.front.description,
+        department: branches.map((b) => ({
+          '@type': 'MedicalClinic',
+          name: b.title,
+          address: { '@type': 'PostalAddress', streetAddress: b.fields['адреса'], addressLocality: 'Київ', addressCountry: 'UA' },
+          openingHours: 'Mo-Su 08:00-20:00',
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Check-up в Києві', item: `${SITE_URL}/ukr/kiev` },
+          { '@type': 'ListItem', position: 2, name: hero.title, item: URL },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <div>
+      <Header city={null} tone="dark" />
+      <main className="text-ink">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Hero
+          tone="dark"
+          breadcrumbs={
+            <nav aria-label="Breadcrumb">
+              <a href="/ukr/kiev">Check-up в Києві</a>
+              <span className="mx-1.5">/</span>
+              <span aria-current="page">{hero.title}</span>
+            </nav>
+          }
+          eyebrow="Клініка в Києві"
+          h1={hero.title}
+          h1Tail={hero.paragraphs[0]}
+          lead={hero.paragraphs[1]}
+          cta={<BookCta sourceCta="clinic_hero" label={BOOK} variant="hero" className="w-full lg:w-auto" />}
+        />
+
+        <Section tone="white" width="read" id="pro-kliniku">
+          <H2>{S.about.title}</H2>
+          <Lead>{S.about.paragraphs[0]}</Lead>
+          <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[1]}</p>
+        </Section>
+
+        <Section tone="muted" id="filii">
+          <H2>{S.branches.title}</H2>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
+            {branches.map((b) => (
+              <InfoCard key={b.title} title={b.title}>
+                <p className="text-ink leading-snug">{b.fields['адреса']}</p>
+                <p className="mt-1 text-[15px] text-text-secondary">{b.fields['графік']}</p>
+                <p className="mt-3 text-[15px] text-text-secondary leading-relaxed">
+                  <span className="font-semibold text-ink">Медичні напрямки: </span>
+                  {b.fields['напрямки']}
+                </p>
+                <p className="mt-2 text-[15px] text-text-secondary leading-relaxed">
+                  <span className="font-semibold text-ink">Діагностика: </span>
+                  {b.fields['діагностика']}
+                </p>
+                {b.paragraphs.map((p) => (
+                  <p key={p} className="mt-3 text-[15px] text-text-secondary leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </InfoCard>
+            ))}
+          </div>
+        </Section>
+
+        <Section tone="white" width="read" id="misiia">
+          <H2>{mission.title}</H2>
+          <Paragraphs items={mission.paragraphs} />
+          {founder && <p className="mt-4 text-[15px] font-semibold text-ink">{founder}</p>}
+        </Section>
+
+        <Section tone="muted" id="prohramy">
+          <H2>{S.programs.title}</H2>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2 xl:grid-cols-3">
+            {data.programs.map((p) => {
+              const intro = p.blocks.find((b): b is { text: string[] } => 'text' in b)?.text[0];
+              const list = p.blocks.find((b): b is { list: string[] } => 'list' in b)?.list ?? [];
+              return (
+                <article key={p.uid} className="flex flex-col bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+                  <h3 className="text-[19px] font-bold text-ink leading-snug">{p.title}</h3>
+                  {intro && <p className="mt-2 text-[15px] text-text-secondary leading-relaxed">{intro}</p>}
+                  {list.length > 0 && (
+                    <ul className="mt-3 list-disc pl-5 space-y-1 text-[15px] text-text-secondary leading-relaxed">
+                      {list.slice(0, 4).map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="mt-auto pt-5">
+                    <p className="text-[22px] font-bold text-ink">{price(p.price)}</p>
+                    <ButtonLink href={p.url} variant="secondary" size="md" fullWidth className="mt-3">
+                      Детальніше про програму
+                    </ButtonLink>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </Section>
+
+        <Section tone="white" id="likari">
+          <H2>{S.doctors.title}</H2>
+          <div className="max-w-[720px]">
+            <Paragraphs items={S.doctors.paragraphs} />
+          </div>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] sm:grid-cols-2 lg:grid-cols-3">
+            {data.doctors.map((d) => (
+              <article key={d.uid} className="flex flex-col bg-white border border-[var(--border)] rounded-[var(--radius-lg)] overflow-hidden">
+                {d.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={d.photo} alt={d.name} loading="lazy" className="w-full aspect-[4/3] object-cover object-top bg-bg-muted" />
+                )}
+                <div className="flex flex-col flex-1 p-[var(--space-card)]">
+                  <h3 className="text-[17px] font-semibold text-ink leading-snug">{d.name}</h3>
+                  <p className="mt-1 text-[15px] text-text-secondary leading-snug">{d.roles.join(' · ')}</p>
+                  {d.experience && <p className="mt-2 text-[14px] text-text-secondary leading-snug">{d.experience.split('. ')[0].replace(/\.$/, '')}</p>}
+                  <div className="mt-auto pt-4">
+                    <p className="text-[15px] text-ink">
+                      Консультація <span className="font-semibold">{price(d.price)}</span>
+                    </p>
+                    <a href={d.url} className="mt-2 inline-block text-[15px] text-link underline underline-offset-[3px]">
+                      Про лікаря
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section tone="muted" id="diahnostyka">
+          <div className="max-w-[720px]">
+            <H2>{S.diagnostics.title}</H2>
+            <Paragraphs items={S.diagnostics.paragraphs} />
+            <Quote q={S.diagnostics.quote} />
+          </div>
+          <ItemsGrid sec={S.diagnostics} />
+        </Section>
+
+        <Section tone="white" id="servis">
+          <H2>{S.service.title}</H2>
+          <ItemsGrid sec={S.service} />
+          <div className="max-w-[720px]">
+            <Quote q={S.service.quote} />
+          </div>
+        </Section>
+
+        <Section tone="muted" id="materynstvo">
+          <div className="max-w-[720px]">
+            <H2>{S.maternity.title}</H2>
+            <Quote q={S.maternity.quote} />
+          </div>
+          <ItemsGrid sec={S.maternity} />
+        </Section>
+
+        <Section tone="white" width="read" id="yak-prokhodyt">
+          <H2>{S.steps.title}</H2>
+          <StageScale
+            items={S.steps.items.map((it, i) => [
+              String(i + 1),
+              <span key={it.title}>
+                <span className="font-semibold">{it.title}.</span> {it.paragraphs.join(' ')}
+              </span>,
+            ])}
+          />
+        </Section>
+
+        <GeoBlock tone="muted" paragraphs={[`${hero.title}, Київ`]} addresses={branches.map((b) => `${b.title}: ${b.fields['адреса']}`)} />
+
+        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label={BOOK} className="w-full sm:w-auto" />} />
+      </main>
+      <SiteFooter city={null} />
+      <BookingFlow programs={[]} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+    </div>
+  );
+}
