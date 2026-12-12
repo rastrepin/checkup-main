@@ -200,12 +200,13 @@ function parseFront(lines: string[]): Record<string, string> {
 export function doctorSlugs(): string[] {
   if (!existsSync(DIR)) return [];
   return readdirSync(DIR)
-    .filter((f) => f.endsWith('.md'))
+    .filter((f) => f.endsWith('.md') && !f.endsWith('.ru.md'))
     .map((f) => f.replace(/\.md$/, ''));
 }
 
-export function readDoctor(slug: string): DoctorContent {
-  const file = join(DIR, `${slug}.md`);
+/** lang 'ru' – російська версія сторінки: content/doctors/{slug}.ru.md (рішення Ігоря 12.12.2026). */
+export function readDoctor(slug: string, lang: 'uk' | 'ru' = 'uk'): DoctorContent {
+  const file = join(DIR, lang === 'ru' ? `${slug}.ru.md` : `${slug}.md`);
   const lines = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
   // Межі: перший «---» відкриває фронтметеріал, другий закриває, третій – початок службового блоку.
   const marks = lines.map((l, i) => (l.trim() === '---' ? i : -1)).filter((i) => i >= 0);
@@ -264,7 +265,7 @@ export function readDoctor(slug: string): DoctorContent {
     consultation: steps('consultation'),
     services: items('services')?.map((s) => {
       const [group, name, when, format = ''] = pipe(s);
-      return { group, name, when, format, inPersonOnly: /тільки\s+очно/i.test(format) };
+      return { group, name, when, format, inPersonOnly: /(тільки|только)\s+очно/i.test(format) };
     }),
     prepareLine: text('prepare_line'),
     expertise: items('expertise')?.map((s) => {

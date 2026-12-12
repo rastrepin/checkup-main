@@ -53,6 +53,8 @@ export interface DoctorBookingLabels {
   successTitle: string;
   successText: string;
   close: string;
+  /** Підпис способу зв'язку «дзвінок». */
+  callLabel: string;
 }
 
 export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
@@ -75,6 +77,7 @@ export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
   successTitle: BOOKING_FLOW_LABELS.successTitle,
   successText: 'Менеджер сервісу напише вам у месенджер.',
   close: BOOKING_FLOW_LABELS.close,
+  callLabel: 'Дзвінок',
 };
 
 export const DOCTOR_BOOKING_EVENT = 'open-doctor-booking';
@@ -82,7 +85,7 @@ export const DOCTOR_BOOKING_EVENT = 'open-doctor-booking';
 /** Спосіб зв'язку (leads.preferred_contact): месенджер або дзвінок. */
 export type DoctorContact = 'telegram' | 'viber' | 'call';
 type Messenger = DoctorContact;
-const CONTACT_LABEL: Record<DoctorContact, string> = { telegram: 'Telegram', viber: 'Viber', call: 'Дзвінок' };
+const CONTACT_LABEL: Record<Exclude<DoctorContact, 'call'>, string> = { telegram: 'Telegram', viber: 'Viber' };
 
 /** Деталі події відкриття форми. service – назва плитки послуги; inPersonOnly – у формі лише очні формати. */
 export interface DoctorBookingDetail {
@@ -345,7 +348,7 @@ export default function DoctorBookingFlow({
                   <label key={m} className={`flex-1 justify-center ${CHOICE(messenger === m)}`}>
                     <input type="radio" name="doctor-messenger" className="sr-only" checked={messenger === m} onChange={() => setMessenger(m)} />
                     <span className={`text-[15px] font-medium ${messenger === m ? 'text-link' : 'text-text-secondary'}`}>
-                      {CONTACT_LABEL[m]}
+                      {m === 'call' ? L.callLabel : CONTACT_LABEL[m]}
                     </span>
                   </label>
                 ))}
