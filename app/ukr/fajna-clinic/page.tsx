@@ -204,7 +204,15 @@ export default function Page() {
                     </ul>
                   )}
                   <div className="mt-auto pt-5">
-                    <p className="text-[22px] font-bold text-ink">{price(p.price)}</p>
+                    <p className="flex flex-wrap items-baseline gap-x-3">
+                      <span className="text-[22px] font-bold text-ink">{price(p.price)}</span>
+                      {p.price_old && p.price_old > p.price && (
+                        <s className="text-[15px] text-text-secondary">
+                          <span className="sr-only">Звичайна ціна: </span>
+                          {price(p.price_old)}
+                        </s>
+                      )}
+                    </p>
                     <ButtonLink href={p.url} variant="secondary" size="md" fullWidth className="mt-3">
                       Детальніше про програму
                     </ButtonLink>
