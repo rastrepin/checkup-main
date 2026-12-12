@@ -1,7 +1,7 @@
 // Галерея простору клініки на основному домені (нове, 12.12.2026; на перевірку чату UX перед перемиканням).
 // Сітка-«цегла» (CSS columns): 2 колонки на mobile, 3 з 1024px; фото з рідними пропорціями, радіус --radius-lg, підпис 13px.
 // Перші `initial` фото – одразу; решта – у <details> (6.10: згорнутий вміст лишається в HTML). Без каруселі, свайпу і анімацій.
-// Підпис – alt з джерела фото; гілка (філія) – дрібно після підпису, коли відома.
+// Підпис – caption (коротко, без назви клініки), інакше alt; гілка (філія) – дрібно після підпису, коли відома.
 
 import Image from 'next/image';
 
@@ -10,6 +10,7 @@ export interface GalleryPhoto {
   w: number;
   h: number;
   alt: string;
+  caption?: string;
   branch?: string | null;
 }
 
@@ -26,14 +27,14 @@ function Tile({ p, eager }: { p: GalleryPhoto; eager: boolean }) {
         className="w-full h-auto rounded-[var(--radius-lg)] bg-bg-muted"
       />
       <figcaption className="mt-1.5 text-[13px] leading-snug text-text-secondary">
-        {p.alt}
-        {p.branch && <span className="text-gray-500"> · {p.branch}</span>}
+        {p.caption ?? p.alt}
+        {p.branch && <span> · {p.branch}</span>}
       </figcaption>
     </figure>
   );
 }
 
-export default function ClinicGallery({ photos, initial = 8, moreLabel }: { photos: GalleryPhoto[]; initial?: number; moreLabel: (n: number) => string }) {
+export default function ClinicGallery({ photos, initial = 6, moreLabel }: { photos: GalleryPhoto[]; initial?: number; moreLabel: (n: number) => string }) {
   const first = photos.slice(0, initial);
   const rest = photos.slice(initial);
   return (

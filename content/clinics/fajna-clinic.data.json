@@ -462,35 +462,40 @@
    "w": 900,
    "h": 600,
    "alt": "Стійка рецепції Файної Клініки на Воскресенці",
-   "branch": "Воскресенка"
+   "branch": "Воскресенка",
+   "caption": "Стійка рецепції"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/gallery-coridor-768x1365.jpg",
    "w": 768,
    "h": 1365,
    "alt": "Хол Файної Клініки зі сходами на другий поверх",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Хол зі сходами на другий поверх"
   },
   {
    "src": "/assets/clinics/fajna/vynohradar-hinekolohichnyi-kabinet.webp",
    "w": 675,
    "h": 450,
    "alt": "Гінекологічний кабінет Файної Клініки на Виноградарі",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Гінекологічний кабінет"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/2-poverkh-fajnoi-kliniky-768x512.jpg",
    "w": 768,
    "h": 512,
    "alt": "2 поверх Файної Клініки",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Другий поверх"
   },
   {
    "src": "/assets/clinics/fajna/voskresenka-dytiachyi-kutochok.webp",
    "w": 675,
    "h": 450,
    "alt": "Дитячий куточок у Файній Клініці на Воскресенці",
-   "branch": "Воскресенка"
+   "branch": "Воскресенка",
+   "caption": "Дитячий куточок"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/zona-ochikuvannia-1-poverkh-768x512.jpg",
@@ -504,14 +509,16 @@
    "w": 768,
    "h": 1152,
    "alt": "Безкоштовна кава у Файній Клініці",
-   "branch": null
+   "branch": null,
+   "caption": "Безкоштовна кава"
   },
   {
    "src": "/assets/clinics/fajna/vynohradar-likarskyi-kabinet.webp",
    "w": 675,
    "h": 450,
    "alt": "Лікарський кабінет Файної Клініки на Виноградарі",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Лікарський кабінет"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/kabinet-pediatra-768x512.jpg",
@@ -525,21 +532,24 @@
    "w": 768,
    "h": 512,
    "alt": "Адміністратори на рецепції Файної Клініки",
-   "branch": null
+   "branch": null,
+   "caption": "Адміністратори на рецепції"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2024/12/khirurh-babij-iurij-u-operatsijnij-768x1152.jpg",
    "w": 768,
    "h": 1152,
    "alt": "Операційна Файної Клініки",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Операційна"
   },
   {
    "src": "/assets/clinics/fajna/vynohradar-khol.webp",
    "w": 675,
    "h": 450,
    "alt": "Хол Файної Клініки на Виноградарі",
-   "branch": "Виноградар"
+   "branch": "Виноградар",
+   "caption": "Хол"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/shvydki-testy-ta-analizy-768x1152.jpg",
@@ -560,14 +570,16 @@
    "w": 450,
    "h": 675,
    "alt": "Фірмовий стаканчик кави у Файній Клініці на Воскресенці",
-   "branch": "Воскресенка"
+   "branch": "Воскресенка",
+   "caption": "Фірмовий стаканчик кави"
   },
   {
    "src": "https://back.fajna.clinic/wp-content/uploads/2023/08/fajna-komanda-768x512.jpg",
    "w": 768,
    "h": 512,
    "alt": "Команда Файної Клініки",
-   "branch": null
+   "branch": null,
+   "caption": "Команда клініки"
   }
  ],
  "branch_photos": {

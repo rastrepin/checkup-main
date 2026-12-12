@@ -58,7 +58,7 @@ function Quote({ q }: { q?: ClinicQuote }) {
   if (!q?.text) return null;
   return (
     <figure className="mt-6 border-l-[3px] border-[var(--border)] pl-5">
-      <blockquote className="text-[18px] leading-[1.6] text-ink italic" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>
+      <blockquote className="font-serif text-[18px] leading-[1.6] text-ink italic">
         {q.text}
       </blockquote>
       {q.author && <figcaption className="mt-2 text-[15px] text-text-secondary">{q.author}</figcaption>}
@@ -177,10 +177,10 @@ export default function Page() {
           <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[1]}</p>
         </Section>
 
-        {gallery.length > 0 && (
+        {gallery.length > 0 && S.gallery && (
           <Section tone="white" id="prostir">
-            <H2>Простір Файної Клініки</H2>
-            <ClinicGallery photos={gallery.slice(1)} initial={9} moreLabel={(n) => `Показати ще ${n} фото`} />
+            <H2>{S.gallery.title}</H2>
+            <ClinicGallery photos={gallery.slice(1)} initial={6} moreLabel={(n) => `Показати ще ${n} фото`} />
           </Section>
         )}
 
@@ -242,7 +242,7 @@ export default function Page() {
                       const disc = priceDiscount(p.price_old, p.price);
                       return (
                         <p className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="text-[20px] font-bold text-ink leading-tight" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>
+                          <span className="font-serif text-[20px] font-bold text-ink leading-tight">
                             {price(p.price)}
                           </span>
                           {disc && (
