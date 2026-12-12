@@ -64,6 +64,14 @@
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/doctors/kharkiv (блок rec1573357831)"
   },
   {
+    "source": "/ru/online/doctors/tproduct/780130873-755610071681-volyanskii-andri-yuriovich",
+    "destination": "/ru/doctors/volianskyi-andrii",
+    "class": "tproduct-doctor",
+    "city": "all",
+    "match": "tproduct-id",
+    "note": "Картка лікаря AV-1 (Волянський), каталог /ru/online/doctors (блок rec780130873) → російська версія сторінки (рішення Ігоря 12.12.2026)"
+  },
+  {
     "source": "/ukr/vrach-genetik-turova-lyudmila",
     "destination": "/ukr/doctors/turova-liudmyla",
     "class": "tilda-doctor-page",
