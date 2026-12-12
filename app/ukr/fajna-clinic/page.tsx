@@ -13,7 +13,7 @@ import Image from 'next/image';
 import ClinicGallery from '@/components/clinic/ClinicGallery';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
-import { priceDiscount } from '@/lib/programs/price';
+import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
 import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import type { CheckupProgram } from '@/lib/types';
@@ -246,50 +246,18 @@ export default function Page() {
         <Section tone="muted" id="prohramy">
           <H2>{S.programs.title}</H2>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2 xl:grid-cols-3">
-            {data.programs.map((p) => {
-              const intro = p.blocks.find((b): b is { text: string[] } => 'text' in b)?.text[0];
-              const list = p.blocks.find((b): b is { list: string[] } => 'list' in b)?.list ?? [];
-              return (
-                <article key={p.uid} className="flex flex-col bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
-                  <h3 className="text-[19px] font-bold text-ink leading-snug">{p.title}</h3>
-                  {intro && <p className="mt-2 text-[15px] text-text-secondary leading-relaxed">{intro}</p>}
-                  {list.length > 0 && (
-                    <ul className="mt-3 list-disc pl-5 space-y-1 text-[15px] text-text-secondary leading-relaxed">
-                      {list.slice(0, 4).map((l) => (
-                        <li key={l}>{l}</li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="mt-auto pt-5">
-                    {(() => {
-                      // Ціна зі знижкою – ui-kit 6.8: ціна (Source Serif 20/700), закреслена ціна в клініці 14px, бейдж «−N%».
-                      const disc = priceDiscount(p.price_old, p.price);
-                      return (
-                        <p className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="font-serif text-[20px] font-bold text-ink leading-tight">
-                            {price(p.price)}
-                          </span>
-                          {disc && (
-                            <>
-                              <s className="text-[14px] text-text-secondary">
-                                <span className="sr-only">Ціна в клініці без знижки: </span>
-                                {price(disc.regular)}
-                              </s>
-                              <span className="text-[13px] font-semibold text-ink bg-bg-subtle rounded-[var(--radius-sm)] px-1.5 py-0.5">−{disc.pct}%</span>
-                            </>
-                          )}
-                        </p>
-                      );
-                    })()}
-                    {/* Запис на програму – secondary-кнопка в картці (програм на сторінці 2+, ui-kit §6.1); форма відкривається з обраною програмою. */}
-                    <BookCta programSlug={programSlug(p.uid)} sourceCta="clinic_program" lead={{ entryPoint: 'page' }} label={BOOK} variant="secondary" className="mt-3" />
-                    <a href={p.url} className="mt-3 inline-block text-[15px] text-link underline underline-offset-[3px]">
-                      Детальніше про програму
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
+            {data.programs.map((p) => (
+              <ClinicProgramCard
+                key={p.uid}
+                title={p.title}
+                intro={p.blocks.find((b): b is { text: string[] } => 'text' in b)?.text[0]}
+                points={p.blocks.find((b): b is { list: string[] } => 'list' in b)?.list ?? []}
+                price={p.price}
+                priceOld={p.price_old}
+                programSlug={programSlug(p.uid)}
+                url={p.url}
+              />
+            ))}
           </div>
         </Section>
 
