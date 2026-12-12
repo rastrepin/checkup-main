@@ -174,7 +174,16 @@ export default function Page() {
           </div>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
             {data.programs.map((p) => (
-              <ClinicProgramCard key={p.uid} program={p} programSlug={programSlug(p.uid)} bookLabel={BOOK} />
+              <ClinicProgramCard
+                key={p.uid}
+                title={p.title}
+                intro={p.blocks.find((b): b is { text: string[] } => 'text' in b)?.text[0]}
+                points={p.blocks.find((b): b is { list: string[] } => 'list' in b)?.list ?? []}
+                price={p.price}
+                priceOld={p.price_old}
+                programSlug={programSlug(p.uid)}
+                url={p.url}
+              />
             ))}
           </div>
         </Section>
