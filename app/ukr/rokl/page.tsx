@@ -8,11 +8,13 @@ import SiteFooter from '@/components/frame/SiteFooter';
 import { ButtonLink } from '@/components/frame/Button';
 import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
 import { readClinic, readClinicData, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
+import type { CheckupProgram } from '@/lib/types';
 
 // Сторінка клініки на основному домені: РОКЛ ім. Ю. Семенюка, Рівне (за зразком Файної клініки, app/ukr/fajna-clinic).
 // Крок 1 (правило двох кроків, Ігор 06.12): тексти Tilda дослівно – content/clinics/rokl.md;
@@ -40,6 +42,27 @@ export const metadata: Metadata = {
   openGraph: { title: c.front.title, description: c.front.description, url: URL, locale: 'uk_UA', type: 'website' },
 };
 
+// Запис на програму (ui-kit v1.25 §6.12а, як checkup-main PR #218): програми клініки поки з Tilda (data.json),
+// для форми будуємо мінімальні записи; selected_program_slug у заявці – «rokl-<uid Tilda>».
+const programSlug = (uid: string | number) => `rokl-${uid}`;
+const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
+  id: String(p.uid),
+  clinic_id: CLINIC_ID,
+  slug: programSlug(p.uid),
+  name_ua: p.title,
+  name_ru: p.title,
+  gender: null,
+  age_group: null,
+  price_regular: p.price_old ?? p.price,
+  price_discount: p.price,
+  consultations_count: null,
+  analyses_count: null,
+  diagnostics_count: null,
+  composition: {},
+  is_specialized: false,
+  is_active: true,
+  sort_order: i,
+}));
 const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
@@ -119,6 +142,7 @@ export default function Page() {
       <main className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Hero
+          id="hero"
           tone="dark"
           breadcrumbs={
             <nav aria-label="Breadcrumb">
@@ -131,7 +155,7 @@ export default function Page() {
           h1={hero.title}
           h1Tail={hero.paragraphs[0]}
           lead={hero.paragraphs[1]}
-          cta={<BookCta sourceCta="clinic_hero" label={BOOK} variant="hero" className="w-full lg:w-auto" />}
+          cta={<ButtonLink href="#prohramy" variant="hero" size="lg" className="w-full lg:w-auto">Обрати програму</ButtonLink>}
         />
 
         <Section tone="white" width="read" id="pro-likarniu">
@@ -175,9 +199,11 @@ export default function Page() {
                   )}
                   <div className="mt-auto pt-5">
                     <p className="font-serif text-[20px] font-bold text-ink leading-tight">{price(p.price)}</p>
-                    <ButtonLink href={p.url} variant="secondary" size="md" fullWidth className="mt-3">
+                    {/* Запис на програму – secondary-кнопка в картці (ui-kit §6.1, §6.12а); форма відкривається з обраною програмою. */}
+                    <BookCta programSlug={programSlug(p.uid)} sourceCta="clinic_program" lead={{ entryPoint: 'page' }} label={BOOK} variant="secondary" className="mt-3" />
+                    <a href={p.url} className="mt-3 inline-block text-[15px] text-link underline underline-offset-[3px]">
                       Детальніше про програму
-                    </ButtonLink>
+                    </a>
                   </div>
                 </article>
               );
@@ -253,10 +279,19 @@ export default function Page() {
 
         <GeoBlock tone="white" paragraphs={[`${branch.title}, Рівне`]} addresses={[branch.fields['адреса']]} />
 
-        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label={BOOK} className="w-full sm:w-auto" />} />
+        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label="Записатися на консультацію" className="w-full sm:w-auto" />} />
       </main>
       <SiteFooter city={null} />
-      <BookingFlow programs={[]} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+      {/* Закріплена панель на телефоні (ui-kit v1.25 §6.12а): після hero; схована, поки на екрані програми або форма. */}
+      <StickyMobileCta
+        programNameShort={`${data.programs.length} програми, ціна від`}
+        price={Math.min(...data.programs.map((p) => p.price))}
+        sourceCta="clinic_sticky"
+        revealAfterId="hero"
+        hideWhenVisibleId={['prohramy', 'zapys']}
+        labels={{ book: 'Обрати програму' }}
+      />
+      <BookingFlow programs={bookingPrograms} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
 }
