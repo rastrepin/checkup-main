@@ -11,6 +11,7 @@ import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
+import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
 import { readClinic, readClinicData, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -165,18 +166,6 @@ export default function Page() {
           <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[S.about.paragraphs.length - 1]}</p>
         </Section>
 
-        <Section tone="muted" id="lokatsiia">
-          <H2>{S.branches.title}</H2>
-          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
-            <ClinicBranchCard title={branch.title} address={branch.fields['адреса']} hours={branch.fields['графік']} details={[]} />
-          </div>
-        </Section>
-
-        <Section tone="white" width="read" id="dyrektor">
-          <H2>{mission.title}</H2>
-          <ClinicFounder name={directorName} role={directorRole.join(', ')} paragraphs={mission.paragraphs} />
-        </Section>
-
         <Section tone="muted" id="prohramy">
           <H2>{S.programs.title}</H2>
           <div className="max-w-[720px]">
@@ -211,6 +200,18 @@ export default function Page() {
           </div>
         </Section>
 
+        <Section tone="white" id="lokatsiia">
+          <H2>{S.branches.title}</H2>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
+            <ClinicBranchCard title={branch.title} address={branch.fields['адреса']} hours={branch.fields['графік']} details={[]} />
+          </div>
+        </Section>
+
+        <Section tone="muted" width="read" id="dyrektor">
+          <H2>{mission.title}</H2>
+          <ClinicFounder name={directorName} role={directorRole.join(', ')} paragraphs={mission.paragraphs} />
+        </Section>
+
         <Section tone="white" id="likari">
           <H2>{S.doctors.title}</H2>
           <div className="max-w-[720px]">
@@ -223,31 +224,7 @@ export default function Page() {
               </ul>
             )}
           </div>
-          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] sm:grid-cols-2 lg:grid-cols-3">
-            {data.doctors.map((d) => (
-              <article key={d.uid} className="flex flex-col bg-white border border-[var(--border)] rounded-[var(--radius-lg)] overflow-hidden">
-                {d.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={d.photo} alt={d.name} loading="lazy" className="w-full aspect-[4/3] object-cover object-top bg-bg-muted" />
-                )}
-                <div className="flex flex-col flex-1 p-[var(--space-card)]">
-                  <h3 className="text-[17px] font-semibold text-ink leading-snug">{d.name}</h3>
-                  <p className="mt-1 text-[15px] text-text-secondary leading-snug">{d.roles.join(' · ')}</p>
-                  {d.experience && <p className="mt-2 text-[14px] text-text-secondary leading-snug">{d.experience}</p>}
-                  <div className="mt-auto pt-4">
-                    {d.price ? (
-                      <p className="text-[15px] text-ink">
-                        Консультація <span className="font-semibold">{price(d.price)}</span>
-                      </p>
-                    ) : null}
-                    <a href={d.url} className="mt-2 inline-block text-[15px] text-link underline underline-offset-[3px]">
-                      Про лікаря
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ClinicDoctorsBySpecialty doctors={data.doctors} price={price} />
         </Section>
 
         <Section tone="muted" id="diahnostyka">
