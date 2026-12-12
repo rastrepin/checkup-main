@@ -5,7 +5,7 @@ import Section from '@/components/frame/Section';
 import GeoBlock from '@/components/frame/GeoBlock';
 import CtaBanner from '@/components/frame/CtaBanner';
 import SiteFooter from '@/components/frame/SiteFooter';
-import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
+import { Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import { ButtonLink } from '@/components/frame/Button';
@@ -14,8 +14,10 @@ import ClinicGallery from '@/components/clinic/ClinicGallery';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
 import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
+import { ClinicSectionHeading, ClinicParagraphs, ClinicQuote, ClinicInfoGrid } from '@/components/clinic/ClinicText';
+import { formatPrice } from '@/lib/format/price';
 import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
-import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
+import { readClinic, readClinicData } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import type { CheckupProgram } from '@/lib/types';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -69,61 +71,6 @@ const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
   sort_order: i,
 }));
 const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
-
-function H2({ children, id }: { children: React.ReactNode; id?: string }) {
-  return (
-    <h2 id={id} className="text-[24px] lg:text-[28px] font-bold text-ink leading-tight">
-      {children}
-    </h2>
-  );
-}
-
-function Quote({ q }: { q?: ClinicQuote }) {
-  if (!q?.text) return null;
-  return (
-    <figure className="mt-6 border-l-[3px] border-[var(--border)] pl-5">
-      <blockquote className="font-serif text-[18px] leading-[1.6] text-ink italic">
-        {q.text}
-      </blockquote>
-      {q.author && <figcaption className="mt-2 text-[15px] text-text-secondary">{q.author}</figcaption>}
-    </figure>
-  );
-}
-
-function Paragraphs({ items }: { items: string[] }) {
-  return (
-    <>
-      {items.map((p) => (
-        <p key={p} className="mt-4 text-text-secondary leading-relaxed">
-          {p}
-        </p>
-      ))}
-    </>
-  );
-}
-
-function ItemsGrid({ sec }: { sec: ClinicSection }) {
-  return (
-    <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
-      {sec.items.map((it) => (
-        <InfoCard key={it.title} title={it.title}>
-          {it.paragraphs.map((p) => (
-            <p key={p} className="text-[15px] text-text-secondary leading-relaxed">
-              {p}
-            </p>
-          ))}
-          {it.list.length > 0 && (
-            <ul className="mt-3 list-disc pl-5 space-y-1 text-[15px] text-text-secondary leading-relaxed">
-              {it.list.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          )}
-        </InfoCard>
-      ))}
-    </div>
-  );
-}
 
 export default function Page() {
   const hero = S.hero;
@@ -197,20 +144,20 @@ export default function Page() {
         />
 
         <Section tone="white" width="read" id="pro-kliniku">
-          <H2>{S.about.title}</H2>
+          <ClinicSectionHeading>{S.about.title}</ClinicSectionHeading>
           <Lead>{S.about.paragraphs[0]}</Lead>
           <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[1]}</p>
         </Section>
 
         {gallery.length > 0 && S.gallery && (
           <Section tone="white" id="prostir">
-            <H2>{S.gallery.title}</H2>
+            <ClinicSectionHeading>{S.gallery.title}</ClinicSectionHeading>
             <ClinicGallery photos={gallery.slice(1)} initial={6} moreLabel={(n) => `Показати ще ${n} фото`} />
           </Section>
         )}
 
         <Section tone="muted" id="filii">
-          <H2>{S.branches.title}</H2>
+          <ClinicSectionHeading>{S.branches.title}</ClinicSectionHeading>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
             {branches.map((b) => (
               <ClinicBranchCard
@@ -235,7 +182,7 @@ export default function Page() {
         </Section>
 
         <Section tone="white" width="read" id="misiia">
-          <H2>{mission.title}</H2>
+          <ClinicSectionHeading>{mission.title}</ClinicSectionHeading>
           <ClinicFounder
             name={founderName}
             role={founderRole.join(', ')}
@@ -245,7 +192,7 @@ export default function Page() {
         </Section>
 
         <Section tone="muted" id="prohramy">
-          <H2>{S.programs.title}</H2>
+          <ClinicSectionHeading>{S.programs.title}</ClinicSectionHeading>
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2 xl:grid-cols-3">
             {data.programs.map((p) => (
               <ClinicProgramCard
@@ -263,40 +210,40 @@ export default function Page() {
         </Section>
 
         <Section tone="white" id="likari">
-          <H2>{S.doctors.title}</H2>
+          <ClinicSectionHeading>{S.doctors.title}</ClinicSectionHeading>
           <div className="max-w-[720px]">
-            <Paragraphs items={S.doctors.paragraphs} />
+            <ClinicParagraphs items={S.doctors.paragraphs} />
           </div>
-          <ClinicDoctorsBySpecialty doctors={data.doctors} price={price} />
+          <ClinicDoctorsBySpecialty doctors={data.doctors} price={(n) => formatPrice(n)} />
         </Section>
 
         <Section tone="muted" id="diahnostyka">
           <div className="max-w-[720px]">
-            <H2>{S.diagnostics.title}</H2>
-            <Paragraphs items={S.diagnostics.paragraphs} />
-            <Quote q={S.diagnostics.quote} />
+            <ClinicSectionHeading>{S.diagnostics.title}</ClinicSectionHeading>
+            <ClinicParagraphs items={S.diagnostics.paragraphs} />
+            <ClinicQuote text={S.diagnostics.quote?.text} author={S.diagnostics.quote?.author} />
           </div>
-          <ItemsGrid sec={S.diagnostics} />
+          <ClinicInfoGrid items={S.diagnostics.items} />
         </Section>
 
         <Section tone="white" id="servis">
-          <H2>{S.service.title}</H2>
-          <ItemsGrid sec={S.service} />
+          <ClinicSectionHeading>{S.service.title}</ClinicSectionHeading>
+          <ClinicInfoGrid items={S.service.items} />
           <div className="max-w-[720px]">
-            <Quote q={S.service.quote} />
+            <ClinicQuote text={S.service.quote?.text} author={S.service.quote?.author} />
           </div>
         </Section>
 
         <Section tone="muted" id="materynstvo">
           <div className="max-w-[720px]">
-            <H2>{S.maternity.title}</H2>
-            <Quote q={S.maternity.quote} />
+            <ClinicSectionHeading>{S.maternity.title}</ClinicSectionHeading>
+            <ClinicQuote text={S.maternity.quote?.text} author={S.maternity.quote?.author} />
           </div>
-          <ItemsGrid sec={S.maternity} />
+          <ClinicInfoGrid items={S.maternity.items} />
         </Section>
 
         <Section tone="white" width="read" id="yak-prokhodyt">
-          <H2>{S.steps.title}</H2>
+          <ClinicSectionHeading>{S.steps.title}</ClinicSectionHeading>
           <StageScale
             items={S.steps.items.map((it, i) => [
               String(i + 1),
