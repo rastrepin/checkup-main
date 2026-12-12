@@ -14,6 +14,7 @@ import ClinicGallery from '@/components/clinic/ClinicGallery';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import ClinicFounder from '@/components/clinic/ClinicFounder';
 import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
+import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
 import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import type { CheckupProgram } from '@/lib/types';
@@ -266,29 +267,7 @@ export default function Page() {
           <div className="max-w-[720px]">
             <Paragraphs items={S.doctors.paragraphs} />
           </div>
-          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] sm:grid-cols-2 lg:grid-cols-3">
-            {data.doctors.map((d) => (
-              <article key={d.uid} className="flex flex-col bg-white border border-[var(--border)] rounded-[var(--radius-lg)] overflow-hidden">
-                {d.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={d.photo} alt={d.name} loading="lazy" className="w-full aspect-[4/3] object-cover object-top bg-bg-muted" />
-                )}
-                <div className="flex flex-col flex-1 p-[var(--space-card)]">
-                  <h3 className="text-[17px] font-semibold text-ink leading-snug">{d.name}</h3>
-                  <p className="mt-1 text-[15px] text-text-secondary leading-snug">{d.roles.join(' · ')}</p>
-                  {d.experience && <p className="mt-2 text-[14px] text-text-secondary leading-snug">{d.experience.split('. ')[0].replace(/\.$/, '')}</p>}
-                  <div className="mt-auto pt-4">
-                    <p className="text-[15px] text-ink">
-                      Консультація <span className="font-semibold">{price(d.price)}</span>
-                    </p>
-                    <a href={d.url} className="mt-2 inline-block text-[15px] text-link underline underline-offset-[3px]">
-                      Про лікаря
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ClinicDoctorsBySpecialty doctors={data.doctors} price={price} />
         </Section>
 
         <Section tone="muted" id="diahnostyka">
