@@ -105,6 +105,23 @@ function abroadRules() {
   ];
 }
 
+// 301 застарілих карток Tilda на сторінку клініки на Tilda (TILDA-STALE-CLINICS-RULE, рішення Ігоря 11.12.2026):
+// лікар більше не працює в клініці, картку приховано в каталозі Tilda. Редирект Tilda для /tproduct/ не діє,
+// тому правило тут. Ціль – сторінка Tilda (200), не Next.js, тож без умови approved-routes. Збіг – за id картки.
+type StaleTildaRedirect = { source: string; destination: string };
+const STALE_TILDA: StaleTildaRedirect[] = JSON.parse(
+  readFileSync(join(process.cwd(), "lib/seo/redirects-stale-tilda.json"), "utf8"),
+);
+
+function staleTildaRules() {
+  return STALE_TILDA.map((r) => {
+    const i = r.source.lastIndexOf("/");
+    const dir = r.source.slice(0, i);
+    const id = r.source.slice(i + 1).match(/^\d+-\d+/)?.[0] ?? r.source.slice(i + 1);
+    return { source: `${dir}/:p(${id}(?:-.*)?)`, destination: r.destination, permanent: true };
+  });
+}
+
 // 301 карток лікарів Tilda на сторінки лікарів піддоменів клінік: дані – lib/seo/redirects-subdomain.json
 // (збіг для sitemap – lib/seo/redirects-subdomain.ts). Ціль – абсолютна адреса піддомену, статус 301.
 type SubdomainRedirect = { uid: string; destination: string };
@@ -174,6 +191,7 @@ const nextConfig: NextConfig = {
       ...rules.filter((r) => r.destination === '/ukr' || isApproved(r.destination)),
       ...wave1Rules(),
       ...subdomainRules(),
+      ...staleTildaRules(),
     ];
   },
 };
