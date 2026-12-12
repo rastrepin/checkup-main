@@ -31,12 +31,10 @@ import FormatsTable, { type FormatRow } from './FormatsTable';
 import ExpertiseBlock from './ExpertiseBlock';
 import { byFormatOrder, type DoctorContent, type TextBlock } from '@/lib/doctors/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
+import { DOCTOR_UI, type DoctorLang } from '@/lib/doctors/ui';
 
 /** Канал заявок лікарів-консультантів: рядок clinics.slug (LEADS-TRANSPORT-STANDARD §5, SQL – supabase/sql/). */
 export const DOCTORS_LEADS_CLINIC_SLUG = 'doctors-consult';
-
-/** Формат прийому → leads.city. */
-const CITY_SLUG: Record<string, string> = { Київ: 'kyiv', Харків: 'kharkiv', Онлайн: 'online' };
 
 const ID = {
   nav: 'zmist',
@@ -53,9 +51,6 @@ const ID = {
   services: 'z-chym-mozhna-zapysatysia',
   expertise: 'ekspertyza',
 };
-
-const BOOK_LABEL = 'Записатися на консультацію';
-const DISCLAIMER = 'Інформаційний матеріал – не замінює консультацію лікаря';
 
 function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
@@ -95,6 +90,7 @@ export default function DoctorConsultantPage({
   updatedLabel,
   knowsAbout,
   medicalSpecialty,
+  lang = 'uk',
 }: {
   doc: DoctorContent;
   /** Hero 3:4: найбільша ширина + srcset (lib/doctors/photos.ts → doctorHeroPhoto). */
@@ -105,16 +101,22 @@ export default function DoctorConsultantPage({
   knowsAbout?: string[];
   /** Physician.medicalSpecialty – лише значення з переліку schema.org MedicalSpecialty (напр. 'Genetic'). */
   medicalSpecialty?: string;
+  /** Мова сторінки: uk – /ukr/doctors/{slug}, ru – /ru/doctors/{slug} ({slug}.ru.md). */
+  lang?: DoctorLang;
 }) {
+  const t = DOCTOR_UI[lang];
+  const CITY_SLUG = t.citySlug;
+  const BOOK_LABEL = t.book;
+  const DISCLAIMER = t.disclaimer;
   const { front } = doc;
-  const url = `${SITE_URL}/ukr/doctors/${front.slug}`;
+  const url = `${SITE_URL}${t.basePath}/${front.slug}`;
   const v2 = Boolean(doc.services || doc.consultation || doc.expertise);
 
   const prices = doc.prices ? byFormatOrder(doc.prices, (p) => p.format) : [];
   const locations = doc.locations ? byFormatOrder(doc.locations, (l) => l.city) : [];
   const priceOf = (format: string) => prices.find((p) => p.format === format);
   const priceDates = [...new Set(prices.map((p) => p.date).filter(Boolean))];
-  const priceDateLabel = priceDates.length === 1 ? `ціни на ${priceDates[0]}` : undefined;
+  const priceDateLabel = priceDates.length === 1 ? t.pricesOn(priceDates[0]) : undefined;
 
   // Кілька місць в одному місті (Київ – дві адреси): у формі підпис з назвою місця, id – унікальний.
   const cityCount = (city: string) => locations.filter((x) => x.city === city).length;
@@ -143,24 +145,24 @@ export default function DoctorConsultantPage({
       address: l.address,
       price: p?.price,
       duration: p?.duration,
-      payment: l.online ? 'Наперед' : 'Під час візиту',
+      payment: l.online ? t.payAhead : t.payOnVisit,
     };
   });
 
   // Меню розділів – 5 пунктів (§9); немає блоку – немає пункту.
   const navV2 = [
-    doc.services ? { id: ID.services, label: 'Послуги' } : null,
-    doc.consultation ? { id: ID.consultation, label: 'Консультація' } : null,
-    formatRows.length > 0 ? { id: ID.price, label: 'Ціни і адреси' } : null,
-    doc.expertise ? { id: ID.expertise, label: 'Експертиза' } : null,
-    doc.experienceKey || doc.credentials ? { id: ID.experience, label: 'Досвід' } : null,
+    doc.services ? { id: ID.services, label: t.nav.services } : null,
+    doc.consultation ? { id: ID.consultation, label: t.nav.consultation } : null,
+    formatRows.length > 0 ? { id: ID.price, label: t.nav.prices } : null,
+    doc.expertise ? { id: ID.expertise, label: t.nav.expertise } : null,
+    doc.experienceKey || doc.credentials ? { id: ID.experience, label: t.nav.experience } : null,
   ].filter((x): x is { id: string; label: string } => x !== null);
   const navV1 = [
-    doc.reasons ? { id: ID.reasons, label: 'З чим звертаються' } : null,
-    hasConsultation ? { id: ID.consultation, label: 'Консультація' } : null,
-    locations.length > 0 ? { id: ID.where, label: 'Коли і де' } : null,
-    prices.length > 0 ? { id: ID.price, label: 'Ціна' } : null,
-    doc.faq?.length ? { id: ID.faq, label: 'Питання' } : null,
+    doc.reasons ? { id: ID.reasons, label: t.nav.reasons } : null,
+    hasConsultation ? { id: ID.consultation, label: t.nav.consultation } : null,
+    locations.length > 0 ? { id: ID.where, label: t.nav.where } : null,
+    prices.length > 0 ? { id: ID.price, label: t.nav.price } : null,
+    doc.faq?.length ? { id: ID.faq, label: t.nav.faq } : null,
   ].filter((x): x is { id: string; label: string } => x !== null);
   const nav = v2 ? navV2 : navV1;
 
@@ -168,7 +170,7 @@ export default function DoctorConsultantPage({
   let n = 0;
   const tone = (): 'white' | 'muted' => (n++ % 2 === 0 ? 'white' : 'muted');
 
-  const [authorRole] = (doc.author ?? '').split(/\s*·\s*Оновлено:/);
+  const [authorRole] = (doc.author ?? '').split(t.authorUpdatedRe);
 
   // Розмітка – лише видимі дані: без телефонів, Review і рейтингів (SEO-INTENT-MAP §4а).
   const PAGE_ID = `${url}#webpage`;
@@ -182,7 +184,7 @@ export default function DoctorConsultantPage({
       url,
       name: front.title,
       description: front.description,
-      inLanguage: 'uk',
+      inLanguage: t.htmlLang,
       mainEntity: { '@id': `${url}#physician` },
       ...(images ? { primaryImageOfPage: { '@id': images.primaryId } } : {}),
       breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -205,10 +207,10 @@ export default function DoctorConsultantPage({
               .filter((p) => priceNumber(p.price) !== null)
               .map((p) => ({
                 '@type': 'Offer',
-                name: /^онлайн$/i.test(p.format) ? 'Онлайн-консультація' : `Консультація – ${p.format}`,
+                name: /^онлайн$/i.test(p.format) ? t.onlineConsultation : t.consultationIn(p.format),
                 price: priceNumber(p.price),
                 priceCurrency: 'UAH',
-                ...(p.duration ? { description: `Консультація ${p.duration}` } : {}),
+                ...(p.duration ? { description: t.consultationFor(p.duration) } : {}),
                 url: `${url}#${ID.price}`,
               })),
           }
@@ -235,7 +237,7 @@ export default function DoctorConsultantPage({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: `${SITE_URL}/ukr` },
+        { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: `${SITE_URL}${t.homePath}` },
         { '@type': 'ListItem', position: 2, name: front.h1, item: url },
       ],
     },
@@ -255,14 +257,14 @@ export default function DoctorConsultantPage({
   return (
     <>
       <Header city={null} tone="light" />
-      <main className="text-ink">
+      <main lang={t.htmlLang} className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         {/* 2. Hero */}
         <DoctorHero
           breadcrumbs={
             <nav aria-label="Breadcrumb">
-              <Link href="/ukr">check-up.in.ua</Link>
+              <Link href={t.homePath}>check-up.in.ua</Link>
               <span className="mx-1.5" aria-hidden="true">›</span>
               <span aria-current="page">{front.h1}</span>
             </nav>
@@ -291,9 +293,9 @@ export default function DoctorConsultantPage({
             {doc.services && (
               <Section tone={tone()} id={ID.services}>
                 <div className="max-w-[720px]">
-                  <H2>З чим можна записатися</H2>
+                  <H2>{t.h.services}</H2>
                 </div>
-                <DoctorServiceTiles items={doc.services} />
+                <DoctorServiceTiles items={doc.services} actionLabel={t.bookShort} />
               </Section>
             )}
 
@@ -301,17 +303,18 @@ export default function DoctorConsultantPage({
             {(doc.consultation || formatRows.length > 0) && (
               <Section tone={tone()} id={ID.consultation}>
                 <div className="max-w-[720px]">
-                  <H2>Як проходить консультація</H2>
+                  <H2>{t.h.consultation}</H2>
                   {doc.consultation && <ConsultationBlock online={doc.consultation} onlineTitle="" />}
                 </div>
                 {formatRows.length > 0 && (
                   <div id={ID.price} className="mt-[var(--space-block)] scroll-mt-20">
-                    <h3 className="text-[19px] font-bold text-ink leading-snug">Формати, адреси і ціни</h3>
+                    <h3 className="text-[19px] font-bold text-ink leading-snug">{t.h.formats}</h3>
                     <FormatsTable
                       rows={formatRows}
+                      head={t.tableHead}
                       notes={[
                         ...(priceDateLabel ? [priceDateLabel.charAt(0).toUpperCase() + priceDateLabel.slice(1)] : []),
-                        'Дату узгоджує асистент лікаря після заявки',
+                        t.dateByAssistant,
                       ]}
                     />
                   </div>
@@ -331,12 +334,12 @@ export default function DoctorConsultantPage({
             {(doc.expertise || doc.principles) && (
               <Section tone={tone()} id={ID.expertise}>
                 <div className="max-w-[720px]">
-                  <H2>Експертиза і підхід</H2>
+                  <H2>{t.h.expertise}</H2>
                 </div>
-                {doc.expertise && <ExpertiseBlock items={doc.expertise} />}
+                {doc.expertise && <ExpertiseBlock items={doc.expertise} givesLabel={t.givesLabel} />}
                 {doc.principles && (
                   <div className="mt-[var(--space-block)] max-w-[960px]">
-                    <h3 className="text-[19px] font-bold text-ink leading-snug">Як працює лікар</h3>
+                    <h3 className="text-[19px] font-bold text-ink leading-snug">{t.h.howWorks}</h3>
                     <CheckList items={doc.principles} />
                   </div>
                 )}
@@ -346,18 +349,18 @@ export default function DoctorConsultantPage({
             {/* v2.4 · Досвід: ключові факти видно, решта – «Детальніше» (уся в HTML) */}
             {(doc.experienceKey || doc.experienceMore || doc.credentials || doc.career) && (
               <Section tone={tone()} id={ID.experience} width="read">
-                <H2>Досвід і спеціалізація</H2>
+                <H2>{t.h.experience}</H2>
                 {doc.experienceKey && <CheckList items={doc.experienceKey} />}
                 {(doc.experienceMore || doc.credentials || doc.career) && (
                   <div className="mt-[var(--space-block)] [&>.acc]:border-b [&>.acc]:border-section-border">
-                    <Accordion summary="Детальніше про досвід, регалії і професійний шлях">
+                    <Accordion summary={t.h.experienceMore}>
                       {doc.experienceMore?.map((b, i) => (
                         <Block key={i} b={b} className={i > 0 ? 'mt-4' : ''} />
                       ))}
-                      {doc.credentials && <CredentialsBlock items={doc.credentials} title="Регалії" visible={doc.credentials.length} />}
+                      {doc.credentials && <CredentialsBlock items={doc.credentials} title={t.h.credentials} visible={doc.credentials.length} moreLabel={t.moreLabel} />}
                       {doc.career && (
                         <div className="mt-[var(--space-block)]">
-                          <h3 className="text-[17px] font-semibold text-ink leading-snug">Професійний шлях</h3>
+                          <h3 className="text-[17px] font-semibold text-ink leading-snug">{t.h.career}</h3>
                           <CareerTimeline items={doc.career} />
                         </div>
                       )}
@@ -372,7 +375,7 @@ export default function DoctorConsultantPage({
         {/* 4. З чим звертаються */}
         {!v2 && doc.reasons && (
           <Section tone={tone()} id={ID.reasons} width="read">
-            <H2>З чим звертаються</H2>
+            <H2>{t.h.reasons}</H2>
             <CheckList items={doc.reasons} />
             {doc.reasonsNote && <p className={`${P} mt-5`}>{doc.reasonsNote}</p>}
           </Section>
@@ -381,7 +384,7 @@ export default function DoctorConsultantPage({
         {/* 5. Підхід */}
         {!v2 && doc.approach && (
           <Section tone={tone()} id={ID.approach} width="read">
-            <H2>Підхід</H2>
+            <H2>{t.h.approach}</H2>
             {doc.approach.map((b, i) => (
               <Block key={i} b={b} className="mt-4" />
             ))}
@@ -391,7 +394,7 @@ export default function DoctorConsultantPage({
         {/* 6. Досвід і спеціалізація */}
         {!v2 && (doc.experience || doc.credentials) && (
           <Section tone={tone()} id={ID.experience} width="read">
-            <H2>Досвід і спеціалізація</H2>
+            <H2>{t.h.experience}</H2>
             {doc.experience && (
               <>
                 <Block b={doc.experience[0]} className="mt-4" />
@@ -406,14 +409,14 @@ export default function DoctorConsultantPage({
                 )}
               </>
             )}
-            {doc.credentials && <CredentialsBlock items={doc.credentials} />}
+            {doc.credentials && <CredentialsBlock items={doc.credentials} moreLabel={t.moreLabel} />}
           </Section>
         )}
 
         {/* 7. Професійний шлях */}
         {!v2 && doc.career && (
           <Section tone={tone()} id={ID.career} width="read">
-            <H2>Професійний шлях</H2>
+            <H2>{t.h.career}</H2>
             <CareerTimeline items={doc.career} />
           </Section>
         )}
@@ -421,15 +424,15 @@ export default function DoctorConsultantPage({
         {/* 8. Як проходить консультація */}
         {!v2 && hasConsultation && (
           <Section tone={tone()} id={ID.consultation} width="read">
-            <H2>Як проходить консультація</H2>
-            <ConsultationBlock online={doc.consultationOnline} offline={doc.consultationOffline} />
+            <H2>{t.h.consultation}</H2>
+            <ConsultationBlock online={doc.consultationOnline} offline={doc.consultationOffline} onlineTitle={t.onlineTitle} offlineTitle={t.offlineTitle} />
           </Section>
         )}
 
         {/* 9. Що підготувати */}
         {!v2 && doc.prepare && (
           <Section tone={tone()} id={ID.prepare} width="read">
-            <H2>Що підготувати</H2>
+            <H2>{t.h.prepare}</H2>
             <CheckList items={doc.prepare} />
             {doc.prepareNote && <p className={`${P} mt-5`}>{doc.prepareNote}</p>}
           </Section>
@@ -439,7 +442,7 @@ export default function DoctorConsultantPage({
         {!v2 && hasWhere && (
           <Section tone={tone()} id={locations.length > 0 ? ID.where : undefined}>
             <div className="max-w-[720px]">
-              <H2>Коли і де приймає</H2>
+              <H2>{t.h.where}</H2>
               {prices.length > 0 && (
                 <div id={ID.price} className="mt-[var(--space-heading)] scroll-mt-20">
                   <ConsultationPrice
@@ -459,8 +462,8 @@ export default function DoctorConsultantPage({
                       title={l.city}
                       name={l.name}
                       address={l.address}
-                      noDaysLabel="Дату узгоджує асистент лікаря після заявки"
-                      duration={p?.duration ? `Консультація ${p.duration}` : undefined}
+                      noDaysLabel={t.dateByAssistant}
+                      duration={p?.duration ? t.consultationFor(p.duration) : undefined}
                     />
                   );
                 })}
@@ -472,7 +475,7 @@ export default function DoctorConsultantPage({
         {/* 12. Як потрапити на прийом */}
         {doc.faq && doc.faq.length > 0 && (
           <Section tone={tone()} id={ID.faq} width="read">
-            <H2>{v2 ? 'Питання' : 'Як потрапити на прийом'}</H2>
+            <H2>{v2 ? t.h.faqV2 : t.h.faqV1}</H2>
             <div className="mt-[var(--space-block)] [&>.acc:last-child]:border-b [&>.acc:last-child]:border-section-border">
               {doc.faq.map((f) => (
                 <Accordion key={f.q} as="h3" summary={f.q}>
@@ -487,7 +490,7 @@ export default function DoctorConsultantPage({
         <CtaBanner
           id={ID.cta}
           tone={tone()}
-          h2="Записатися на консультацію"
+          h2={t.h.cta}
           text={doc.cta ? <p>{doc.cta}</p> : undefined}
           cta={<DoctorBookCta sourceCta="doctor_cta_banner" label={BOOK_LABEL} className="w-full sm:w-auto" />}
           caption={v2 ? front.hero_meta : doc.reassurance}
@@ -497,28 +500,21 @@ export default function DoctorConsultantPage({
         <Section tone={tone()} width="read">
           <div className="space-y-2 text-text-secondary">
             {authorRole && <p className="text-[15px]">{authorRole.charAt(0).toUpperCase() + authorRole.slice(1)}</p>}
-            <p className="text-[13px]">Оновлено: {updatedLabel}</p>
+            <p className="text-[13px]">{t.updated}: {updatedLabel}</p>
             <p className="text-sm">{DISCLAIMER}.</p>
           </div>
         </Section>
       </main>
       <SiteFooter city={null} stickyPad />
-      <DoctorStickyCta revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
+      <DoctorStickyCta bookLabel={t.bookShort} navLabel={t.nav.contents} revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
       <DoctorBookingFlow
         doctorName={front.h1}
         clinicSlug={DOCTORS_LEADS_CLINIC_SLUG}
         formats={formats}
         // v2.6+: пише асистент лікаря – у месенджер або дзвонить, як обере пацієнт.
         {...(v2
-          ? {
-              contactOptions: ['telegram', 'viber', 'call'] as DoctorContact[],
-              labels: {
-                phoneLabel: 'Номер телефону',
-                messengerLabel: "Як з вами зв'язатися",
-                successText: "Асистент лікаря зв'яжеться з вами зручним способом.",
-              },
-            }
-          : {})}
+          ? { contactOptions: ['telegram', 'viber', 'call'] as DoctorContact[], labels: { ...t.booking, ...t.bookingV2 } }
+          : { labels: t.booking })}
       />
     </>
   );

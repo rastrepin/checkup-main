@@ -17,18 +17,20 @@ const SLUG = 'volianskyi-andrii';
 // без запису там – старий файл.
 const PHOTO = doctorHeroPhoto(SLUG, { src: `/assets/doctors/pages/${SLUG}.webp`, width: 526, height: 716 });
 // Дата затвердження тексту Ігорем – оновити разом із текстом (специфікація §9, «Оновлено: …»).
-const UPDATED_LABEL = '06.12.2026';
+const UPDATED_LABEL = '10.12.2026';
 // Напрями для розмітки Physician.knowsAbout – з видимого eyebrow (SEO-аудит 06.12, п. 4).
 const KNOWS_ABOUT = ['імунологія', 'алергологія', 'дитяча імунологія'];
 
 const doc = readDoctor(SLUG);
 const URL = `${SITE_URL}/ukr/doctors/${SLUG}`;
+// Російська версія – /ru/doctors/{slug} (рішення Ігоря 12.12.2026); hreflang uk / ru на обох версіях.
+const URL_RU = `${SITE_URL}/ru/doctors/${SLUG}`;
 
 export const metadata: Metadata = {
   title: { absolute: doc.front.title },
   description: doc.front.description,
   robots: INDEX_ROBOTS,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: { uk: URL, ru: URL_RU } },
   openGraph: {
     title: doc.front.title,
     description: doc.front.description,
