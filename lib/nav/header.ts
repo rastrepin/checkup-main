@@ -106,6 +106,16 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
       ABOUT,
     ],
   },
+  // Миколаїв – зі сторінки Tilda /ukr/mykolaiv (12.12.2026). Сторінки лікарів міста на Tilda немає (/ukr/doctors/mykolaiv – 404),
+  // тому без «Лікарі», як у Черкасах.
+  mykolaiv: {
+    logoHref: '/ukr/mykolaiv',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/mykolaiv', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/mykolaiv', section: 'female' },
+      ABOUT,
+    ],
+  },
 };
 
 /** Варіант без міста (сторінки /ukr/screening/...): лише «Про сервіс», логотип веде на /ukr. */
