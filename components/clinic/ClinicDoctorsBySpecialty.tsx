@@ -2,7 +2,8 @@
 // Рядок = основна спеціальність лікаря (перша роль без категорії); кожен лікар показується один раз.
 // Під назвою рядка – «також: …» (додаткові спеціальності лікарів групи). «Лікар УЗД», мова, стаж – не спеціальності.
 // Рядок – акордеон <details> (6.10: згорнутий вміст лишається в HTML). Усередині – фото 64px, ПІБ, стрілка переходу.
-// Ціна: однакова в усіх – один раз над списком; різна – у рядку лікаря.
+// Ціна: однакова в усіх – один раз над списком; різна – у рядку лікаря; немає ціни – рядок без ціни.
+// Виняток (ui-kit v1.25 §6.12а, 12.12): лікар лише з «Лікар УЗД» – група «Лікар УЗД».
 
 import type { ClinicDoctor } from '@/lib/clinics/content';
 
@@ -10,7 +11,9 @@ const NOT_SPECIALTY = /англійськ|стаж|^лікар узд$/i;
 const normalize = (r: string) => r.replace(/\s+(першої|другої|вищої)\s+категорії$/i, '').trim();
 
 export function specialtiesOf(d: ClinicDoctor): string[] {
-  return d.roles.map(normalize).filter((r) => !NOT_SPECIALTY.test(r));
+  const list = d.roles.map(normalize).filter((r) => !NOT_SPECIALTY.test(r));
+  if (list.length === 0 && d.roles.some((r) => /^лікар узд$/i.test(normalize(r)))) return ['Лікар УЗД'];
+  return list;
 }
 
 function doctorsWord(n: number) {
@@ -32,7 +35,7 @@ export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: 
     groups.get(main)!.push(d);
   }
   const list = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'uk'));
-  const prices = new Set(doctors.map((d) => d.price));
+  const prices = new Set(doctors.map((d) => d.price ?? null));
   const samePrice = prices.size === 1 ? doctors[0]?.price : null;
 
   return (
@@ -72,7 +75,7 @@ export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: 
                         <span className="flex-1 min-w-0">
                           <span className="block text-[16px] font-semibold text-ink leading-snug">{d.name}</span>
                           {other.length > 0 && <span className="block text-[14px] text-text-secondary leading-snug">{other.join(' · ')}</span>}
-                          {samePrice == null && (
+                          {samePrice == null && d.price != null && (
                             <span className="block text-[14px] text-text-secondary leading-snug">
                               Консультація <span className="font-semibold text-ink">{price(d.price)}</span>
                             </span>
