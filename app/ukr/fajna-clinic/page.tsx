@@ -7,6 +7,8 @@ import CtaBanner from '@/components/frame/CtaBanner';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import StickyMobileCta from '@/components/program-page/StickyMobileCta';
+import { ButtonLink } from '@/components/frame/Button';
 import Image from 'next/image';
 import ClinicGallery from '@/components/clinic/ClinicGallery';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
@@ -164,6 +166,7 @@ export default function Page() {
       <main className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Hero
+          id="hero"
           tone="dark"
           breadcrumbs={
             <nav aria-label="Breadcrumb">
@@ -176,7 +179,7 @@ export default function Page() {
           h1={hero.title}
           h1Tail={hero.paragraphs[0]}
           lead={hero.paragraphs[1]}
-          cta={<BookCta sourceCta="clinic_hero" label={BOOK} variant="hero" className="w-full lg:w-auto" />}
+          cta={<ButtonLink href="#prohramy" variant="hero" size="lg" className="w-full lg:w-auto">Обрати програму</ButtonLink>}
           aside={
             heroPhoto && (
               <Image
@@ -279,7 +282,7 @@ export default function Page() {
                       );
                     })()}
                     {/* Запис на програму – secondary-кнопка в картці (програм на сторінці 2+, ui-kit §6.1); форма відкривається з обраною програмою. */}
-                    <BookCta programSlug={programSlug(p.uid)} sourceCta="clinic_program_card" lead={{ entryPoint: 'page' }} label={BOOK} variant="secondary" className="mt-3" />
+                    <BookCta programSlug={programSlug(p.uid)} sourceCta="clinic_program" lead={{ entryPoint: 'page' }} label={BOOK} variant="secondary" className="mt-3" />
                     <a href={p.url} className="mt-3 inline-block text-[15px] text-link underline underline-offset-[3px]">
                       Детальніше про програму
                     </a>
@@ -359,9 +362,18 @@ export default function Page() {
 
         <GeoBlock tone="muted" paragraphs={[`${hero.title}, Київ`]} addresses={branches.map((b) => `${b.title}: ${b.fields['адреса']}`)} />
 
-        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label={BOOK} className="w-full sm:w-auto" />} />
+        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label="Записатися на консультацію" className="w-full sm:w-auto" />} />
       </main>
       <SiteFooter city={null} />
+      {/* Закріплена панель на телефоні (ui-kit v1.25 §6.12а): після hero; схована, поки на екрані картки програм або форма. Відкриває форму з вибором програми. */}
+      <StickyMobileCta
+        programNameShort={`${data.programs.length} програм, ціна від`}
+        price={Math.min(...data.programs.map((p) => p.price))}
+        sourceCta="clinic_sticky"
+        revealAfterId="hero"
+        hideWhenVisibleId={['prohramy', 'zapys']}
+        labels={{ book: 'Обрати програму' }}
+      />
       <BookingFlow programs={bookingPrograms} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
