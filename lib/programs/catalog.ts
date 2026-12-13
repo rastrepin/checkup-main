@@ -6,6 +6,7 @@ import type { OfferBranch, OfferClinic, OfferProgram } from '@/lib/programs/clin
 import { priceDiscount, type PriceDiscount } from '@/lib/programs/price';
 import { programMatchesAge, CATALOG_AGES } from '@/lib/programs/catalog-age';
 import type { AgeSegment, PlanGender } from '@/lib/plan/age-groups';
+import { withoutHiddenCheckupBranches } from '@/lib/clinics/checkup-branches';
 
 // Каталог програм клінік на хабі статі (gender-hub v0.1 §3–§7; задача НОРМАТИВ 26.11).
 //
@@ -17,9 +18,10 @@ import type { AgeSegment, PlanGender } from '@/lib/plan/age-groups';
 // Запит фільтрує program_type = 'clinic', і кожен рядок ще раз перевіряється перед поверненням: рядок з іншим
 // program_type – помилка (throw, збірка падає), не тиха фільтрація.
 //
-// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти) і в неї вказано Telegram-чат
-// (clinics.telegram_chat_id не порожній; рішення Ігоря 26.11). Значення chat_id тут лише перевіряється на
-// «не порожній» і далі не передається: у результаті його немає.
+// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти) і в неї є канал заявок:
+// Telegram-чат (clinics.telegram_chat_id; рішення Ігоря 26.11) або пошта (clinics.notify_email – з 12.12.2026
+// заявки нових сторінок ідуть і на пошту, checkup-platform PR #320/#321; РОКЛ, Рівне). Значення тут лише
+// перевіряються на «не порожній» і далі не передаються: у результаті їх немає.
 
 export interface CatalogProgram {
   /** `${clinicSlug}-${programSlug}` – ключ і якір рамки (#clinic-{clinicSlug}-{programSlug}). */
@@ -68,13 +70,13 @@ async function loadRows(city: CheckupCity, gender: PlanGender) {
     const sb = db() as any;
     const out: { shortName: string; clinic: OfferClinic; branches: OfferBranch[]; rows: OfferProgram[] }[] = [];
     for (const cfg of city.clinics) {
-      const { data: c } = await sb.from('clinics').select('id, name, slug, website, telegram_chat_id').eq('slug', cfg.slug).maybeSingle();
+      const { data: c } = await sb.from('clinics').select('id, name, slug, website, telegram_chat_id, notify_email').eq('slug', cfg.slug).maybeSingle();
       if (!c?.id) continue;
-      // Лише «не порожній»: значення далі не використовується і не повертається.
-      const hasChat = typeof c.telegram_chat_id === 'string' && c.telegram_chat_id.trim() !== '';
-      if (!hasChat) continue;
+      // Лише «не порожній»: значення далі не використовуються і не повертаються.
+      const filled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
+      if (!filled(c.telegram_chat_id) && !filled(c.notify_email)) continue;
       const [{ data: branches }, { data: rows }] = await Promise.all([
-        sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua').eq('clinic_id', c.id).order('sort_order', { ascending: true }),
+        withoutHiddenCheckupBranches(sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua').eq('clinic_id', c.id)).order('sort_order', { ascending: true }),
         sb
           .from('checkup_programs')
           .select('*')
