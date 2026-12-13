@@ -31,6 +31,8 @@ export interface HubClinic {
   license: string | null;
   /** «Сторінка клініки →»: субдомен клініки (clinics.website), інакше сторінка клініки на Tilda (абсолютна адреса). */
   url: string;
+  /** Показувати «Сторінка клініки →» (CityClinic.pageLink). */
+  showPageLink: boolean;
   branches: HubBranch[];
 }
 
@@ -60,6 +62,7 @@ export const fetchHubClinic = cache(async (slug: string, tildaPath: string): Pro
       facilityType: textOrNull(clinic.facility_type),
       license: textOrNull(clinic.license),
       url: textOrNull(clinic.website) ?? `${SITE}${tildaPath}`,
+      showPageLink: false,
       branches: ((branches ?? []) as HubBranch[]).filter((b) => textOrNull(b.address_ua)),
     };
   } catch {
@@ -72,7 +75,7 @@ export async function fetchCityClinics(city: CheckupCity): Promise<HubClinic[]> 
   const rows = await Promise.all(
     city.clinics.map(async (c: CityClinic) => {
       const row = await fetchHubClinic(c.slug, c.tildaPath);
-      return row ? { ...row, shortName: c.shortName } : null;
+      return row ? { ...row, shortName: c.shortName, showPageLink: Boolean(c.pageLink) } : null;
     }),
   );
   return rows.filter((c): c is HubClinic => c !== null);

@@ -7,7 +7,10 @@ import { normalizePath } from './approved-routes';
 // Правила для next.config.ts будує той самий JSON; тут – збіг для фільтра Tilda-sitemap.
 
 export interface SubdomainRedirect {
-  uid: string;
+  /** uid товару Tilda (картка tproduct). */
+  uid?: string;
+  /** Або точна адреса сторінки Tilda (напр. сторінка клініки /ukr/rokl). */
+  source?: string;
   destination: string;
   note?: string;
 }
@@ -17,5 +20,7 @@ export const SUBDOMAIN_REDIRECTS: readonly SubdomainRedirect[] = redirects as Su
 /** Адреса картки Tilda, яку забирає 301 на піддомен: її не має бути в sitemap-tilda.xml і sitemap-store.xml. */
 export function isSubdomainRedirectSource(pathname: string): boolean {
   const p = normalizePath(pathname);
-  return SUBDOMAIN_REDIRECTS.some((r) => new RegExp(`/tproduct/\\d+-${r.uid}(?:-|$)`).test(p));
+  return SUBDOMAIN_REDIRECTS.some((r) =>
+    r.source ? normalizePath(r.source) === p : r.uid ? new RegExp(`/tproduct/\\d+-${r.uid}(?:-|$)`).test(p) : false,
+  );
 }
