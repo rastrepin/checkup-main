@@ -21,6 +21,7 @@ import { ageLabelFor, CATALOG_AGES } from '@/lib/programs/catalog-age';
 import type { CatalogProgram, GenderCatalog } from '@/lib/programs/catalog';
 import { groupGen, type AgeSegment, type PlanGender } from '@/lib/plan/age-groups';
 import { formatPrice } from '@/lib/format/price';
+import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
 
 export const CATALOG_ANCHOR = 'katalog';
 const SOURCE_CTA = 'catalog';
@@ -37,6 +38,7 @@ function fmtDate(iso: string) {
 function CatalogFrame({ p, city }: { p: CatalogProgram; city: CheckupCity }) {
   const { program, clinic, composition, branches } = p;
   const buyId = `buy-${p.key}`;
+  const paymentNote = clinicPaymentNote(clinic.slug);
   return (
     <div className="grid gap-3">
       <ProgramCard
@@ -65,6 +67,7 @@ function CatalogFrame({ p, city }: { p: CatalogProgram; city: CheckupCity }) {
             )}
             {/* Єдина кнопка запису на екрані (ui-kit §6.1): booking, без кольору клініки (age-page-zones §4.1). */}
             <BookCta programSlug={program.slug} sourceCta={SOURCE_CTA} lead={{ variant: 3, entryPoint: 'page' }} label="Записатися" />
+            {paymentNote && <p className="text-[13px] text-text-secondary leading-snug">{paymentNote}</p>}
           </>
         }
       >
