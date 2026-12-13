@@ -67,7 +67,7 @@ function pageCity(gender: HubGender, citySlug: string) {
 
 async function loadGenderHub(gender: HubGender, city: CheckupCity) {
   // {min_price} у meta і в шапці каталогу – одне число: найменша ціна до сплати серед програм каталогу (gender-hub §3.1).
-  const [clinics, catalog] = await Promise.all([fetchCityClinics(city), fetchGenderCatalog(city, gender)]);
+  const [clinics, catalog] = await Promise.all([fetchCityClinics(city), fetchGenderCatalog(city, gender, 'hub')]);
   const vars = hubVars(city, clinics, catalog.minPrice, { shortNames: true });
   const doc = loadCityMdSections(city.contentDir, `${gender}-checkup`, vars);
   return { clinics, vars, doc, catalog };
