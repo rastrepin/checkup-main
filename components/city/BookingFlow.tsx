@@ -9,6 +9,7 @@ import { priceDiscount } from '@/lib/programs/price';
 import { countText } from '@/components/frame/ProgramCard';
 import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, mergeLabels, type PluralForms } from '@/lib/format/labels';
+import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
 
 export interface BranchLite {
   id: string;
@@ -220,6 +221,7 @@ export default function BookingFlow({
   programNames,
 }: BookingFlowProps) {
   const L = mergeLabels(BOOKING_FLOW_LABELS, labels);
+  const paymentNote = clinicPaymentNote(clinicSlug);
   const programName = (p: CheckupProgram) => programNames?.[p.slug] ?? p.name_ua;
   const branchAddress = (b: BranchLite) => b.address ?? b.address_ua;
   const branchMetro = (b: BranchLite) => (b.metro !== undefined ? b.metro : b.metro_ua);
@@ -579,6 +581,12 @@ export default function BookingFlow({
                 </label>
 
                 {error && <p className="text-sm text-[#d60242] mb-3">{error}</p>}
+
+                {paymentNote && (
+                  <p className="text-xs text-gray-500 mb-3" data-payment-note={clinicSlug}>
+                    {paymentNote}
+                  </p>
+                )}
 
                 <button
                   type="button"
