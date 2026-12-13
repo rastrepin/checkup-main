@@ -1,6 +1,7 @@
 import { db } from '@/lib/supabase';
 import type { BranchLite } from '@/components/city/BookingFlow';
 import type { CheckupProgram } from '@/lib/types';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 export interface Type5aBranch extends BranchLite {
   name_ua: string;
@@ -45,6 +46,7 @@ export async function fetchType5aData(checkupProgramSlug: string): Promise<Type5
         .from('clinic_branches')
         .select('id, name_ua, address_ua, metro_ua')
         .eq('clinic_id', clinic.id)
+        .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
         .order('sort_order', { ascending: true }),
     ]);
 

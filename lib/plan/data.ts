@@ -3,6 +3,7 @@ import { db } from '@/lib/supabase';
 import type { CheckupCity } from '@/lib/cities/checkup-cities';
 import { AGE_GROUPS, ageOverlaps, groupSlug, type AgeSegment, type PlanGender } from './age-groups';
 import { MY_PLAN_CONFIG } from './config';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 // Дані блоку «Мій план» – лише з бази, за правилами DATABASE.md 2.1 §6.2 (docs/ux/specs/2026-11-my-plan.md v0.5 §6, §8, §8в).
 // Анонімний ключ: RLS віддає лише активні обстеження і фактори та переглянуті рядки плану (reviewed_at).
@@ -160,6 +161,7 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
         .from('clinic_branches')
         .select('id, clinic_id, address_ua, metro_ua, sort_order')
         .in('clinic_id', ids)
+        .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
         .order('sort_order', { ascending: true });
       branchRows = (br ?? []) as Row[];
       const { data: svc } = await sb

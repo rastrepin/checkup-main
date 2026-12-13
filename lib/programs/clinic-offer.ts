@@ -1,6 +1,7 @@
 import { db } from '@/lib/supabase';
 import type { CheckupProgram } from '@/lib/types';
 import { fetchProgramComposition, type ProgramComposition } from '@/lib/programs/composition';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 // Вибір програми клініки для вікових сторінок міста (SPRINT-KHARKIV-v0, розділ 6).
 // Зв'язок: platform_programs (стать + вік) → platform_program_offers →
@@ -69,6 +70,7 @@ async function fetchClinicAndBranches(sb: any, clinicSlug: string) {
       .from('clinic_branches')
       .select('id, name_ua, address_ua, metro_ua')
       .eq('clinic_id', clinic.id)
+      .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
       .order('sort_order', { ascending: true }),
     sb.from('clinic_services').select('name_ua').eq('clinic_id', clinic.id).eq('is_active', true),
   ]);

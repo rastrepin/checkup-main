@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { db } from '@/lib/supabase';
 import { fetchClinicOffers, type ClinicOffersData } from '@/lib/programs/clinic-offer';
 import type { CheckupCity, CityClinic } from '@/lib/cities/checkup-cities';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 // Дані хабу міста і сторінок статі (тип 5, хвиля 1, 01.11.2026): картки клінік-партнерів (ClinicCard),
 // GEO-рядки і мінімальна ціна «Програми від {min_price} грн».
@@ -50,6 +51,7 @@ export const fetchHubClinic = cache(async (slug: string, tildaPath: string): Pro
       .from('clinic_branches')
       .select('id, name_ua, address_ua, metro_ua, schedule')
       .eq('clinic_id', clinic.id)
+      .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
       .order('sort_order', { ascending: true });
     return {
       slug,
