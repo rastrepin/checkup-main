@@ -63,7 +63,7 @@ const titleFor = (city: CheckupCity) => `Чекап для жінок після
 const DESCRIPTION_BASE = "Після 50 жінкам рекомендують мамографію, аналіз калу на приховану кров, ПАП-тест і перевірку тиску, холестерину й цукру.";
 const UPDATED_ISO = '2026-09-29';
 // Латка етапу 1, №3: рядок дат (ДД.ММ.РРРР); рецензент – city.reviewer з lib/cities/checkup-cities.ts.
-const PUBLISHED_LABEL = '29.09.2026';
+const PUBLISHED_LABEL = ''; // Ігор 13.12 «2б»: лише «Оновлено», без дати публікації шаблону
 const UPDATED_LABEL = '29.09.2026';
 
 const TEXT = 'text-[#374151] leading-relaxed';
