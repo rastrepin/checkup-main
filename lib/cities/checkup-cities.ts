@@ -19,6 +19,9 @@ export interface CityClinic {
   /** Коротка назва клініки в текстах хабу міста ({clinic}, {clinic_names}, {clinic_links}), у картці і GEO хабу:
    *  «ОН Клінік», «Кредоклінік» (CITY-HUB-TEXTS v1.9, рішення 21). clinics.name у базі не змінюється. */
   shortName: string;
+  /** Показати в картці клініки «Сторінка клініки →» (clinics.website). Лише коли сторінка клініки закриває чекапи
+   *  (РОКЛ: одна сторінка для чекапів і хірургії на піддомені, Ігор 13.12). Інакше посилання немає (рішення Ігоря 13.11). */
+  pageLink?: boolean;
 }
 
 /** Тематичні сторінки міста, що лишаються на Tilda, – блок «Інші послуги в {city_loc}» хабу міста
@@ -118,7 +121,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Рівному',
     inCity: 'у Рівному',
     clinicSlug: 'rokl',
-    clinics: [{ slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ' }],
+    clinics: [{ slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ', pageLink: true }],
     otherServices: {},
     contentDir: 'city-template',
     // /rovno на Tilda – 404 (02.11.2026).
