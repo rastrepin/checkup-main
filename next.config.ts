@@ -124,14 +124,15 @@ function staleTildaRules() {
 
 // 301 карток лікарів Tilda на сторінки лікарів піддоменів клінік: дані – lib/seo/redirects-subdomain.json
 // (збіг для sitemap – lib/seo/redirects-subdomain.ts). Ціль – абсолютна адреса піддомену, статус 301.
-type SubdomainRedirect = { uid: string; destination: string };
+type SubdomainRedirect = { uid?: string; source?: string; destination: string };
 const SUBDOMAIN: SubdomainRedirect[] = JSON.parse(
   readFileSync(join(process.cwd(), "lib/seo/redirects-subdomain.json"), "utf8"),
 );
 
 function subdomainRules() {
   return SUBDOMAIN.map((r) => ({
-    source: `/:prefix*/tproduct/:p(\\d+-${r.uid}(?:-.*)?)`,
+    // Сторінка Tilda (source) – точна адреса; картка – за uid товару.
+    source: r.source ?? `/:prefix*/tproduct/:p(\\d+-${r.uid}(?:-.*)?)`,
     destination: r.destination,
     statusCode: 301 as const,
   }));

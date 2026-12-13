@@ -7,6 +7,7 @@ import { branchesWord, type HubClinic } from '@/lib/cities/hub-data';
 // і теми клініки немає.
 // Склад: назва (H3) · тип закладу · dl · акордеон «Адреси філій».
 // Посилання «Сторінка клініки →» прибрано (рішення Ігоря 13.11): сайт клініки не зроблений для аудиторії чекапів.
+// Виняток – CityClinic.pageLink (РОКЛ, 13.12): сторінка клініки на піддомені закриває і чекапи.
 // Одна філія: dl «Адреса / Ліцензія», акордеона немає – адреса видна одразу. Графіка немає (рішення Ігоря 15.11,
 // city-hub v0.3.3 §3.2): графік – лише на сторінці філії.
 // Кілька філій: dl «Філії / Ліцензія» (кількість і метро), адреси – в акордеоні; графіків філій у картці немає
@@ -58,6 +59,14 @@ export default function ClinicCard({ clinic, name }: { clinic: HubClinic; name?:
             ))}
           </ul>
         </Accordion>
+      )}
+      {clinic.showPageLink && (
+        <a
+          href={clinic.url}
+          className="mt-4 inline-flex items-center min-h-[44px] text-[15px] font-semibold text-link hover:underline underline-offset-[3px]"
+        >
+          Сторінка клініки →
+        </a>
       )}
     </article>
   );
