@@ -1,7 +1,7 @@
 # DATABASE.md – checkup-main
 
 Проект Supabase: `apuivrfokciooovrpmgj` (одна база для checkup-main, checkup-platform і medok).
-Версія: 2.5 · 13.12.2026 · «Мій план»: `examinations.needs_interpretation`, `clinic_services.specialty`, таблиця `specialty_visit_exams`, 5 обстежень «під час візиту» (§6.9; міграція в PR, у базі ще не запущена). Попередня 2.4 · 25.11.2026 · Позначки Ігоря в `clinics`: `checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` (CONVEYOR-CITIES v1.2.1 §2.5; міграція в PR, у базі ще не запущена). Попередня 2.3 · 22.11.2026 · Пакет 2, крок 1: таблиці `body_systems`, `system_sets`, `system_set_items` (міграція в PR, у базі ще не запущена) і об'єктний формат позиції складу. Попередня 2.2 · 17.11.2026 · Турція: `checkup_programs.currency` і `details`, 3 турецькі клініки, 2 філії, 19 програм USD (TURKEY-MIGRATION v0.6, розділ 2). Попередня: 2.1.1 · 05.11.2026 · 5 · НОРМАТИВ (§6.2 – порожній min_age не потрапляє в «Додати дослідження»). Попередня: 2.1 · 04.11.2026 (§1 – 4 таблиці кроку 2 A9; §6.2 – нова редакція під «Мій план»; §6.6, §6.7). Попередня: 2.0 · 27.09.2026. Схему знято з live-бази 27.09.2026 (information_schema, pg_policies, pg_constraint, schema_migrations), використання таблиць – grep коду checkup-main (sprint/kharkiv-v0) і checkup-platform (dev).
+Версія: 2.5 · 13.12.2026 · «Мій план»: `examinations.needs_interpretation`, `clinic_services.specialty`, таблиці `specialties` і `specialty_visit_exams`, 5 обстежень «під час візиту» (§6.9; міграція в PR, у базі ще не запущена). Попередня 2.4 · 25.11.2026 · Позначки Ігоря в `clinics`: `checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` (CONVEYOR-CITIES v1.2.1 §2.5; міграція в PR, у базі ще не запущена). Попередня 2.3 · 22.11.2026 · Пакет 2, крок 1: таблиці `body_systems`, `system_sets`, `system_set_items` (міграція в PR, у базі ще не запущена) і об'єктний формат позиції складу. Попередня 2.2 · 17.11.2026 · Турція: `checkup_programs.currency` і `details`, 3 турецькі клініки, 2 філії, 19 програм USD (TURKEY-MIGRATION v0.6, розділ 2). Попередня: 2.1.1 · 05.11.2026 · 5 · НОРМАТИВ (§6.2 – порожній min_age не потрапляє в «Додати дослідження»). Попередня: 2.1 · 04.11.2026 (§1 – 4 таблиці кроку 2 A9; §6.2 – нова редакція під «Мій план»; §6.6, §6.7). Попередня: 2.0 · 27.09.2026. Схему знято з live-бази 27.09.2026 (information_schema, pg_policies, pg_constraint, schema_migrations), використання таблиць – grep коду checkup-main (sprint/kharkiv-v0) і checkup-platform (dev).
 
 Файл – довідник, не джерело правди. Перед міграцією або запитом, що спирається на структуру, звіряти live-схему через Supabase MCP.
 
@@ -561,17 +561,20 @@ RLS (увімкнено на всіх трьох; політик insert/update �
 - true: `lipidohrama`, `analiz-na-tsukor`, `zak-z-leikoformuloiu`, `pechinkovi-proby`, `nyrkovi-proby`, `ekspres-test-infektsii`, `psa`; неактивні – `analiz-na-kholesteryn`, `hepatyt-b`, `hepatyt-c`, `syfilis`.
 - Жіночий план: рядок `konsultatsiia-terapevta` є, лише коли в плані (Базовий без прибраних + додані + ризик-флоу) є хоч одне обстеження з true. Інакше рядка немає, він не входить у суму. Чоловічий план – без змін (терапевт `locked`).
 
-**`clinic_services.specialty`** `text` – спеціальність консультації. CHECK: порожньо або `service_type = 'consultation'` і код `^[a-z_]+$`. Індекс `(clinic_id, specialty)`.
-- Коди – ті самі, що `doctors.specialty` і `consultation_prices.specialty`: `gynecology`, `therapy`, `family_medicine`, `dermatology`, `ophthalmology`, `gastroenterology`, `endocrinology`, `cardiology`, `urology`, `mammology`, `ent`, `neurology`, `proctology`. Новий код – запис у цей список у тому ж PR, що і дані.
+**`specialties`** (нова, довідник для my-plan v0.9 §6а, §8): `code` (pk, `^[a-z_]+$`), `name_ua` ≤ 40 («Дерматолог»), `name_gen_ua` ≤ 40 («Консультація {дерматолога}»), `gender_scope`, `featured_order` 1–3 (унікальний; пропозиції зверху), `in_base_plan` (уже в Базовому плані – у блоці 7а не показується), `is_active`. RLS: select де `is_active`.
+- 13 кодів – ті самі, що `doctors.specialty` і `consultation_prices.specialty`: `gynecology` (female, in_base_plan), `therapy` і `family_medicine` (in_base_plan), `dermatology` 1, `ophthalmology` 2, `gastroenterology` 3, `endocrinology`, `cardiology`, `urology` (male), `mammology` (female), `ent`, `neurology`, `proctology`. Новий код – рядок довідника.
+
+**`clinic_services.specialty`** `text references specialties(code)` – спеціальність консультації. CHECK: порожньо або `service_type = 'consultation'`. Індекс `(clinic_id, specialty)`.
+- Назва поля – `specialty`, не `specialty_code` (my-plan §8): так само, як `doctors.specialty` і `consultation_prices.specialty`.
 - Консультація прив'язується до спеціальності, не до лікаря (рішення 1А). Запис до конкретного лікаря – окремий флоу.
 - Міграція заповнює 31 наявну консультацію за назвою послуги: gynecology 12, therapy 10, family_medicine 5, ophthalmology 1, gastroenterology 1, neurology 1, proctology 1.
-- Перелік «Усі спеціалісти клініки (N)» – активні послуги клініки зі `specialty`, крім `gynecology`, `therapy`, `family_medicine` (вони вже в плані), з фільтром статі в коді (`urology` – лише чоловіки). Ціна – правило Р27 (§6.2): лише точна, з датою.
+- Перелік блоку 7а – активні послуги клініки зі `specialty`, де `specialties.in_base_plan = false` і `gender_scope` = стать сторінки або `any`. Ціна – правило Р27 (§6.2): лише точна, з датою.
 
 **Нові обстеження «під час візиту»** (`offer_as_extra = false`, `min_age` порожній, без обґрунтування і тексту шкоди до рецензента): `dermatoskopiia`, `hostrota-zoru`, `vymiriuvannia-ochnoho-tysku`, `ohliad-ochnoho-dna`, `endoskopiia-lor-orhaniv`. Ціна в клініці – як завжди, через `clinic_service_examinations`.
 
 ```sql
 create table public.specialty_visit_exams (
-  specialty text not null check (specialty ~ '^[a-z_]+$'),
+  specialty text not null references public.specialties(code) on update cascade,
   examination_slug text not null references public.examinations(slug) on update cascade on delete cascade,
   sort_order integer not null default 0,
   reviewed_by text,
@@ -590,7 +593,7 @@ create table public.specialty_visit_exams (
 
 Подвійний рахунок (звірка 13.12): на одну консультацію в клініці – одна послуга з `in_price = true`. Порушень немає (Полтава, cmsd-poltava – виправлено 13.12). Кілька `in_price = true` на лабораторне обстеження – норма «сума окремих позицій» (§6.2), не подвійний рахунок.
 
-Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 11; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; анонімним ключем `specialty_visit_exams` – порожній список.
+Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 11; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; `select count(*) from specialties;` – 13; анонімним ключем `specialty_visit_exams` – порожній список.
 
 Відкат (оборотний) – у кінці файлу міграції.
 
@@ -598,7 +601,7 @@ create table public.specialty_visit_exams (
 
 ## 7. Історія
 
-- 2.5 · 13.12.2026 – §6.9: `examinations.needs_interpretation` (11 true), `clinic_services.specialty` (CHECK, індекс, 31 консультація заповнена за назвою), таблиця `specialty_visit_exams` (RLS, 12 рядків без рецензента), 5 обстежень «під час візиту»; міграція `my_plan_interpretation_specialty` у PR, у базі ще не запущена. Рядок нової таблиці в розділі 1 – окремим PR (правило «Де що канонічне»).
+- 2.5 · 13.12.2026 – §6.9: `examinations.needs_interpretation` (11 true), довідник `specialties` (13 кодів), `clinic_services.specialty` (FK, CHECK, індекс, 31 консультація заповнена за назвою), таблиця `specialty_visit_exams` (RLS, 12 рядків без рецензента), 5 обстежень «під час візиту»; міграція `my_plan_interpretation_specialty` у PR, у базі ще не запущена. Рядки нових таблиць у розділі 1 – окремим PR (правило «Де що канонічне»).
 
 - 2.4 · 25.11.2026 – §3.1: позначки Ігоря в `clinics` (`checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` з CHECK) і їхні значення за рішенням Ігоря 25.11 (CONVEYOR-CITIES v1.2.1 §2.5, Етап 0 §3.1); міграція `clinics_checkup_flags` у PR, у базі ще не запущена. Live-лічильник `clinics` – 46.
 - 2.3 · 22.11.2026 – пакет 2, крок 1 (§6.8, my-plan v0.8.3 – у наборів немає полів обґрунтування): міграція `body_system_sets` (`body_systems`, `system_sets`, `system_set_items`, RLS, у базі ще не запущена); позиція `checkup_programs.composition` може бути об'єктом `{name, system_code, purpose}`, `parseStoredComposition` приймає обидва види.
