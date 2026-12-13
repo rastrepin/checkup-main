@@ -80,6 +80,15 @@ set specialty = case
 end
 where service_type = 'consultation' and specialty is null;
 
+-- 2в. Ознаки послуги для каталогів вибору людини (PLATFORM-LINE 1.3.1 §6.2, Р60, Р64): такі послуги не пропонуються
+--     ні в «Додати до запису», ні як дослідження під час візиту спеціаліста. Ціни плану ці ознаки не змінюють.
+alter table public.clinic_services
+  add column if not exists is_tumor_marker boolean not null default false,   -- онкомаркер
+  add column if not exists referral_only boolean not null default false;     -- клініка виконує лише за направленням
+
+update public.clinic_services set is_tumor_marker = true
+where name_ua ilike '%онкомаркер%' and not is_tumor_marker;                 -- live 13.12: 1 рядок (Полтава, ПСА)
+
 -- 3. Нові обстеження «під час візиту». Без обґрунтування (вибір людини, не рекомендація), без тексту шкоди
 --    до рецензента. offer_as_extra = false, min_age порожній – не з'являються в «Додати дослідження».
 insert into public.examinations (slug, name_ua, gender_scope, offer_as_extra, is_active, sort_order)
@@ -134,6 +143,7 @@ commit;
 --   select specialty, count(*) from clinic_services where service_type = 'consultation' group by 1; -- 31, null – 0
 --   select count(*) from specialty_visit_exams;                                                   -- 12
 --   select count(*) from specialties;                                                             -- 13
+--   select count(*) from clinic_services where is_tumor_marker;                                   -- 1; referral_only – 0
 --   анонімним ключем specialty_visit_exams повертає порожній список.
 --
 -- Відкат (оборотний):
@@ -142,4 +152,5 @@ commit;
 --   drop index if exists public.clinic_services_specialty_idx;
 --   alter table public.clinic_services drop constraint if exists clinic_services_specialty_check, drop column if exists specialty;
 --   drop table if exists public.specialties;
+--   alter table public.clinic_services drop column if exists is_tumor_marker, drop column if exists referral_only;
 --   alter table public.examinations drop column if exists needs_interpretation;

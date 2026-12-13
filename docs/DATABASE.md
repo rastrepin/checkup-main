@@ -570,6 +570,8 @@ RLS (увімкнено на всіх трьох; політик insert/update �
 - Міграція заповнює 31 наявну консультацію за назвою послуги: gynecology 12, therapy 10, family_medicine 5, ophthalmology 1, gastroenterology 1, neurology 1, proctology 1.
 - Перелік блоку 7а – активні послуги клініки зі `specialty`, де `specialties.in_base_plan = false` і `gender_scope` = стать сторінки або `any`. Ціна – правило Р27 (§6.2): лише точна, з датою.
 
+**`clinic_services.is_tumor_marker`**, **`clinic_services.referral_only`** `boolean not null default false` – онкомаркер; клініка виконує лише за направленням (PLATFORM-LINE 1.3.1 §6.2, Р60, Р64). Послуга з будь-якою з ознак не пропонується в каталозі «Додати до запису» і як дослідження під час візиту спеціаліста. На ціну обстежень плану ознаки не впливають. Міграція позначає `is_tumor_marker` за назвою «онкомаркер» – live 13.12 1 рядок (Полтава, ПСА); `referral_only` – 0, вносить Ігор з прайсу.
+
 **Нові обстеження «під час візиту»** (`offer_as_extra = false`, `min_age` порожній, без обґрунтування і тексту шкоди до рецензента): `dermatoskopiia`, `hostrota-zoru`, `vymiriuvannia-ochnoho-tysku`, `ohliad-ochnoho-dna`, `endoskopiia-lor-orhaniv`. Ціна в клініці – як завжди, через `clinic_service_examinations`.
 
 ```sql
@@ -593,7 +595,7 @@ create table public.specialty_visit_exams (
 
 Подвійний рахунок (звірка 13.12): на одну консультацію в клініці – одна послуга з `in_price = true`. Порушень немає (Полтава, cmsd-poltava – виправлено 13.12). Кілька `in_price = true` на лабораторне обстеження – норма «сума окремих позицій» (§6.2), не подвійний рахунок.
 
-Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 11; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; `select count(*) from specialties;` – 13; анонімним ключем `specialty_visit_exams` – порожній список.
+Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 11; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; `select count(*) from specialties;` – 13; `select count(*) from clinic_services where is_tumor_marker;` – 1; анонімним ключем `specialty_visit_exams` – порожній список.
 
 Відкат (оборотний) – у кінці файлу міграції.
 
@@ -601,7 +603,7 @@ create table public.specialty_visit_exams (
 
 ## 7. Історія
 
-- 2.5 · 13.12.2026 – §6.9: `examinations.needs_interpretation` (11 true), довідник `specialties` (13 кодів), `clinic_services.specialty` (FK, CHECK, індекс, 31 консультація заповнена за назвою), таблиця `specialty_visit_exams` (RLS, 12 рядків без рецензента), 5 обстежень «під час візиту»; міграція `my_plan_interpretation_specialty` у PR, у базі ще не запущена. Рядки нових таблиць у розділі 1 – окремим PR (правило «Де що канонічне»).
+- 2.5 · 13.12.2026 – §6.9: `examinations.needs_interpretation` (11 true), довідник `specialties` (13 кодів), `clinic_services.is_tumor_marker` і `referral_only`, `clinic_services.specialty` (FK, CHECK, індекс, 31 консультація заповнена за назвою), таблиця `specialty_visit_exams` (RLS, 12 рядків без рецензента), 5 обстежень «під час візиту»; міграція `my_plan_interpretation_specialty` у PR, у базі ще не запущена. Рядки нових таблиць у розділі 1 – окремим PR (правило «Де що канонічне»).
 
 - 2.4 · 25.11.2026 – §3.1: позначки Ігоря в `clinics` (`checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` з CHECK) і їхні значення за рішенням Ігоря 25.11 (CONVEYOR-CITIES v1.2.1 §2.5, Етап 0 §3.1); міграція `clinics_checkup_flags` у PR, у базі ще не запущена. Live-лічильник `clinics` – 46.
 - 2.3 · 22.11.2026 – пакет 2, крок 1 (§6.8, my-plan v0.8.3 – у наборів немає полів обґрунтування): міграція `body_system_sets` (`body_systems`, `system_sets`, `system_set_items`, RLS, у базі ще не запущена); позиція `checkup_programs.composition` може бути об'єктом `{name, system_code, purpose}`, `parseStoredComposition` приймає обидва види.
