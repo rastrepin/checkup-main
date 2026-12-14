@@ -76,6 +76,16 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
       ABOUT,
     ],
   },
+  // Львів – як Рівне (14.12.2026).
+  lviv: {
+    logoHref: '/ukr/lviv',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/lviv', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/lviv', section: 'female' },
+      { label: 'Лікарі', href: '/ukr/doctors/lviv' },
+      ABOUT,
+    ],
+  },
   // Рівне – зі сторінки Tilda /ukr/rivne (02.11.2026). «Чек-ап в Турції» з «Про сервіс» не перенесено,
   // як у Дніпрі й Одесі (рішення Ігоря 01.11.2026).
   rivne: {

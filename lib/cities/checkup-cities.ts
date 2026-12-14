@@ -167,6 +167,25 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
   },
+  // Львів (14.12.2026): Symbiotyka і Оксфорд Медікал Львів (clinics.slug symbiotyka, oxfordmed), варіант Б
+  // (рішення Ігоря 14.12). Інші 5 клінік Tilda Львова у базі не записані – на нових сторінках їх немає.
+  // Обидві клініки мають піддомен, але сторінки чекапу там ще немає – посилання «Сторінка клініки» не показуємо.
+  lviv: {
+    slug: 'lviv',
+    name: 'Львів',
+    loc: 'Львові',
+    inCity: 'у Львові',
+    clinicSlug: 'symbiotyka',
+    ageClinicSlugs: ['symbiotyka', 'oxfordmed'],
+    clinics: [
+      { slug: 'symbiotyka', tildaPath: '/ukr/symbiotyka', shortName: 'Symbiotyka' },
+      { slug: 'oxfordmed', tildaPath: '/ukr/lviv', shortName: 'Оксфорд Медікал' },
+    ],
+    otherServices: {},
+    contentDir: 'city-template',
+    // RU-сторінки Львова в sitemap Tilda немає (14.12.2026).
+    ruSlug: null,
+  },
 };
 
 export function getCheckupCity(slug: string): CheckupCity | null {
