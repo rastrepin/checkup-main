@@ -502,7 +502,7 @@ where tablename in ('examinations', 'risk_factors', 'examination_recommendations
 
 ```sql
 create table public.body_systems (
-  code text primary key check (code ~ '^[a-z0-9-]+$'),                    -- cardio, reproductive, endocrine…
+  code text primary key check (code ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),        -- cardio, reproductive, endocrine…; kebab
   name_ua text not null check (char_length(name_ua) <= 40),
   purpose_ua text check (char_length(purpose_ua) <= 80),
   gender_scope text not null default 'any' check (gender_scope in ('any', 'female', 'male')),
@@ -513,7 +513,7 @@ create table public.body_systems (
 
 create table public.system_sets (
   id uuid primary key default gen_random_uuid(),
-  system_code text not null references public.body_systems(code) on update cascade,
+  system_code text not null references public.body_systems(code) on update cascade on delete restrict,
   level text not null check (level in ('base', 'extended')),
   gender_scope text not null default 'any' check (gender_scope in ('any', 'female', 'male')),
   min_age smallint check (min_age between 0 and 120),                      -- порожньо – без межі
@@ -529,13 +529,15 @@ create table public.system_sets (
 
 create table public.system_set_items (
   set_id uuid not null references public.system_sets(id) on delete cascade,
-  examination_slug text not null references public.examinations(slug) on update cascade on delete cascade,
+  examination_slug text not null references public.examinations(slug) on update cascade on delete restrict,
   purpose_label_ua text check (char_length(purpose_label_ua) <= 60),       -- «оцінка функції печінки»
   sort_order integer not null default 0,
   primary key (set_id, examination_slug)
 );
 create index system_set_items_exam_idx on public.system_set_items (examination_slug);
 ```
+
+Видалення (правка Нормативу 13.12): систему з наборами і обстеження, що є в складі набору, видалити не можна (`on delete restrict`) – рецензований склад не змінюється мовчки; вимикати через `is_active`. Видалення набору видаляє його склад (`on delete cascade` на `set_id`).
 
 Розширений набір містить усі свої дослідження, разом з базовими (базові в нього повторюються).
 
