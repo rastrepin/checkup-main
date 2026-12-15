@@ -14,6 +14,10 @@ const GROUP_SEGMENTS: Record<string, AgeSegment[]> = {
   '40-50': ['40-50-rokiv'],
   '50+': ['vid-50-rokiv'],
   'after-40': ['40-50-rokiv', 'vid-50-rokiv'],
+  // Групи клінік, що перетинають кілька наших (Symbiotyka, Ігор 14.12): програма – на кожній сторінці, з якою перетинається.
+  '30-45': ['do-40-rokiv', '40-50-rokiv'],
+  '45+': ['40-50-rokiv', 'vid-50-rokiv'],
+  'do-45': ['do-30-rokiv', 'do-40-rokiv', '40-50-rokiv'],
   any: CATALOG_AGES,
 };
 

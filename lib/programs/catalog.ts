@@ -34,7 +34,7 @@ export interface CatalogProgram {
   clinicShortName: string;
   branches: OfferBranch[];
   composition: ProgramComposition;
-  /** checkup_programs.age_group: do-30, 30-40, 40-50, 50+, any, after-40 (або null). */
+  /** checkup_programs.age_group: do-30, 30-40, 40-50, 50+, any, after-40, групи клінік 30-45, 45+, do-45 (або null). */
   ageGroup: string | null;
   /** Ціна до сплати: price_discount, а якщо порожня – price_regular (gender-hub §4.2). null – ціни немає. */
   payable: number | null;
@@ -71,7 +71,7 @@ export function discountOf(p: { price_discount: number | null; price_regular: nu
 export type CatalogScope = 'hub' | 'age';
 
 /** Точні вікові групи: такі програми – лише на вікових сторінках, не на загальній сторінці статі (рішення Ігоря 13.12). */
-export const EXACT_AGE_GROUPS = ['do-30', '30-40', '40-50', '50+'] as const;
+export const EXACT_AGE_GROUPS = ['do-30', '30-40', '40-50', '50+', '30-45', '45+', 'do-45'] as const;
 
 function hubRows(rows: OfferProgram[]): OfferProgram[] {
   return rows.filter((r) => !(EXACT_AGE_GROUPS as readonly string[]).includes(r.age_group ?? ''));
