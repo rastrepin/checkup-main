@@ -45,6 +45,9 @@ export interface CheckupCity {
   clinicSlug: string;
   /** Клініки вікових сторінок у порядку показу, коли їх кілька (перша – clinicSlug). Немає – лише clinicSlug. */
   ageClinicSlugs?: string[];
+  /** Вікові сторінки: картки всіх програм першої клініки (до 3 разом), а не лише першої. Немає – одна програма першої клініки.
+   *  Ігор 15.12: Львів (Symbiotyka, 3–5 програм на вік). Інші міста – окремим рішенням. */
+  ageAllClinicOffers?: boolean;
   /** Клініки-партнери міста для хабу і сторінок статі в порядку показу. Одна – варіант А, кілька – варіант Б
    *  (CITY-HUB-TEXTS: Ужгород – Б). */
   clinics: CityClinic[];
@@ -166,6 +169,26 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
+  },
+  // Львів (14.12.2026): Symbiotyka і Оксфорд Медікал Львів (clinics.slug symbiotyka, oxfordmed), варіант Б
+  // (рішення Ігоря 14.12). Інші 5 клінік Tilda Львова у базі не записані – на нових сторінках їх немає.
+  // Обидві клініки мають піддомен, але сторінки чекапу там ще немає – посилання «Сторінка клініки» не показуємо.
+  lviv: {
+    slug: 'lviv',
+    name: 'Львів',
+    loc: 'Львові',
+    inCity: 'у Львові',
+    clinicSlug: 'symbiotyka',
+    ageClinicSlugs: ['symbiotyka', 'oxfordmed'],
+    ageAllClinicOffers: true,
+    clinics: [
+      { slug: 'symbiotyka', tildaPath: '/ukr/symbiotyka', shortName: 'Symbiotyka' },
+      { slug: 'oxfordmed', tildaPath: '/ukr/lviv', shortName: 'Оксфорд Медікал' },
+    ],
+    otherServices: {},
+    contentDir: 'city-template',
+    // RU-сторінки Львова в sitemap Tilda немає (14.12.2026).
+    ruSlug: null,
   },
 };
 
