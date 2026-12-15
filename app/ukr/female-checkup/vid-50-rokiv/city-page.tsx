@@ -250,9 +250,10 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
     return { program, composition, items, tests, instrumentalAll, labAll, ageShort, FAQ, preparation, visitCount, showVisits, notice, showComposition };
   };
   const { program, composition, items, tests, FAQ } = derive(clinic, offer);
-  // Картки зони програм: перша клініка – її перша програма (як було); інші клініки – усі їхні програми.
+  // Картки зони програм: перша клініка – її перша програма, або всі її програми, коли city.ageAllClinicOffers
+  // (Ігор 15.12, Львів); інші клініки (city.ageClinicSlugs) – усі їхні програми. Разом – до MAX_AGE_CARDS.
   const cards = clinicsData.flatMap((d, di) =>
-    (di === 0 ? [d.offers[0] ?? null] : d.offers).map((o, oi) => ({
+    (di === 0 && !(city.ageAllClinicOffers && d.offers.length > 0) ? [d.offers[0] ?? null] : d.offers).map((o, oi) => ({
       ...derive(d.clinic, o),
       clinic: d.clinic,
       branches: d.branches,
@@ -572,12 +573,16 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
 
       {program && clinic && composition && (
         <BookingFlow
-          programs={[program]}
+          programs={city.ageAllClinicOffers ? offers.map((o) => o.program) : [program]}
           branches={branches}
           clinicId={clinic.id}
           clinicSlug={clinic.slug}
           city={city.slug}
-          programsComposition={{ [program.slug]: composition.counts }}
+          programsComposition={
+            city.ageAllClinicOffers
+              ? Object.fromEntries(offers.map((o) => [o.program.slug, o.composition.counts]))
+              : { [program.slug]: composition.counts }
+          }
         />
       )}
       {/* Інші клініки сторінки: модал запису на клініку, відкривається лише для її програм (BookingFlow). */}
