@@ -127,7 +127,10 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
   const showGeo = geoHasContent(city, clinics);
   const texts = catalogTexts(doc.raw.catalog ?? null, vars, catalog.minPrice);
 
-  const order = ['cards', showCatalog && 'catalog', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
+  // Блок «план за віком» після каталогу (Ігор 15.12 «1а»): хто долистав довгий каталог, бачить вхід на вікові сторінки ще раз.
+  const agePlanHeading = sectionHeading(s.age_plan);
+  const showAgePlan = showCatalog && Boolean(agePlanHeading) && cards.length > 0;
+  const order = ['cards', showCatalog && 'catalog', showAgePlan && 'agePlan', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
   const tone = (k: string): 'white' | 'muted' => (order.indexOf(k) % 2 === 0 ? 'white' : 'muted');
 
   const jsonLd = hubJsonLd({
@@ -213,6 +216,30 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
 
         {/* Каталог програм клінік (gender-hub §1 блок 4): перший блок після вікових карток, до «Як обрати свій чекап». */}
         {showCatalog && <ProgramCatalogBlock catalog={catalog} texts={texts} city={city} gender={gender} tone={tone('catalog')} />}
+
+        {/* План за віком після каталогу: H2 і лід – `## age_plan`, посилання – ті самі, що у вікових картках (`## age_cards`). */}
+        {showAgePlan && (
+          <Section tone={tone('agePlan')} id="plan-za-vikom">
+            <H2>{agePlanHeading}</H2>
+            {ageCardsLead(s.age_plan) && (
+              <div className="max-w-[720px] [&>p:first-child]:mt-3">
+                <CityMdBlocks blocks={[ageCardsLead(s.age_plan)!]} />
+              </div>
+            )}
+            <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {cards.map((c) => (
+                <li key={c.href}>
+                  <a
+                    href={c.href}
+                    className="flex items-center min-h-[44px] h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] px-4 py-3 text-[16px] font-semibold text-link hover:border-[var(--border-strong)]"
+                  >
+                    {c.label} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         {/* Що змінюється з віком – v0 без змін */}
         <Section tone={tone('changes')} width="read" id="shcho-zminiuietsia">
