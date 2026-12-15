@@ -2,9 +2,13 @@
 -- Три нові таблиці з RLS. Наявні таблиці не змінюються, на сайті нічого не змінюється: таблиці порожні.
 -- Дані вносить Дует (рецензенти: Балан – жіночі набори, Мельник – чоловічі). Запуск у базі – лише після «так» Ігоря на PR.
 
+-- Правка Нормативу 13.12 (до запуску): FK без каскадного видалення (restrict), регулярка code без дефіса на краях і подвійного.
+
+begin;
+
 -- 1. Системи організму
 create table public.body_systems (
-  code text primary key check (code ~ '^[a-z0-9-]+$'),                    -- cardio, reproductive, endocrine…
+  code text primary key check (code ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),        -- cardio, reproductive, endocrine…; kebab, як examinations.slug
   name_ua text not null check (char_length(name_ua) <= 40),
   purpose_ua text check (char_length(purpose_ua) <= 80),
   gender_scope text not null default 'any'
@@ -17,7 +21,8 @@ create table public.body_systems (
 -- 2. Базовий і розширений набір системи
 create table public.system_sets (
   id uuid primary key default gen_random_uuid(),
-  system_code text not null references public.body_systems(code) on update cascade,
+  system_code text not null
+    references public.body_systems(code) on update cascade on delete restrict,  -- систему з наборами не видалити; вимикати is_active
   level text not null check (level in ('base', 'extended')),
   gender_scope text not null default 'any'
     check (gender_scope in ('any', 'female', 'male')),
@@ -36,7 +41,7 @@ create table public.system_sets (
 create table public.system_set_items (
   set_id uuid not null references public.system_sets(id) on delete cascade,
   examination_slug text not null
-    references public.examinations(slug) on update cascade on delete cascade,
+    references public.examinations(slug) on update cascade on delete restrict,  -- рецензований склад не змінюється мовчки; обстеження вимикати is_active
   purpose_label_ua text check (char_length(purpose_label_ua) <= 60),       -- «оцінка функції печінки»
   sort_order integer not null default 0,
   primary key (set_id, examination_slug)
@@ -60,5 +65,7 @@ create policy "Public read items of visible system_sets" on public.system_set_it
     )
   );
 -- Запис – лише власником проєкту (Table Editor Supabase) і міграціями. Політик insert/update немає.
+
+commit;
 
 -- Відкат (оборотний, таблиці порожні): drop table public.system_set_items, public.system_sets, public.body_systems;

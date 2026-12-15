@@ -274,6 +274,7 @@ export default function DoctorConsultantPage({
           subtitle={v2 ? front.subtitle : (front.subtitle ?? front.formats)}
           meta={v2 ? front.hero_meta : front.subtitle ? front.formats : undefined}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
+          leadChars={doc.lead?.length}
           cta={<DoctorBookCta sourceCta="doctor_hero" label={BOOK_LABEL} className="w-full lg:w-auto" />}
           reassurance={doc.reassurance}
           disclaimer={DISCLAIMER}
