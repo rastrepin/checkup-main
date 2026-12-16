@@ -18,6 +18,7 @@ set needs_interpretation = true
 where slug in (
   'lipidohrama', 'analiz-na-tsukor', 'zak-z-leikoformuloiu', 'pechinkovi-proby', 'nyrkovi-proby',
   'ekspres-test-infektsii', 'psa',
+  'ttg', 'zahalnyi-analiz-sechi', 'vilnyi-t4', 'antytila-do-tpo',   -- додано 16.12 з наборами за системами
   'analiz-na-kholesteryn', 'hepatyt-b', 'hepatyt-c', 'syfilis'   -- неактивні, позначка на майбутнє
 );
 
@@ -139,7 +140,7 @@ on conflict do nothing;
 commit;
 
 -- Перевірка після запуску:
---   select slug, is_active from examinations where needs_interpretation order by slug;          -- 11 рядків
+--   select slug, is_active from examinations where needs_interpretation order by slug;          -- 15 рядків
 --   select specialty, count(*) from clinic_services where service_type = 'consultation' group by 1; -- 31, null – 0
 --   select count(*) from specialty_visit_exams;                                                   -- 12
 --   select count(*) from specialties;                                                             -- 13
