@@ -77,7 +77,7 @@ export function clinicZoneTexts(city: CheckupCity, gender: PlanGender, seg: AgeS
   };
 }
 
-/** Тексти блоку «Мій план» (4p_plan). add_h3 і add_line – блок «Додати дослідження», пакет 2: не читаються. */
+/** Тексти блоку «Мій план» (4p_plan), включно з add_h3 і add_line блоку «Додати дослідження» (набори за системами). */
 export interface PlanTexts {
   eyebrow: string | null;
   h2: string | null;
@@ -85,6 +85,9 @@ export interface PlanTexts {
   why: string[];
   saveNote: string | null;
   disclaimer: string | null;
+  /** Заголовок і рядок блоку «Додати дослідження» (my-plan v0.9 §6): ключі add_h3 і add_line; немає ключа – тексту немає. */
+  addH3: string | null;
+  addLine: string | null;
 }
 
 export function planTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment): PlanTexts {
@@ -97,6 +100,8 @@ export function planTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment
     why: mdList(raw, 'why', vars).slice(0, 3),
     saveNote: mdString(raw, 'save_note', vars),
     disclaimer: mdString(raw, 'disclaimer', vars),
+    addH3: mdString(raw, 'add_h3', vars),
+    addLine: mdString(raw, 'add_line', vars),
   };
 }
 

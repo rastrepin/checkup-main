@@ -63,13 +63,35 @@ export interface PlanClinic {
   prices: Record<string, ExamPrice>;
 }
 
+/** Позиція набору: дослідження і підпис «для чого» (system_set_items.purpose_label_ua). */
+export interface PlanSetItem {
+  slug: string;
+  label: string | null;
+}
+
+/** Набір системи (system_sets) для статі й віку сторінки. Розширений містить усі свої дослідження, разом з базовими. */
+export interface PlanSet {
+  level: 'base' | 'extended';
+  items: PlanSetItem[];
+}
+
+/** Система організму з наборами (my-plan v0.9 §4а, §6). Назва і «для чого» – з бази (body_systems). */
+export interface PlanSystem {
+  code: string;
+  name: string;
+  purpose: string | null;
+  base: PlanSet | null;
+  extended: PlanSet | null;
+}
+
 export interface MyPlanData {
   gender: PlanGender;
   seg: AgeSegment;
   city: { slug: string; loc: string; inCity: string };
   exams: Record<string, PlanExam>;
   base: PlanRow[];
-  extras: string[];
+  /** Системи з хоч одним затвердженим набором (reviewed_at і approved_at) для статі й віку, у порядку body_systems.sort_order. */
+  systems: PlanSystem[];
   risk: PlanRiskFactor[];
   /** Клініки міста в порядку конфігурації, у яких є ціна хоча б одного обстеження блоку. */
   clinics: PlanClinic[];
@@ -138,16 +160,60 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
       risk.push({ code: f.code, name: f.name_ua, slugs });
     }
 
-    // Кандидати «Додати дослідження» до перевірки цін.
-    const extraCandidates = Object.values(examMeta)
-      .filter((e) => e.offer_as_extra !== false && (e.gender_scope === 'any' || e.gender_scope === gender))
-      // §6 v0.5: порожній min_age – не серед додаткових (захист від помилки в даних); у Базовому плані і ризик-флоу лишається.
-      .filter((e) => e.min_age != null && e.min_age <= group.minAge)
-      .filter((e) => !baseSet.has(e.slug))
-      .map((e) => e.slug as string);
+    // Набори за системами організму (my-plan v0.9 §6; DATABASE.md §6.8). Лише набори з reviewed_at і approved_at:
+    // умова і в запиті, і в політиці RLS. Стать: any або стать сторінки; вік: перетин з групою сторінки.
+    const [{ data: sysRows }, { data: setRows }] = await Promise.all([
+      sb.from('body_systems').select('code, name_ua, purpose_ua, gender_scope, sort_order').eq('is_active', true).order('sort_order', { ascending: true }),
+      sb
+        .from('system_sets')
+        .select('id, system_code, level, gender_scope, min_age, max_age, reviewed_at, approved_at')
+        .eq('is_active', true)
+        .not('reviewed_at', 'is', null)
+        .not('approved_at', 'is', null),
+    ]);
+    const chosen: Record<string, Partial<Record<'base' | 'extended', Row>>> = {};
+    for (const r of (setRows ?? []) as Row[]) {
+      if (!r.reviewed_at || !r.approved_at) continue;
+      if (r.level !== 'base' && r.level !== 'extended') continue;
+      if (r.gender_scope !== 'any' && r.gender_scope !== gender) continue;
+      if (!ageOverlaps(group, r.min_age, r.max_age)) continue;
+      // Кілька наборів системи й рівня на сторінку: конкретніший за статтю, далі вужчий за віком.
+      const score = (x: Row) => (x.gender_scope === gender ? 1000 : 0) - ((x.max_age ?? 200) - (x.min_age ?? 0));
+      const slot = (chosen[r.system_code] ??= {});
+      const cur = slot[r.level as 'base' | 'extended'];
+      if (!cur || score(r) > score(cur)) slot[r.level as 'base' | 'extended'] = r;
+    }
+    const setIds = Object.values(chosen).flatMap((x) => [x.base?.id, x.extended?.id]).filter((v): v is string => Boolean(v));
+    let itemRows: Row[] = [];
+    if (setIds.length > 0) {
+      const { data: it } = await sb
+        .from('system_set_items')
+        .select('set_id, examination_slug, purpose_label_ua, sort_order')
+        .in('set_id', setIds)
+        .order('sort_order', { ascending: true });
+      itemRows = (it ?? []) as Row[];
+    }
+    const buildSet = (row: Row | undefined, level: 'base' | 'extended'): PlanSet | null => {
+      if (!row) return null;
+      const items: PlanSetItem[] = itemRows
+        .filter((i) => i.set_id === row.id && exams[i.examination_slug] && !exams[i.examination_slug].includedIn)
+        .map((i) => ({ slug: i.examination_slug as string, label: str(i.purpose_label_ua) }));
+      // Набір, що повністю збігається з Базовим планом, не показується (§6).
+      return items.some((i) => !baseSet.has(i.slug)) ? { level, items } : null;
+    };
+    let systems: PlanSystem[] = [];
+    for (const b of (sysRows ?? []) as Row[]) {
+      if (!str(b.code) || !str(b.name_ua)) continue;
+      if (b.gender_scope !== 'any' && b.gender_scope !== gender) continue;
+      const base = buildSet(chosen[b.code]?.base, 'base');
+      const extended = buildSet(chosen[b.code]?.extended, 'extended');
+      if (!base && !extended) continue;
+      systems.push({ code: b.code, name: b.name_ua.trim(), purpose: str(b.purpose_ua), base, extended });
+    }
+    const setSlugs = [...new Set(systems.flatMap((x) => [...(x.base?.items ?? []), ...(x.extended?.items ?? [])].map((i) => i.slug)))];
 
     // Ціни: клініки з конфігурації міста, порядок звідти (PLATFORM-LINE 2.2).
-    const relevant = new Set<string>([...baseSet, ...extraCandidates, ...risk.flatMap((f) => f.slugs)]);
+    const relevant = new Set<string>([...baseSet, ...setSlugs, ...risk.flatMap((f) => f.slugs)]);
     const { data: clinicRows } = await sb.from('clinics').select('id, slug').in('slug', city.clinics.map((c) => c.slug));
     const clinicIds: Record<string, string> = {};
     for (const c of (clinicRows ?? []) as Row[]) clinicIds[c.slug] = c.id;
@@ -214,12 +280,15 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
       clinics.push({ slug: cfg.slug, id, shortName: cfg.shortName, branches, priceDate: oldest, services: used, prices });
     }
 
-    const extras = extraCandidates.filter((s) => (MY_PLAN_CONFIG.extraWithoutAnyPrice ? true : hasAnyPrice(clinics, s)));
+    // Система лишається, коли хоч одне дослідження її набору (поза Базовим планом) має ціну в клініці міста (§6).
+    systems = MY_PLAN_CONFIG.setWithoutAnyPrice
+      ? systems
+      : systems.filter((x) => [x.base, x.extended].some((st) => st?.items.some((i) => !baseSet.has(i.slug) && hasAnyPrice(clinics, i.slug))));
     const riskOut = MY_PLAN_CONFIG.riskWithoutAnyPrice
       ? risk
       : risk.map((f) => ({ ...f, slugs: f.slugs.filter((s) => hasAnyPrice(clinics, s)) })).filter((f) => f.slugs.length > 0);
 
-    return { gender, seg, city: { slug: city.slug, loc: city.loc, inCity: city.inCity }, exams, base, extras, risk: riskOut, clinics };
+    return { gender, seg, city: { slug: city.slug, loc: city.loc, inCity: city.inCity }, exams, base, systems, risk: riskOut, clinics };
   } catch {
     return null;
   }
