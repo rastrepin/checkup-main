@@ -418,6 +418,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
           <>
             <h3 className="text-[22px] font-bold text-ink">{PLAN_T.extraTitle}</h3>
             <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{PLAN_T.extraLead}</p>
+            {multi && active && <p className="mt-2 max-w-[720px] text-[15px] font-semibold text-ink">{PLAN_T.extraPricesIn(active.shortName)}</p>}
             <div className="mt-5 grid gap-3 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
               {extras.map((s, i) => (
                 <div key={s} hidden={!showAll && i >= MY_PLAN_CONFIG.extraVisible}>
