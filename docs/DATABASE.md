@@ -498,7 +498,7 @@ where tablename in ('examinations', 'risk_factors', 'examination_recommendations
 
 ### 6.8 Пакет 2, крок 1 – набори за системами організму. Нічого не ламає
 
-Норма: `docs/ux/specs/2026-11-my-plan.md` v0.8.3 §8 (поля затверджує Норматив, 22.11.2026), `docs/ux/specs/2026-10-age-page-zones.md` v0.9.3 §4.1. Файл міграції: `supabase/migrations/20261122_body_system_sets.sql`. У базі міграція не запущена: запуск – після «так» Ігоря на PR. Наповнює Дует (рецензенти: Балан – жіночі набори, Мельник – чоловічі). На сайті після міграції нічого не змінюється: таблиці порожні, нічого їх не читає.
+Норма: `docs/ux/specs/2026-11-my-plan.md` v0.8.3 §8 (поля затверджує Норматив, 22.11.2026), `docs/ux/specs/2026-10-age-page-zones.md` v0.9.3 §4.1. Файл міграції: `supabase/migrations/20261122_body_system_sets.sql`. Live з 16.12.2026 (Ігор «А»; з правкою PR #225). Записано за SETS-by-system-draft v0.4: 7 систем, 67 наборів, 141 позиція; обстеження `ttg`, `zahalnyi-analiz-sechi`, `vilnyi-t4`, `antytila-do-tpo`. `reviewed_*` і `approved_at` порожні – на сайті наборів не видно. Рецензенти: Балан – жіночі набори, Бондаренко – чоловічі; `approved_at` – Ігор. Код набори ще не читає.
 
 ```sql
 create table public.body_systems (
@@ -560,7 +560,7 @@ RLS (увімкнено на всіх трьох; політик insert/update �
 Підстави: рішення Ігоря 13.12.2026 – правило терапевта (RULE-therapist-2026-12-13 v0.2) і консультація вузького спеціаліста (RULE-specialist-consult-2026-12-13 v0.2, 1А 2А 3А). Норма показу – `docs/ux/specs/2026-11-my-plan.md` (чат UX). Файл міграції: `supabase/migrations/20261213_my_plan_interpretation_specialty.sql`. У базі міграція не запущена: запуск – після «так» Ігоря на PR. На сайті після запуску нічого не змінюється: код нові поля і таблицю ще не читає.
 
 **`examinations.needs_interpretation`** `boolean not null default false` – аналіз крові або сечі, результат якого пояснює лікар.
-- true: `lipidohrama`, `analiz-na-tsukor`, `zak-z-leikoformuloiu`, `pechinkovi-proby`, `nyrkovi-proby`, `ekspres-test-infektsii`, `psa`; неактивні – `analiz-na-kholesteryn`, `hepatyt-b`, `hepatyt-c`, `syfilis`.
+- true: `lipidohrama`, `analiz-na-tsukor`, `zak-z-leikoformuloiu`, `pechinkovi-proby`, `nyrkovi-proby`, `ekspres-test-infektsii`, `psa`, `ttg`, `zahalnyi-analiz-sechi`, `vilnyi-t4`, `antytila-do-tpo`; неактивні – `analiz-na-kholesteryn`, `hepatyt-b`, `hepatyt-c`, `syfilis`.
 - Жіночий план: рядок `konsultatsiia-terapevta` є, лише коли в плані (Базовий без прибраних + додані + ризик-флоу) є хоч одне обстеження з true. Інакше рядка немає, він не входить у суму. Чоловічий план – без змін (терапевт `locked`).
 
 **`specialties`** (нова, довідник для my-plan v0.9 §6а, §8): `code` (pk, `^[a-z_]+$`), `name_ua` ≤ 40 («Дерматолог»), `name_gen_ua` ≤ 40 («Консультація {дерматолога}»), `gender_scope`, `featured_order` 1–3 (унікальний; пропозиції зверху), `in_base_plan` (уже в Базовому плані – у блоці 7а не показується), `is_active`. RLS: select де `is_active`.
@@ -597,7 +597,7 @@ create table public.specialty_visit_exams (
 
 Подвійний рахунок (звірка 13.12): на одну консультацію в клініці – одна послуга з `in_price = true`. Порушень немає (Полтава, cmsd-poltava – виправлено 13.12). Кілька `in_price = true` на лабораторне обстеження – норма «сума окремих позицій» (§6.2), не подвійний рахунок.
 
-Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 11; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; `select count(*) from specialties;` – 13; `select count(*) from clinic_services where is_tumor_marker;` – 1; анонімним ключем `specialty_visit_exams` – порожній список.
+Перевірка після запуску: `select count(*) from examinations where needs_interpretation;` – 15; `select count(*) from clinic_services where service_type = 'consultation' and specialty is null;` – 0; `select count(*) from specialty_visit_exams;` – 12; `select count(*) from specialties;` – 13; `select count(*) from clinic_services where is_tumor_marker;` – 1; анонімним ключем `specialty_visit_exams` – порожній список.
 
 Відкат (оборотний) – у кінці файлу міграції.
 
