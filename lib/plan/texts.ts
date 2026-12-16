@@ -67,7 +67,7 @@ export const PLAN_T = {
 
   // Картка дослідження (§4)
   badgeGuideline: (source: string | null) => (source ? `Настанова · ${source}` : 'Настанова'),
-  badgeNorm: 'Знати свою норму',
+  badgeNorm: 'Точка відліку', // Ігор 16.12 «1а»: «Знати свою норму» не пасує до УЗД
   badgeDoctor: 'Рекомендація лікаря',
   flip: 'Що варто знати ↻',
   backEyebrow: 'Що варто знати',
