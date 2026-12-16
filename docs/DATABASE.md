@@ -560,7 +560,7 @@ RLS (увімкнено на всіх трьох; політик insert/update �
 Підстави: рішення Ігоря 13.12.2026 – правило терапевта (RULE-therapist-2026-12-13 v0.2) і консультація вузького спеціаліста (RULE-specialist-consult-2026-12-13 v0.2, 1А 2А 3А). Норма показу – `docs/ux/specs/2026-11-my-plan.md` (чат UX). Файл міграції: `supabase/migrations/20261213_my_plan_interpretation_specialty.sql`. У базі міграція не запущена: запуск – після «так» Ігоря на PR. На сайті після запуску нічого не змінюється: код нові поля і таблицю ще не читає.
 
 **`examinations.needs_interpretation`** `boolean not null default false` – аналіз крові або сечі, результат якого пояснює лікар.
-- true: `lipidohrama`, `analiz-na-tsukor`, `zak-z-leikoformuloiu`, `pechinkovi-proby`, `nyrkovi-proby`, `ekspres-test-infektsii`, `psa`; неактивні – `analiz-na-kholesteryn`, `hepatyt-b`, `hepatyt-c`, `syfilis`.
+- true: `lipidohrama`, `analiz-na-tsukor`, `zak-z-leikoformuloiu`, `pechinkovi-proby`, `nyrkovi-proby`, `ekspres-test-infektsii`, `psa`, `ttg`, `zahalnyi-analiz-sechi`, `vilnyi-t4`, `antytila-do-tpo`; неактивні – `analiz-na-kholesteryn`, `hepatyt-b`, `hepatyt-c`, `syfilis`.
 - Жіночий план: рядок `konsultatsiia-terapevta` є, лише коли в плані (Базовий без прибраних + додані + ризик-флоу) є хоч одне обстеження з true. Інакше рядка немає, він не входить у суму. Чоловічий план – без змін (терапевт `locked`).
 
 **`specialties`** (нова, довідник для my-plan v0.9 §6а, §8): `code` (pk, `^[a-z_]+$`), `name_ua` ≤ 40 («Дерматолог»), `name_gen_ua` ≤ 40 («Консультація {дерматолога}»), `gender_scope`, `featured_order` 1–3 (унікальний; пропозиції зверху), `in_base_plan` (уже в Базовому плані – у блоці 7а не показується), `is_active`. RLS: select де `is_active`.
