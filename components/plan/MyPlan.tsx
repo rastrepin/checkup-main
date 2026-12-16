@@ -27,7 +27,7 @@ export default async function MyPlan({ gender, seg, city }: { gender: PlanGender
         <div id="plan-zone">
           <MyPlanClient
             data={data}
-            texts={{ saveNote: t.saveNote, disclaimer: t.disclaimer }}
+            texts={{ saveNote: t.saveNote, disclaimer: t.disclaimer, addH3: t.addH3, addLine: t.addLine }}
             header={
               <div className="max-w-[720px]">
                 {t.h2 && (

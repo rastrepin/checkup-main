@@ -1,6 +1,8 @@
 'use client';
 
-// «Мій план обстеження» – клієнтська частина (docs/ux/specs/2026-11-my-plan.md v0.7).
+// «Мій план обстеження» – клієнтська частина (docs/ux/specs/2026-11-my-plan.md v0.9).
+// v0.8 §4а, §6: «Додати дослідження» – картки систем організму (SystemCard) з наборами «Базовий» / «Розширений» замість окремих
+// карток досліджень; додані набори – у «Додано вами» («{Система} · базовий/розширений»); кожне дослідження в суму входить один раз (§5).
 // v0.7 §1: рядок «У плані N обстежень · консультація входить» над карткою плану; тінь --shadow-card – лише в картки плану.
 // Mobile (§1): план → «Додано вами» → «Я в групі ризику →» → підсумок (вибір клініки, сума, дії) →
 // «Додати дослідження» → ризик-флоу. Desktop від 1024 (§1.1): сітка minmax(0,1fr) 360px, ліворуч план, картки
@@ -11,11 +13,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import ExamCard from './ExamCard';
+import SystemCard, { type SystemOption, type SystemRow } from './SystemCard';
 import PlanBooking, { type PlanBookingRequest } from './PlanBooking';
 import { planEvents } from '@/lib/ga4';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
-import type { MyPlanData, PlanClinic } from '@/lib/plan/data';
-import { decodePlanState, EMPTY_STATE, encodePlanState, PLAN_HASH, type AddSource, type PlanUserState } from '@/lib/plan/state';
+import type { MyPlanData, PlanClinic, PlanSystem } from '@/lib/plan/data';
+import { decodePlanState, EMPTY_STATE, encodePlanState, PLAN_HASH, type PlanUserState, type SetLevel } from '@/lib/plan/state';
 import { fmtDate, fmtUah, groupText, PLAN_T } from '@/lib/plan/texts';
 import { AGE_GROUPS } from '@/lib/plan/age-groups';
 
@@ -35,6 +38,9 @@ function notPerformed(c: PlanClinic | null, slug: string) {
 export interface MyPlanTexts {
   saveNote: string | null;
   disclaimer: string | null;
+  /** Заголовок і рядок блоку «Додати дослідження» (add_h3, add_line). */
+  addH3: string | null;
+  addLine: string | null;
 }
 
 export default function MyPlanClient({ data, header, texts }: { data: MyPlanData; header?: ReactNode; texts?: MyPlanTexts }) {
@@ -57,7 +63,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
   const [flash, setFlash] = useState(false);
   const [sideTop, setSideTop] = useState(24);
 
-  const { exams, base, extras, risk, clinics } = data;
+  const { exams, base, systems, risk, clinics } = data;
   const known = useMemo(() => new Set(Object.keys(exams)), [exams]);
 
   // Відкриття посилання з #plan= відновлює план (і зміна хешу на відкритій сторінці).
@@ -69,6 +75,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
         clinic: clinics.some((c) => c.slug === s.clinic) ? s.clinic : null,
         dropped: s.dropped.filter((k) => base.some((r) => r.slug === k && !r.locked)),
         added: Object.fromEntries(Object.entries(s.added).filter(([k]) => known.has(k))),
+        sets: Object.fromEntries(Object.entries(s.sets).filter(([k, l]) => systems.some((x) => x.code === k && x[l]))),
         factors: s.factors.filter((f) => risk.some((r) => r.code === f)),
       });
       if (s.factors.length > 0) setRiskOpen(true);
@@ -76,18 +83,35 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
     restore();
     window.addEventListener('hashchange', restore);
     return () => window.removeEventListener('hashchange', restore);
-  }, [data.gender, data.seg, clinics, base, risk, known]);
+  }, [data.gender, data.seg, clinics, base, risk, systems, known]);
 
   const multi = clinics.length >= 2;
   const active: PlanClinic | null = clinics.length === 1 ? clinics[0] : (clinics.find((c) => c.slug === state.clinic) ?? null);
 
-  // Сума: Базовий план без прибраних і без «У консультації» + додані; послуги без повторів; дата – найстаріша.
+  // Що зараз у плані (одне дослідження – один раз, §5): Базовий план без прибраних і без «У консультації», дослідження з ризик-флоу
+  // і склад доданих наборів систем. excludeSystem – без набору цієї системи (для ціни її опцій: «без тих, що вже в плані»).
+  const planSlugs = useCallback(
+    (excludeSystem?: string): Set<string> => {
+      const out = new Set<string>();
+      for (const r of base) {
+        if (state.dropped.includes(r.slug) || exams[r.slug]?.includedIn) continue;
+        if (!r.locked && notPerformed(active, r.slug)) continue;
+        out.add(r.slug);
+      }
+      for (const k of Object.keys(state.added)) if (exams[k] && !exams[k].includedIn) out.add(k);
+      for (const [code, level] of Object.entries(state.sets)) {
+        if (code === excludeSystem) continue;
+        systems.find((x) => x.code === code)?.[level]?.items.forEach((i) => out.add(i.slug));
+      }
+      return out;
+    },
+    [active, base, exams, state.added, state.dropped, state.sets, systems],
+  );
+
+  // Сума: усе в плані, кожне дослідження один раз; послуги без повторів; дата – найстаріша.
   const sum = useMemo(() => {
-    const slugs = [
-      ...base.filter((r) => !state.dropped.includes(r.slug) && !exams[r.slug]?.includedIn && !(!r.locked && notPerformed(active, r.slug))).map((r) => r.slug),
-      ...Object.keys(state.added).filter((s) => !exams[s]?.includedIn),
-    ];
     if (!active) return null;
+    const slugs = [...planSlugs()];
     const ids = new Set<string>();
     const missing: string[] = [];
     for (const s of slugs) {
@@ -99,7 +123,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
     const total = svc.reduce((a, s) => a + s.price, 0);
     const date = svc.map((s) => s.date).sort()[0] ?? null;
     return { total, date, ids: [...ids], missing, items: slugs.length - missing.length };
-  }, [active, base, exams, state.added, state.dropped]);
+  }, [active, exams, planSlugs]);
 
   // Панель плану: H2 «Мій план» (немає H2 – початок блоку) на екрані або вже пройдений; підсумок – на екрані чи ні;
   // кнопка запису в картці програми видна лише коли програма на сторінці одна (при 2+ вона secondary).
@@ -173,17 +197,34 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
     setState((s) => ({ ...s, dropped: s.dropped.filter((k) => k !== slug) }));
     planEvents.itemBack({ ...EV, slug });
   };
-  const toggleAdd = (slug: string, source: AddSource) => {
+  /** Дослідження з ризик-флоу: додати / прибрати (у «Додати дослідження» – набори систем, toggleSet). */
+  const toggleAdd = (slug: string) => {
     setState((s) => {
       const added = { ...s.added };
       if (added[slug]) {
-        planEvents.examRemove({ ...EV, slug, source: added[slug] });
+        planEvents.examRemove({ ...EV, slug, source: 'risk' });
         delete added[slug];
       } else {
-        added[slug] = source;
-        planEvents.examAdd({ ...EV, slug, source });
+        added[slug] = 'risk';
+        planEvents.examAdd({ ...EV, slug, source: 'risk' });
       }
       return { ...s, added };
+    });
+  };
+  /** Набір системи (§4а): натискання опції додає набір, інша опція міняє, повторне натискання обраної прибирає. */
+  const toggleSet = (code: string, level: SetLevel) => {
+    const cur = state.sets[code];
+    if (cur === level) {
+      planEvents.setRemove({ ...EV, system: code, level });
+    } else {
+      if (cur) planEvents.setRemove({ ...EV, system: code, level: cur });
+      planEvents.setAdd({ ...EV, system: code, level });
+    }
+    setState((s) => {
+      const sets = { ...s.sets };
+      if (s.sets[code] === level) delete sets[code];
+      else sets[code] = level;
+      return { ...s, sets };
     });
   };
   const pickClinic = (slug: string) => {
@@ -195,6 +236,10 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
   const flip = (key: string, slug: string, open: boolean) => {
     setFlipped(open ? key : null);
     if (open) planEvents.cardFlip({ ...EV, slug });
+  };
+  const flipSystem = (code: string, open: boolean) => {
+    setFlipped(open ? `sys:${code}` : null);
+    if (open) planEvents.cardFlip({ ...EV, system: code });
   };
 
   const openRisk = () => {
@@ -237,10 +282,56 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
   };
 
   const addedSlugs = Object.keys(state.added).filter((s) => exams[s]);
+  const addedSets = Object.entries(state.sets).flatMap(([code, level]) => {
+    const sys = systems.find((x) => x.code === code);
+    return sys && sys[level] ? [{ sys, level }] : [];
+  });
   // Рядок Базового плану, якого обрана клініка не виконує (рішення Ігоря 07.11.2026): без галочки, неактивний, з поясненням;
   // не входить ні в лічильник, ні в суму, ні в заявку. Поки клініку не обрано (кілька клінік) – рядок звичайний.
   const unavailable = (r: (typeof base)[number]) => !r.locked && !exams[r.slug]?.includedIn && notPerformed(active, r.slug);
-  const planCount = base.filter((r) => !state.dropped.includes(r.slug) && !unavailable(r)).length + addedSlugs.length;
+  // «У плані N»: рядки Базового плану без прибраних (разом з «У консультації») плюс решта досліджень плану – ризик-флоу і набори, без повторів.
+  const baseActive = new Set(base.filter((r) => !state.dropped.includes(r.slug) && !unavailable(r)).map((r) => r.slug));
+  const extraSlugs = [...planSlugs()].filter((s) => !baseActive.has(s));
+  const planCount = baseActive.size + extraSlugs.length;
+
+  /** Ціна опції набору в обраній клініці: послуги досліджень, яких ще немає в плані (без повторів з рештою плану). */
+  const setPrice = (sys: PlanSystem, level: SetLevel): { k: number; price: number | null } => {
+    const set = sys[level];
+    if (!set) return { k: 0, price: null };
+    const others = planSlugs(sys.code);
+    const fresh = set.items.filter((i) => !others.has(i.slug));
+    if (!active) return { k: fresh.length, price: null };
+    const otherIds = new Set<string>();
+    for (const s of others) priced(active, s)?.services.forEach((id) => otherIds.add(id));
+    const ids = new Set<string>();
+    for (const i of fresh) priced(active, i.slug)?.services.forEach((id) => !otherIds.has(id) && ids.add(id));
+    // Жодне дослідження набору не має ціни в клініці – ціни немає (не «0 грн»); їх перелік – у рядку «Немає в {клініка}».
+    return { k: fresh.length, price: ids.size === 0 ? null : [...ids].reduce((a, id) => a + (active.services[id]?.price ?? 0), 0) };
+  };
+
+  const systemCard = (sys: PlanSystem) => {
+    const others = planSlugs(sys.code);
+    const options: SystemOption[] = (['base', 'extended'] as const)
+      .filter((l) => sys[l])
+      .map((l) => ({ level: l, ...setPrice(sys, l), selected: state.sets[sys.code] === l }))
+      .filter((o) => o.k > 0 || o.selected);
+    const baseSlugs = new Set((sys.base?.items ?? []).map((i) => i.slug));
+    const listed = [...(sys.base?.items ?? []).map((i) => ({ ...i, onlyExtended: false })), ...(sys.extended?.items ?? []).filter((i) => !baseSlugs.has(i.slug)).map((i) => ({ ...i, onlyExtended: Boolean(sys.base) }))];
+    const rows: SystemRow[] = listed.map((i) => {
+      const p = priced(active, i.slug);
+      return {
+        slug: i.slug,
+        text: i.label ? `${i.label}: ${exams[i.slug].name}` : exams[i.slug].name,
+        onlyExtended: i.onlyExtended,
+        inPlan: others.has(i.slug),
+        price: !active ? null : p ? { text: fmtUah(p.total), strong: true } : { text: PLAN_T.notIn(active.shortName), strong: false },
+      };
+    });
+    const missing = active ? listed.filter((i) => !others.has(i.slug) && !priced(active, i.slug)).map((i) => exams[i.slug].name) : [];
+    const note = !active ? (multi && !MY_PLAN_CONFIG.showPriceBeforeClinicPick ? PLAN_T.priceAfterPick : null) : missing.length > 0 ? PLAN_T.setMissing(active.shortName, missing.join(', ')) : null;
+    const harms = listed.filter((i) => exams[i.slug].harm).map((i) => ({ slug: i.slug, name: exams[i.slug].name, text: exams[i.slug].harm as string }));
+    return { options, rows, note, harms };
+  };
   const riskSlugs = [...new Set(risk.filter((f) => state.factors.includes(f.code)).flatMap((f) => f.slugs))].filter((s) => exams[s]);
   const textBtn =
     'shrink-0 inline-flex items-center min-h-11 px-1 text-[14px] font-semibold text-link underline decoration-1 underline-offset-[3px] hover:decoration-2 rounded-[var(--radius-sm)]';
@@ -305,10 +396,26 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
             })}
           </ul>
 
-          {addedSlugs.length > 0 && (
+          {(addedSlugs.length > 0 || addedSets.length > 0) && (
             <div className="pt-4">
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{PLAN_T.addedTitle}</p>
               <ul>
+                {addedSets.map(({ sys, level }) => {
+                  const { price } = setPrice(sys, level);
+                  return (
+                    <li key={`set:${sys.code}`} className="flex items-start gap-3 py-3.5 border-b border-section-border">
+                      <Mark on />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[16px] font-semibold leading-snug text-ink">{PLAN_T.setAddedRow(sys.name, level)}</p>
+                      </div>
+                      {active && <span className="shrink-0 pt-0.5 text-[14px] text-ink">{price ? fmtUah(price) : PLAN_T.notInClinicShort}</span>}
+                      <button type="button" className={textBtn} onClick={() => toggleSet(sys.code, level)}>
+                        {PLAN_T.removeAdded}
+                        <span className="sr-only">: {PLAN_T.setAddedRow(sys.name, level)}</span>
+                      </button>
+                    </li>
+                  );
+                })}
                 {addedSlugs.map((s) => {
                   const p = priced(active, s);
                   return (
@@ -316,10 +423,10 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                       <Mark on />
                       <div className="flex-1 min-w-0">
                         <p className="text-[16px] font-semibold leading-snug text-ink">{exams[s].name}</p>
-                        <p className="mt-0.5 text-[13px] text-text-secondary">{state.added[s] === 'risk' ? PLAN_T.addedRisk : PLAN_T.addedExtra}</p>
+                        <p className="mt-0.5 text-[13px] text-text-secondary">{PLAN_T.addedRisk}</p>
                       </div>
                       {active && <span className="shrink-0 pt-0.5 text-[14px] text-ink">{p ? fmtUah(p.total) : PLAN_T.notInClinicShort}</span>}
-                      <button type="button" className={textBtn} onClick={() => toggleAdd(s, state.added[s])}>
+                      <button type="button" className={textBtn} onClick={() => toggleAdd(s)}>
                         {PLAN_T.removeAdded}
                         <span className="sr-only">: {exams[s].name}</span>
                       </button>
@@ -410,33 +517,41 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
           {texts?.disclaimer && <p className="mt-3 text-[13px] leading-relaxed text-text-secondary">{texts.disclaimer}</p>}
         </div>
 
-      {/* 7. «Додати дослідження» – на desktop картки по 2 в ряд у лівій колонці */}
+      {/* 7. «Додати дослідження» (v0.9 §6): картки систем організму з наборами; на desktop – по 2 в ряд у лівій колонці.
+          Немає жодної системи з затвердженим набором і ціною – блоку немає, на місці один рядок. */}
       <div className="mt-12 lg:col-start-1 lg:row-start-3">
-        {extras.length === 0 ? (
-          <p className="max-w-[720px] text-[15px] text-text-secondary">{PLAN_T.extraNone(data.city.loc)}</p>
+        {systems.length === 0 ? (
+          <p className="max-w-[720px] text-[15px] text-text-secondary">{PLAN_T.setsNone(data.city.loc)}</p>
         ) : (
           <>
-            <h3 className="text-[22px] font-bold text-ink">{PLAN_T.extraTitle}</h3>
-            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{PLAN_T.extraLead}</p>
+            {texts?.addH3 && <h3 className="text-[22px] font-bold text-ink">{texts.addH3}</h3>}
+            {texts?.addLine && <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{texts.addLine}</p>}
             {multi && active && <p className="mt-2 max-w-[720px] text-[15px] font-semibold text-ink">{PLAN_T.extraPricesIn(active.shortName)}</p>}
-            <div className="mt-5 grid gap-3 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
-              {extras.map((s, i) => (
-                <div key={s} hidden={!showAll && i >= MY_PLAN_CONFIG.extraVisible}>
-                  <ExamCard
-                    exam={exams[s]}
-                    idPrefix="extra"
-                    price={cardPrice(s)}
-                    added={Boolean(state.added[s])}
-                    onToggle={() => toggleAdd(s, 'extra')}
-                    flipped={flipped === `extra:${s}`}
-                    onFlip={(o) => flip(`extra:${s}`, s, o)}
-                  />
-                </div>
-              ))}
+            <div className="mt-5 grid gap-3 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
+              {systems.map((sys, i) => {
+                const c = systemCard(sys);
+                return (
+                  <div key={sys.code} hidden={!showAll && i >= MY_PLAN_CONFIG.extraVisible} className="flex flex-col">
+                    <SystemCard
+                      idPrefix={`sys-${sys.code}`}
+                      name={sys.name}
+                      purpose={sys.purpose}
+                      options={c.options}
+                      rows={c.rows}
+                      note={c.note}
+                      harms={c.harms}
+                      flipped={flipped === `sys:${sys.code}`}
+                      onFlip={(o) => flipSystem(sys.code, o)}
+                      onPick={(level) => toggleSet(sys.code, level)}
+                      fmtPrice={fmtUah}
+                    />
+                  </div>
+                );
+              })}
             </div>
-            {!showAll && extras.length > MY_PLAN_CONFIG.extraVisible && (
+            {!showAll && systems.length > MY_PLAN_CONFIG.extraVisible && (
               <button type="button" onClick={() => setShowAll(true)} className={`${buttonClass({ variant: 'secondary', size: 'md' })} mt-4`}>
-                {PLAN_T.showMore(extras.length - MY_PLAN_CONFIG.extraVisible)}
+                {PLAN_T.showMore(systems.length - MY_PLAN_CONFIG.extraVisible)}
               </button>
             )}
           </>
@@ -480,7 +595,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                     idPrefix="risk"
                     price={cardPrice(s)}
                     added={Boolean(state.added[s])}
-                    onToggle={() => toggleAdd(s, 'risk')}
+                    onToggle={() => toggleAdd(s)}
                     flipped={flipped === `risk:${s}`}
                     onFlip={(o) => flip(`risk:${s}`, s, o)}
                   />

@@ -7,11 +7,11 @@ export const MY_PLAN_CONFIG = {
   excludeMissingFromSum: true,
   /** §12 п. 3: ціна на картці до вибору клініки (2+ клініки). false – «Ціна – після вибору клініки». */
   showPriceBeforeClinicPick: false,
-  /** §12 п. 4: дослідження без ціни в жодній клініці міста. «Додати дослідження» – картки немає (false);
-   *  ризик-флоу – картка є, без ціни (true). */
-  extraWithoutAnyPrice: false,
+  /** §12 п. 4: дослідження без ціни в жодній клініці міста. «Додати дослідження» – система без жодної ціни в наборах
+   *  не показується (false); ризик-флоу – картка є, без ціни (true). */
+  setWithoutAnyPrice: false,
   riskWithoutAnyPrice: true,
-  /** §6: скільки карток «Додати дослідження» видно до «Показати ще N». */
+  /** §6: скільки карток систем «Додати дослідження» видно до «Показати ще N». */
   extraVisible: 6,
   /** Заявка «Записатися за цим планом»: leads.variant (Р60) і leads.entry_point (DATABASE.md 6.1). */
   leadVariant: 2 as const,
