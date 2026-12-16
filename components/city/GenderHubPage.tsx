@@ -25,10 +25,7 @@ import { getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
 import { cityVariant, fetchCityClinics, SITE } from '@/lib/cities/hub-data';
 import ProgramCatalogBlock from '@/components/city/ProgramCatalogBlock';
 import { catalogTexts } from '@/lib/content/age-page-texts';
-import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
-import { CATALOG_AGES, isCatalogAge } from '@/lib/programs/catalog-age';
-import type { AgeSegment } from '@/lib/plan/age-groups';
-import { fillLabel } from '@/lib/format/labels';
+import { fetchGenderCatalog } from '@/lib/programs/catalog';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -127,7 +124,10 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
   const showGeo = geoHasContent(city, clinics);
   const texts = catalogTexts(doc.raw.catalog ?? null, vars, catalog.minPrice);
 
-  const order = ['cards', showCatalog && 'catalog', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
+  // Блок «план за віком» після каталогу (Ігор 15.12 «1а»): хто долистав довгий каталог, бачить вхід на вікові сторінки ще раз.
+  const agePlanHeading = sectionHeading(s.age_plan);
+  const showAgePlan = showCatalog && Boolean(agePlanHeading) && cards.length > 0;
+  const order = ['cards', showCatalog && 'catalog', showAgePlan && 'agePlan', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
   const tone = (k: string): 'white' | 'muted' => (order.indexOf(k) % 2 === 0 ? 'white' : 'muted');
 
   const jsonLd = hubJsonLd({
@@ -173,34 +173,18 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
             </div>
           )}
           <div className="mt-6 grid grid-cols-1 gap-[var(--space-grid)] md:grid-cols-2">
-            {/* Картка віку: назва – посилання на вікову сторінку (перелінковка), опис, рядок-вхід у фільтр каталогу (gender-hub §2).
-                Картка не є одним великим посиланням: у ній два посилання з різною дією. */}
-            {cards.map((c) => {
-              const seg = CATALOG_AGES.find((a) => c.href.includes(`/${a}/`)) as AgeSegment | undefined;
-              const n = showCatalog && seg ? countForAge(catalog, seg) : 0;
-              return (
-                <div
-                  key={c.href}
-                  className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
-                >
-                  <h3 className="text-[20px] font-semibold leading-[1.3] text-ink">
-                    <a href={c.href} className="hover:text-link">
-                      {c.label} →
-                    </a>
-                  </h3>
-                  {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
-                  {seg && isCatalogAge(seg) && n > 0 && texts.ageCardLink && (
-                    <a
-                      href={`#age=${seg}`}
-                      data-catalog-age={seg}
-                      className="mt-auto pt-3 inline-flex items-center min-h-[44px] text-[15px] font-semibold text-link hover:underline underline-offset-[3px]"
-                    >
-                      {fillLabel(texts.ageCardLink, { n })}
-                    </a>
-                  )}
-                </div>
-              );
-            })}
+            {/* Картка віку – одне посилання на вікову сторінку (Ігор 16.12 «А»: два посилання в одній картці плутали).
+                Фільтр програм за віком – у самому каталозі нижче. */}
+            {cards.map((c) => (
+              <a
+                key={c.href}
+                href={c.href}
+                className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
+              >
+                <h3 className="text-[20px] font-semibold leading-[1.3] text-ink group-hover:text-link">{c.label} →</h3>
+                {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
+              </a>
+            ))}
           </div>
           {cross && (
             <p className="mt-6 text-[15px]">
@@ -213,6 +197,30 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
 
         {/* Каталог програм клінік (gender-hub §1 блок 4): перший блок після вікових карток, до «Як обрати свій чекап». */}
         {showCatalog && <ProgramCatalogBlock catalog={catalog} texts={texts} city={city} gender={gender} tone={tone('catalog')} />}
+
+        {/* План за віком після каталогу: H2 і лід – `## age_plan`, посилання – ті самі, що у вікових картках (`## age_cards`). */}
+        {showAgePlan && (
+          <Section tone={tone('agePlan')} id="plan-za-vikom">
+            <H2>{agePlanHeading}</H2>
+            {ageCardsLead(s.age_plan) && (
+              <div className="max-w-[720px] [&>p:first-child]:mt-3">
+                <CityMdBlocks blocks={[ageCardsLead(s.age_plan)!]} />
+              </div>
+            )}
+            <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {cards.map((c) => (
+                <li key={c.href}>
+                  <a
+                    href={c.href}
+                    className="flex items-center min-h-[44px] h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] px-4 py-3 text-[16px] font-semibold text-link hover:border-[var(--border-strong)]"
+                  >
+                    {c.label} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         {/* Що змінюється з віком – v0 без змін */}
         <Section tone={tone('changes')} width="read" id="shcho-zminiuietsia">
