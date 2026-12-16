@@ -25,10 +25,7 @@ import { getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
 import { cityVariant, fetchCityClinics, SITE } from '@/lib/cities/hub-data';
 import ProgramCatalogBlock from '@/components/city/ProgramCatalogBlock';
 import { catalogTexts } from '@/lib/content/age-page-texts';
-import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
-import { CATALOG_AGES, isCatalogAge } from '@/lib/programs/catalog-age';
-import type { AgeSegment } from '@/lib/plan/age-groups';
-import { fillLabel } from '@/lib/format/labels';
+import { fetchGenderCatalog } from '@/lib/programs/catalog';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -176,34 +173,18 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
             </div>
           )}
           <div className="mt-6 grid grid-cols-1 gap-[var(--space-grid)] md:grid-cols-2">
-            {/* Картка віку: назва – посилання на вікову сторінку (перелінковка), опис, рядок-вхід у фільтр каталогу (gender-hub §2).
-                Картка не є одним великим посиланням: у ній два посилання з різною дією. */}
-            {cards.map((c) => {
-              const seg = CATALOG_AGES.find((a) => c.href.includes(`/${a}/`)) as AgeSegment | undefined;
-              const n = showCatalog && seg ? countForAge(catalog, seg) : 0;
-              return (
-                <div
-                  key={c.href}
-                  className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
-                >
-                  <h3 className="text-[20px] font-semibold leading-[1.3] text-ink">
-                    <a href={c.href} className="hover:text-link">
-                      {c.label} →
-                    </a>
-                  </h3>
-                  {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
-                  {seg && isCatalogAge(seg) && n > 0 && texts.ageCardLink && (
-                    <a
-                      href={`#age=${seg}`}
-                      data-catalog-age={seg}
-                      className="mt-auto pt-3 inline-flex items-center min-h-[44px] text-[15px] font-semibold text-link hover:underline underline-offset-[3px]"
-                    >
-                      {fillLabel(texts.ageCardLink, { n })}
-                    </a>
-                  )}
-                </div>
-              );
-            })}
+            {/* Картка віку – одне посилання на вікову сторінку (Ігор 16.12 «А»: два посилання в одній картці плутали).
+                Фільтр програм за віком – у самому каталозі нижче. */}
+            {cards.map((c) => (
+              <a
+                key={c.href}
+                href={c.href}
+                className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
+              >
+                <h3 className="text-[20px] font-semibold leading-[1.3] text-ink group-hover:text-link">{c.label} →</h3>
+                {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
+              </a>
+            ))}
           </div>
           {cross && (
             <p className="mt-6 text-[15px]">
