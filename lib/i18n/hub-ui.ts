@@ -76,10 +76,16 @@ export function branchWordFor(n: number, lang: HubLang = 'uk'): string {
   return many;
 }
 
-/** Місто мовою сторінки: для ru – назва і відмінки з city.ru (немає – як є). Слаг і клініки не змінюються. */
+/** Місто мовою сторінки: для ru – назва і відмінки з city.ru, короткі назви клінік – shortNameRu (немає – як є). */
 export function cityForLang(city: CheckupCity, lang: HubLang): CheckupCity {
   if (lang !== 'ru' || !city.ru) return city;
-  return { ...city, name: city.ru.name, loc: city.ru.loc, inCity: city.ru.inCity };
+  return {
+    ...city,
+    name: city.ru.name,
+    loc: city.ru.loc,
+    inCity: city.ru.inCity,
+    clinics: city.clinics.map((c) => ({ ...c, shortName: c.shortNameRu ?? c.shortName })),
+  };
 }
 
 /** Адреса хабу міста мовою сторінки. */
