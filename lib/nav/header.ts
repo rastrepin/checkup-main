@@ -143,6 +143,37 @@ export const HEADER_NAV_NO_CITY: HeaderNav = {
   items: [ABOUT],
 };
 
-export function headerNav(city: HeaderCity | null): HeaderNav {
+/** Мова сторінки: шапка і підвал ru-сторінок – російською (Ігор 19.12: Київ, /turkey*, /ru/doctors/*). */
+export type SiteLang = 'uk' | 'ru';
+
+// RU-варіант. «О сервисе» – російська сторінка Tilda /about. «Врачи» немає: російської сторінки лікарів міста на Tilda немає.
+const ABOUT_RU: HeaderItem = { label: 'О сервисе', href: '/about', section: 'about' };
+
+/** Міський варіант ru: адреси російських сторінок міста (без префікса /ukr, як на Tilda). */
+export const HEADER_NAV_RU: Record<string, HeaderNav> = {
+  kiev: {
+    logoHref: '/kiev',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/kiev', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/kiev', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+};
+
+/** Варіант без міста ru (/turkey, /ru/doctors/*): лише «О сервисе», логотип – як в українського варіанта. */
+export const HEADER_NAV_NO_CITY_RU: HeaderNav = {
+  logoHref: '/ukr',
+  items: [ABOUT_RU],
+};
+
+export function headerNav(city: HeaderCity | null, lang: SiteLang = 'uk'): HeaderNav {
+  if (lang === 'ru') return (city && HEADER_NAV_RU[city]) || HEADER_NAV_NO_CITY_RU;
   return (city && HEADER_NAV[city]) || HEADER_NAV_NO_CITY;
 }
+
+/** Службові підписи шапки (екранні читачі). */
+export const HEADER_UI: Record<SiteLang, { nav: string; menu: string; close: string }> = {
+  uk: { nav: 'Основне меню', menu: 'Меню', close: 'Закрити' },
+  ru: { nav: 'Основное меню', menu: 'Меню', close: 'Закрыть' },
+};

@@ -1,4 +1,4 @@
-import { headerNav, type HeaderCity, type HeaderItem, type HeaderSection } from '@/lib/nav/header';
+import { HEADER_UI, headerNav, type HeaderCity, type HeaderItem, type HeaderSection, type SiteLang } from '@/lib/nav/header';
 
 // Шапка сайту – docs/HEADER-SPEC.md v1.0 (задача B1).
 // Серверний компонент: усе меню є в статичному HTML. Бургер і підменю – нативні <details>/<summary>, без JS.
@@ -144,12 +144,16 @@ export default function Header({
   city,
   section,
   tone = 'white',
+  lang = 'uk',
 }: {
   city: HeaderCity | null;
   section?: HeaderSection;
   tone?: HeaderTone;
+  /** 'ru' – російське меню і підписи (lib/nav/header.ts, HEADER_NAV_RU). */
+  lang?: SiteLang;
 }) {
-  const nav = headerNav(city);
+  const nav = headerNav(city, lang);
+  const ui = HEADER_UI[lang];
   const t = TONE[tone];
   const logo = LOGO[tone];
 
@@ -161,7 +165,7 @@ export default function Header({
           <img src={logo.src} width={logo.width} height={logo.height} alt="check-up.in.ua" className={tone === 'white' ? undefined : 'h-8 lg:h-9 w-auto'} />
         </a>
 
-        <nav aria-label="Основне меню" className="h-full flex items-center">
+        <nav aria-label={ui.nav} className="h-full flex items-center">
           <DesktopItems items={nav.items} section={section} itemClass={t.item} />
 
           {/* Mobile: кнопка меню і панель на весь екран поверх сторінки. Панель іде одразу під рядком шапки
@@ -170,8 +174,8 @@ export default function Header({
             <summary
               className={`${NO_MARKER} ${FOCUS} -mr-2.5 w-11 h-11 flex items-center justify-center cursor-pointer select-none ${t.item}`}
             >
-              <span className="sr-only group-open/menu:hidden">Меню</span>
-              <span className="sr-only hidden group-open/menu:inline">Закрити</span>
+              <span className="sr-only group-open/menu:hidden">{ui.menu}</span>
+              <span className="sr-only hidden group-open/menu:inline">{ui.close}</span>
               <svg className="w-6 h-6 group-open/menu:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>

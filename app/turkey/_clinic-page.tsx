@@ -156,7 +156,7 @@ export default async function TurkeyClinicPage({ clinicKey, lang }: { clinicKey:
 
   return (
     <div lang={lang}>
-      <Header city={null} tone="dark" />
+      <Header city={null} tone="dark" lang={lang} />
       <main className="text-[#0b1a24]">
         <JsonLd data={jsonLd} />
 
@@ -228,7 +228,7 @@ export default async function TurkeyClinicPage({ clinicKey, lang }: { clinicKey:
           </div>
         </Section>
       </main>
-      <SiteFooter city={null} />
+      <SiteFooter city={null} lang={lang} />
       <BookingFlow
         programs={programs}
         branches={branches.map((b) => ({ id: b.id, address_ua: b.address_ua, metro_ua: b.metro_ua, ...loc.branchAddress(b) }))}
