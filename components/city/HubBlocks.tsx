@@ -4,6 +4,7 @@ import Hero from '@/components/frame/Hero';
 import Section from '@/components/frame/Section';
 import ClinicCard from '@/components/city/ClinicCard';
 import BankFilter from '@/components/city/BankFilter';
+import { HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
 import CityMdBlocks, { MD_LINK, MD_P, MdInlines } from '@/components/city/CityMdBlocks';
 import {
   fillPlaceholders,
@@ -44,9 +45,9 @@ export function clinicLabel(c: HubClinic, shortNames: boolean): string {
 }
 
 /** «A і B», «A, B і C» – перелік через «і» (CITY-HUB-TEXTS v1.9: {clinic_names}, {clinic_links}). */
-function joinWithI(parts: string[]): string {
+function joinWithI(parts: string[], lang: HubLang = 'uk'): string {
   if (parts.length <= 1) return parts.join('');
-  return `${parts.slice(0, -1).join(', ')} і ${parts[parts.length - 1]}`;
+  return `${parts.slice(0, -1).join(', ')} ${HUB_UI[lang].and} ${parts[parts.length - 1]}`;
 }
 
 /** Значення плейсхолдерів сторінки міста. Немає даних – ключа немає (текст з ним не рендериться).
@@ -55,7 +56,7 @@ export function hubVars(
   city: CheckupCity,
   clinics: HubClinic[],
   minPrice: number | null,
-  { shortNames = false }: { shortNames?: boolean } = {},
+  { shortNames = false, lang = 'uk' }: { shortNames?: boolean; lang?: HubLang } = {},
 ): CityMdVars {
   const variant = cityVariant(city);
   const vars: CityMdVars = {
@@ -68,7 +69,7 @@ export function hubVars(
   };
   if (minPrice !== null) vars.min_price = priceText(minPrice);
   if (clinics.length > 0) {
-    vars.clinic_names = joinWithI(clinics.map((c) => clinicLabel(c, shortNames)));
+    vars.clinic_names = joinWithI(clinics.map((c) => clinicLabel(c, shortNames)), lang);
     // «коротка назва (адреса філії)» без посилання (рішення Ігоря 13.11: сайт клініки не для аудиторії чекапів);
     // кілька філій – адреси через «; » без метро (щоб не було дужок у дужках); філії немає – лише назва.
     vars.clinic_links = joinWithI(
@@ -76,6 +77,7 @@ export function hubVars(
         const addrs = c.branches.map((b) => b.address_ua).join('; ');
         return `${clinicLabel(c, shortNames)}${addrs ? ` (${addrs})` : ''}`;
       }),
+      lang,
     );
   }
   if (variant === 'a') {
@@ -121,6 +123,7 @@ export function HubHero({
   h1,
   h1Sub,
   lead,
+  lang = 'uk',
 }: {
   breadcrumbs: { label: string; href?: string }[];
   /** Хаби міста і статі – без eyebrow (ui-kit v1.14 §5.2, рішення Ігоря 14.11); відступ крихти → H1 – --space-hero-crumbs. */
@@ -129,6 +132,7 @@ export function HubHero({
   /** Друга частина H1 у тому самому <h1>: другим рядком курсивом, роздільник візуально прихований (ui-kit 5.5). */
   h1Sub?: string | null;
   lead: string | null;
+  lang?: HubLang;
 }) {
   return (
     <Hero
@@ -147,7 +151,7 @@ export function HubHero({
       h1={h1}
       h1Tail={h1Sub || undefined}
       lead={lead ? <p>{lead}</p> : undefined}
-      reassurance={HERO_DISCLAIMER}
+      reassurance={HUB_UI[lang].heroDisclaimer}
     />
   );
 }
@@ -239,6 +243,7 @@ export function ClinicsBlock({
   clinics,
   tone,
   shortNames = false,
+  lang = 'uk',
 }: {
   doc: CityMdDoc;
   city: CheckupCity;
@@ -246,6 +251,7 @@ export function ClinicsBlock({
   tone: 'white' | 'muted';
   /** Коротка назва в картці (хаб міста, CITY-HUB-TEXTS v1.9 §3). */
   shortNames?: boolean;
+  lang?: HubLang;
 }) {
   const variant = cityVariant(city);
   const section = doc.sections[`clinic_${variant}`];
@@ -262,13 +268,14 @@ export function ClinicsBlock({
           items={clinics.map((c) => ({
             key: c.slug,
             bank: city.clinicBanks?.[c.slug] ?? null,
-            node: <ClinicCard clinic={c} name={clinicLabel(c, shortNames)} />,
+            node: <ClinicCard clinic={c} name={clinicLabel(c, shortNames)} lang={lang} />,
           }))}
+          labels={HUB_UI[lang].bank}
         />
       ) : (
         <div className={`mt-6 grid grid-cols-1 gap-[var(--space-grid)] ${variant === 'b' ? 'md:grid-cols-2' : ''}`}>
           {clinics.map((c) => (
-            <ClinicCard key={c.slug} clinic={c} name={clinicLabel(c, shortNames)} />
+            <ClinicCard key={c.slug} clinic={c} name={clinicLabel(c, shortNames)} lang={lang} />
           ))}
         </div>
       )}
@@ -277,11 +284,11 @@ export function ClinicsBlock({
 }
 
 /** Рядок медичного рецензента під FAQ (специфікація хабу §4). Немає дати перегляду – рядка немає. */
-export function ReviewerLine({ reviewer }: { reviewer: HubReviewer }) {
+export function ReviewerLine({ reviewer, lang = 'uk' }: { reviewer: HubReviewer; lang?: HubLang }) {
   if (!reviewer.reviewedAt) return null;
   return (
     <p className="mt-6 pt-6 border-t border-section-border text-[14px] text-text-secondary">
-      Медичні відповіді {reviewer.verb}:{' '}
+      {HUB_UI[lang].reviewerPrefix} {reviewer.verb}:{' '}
       {reviewer.url ? (
         <a href={reviewer.url} className={MD_LINK}>
           {reviewer.name}
@@ -300,11 +307,13 @@ export function FaqBlock({
   items,
   reviewer,
   tone,
+  lang = 'uk',
 }: {
   heading: string | null;
   items: CityFaqItem[];
   reviewer: HubReviewer;
   tone: 'white' | 'muted';
+  lang?: HubLang;
 }) {
   return (
     <Section tone={tone} width="read" id="faq">
@@ -320,7 +329,7 @@ export function FaqBlock({
           </Accordion>
         ))}
       </div>
-      <ReviewerLine reviewer={reviewer} />
+      <ReviewerLine reviewer={reviewer} lang={lang} />
     </Section>
   );
 }
@@ -420,12 +429,12 @@ function parseLine(text: string): MdInline[] {
 }
 
 /** Джерела: [n] у тексті → пункт n. Службові «Параметри: …» з MD не показуються (як на сторінках v0). */
-export function SourcesList({ section }: { section: CityMdSection | undefined }) {
+export function SourcesList({ section, lang = 'uk' }: { section: CityMdSection | undefined; lang?: HubLang }) {
   const items = resolvedBlocks(section).flatMap((b) => (b.type === 'ol' || b.type === 'ul' ? b.items : []));
   if (!items.length) return null;
   return (
     <div className="mt-8 text-[13px] leading-relaxed text-text-secondary">
-      <p className="font-semibold text-ink">Джерела</p>
+      <p className="font-semibold text-ink">{HUB_UI[lang].sources}</p>
       <ol className="mt-2 space-y-1.5 list-none">
         {items.map((it, i) => (
           <li key={i} id={`source-${i + 1}`} className="flex gap-2 scroll-mt-24">
@@ -434,7 +443,7 @@ export function SourcesList({ section }: { section: CityMdSection | undefined })
               {it
                 .map((p) => (p.type === 'ref' ? '' : p.text))
                 .join('')
-                .replace(/\s*Параметри:[\s\S]*$/, '')}
+                .replace(/\s*(Параметри|Параметры):[\s\S]*$/, '')}
             </span>
           </li>
         ))}
