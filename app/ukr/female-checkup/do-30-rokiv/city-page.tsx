@@ -252,7 +252,7 @@ export default async function FemaleAgeDo30CityPage({ citySlug }: { citySlug: st
       firstOfClinic: oi === 0,
       key: `${d.clinic?.slug ?? 'clinic'}-${o?.program.slug ?? 'none'}`,
     })),
-  ).slice(0, MAX_AGE_CARDS);
+  ).slice(0, city.ageCardsUnlimited ? undefined : MAX_AGE_CARDS);
   const multiClinic = clinicsData.length > 1;
 
   const showPrograms = Boolean(program && clinic && composition);
@@ -414,7 +414,7 @@ export default async function FemaleAgeDo30CityPage({ citySlug }: { citySlug: st
         ))}
         <div className="bg-[var(--zone-program-bg)]">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-14 pt-8 lg:pt-12 pb-[var(--space-section)]">
-            <AgeProgramsZone cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+            <AgeProgramsZone maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
               {zoneCards.length === 0 && (
                 <p className={TEXT}>Дані про програму клініки зараз недоступні. Перелік обстежень із цієї сторінки можна пройти в будь-якій клініці.</p>
               )}
