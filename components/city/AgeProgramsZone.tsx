@@ -1,6 +1,6 @@
 // Список програм вікової сторінки – age-page-zones v0.9.2 §2.4, §4.1, §6.1; ui-kit v1.17.1 §6.1 (НОРМАТИВ 22.11, пакет 1).
 // Спільний для 8 шаблонів app/ukr/{female,male}-checkup/{вік}/city-page.tsx.
-// Не більше 3 карток, порядок – з конфігурації міста; під картками «Порядок – не рейтинг.».
+// Не більше 3 карток (місто з ageCardsUnlimited – без межі), порядок – з конфігурації міста; під картками «Порядок – не рейтинг.».
 // Картка: назва → рядок клініки (одна філія – адреса з метро; кілька – «{N} філії в {cityLoc}») → лічильники →
 // акордеон «Що входить» (у серверному HTML) → ціна і «Записатися». Інших акордеонів немає.
 // Одна crimson-кнопка на екрані (ui-kit §6.1): одна програма – «Записатися» booking у картці; 2+ – у картках secondary.
@@ -46,6 +46,7 @@ export default function AgeProgramsZone({
   currency = 'UAH',
   nature,
   catalogLink = null,
+  maxCards = MAX_AGE_CARDS,
 }: {
   cards: AgeZoneCard[];
   cityLoc: string;
@@ -60,9 +61,11 @@ export default function AgeProgramsZone({
   nature?: string | null;
   /** Посилання на каталог хабу статі під картками. За замовчуванням null – не виводиться. */
   catalogLink?: AgeCatalogLink | null;
+  /** Межа карток; null – без межі (city.ageCardsUnlimited, Київ, Ігор 19.12 «1Б»). */
+  maxCards?: number | null;
 }) {
   const L = mergeLabels(AGE_PROGRAMS_ZONE_LABELS, labels);
-  const shown = cards.slice(0, MAX_AGE_CARDS);
+  const shown = maxCards === null ? cards : cards.slice(0, maxCards);
   const multi = shown.length > 1;
   return (
     <div className="max-w-[720px]">

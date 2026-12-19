@@ -77,6 +77,15 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
     ],
   },
   // Львів – як Рівне (14.12.2026).
+  kiev: {
+    logoHref: '/ukr/kiev',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/kiev', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/kiev', section: 'female' },
+      { label: 'Лікарі', href: '/ukr/doctors/kyiv' },
+      ABOUT,
+    ],
+  },
   lviv: {
     logoHref: '/ukr/lviv',
     items: [
