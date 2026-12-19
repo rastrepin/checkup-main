@@ -1,7 +1,7 @@
 # DATABASE.md – checkup-main
 
 Проект Supabase: `apuivrfokciooovrpmgj` (одна база для checkup-main, checkup-platform і medok).
-Версія: 2.5 · 13.12.2026 · «Мій план»: `examinations.needs_interpretation`, `clinic_services.specialty`, таблиці `specialties` і `specialty_visit_exams`, 5 обстежень «під час візиту» (§6.9; міграція в PR, у базі ще не запущена). Попередня 2.4 · 25.11.2026 · Позначки Ігоря в `clinics`: `checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` (CONVEYOR-CITIES v1.2.1 §2.5; міграція в PR, у базі ще не запущена). Попередня 2.3 · 22.11.2026 · Пакет 2, крок 1: таблиці `body_systems`, `system_sets`, `system_set_items` (міграція в PR, у базі ще не запущена) і об'єктний формат позиції складу. Попередня 2.2 · 17.11.2026 · Турція: `checkup_programs.currency` і `details`, 3 турецькі клініки, 2 філії, 19 програм USD (TURKEY-MIGRATION v0.6, розділ 2). Попередня: 2.1.1 · 05.11.2026 · 5 · НОРМАТИВ (§6.2 – порожній min_age не потрапляє в «Додати дослідження»). Попередня: 2.1 · 04.11.2026 (§1 – 4 таблиці кроку 2 A9; §6.2 – нова редакція під «Мій план»; §6.6, §6.7). Попередня: 2.0 · 27.09.2026. Схему знято з live-бази 27.09.2026 (information_schema, pg_policies, pg_constraint, schema_migrations), використання таблиць – grep коду checkup-main (sprint/kharkiv-v0) і checkup-platform (dev).
+Версія: 2.6 · 17.12.2026 · «Мій план», чекаут: `leads.removed_service_ids`, межа коментаря заявки за планом (§6.10; міграція в PR, у базі ще не запущена). Попередня 2.5 · 13.12.2026 · «Мій план»: `examinations.needs_interpretation`, `clinic_services.specialty`, таблиці `specialties` і `specialty_visit_exams`, 5 обстежень «під час візиту» (§6.9; міграція в PR, у базі ще не запущена). Попередня 2.4 · 25.11.2026 · Позначки Ігоря в `clinics`: `checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` (CONVEYOR-CITIES v1.2.1 §2.5; міграція в PR, у базі ще не запущена). Попередня 2.3 · 22.11.2026 · Пакет 2, крок 1: таблиці `body_systems`, `system_sets`, `system_set_items` (міграція в PR, у базі ще не запущена) і об'єктний формат позиції складу. Попередня 2.2 · 17.11.2026 · Турція: `checkup_programs.currency` і `details`, 3 турецькі клініки, 2 філії, 19 програм USD (TURKEY-MIGRATION v0.6, розділ 2). Попередня: 2.1.1 · 05.11.2026 · 5 · НОРМАТИВ (§6.2 – порожній min_age не потрапляє в «Додати дослідження»). Попередня: 2.1 · 04.11.2026 (§1 – 4 таблиці кроку 2 A9; §6.2 – нова редакція під «Мій план»; §6.6, §6.7). Попередня: 2.0 · 27.09.2026. Схему знято з live-бази 27.09.2026 (information_schema, pg_policies, pg_constraint, schema_migrations), використання таблиць – grep коду checkup-main (sprint/kharkiv-v0) і checkup-platform (dev).
 
 Файл – довідник, не джерело правди. Перед міграцією або запитом, що спирається на структуру, звіряти live-схему через Supabase MCP.
 
@@ -601,10 +601,33 @@ create table public.specialty_visit_exams (
 
 Відкат (оборотний) – у кінці файлу міграції.
 
+### 6.10 «Мій план»: чекаут PlanBooking – прибрані послуги і коментар. Нічого не ламає
+
+Підстава: checkup-platform `docs/ux/specs/2026-11-my-plan.md` v0.10 §8в.3 (PR 351), рішення Ігоря 16–17.12.2026. Міграція `supabase/migrations/20261217_leads_removed_service_ids.sql` (назва `leads_removed_service_ids`).
+
+```sql
+alter table public.leads
+  add column if not exists removed_service_ids uuid[] not null default '{}';
+```
+
+Заявка за планом (`variant = 2`) після чекауту:
+- `added_service_ids` – id `clinic_services` після правок у чекауті (склад, що йде в клініку);
+- `removed_service_ids` – id `clinic_services`, які людина прибрала в чекауті; формат і перевірка – як `added_service_ids` (uuid, без повторів, до 50); id не може бути в обох масивах;
+- `price` – сума після правок;
+- `comment` – коментар для адміністратора, до 500 знаків. Колонка вже є (text, без обмеження в базі): межу тримає `/api/leads` для `variant = 2`, бо форма запису до лікаря дозволяє 1000. Коментар іде лише клініці: не в аналітику, не в події, не в хеш посилання (PLATFORM-LINE 7.1).
+- Причин, факторів ризику і «Не потрібно» в заявці немає (§6.2).
+
+Код (задача Коду, не цієї міграції): PlanBooking надсилає `removed_service_ids` і `comment`; `/api/leads` приймає `removed_service_ids` за правилом `added_service_ids` і обрізає `comment` до 500 для `variant = 2`; доставку клініці (checkup-platform `/api/leads/checkup`) – чи показувати прибрані послуги в повідомленні клініці, вирішує UX/Ігор.
+
+Перевірка після запуску: колонка `removed_service_ids` – `uuid[]`, NOT NULL, default `'{}'`; `select count(*) from leads where removed_service_ids <> '{}'` – 0.
+
+Відкат – у кінці файлу міграції.
+
 ---
 
 ## 7. Історія
 
+- 2.6 · 17.12.2026 – §6.10: `leads.removed_service_ids` (uuid[], NOT NULL, default '{}') для чекауту PlanBooking (my-plan v0.10 §8в.3); межа `comment` 500 знаків для `variant = 2` – у коді, не в базі. Міграція `leads_removed_service_ids` у PR, у базі ще не запущена.
 - 2.5 · 13.12.2026 – §6.9: `examinations.needs_interpretation` (11 true), довідник `specialties` (13 кодів), `clinic_services.is_tumor_marker` і `referral_only`, `clinic_services.specialty` (FK, CHECK, індекс, 31 консультація заповнена за назвою), таблиця `specialty_visit_exams` (RLS, 12 рядків без рецензента), 5 обстежень «під час візиту»; міграція `my_plan_interpretation_specialty` у PR, у базі ще не запущена. Рядки нових таблиць у розділі 1 – окремим PR (правило «Де що канонічне»).
 
 - 2.4 · 25.11.2026 – §3.1: позначки Ігоря в `clinics` (`checkup_capable`, `checkup_channel_checked_at`, `checkup_reviewer` з CHECK) і їхні значення за рішенням Ігоря 25.11 (CONVEYOR-CITIES v1.2.1 §2.5, Етап 0 §3.1); міграція `clinics_checkup_flags` у PR, у базі ще не запущена. Live-лічильник `clinics` – 46.
