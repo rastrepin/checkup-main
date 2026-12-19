@@ -1,5 +1,6 @@
 import Accordion from '@/components/frame/Accordion';
-import { branchesWord, type HubClinic } from '@/lib/cities/hub-data';
+import type { HubClinic } from '@/lib/cities/hub-data';
+import { branchWordFor, HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
 
 // ClinicCard – нейтральна картка клініки-партнера на хабі міста і сторінках статі
 // (docs/ux/specs/2026-11-city-hub.md §3.2–3.3, ui-kit §6.13, PLATFORM-LINE §5 «Двері до клініки»).
@@ -22,17 +23,18 @@ function metroList(c: HubClinic): string | null {
 }
 
 /** name – назва в картці; без неї – clinics.name (хаб міста передає коротку назву, CITY-HUB-TEXTS v1.9 §3). */
-export default function ClinicCard({ clinic, name }: { clinic: HubClinic; name?: string }) {
+export default function ClinicCard({ clinic, name, lang = 'uk' }: { clinic: HubClinic; name?: string; lang?: HubLang }) {
+  const ui = HUB_UI[lang];
   const n = clinic.branches.length;
   const metro = metroList(clinic);
   const rows: [string, string][] = [];
   if (n === 1) {
     const b = clinic.branches[0];
-    rows.push(['Адреса', `${b.address_ua}${b.metro_ua ? `, ${b.metro_ua}` : ''}`]);
+    rows.push([ui.address, `${b.address_ua}${b.metro_ua ? `, ${b.metro_ua}` : ''}`]);
   } else if (n > 1) {
-    rows.push(['Філії', `${n} ${branchesWord(n)}${metro ? ` · ${metro}` : ''}`]);
+    rows.push([ui.branches, `${n} ${branchWordFor(n, lang)}${metro ? ` · ${metro}` : ''}`]);
   }
-  if (clinic.license) rows.push(['Ліцензія', clinic.license]);
+  if (clinic.license) rows.push([ui.license, clinic.license]);
 
   return (
     <article className="flex flex-col bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
@@ -49,7 +51,7 @@ export default function ClinicCard({ clinic, name }: { clinic: HubClinic; name?:
         </dl>
       )}
       {n > 1 && (
-        <Accordion summary="Адреси філій" size="sm" className="mt-4">
+        <Accordion summary={ui.branchAddresses} size="sm" className="mt-4">
           <ul className="space-y-2 text-[14px]">
             {clinic.branches.map((b) => (
               <li key={b.id}>
@@ -65,7 +67,7 @@ export default function ClinicCard({ clinic, name }: { clinic: HubClinic; name?:
           href={clinic.url}
           className="mt-4 inline-flex items-center min-h-[44px] text-[15px] font-semibold text-link hover:underline underline-offset-[3px]"
         >
-          Сторінка клініки →
+          {ui.clinicPage}
         </a>
       )}
     </article>

@@ -66,6 +66,9 @@ export interface CheckupCity {
   /** Слаг російськомовних сторінок Tilda («kharkov» → /kharkov). Довідково: hreflang у хвилі 1 не виводиться
    *  (SEO-MIGRATION §4), RU-сторінки не змінюються (рішення 1А). */
   ruSlug: string | null;
+  /** RU-версія хабу і сторінок статі на Next.js (/{slug}, /{female,male}-checkup/{slug}), Київ – Ігор 19.12.
+   *  Назва і відмінки російською для текстів .ru.md; немає – RU-сторінок на Next.js немає. */
+  ru?: { name: string; loc: string; inCity: string };
 }
 
 export const CHECKUP_CITIES: Record<string, CheckupCity> = {
@@ -227,6 +230,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'kiev',
+    ru: { name: 'Киев', loc: 'Киеве', inCity: 'в Киеве' },
   },
 };
 
