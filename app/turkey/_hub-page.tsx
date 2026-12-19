@@ -72,7 +72,7 @@ export default async function TurkeyHubPage({ lang }: { lang: TurkeyLang }) {
 
   return (
     <div lang={lang}>
-      <Header city={null} tone="dark" />
+      <Header city={null} tone="dark" lang={lang} />
       <main className="text-[#0b1a24]">
         <JsonLd data={jsonLd} />
         <Hero
@@ -113,7 +113,7 @@ export default async function TurkeyHubPage({ lang }: { lang: TurkeyLang }) {
           </div>
         </Section>
       </main>
-      <SiteFooter city={null} />
+      <SiteFooter city={null} lang={lang} />
       {/* Форма консультації без вибору програми. Заявки з хабу – на клініку dmu-turkey (група DMU, рішення Ігоря 17.11.2026);
           у списку клінік хабу її немає. Немає запису в clinics – як раніше, без клініки. */}
       <BookingFlow

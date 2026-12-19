@@ -1,5 +1,6 @@
 import Footer from '@/components/frame/Footer';
-import { FOOTER_BOTTOM, FOOTER_DISCLAIMER, footerNav } from '@/lib/nav/footer';
+import { FOOTER_BOTTOM, footerDisclaimer, footerNav } from '@/lib/nav/footer';
+import type { SiteLang } from '@/lib/nav/header';
 
 // Футер сайту – docs/HEADER-SPEC.md v1.2, розділ 10. Обгортка над components/frame/Footer (components-map §29.8)
 // з даними з lib/nav/footer.ts – так само, як шапка бере меню з lib/nav/header.ts.
@@ -10,8 +11,8 @@ import { FOOTER_BOTTOM, FOOTER_DISCLAIMER, footerNav } from '@/lib/nav/footer';
 // viewBox логотипа 0 0 1039 189; висота 36 px, як у шапці (components/frame/Header.tsx, tone dark).
 const LOGO = { src: '/brand/logo-checkup-site-dark.svg', width: 198, height: 36 };
 
-export default function SiteFooter({ city, stickyPad = false }: { city: string | null; stickyPad?: boolean }) {
-  const nav = footerNav(city);
+export default function SiteFooter({ city, stickyPad = false, lang = 'uk' }: { city: string | null; stickyPad?: boolean; lang?: SiteLang }) {
+  const nav = footerNav(city, lang);
   const footer = (
     <Footer
       logo={
@@ -21,7 +22,7 @@ export default function SiteFooter({ city, stickyPad = false }: { city: string |
         </a>
       }
       columns={nav.columns}
-      disclaimer={FOOTER_DISCLAIMER}
+      disclaimer={footerDisclaimer(lang)}
       bottom={FOOTER_BOTTOM}
     />
   );

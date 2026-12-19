@@ -48,6 +48,12 @@ export interface CheckupCity {
   /** Вікові сторінки: картки всіх програм першої клініки (до 3 разом), а не лише першої. Немає – одна програма першої клініки.
    *  Ігор 15.12: Львів (Symbiotyka, 3–5 програм на вік). Інші міста – окремим рішенням. */
   ageAllClinicOffers?: boolean;
+  /** Вікові сторінки: картки всіх клінік (ageClinicSlugs) і всіх їхніх програм, без межі MAX_AGE_CARDS.
+   *  Ігор 19.12 «1Б»: Київ – усі клініки 1 етапу списком. Інші міста – межа 3 картки, як було. */
+  ageCardsUnlimited?: boolean;
+  /** Берег Дніпра філії клініки для фільтра «Лівий / Правий берег» на хабі (Ігор 12.12, Київ). Ключ – clinics.slug.
+   *  Тимчасово в конфігу: поля в clinic_branches ще немає (задача Data registry); після неї – читати з бази. */
+  clinicBanks?: Record<string, 'left' | 'right'>;
   /** Клініки-партнери міста для хабу і сторінок статі в порядку показу. Одна – варіант А, кілька – варіант Б
    *  (CITY-HUB-TEXTS: Ужгород – Б). */
   clinics: CityClinic[];
@@ -60,6 +66,9 @@ export interface CheckupCity {
   /** Слаг російськомовних сторінок Tilda («kharkov» → /kharkov). Довідково: hreflang у хвилі 1 не виводиться
    *  (SEO-MIGRATION §4), RU-сторінки не змінюються (рішення 1А). */
   ruSlug: string | null;
+  /** RU-версія хабу і сторінок статі на Next.js (/{slug}, /{female,male}-checkup/{slug}), Київ – Ігор 19.12.
+   *  Назва і відмінки російською для текстів .ru.md; немає – RU-сторінок на Next.js немає. */
+  ru?: { name: string; loc: string; inCity: string };
 }
 
 export const CHECKUP_CITIES: Record<string, CheckupCity> = {
@@ -189,6 +198,39 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     // RU-сторінки Львова в sitemap Tilda немає (14.12.2026).
     ruSlug: null,
+  },
+  // Київ (19.12.2026): 1 етап – DENIS, R+, Mediland, Медіан Поділ і Троєщина, Клініка Дубровського (Ігор 19.12).
+  // Адреси – як на Tilda (kiev, не kyiv). Вікові – усі клініки списком (Ігор «1Б»). Стандартні програми Tilda не переносимо («2А»).
+  // RU-версія – паралельно (Ігор 19.12 «3»), за прецедентом /turkey.
+  kiev: {
+    slug: 'kiev',
+    name: 'Київ',
+    loc: 'Києві',
+    inCity: 'у Києві',
+    clinicSlug: 'denis',
+    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo'],
+    ageAllClinicOffers: true,
+    ageCardsUnlimited: true,
+    clinics: [
+      { slug: 'denis', tildaPath: '/ukr/top-clinic-denis', shortName: 'DENIS' },
+      { slug: 'r-plus', tildaPath: '/ukr/rplus', shortName: 'R+' },
+      { slug: 'mediland', tildaPath: '/ukr/mediland', shortName: 'Mediland' },
+      { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ' },
+      { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина' },
+      { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського' },
+    ],
+    clinicBanks: {
+      denis: 'right',
+      'r-plus': 'right',
+      mediland: 'right',
+      'median-podil': 'right',
+      'kl-dubrovskogo': 'right',
+      'median-troieshchyna': 'left',
+    },
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'kiev',
+    ru: { name: 'Киев', loc: 'Киеве', inCity: 'в Киеве' },
   },
 };
 
