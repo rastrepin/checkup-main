@@ -22,6 +22,8 @@ export interface CityClinic {
   /** Показати в картці клініки «Сторінка клініки →» (clinics.website). Лише коли сторінка клініки закриває чекапи
    *  (РОКЛ: одна сторінка для чекапів і хірургії на піддомені, Ігор 13.12). Інакше посилання немає (рішення Ігоря 13.11). */
   pageLink?: boolean;
+  /** Коротка назва російською для RU-сторінок міста (city.ru); немає – shortName. */
+  shortNameRu?: string;
 }
 
 /** Тематичні сторінки міста, що лишаються на Tilda, – блок «Інші послуги в {city_loc}» хабу міста
@@ -215,9 +217,9 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       { slug: 'denis', tildaPath: '/ukr/top-clinic-denis', shortName: 'DENIS' },
       { slug: 'r-plus', tildaPath: '/ukr/rplus', shortName: 'R+' },
       { slug: 'mediland', tildaPath: '/ukr/mediland', shortName: 'Mediland' },
-      { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ' },
-      { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина' },
-      { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського' },
+      { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ', shortNameRu: 'Медиан Подол' },
+      { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина', shortNameRu: 'Медиан Троещина' },
+      { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського', shortNameRu: 'Клиника Дубровского' },
     ],
     clinicBanks: {
       denis: 'right',
