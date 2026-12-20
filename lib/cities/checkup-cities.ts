@@ -220,6 +220,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ', shortNameRu: 'Медиан Подол' },
       { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина', shortNameRu: 'Медиан Троещина' },
       { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського', shortNameRu: 'Клиника Дубровского' },
+      { slug: 'healthy-happy', tildaPath: '/ukr/healthyandhappy', shortName: 'Healthy & Happy' },
     ],
     clinicBanks: {
       denis: 'right',
@@ -228,6 +229,8 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       'median-podil': 'right',
       'kl-dubrovskogo': 'right',
       'median-troieshchyna': 'left',
+      // Healthy & Happy: Саксаганського 39А і Берестейський 65 – обидві філії правий берег (20.12).
+      'healthy-happy': 'right',
     },
     otherServices: {},
     contentDir: 'city-template',
