@@ -18,6 +18,8 @@ export interface ClinicProgramListItem {
   price: number | null;
   priceOld?: number | null;
   url?: string | null;
+  /** Посилання на сторінку платформи, де ця програма стоїть поруч з програмами інших клінік (вікова сторінка міста). */
+  compare?: { href: string; label: string } | null;
 }
 
 export default function ClinicProgramList({ items, sourceCta = 'clinic_program' }: { items: ClinicProgramListItem[]; sourceCta?: string }) {
@@ -48,6 +50,11 @@ export default function ClinicProgramList({ items, sourceCta = 'clinic_program' 
             )}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
               <BookCta programSlug={p.slug} sourceCta={sourceCta} lead={{ entryPoint: 'page' }} label="Записатися" variant={items.length > 1 ? 'secondary' : 'primary'} />
+              {p.compare && (
+                <a href={p.compare.href} className="text-[15px] text-link underline underline-offset-[3px]">
+                  {p.compare.label}
+                </a>
+              )}
               {p.url && (
                 <a href={p.url} className="text-[15px] text-link underline underline-offset-[3px]">
                   Детальніше про програму
