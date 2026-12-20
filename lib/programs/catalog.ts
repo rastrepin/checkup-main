@@ -20,10 +20,9 @@ import { withoutHiddenCheckupBranches } from '@/lib/clinics/checkup-branches';
 // Запит фільтрує program_type = 'clinic', і кожен рядок ще раз перевіряється перед поверненням: рядок з іншим
 // program_type – помилка (throw, збірка падає), не тиха фільтрація.
 //
-// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти) і в неї є канал заявок:
-// Telegram-чат (clinics.telegram_chat_id; рішення Ігоря 26.11) або пошта (clinics.notify_email – з 12.12.2026
-// заявки нових сторінок ідуть і на пошту, checkup-platform PR #320/#321; РОКЛ, Рівне). Значення тут лише
-// перевіряються на «не порожній» і далі не передаються: у результаті їх немає.
+// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти). Канал заявок не потрібен
+// (рішення Ігоря 20.12, «А», змінює правило PR #221): заявки клініки без clinics.telegram_chat_id і notify_email
+// йдуть у контрольний чат, як для Файної; маршрут клінік з каналом не змінено.
 
 export interface CatalogProgram {
   /** `${clinicSlug}-${programSlug}` – ключ і якір рамки (#clinic-{clinicSlug}-{programSlug}). */
@@ -82,11 +81,8 @@ async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogSco
     const sb = db() as any;
     const out: { shortName: string; clinic: OfferClinic; branches: OfferBranch[]; rows: OfferProgram[] }[] = [];
     for (const cfg of city.clinics) {
-      const { data: c } = await sb.from('clinics').select('id, name, slug, website, telegram_chat_id, notify_email').eq('slug', cfg.slug).maybeSingle();
+      const { data: c } = await sb.from('clinics').select('id, name, slug, website').eq('slug', cfg.slug).maybeSingle();
       if (!c?.id) continue;
-      // Лише «не порожній»: значення далі не використовуються і не повертаються.
-      const filled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
-      if (!filled(c.telegram_chat_id) && !filled(c.notify_email)) continue;
       const [{ data: branches }, { data: rows }] = await Promise.all([
         withoutHiddenCheckupBranches(sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua').eq('clinic_id', c.id)).order('sort_order', { ascending: true }),
         programsQuery(sb, c.id, gender, scope),
