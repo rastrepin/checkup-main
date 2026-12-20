@@ -24,6 +24,8 @@ export interface CatalogItem {
   ageGroup: string | null;
   /** Ціна до сплати; null – ціни немає. */
   price: number | null;
+  /** Рядок над кнопкою закріпленої панелі: «{назва програми} · {клініка}» (Ігор 20.12: кнопка без назви незрозуміла). */
+  stickyTitle: string;
   hasDiscount: boolean;
   /** Картка (сервер): всередині неї – FrameToggle. */
   card: ReactNode;
@@ -355,6 +357,7 @@ export default function ProgramCatalog({
           className="fixed bottom-0 inset-x-0 z-[150] md:hidden bg-white border-t border-[var(--border)] px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]"
           style={{ boxShadow: '0 -8px 24px rgba(0,0,0,0.06)' }}
         >
+          <p className="text-[13px] text-text-secondary truncate leading-snug mb-2">{openItem.stickyTitle}</p>
           <BookCta
             programSlug={openItem.programSlug}
             sourceCta={sourceCta}

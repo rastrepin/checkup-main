@@ -112,6 +112,7 @@ export default function ProgramCatalogBlock({
     programSlug: p.program.slug,
     ageGroup: p.ageGroup,
     price: p.payable,
+    stickyTitle: `${p.program.name_ua} · ${p.clinicShortName}`,
     hasDiscount: p.discount !== null,
     buyId: `buy-${p.key}`,
     card: (
