@@ -24,6 +24,8 @@ const GROUP_SEGMENTS: Record<string, AgeSegment[]> = {
   '40+': ['40-50-rokiv', 'vid-50-rokiv'],
   '40-64': ['40-50-rokiv', 'vid-50-rokiv'],
   '65+': ['vid-50-rokiv'],
+  // Файна «Впевненість 30+» (Київ, 20.12).
+  '30+': ['do-40-rokiv', '40-50-rokiv', 'vid-50-rokiv'],
   any: CATALOG_AGES,
 };
 

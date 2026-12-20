@@ -13,7 +13,8 @@ import { catalogEvents } from '@/lib/ga4';
 import { fillLabel } from '@/lib/format/labels';
 import { formatPrice } from '@/lib/format/price';
 import { ageFromHash, bankFromHash, CATALOG_AGES, programMatchesAge } from '@/lib/programs/catalog-age';
-import type { Bank, BankFilterLabels } from '@/components/city/BankFilter';
+import type { BankFilterLabels } from '@/components/city/BankFilter';
+import { bankMatches, hasBothBanks, type Bank, type ClinicBank } from '@/lib/cities/banks';
 import type { AgeSegment } from '@/lib/plan/age-groups';
 
 export interface CatalogItem {
@@ -24,7 +25,7 @@ export interface CatalogItem {
   /** checkup_programs.age_group. */
   ageGroup: string | null;
   /** Берег клініки (city.clinicBanks, Київ); null – невідомо. */
-  bank?: Bank | null;
+  bank?: ClinicBank | null;
   /** Ціна до сплати; null – ціни немає. */
   price: number | null;
   /** Рядок над кнопкою закріпленої панелі: «{назва програми} · {клініка}» (Ігор 20.12: кнопка без назви незрозуміла). */
@@ -131,7 +132,7 @@ export default function ProgramCatalog({
   }, [items, sort]);
 
   const passes = useCallback(
-    (it: CatalogItem) => (age ? programMatchesAge(it.ageGroup, age) : true) && (bank ? it.bank === bank : true),
+    (it: CatalogItem) => (age ? programMatchesAge(it.ageGroup, age) : true) && bankMatches(it.bank, bank),
     [age, bank],
   );
   const filtered = useMemo(() => ordered.filter(passes), [ordered, passes]);
@@ -253,7 +254,7 @@ export default function ProgramCatalog({
 
   const showControls = total > 1;
   const showSort = total >= SORT_FROM && texts.sortOptions.length >= 2 && texts.sortLabel;
-  const showBank = showControls && Boolean(bankLabels) && new Set(items.map((i) => i.bank).filter(Boolean)).size > 1;
+  const showBank = showControls && Boolean(bankLabels) && hasBothBanks(items.map((i) => i.bank));
   const showFilter = showControls && Boolean(texts.filterLabel) && Boolean(texts.filterAll) && texts.filterAges.length === CATALOG_AGES.length;
   const kMobile = Math.max(0, n - MOBILE_LIMIT);
   const kDesktop = Math.max(0, n - DESKTOP_LIMIT);
