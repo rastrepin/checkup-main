@@ -22,6 +22,8 @@ import type { CatalogProgram, GenderCatalog } from '@/lib/programs/catalog';
 import { groupGen, type AgeSegment, type PlanGender } from '@/lib/plan/age-groups';
 import { formatPrice } from '@/lib/format/price';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
+import { HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
+import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
 
 export const CATALOG_ANCHOR = 'katalog';
 const SOURCE_CTA = 'catalog';
@@ -35,7 +37,8 @@ function fmtDate(iso: string) {
   return `${d}.${m}.${y}`;
 }
 
-function CatalogFrame({ p, city }: { p: CatalogProgram; city: CheckupCity }) {
+function CatalogFrame({ p, city, lang }: { p: CatalogProgram; city: CheckupCity; lang: HubLang }) {
+  const ui = HUB_UI[lang].catalog;
   const { program, clinic, composition, branches } = p;
   const buyId = `buy-${p.key}`;
   const paymentNote = clinicPaymentNote(clinic.slug);
@@ -62,11 +65,11 @@ function CatalogFrame({ p, city }: { p: CatalogProgram; city: CheckupCity }) {
                     </>
                   )}
                 </p>
-                {program.price_date && <p className="text-[13px] text-text-secondary mt-1">Ціна клініки станом на {fmtDate(program.price_date)}</p>}
+                {program.price_date && <p className="text-[13px] text-text-secondary mt-1">{ui.priceAt} {fmtDate(program.price_date)}</p>}
               </div>
             )}
             {/* Єдина кнопка запису на екрані (ui-kit §6.1): booking, без кольору клініки (age-page-zones §4.1). */}
-            <BookCta programSlug={program.slug} sourceCta={SOURCE_CTA} lead={{ variant: 3, entryPoint: 'page' }} label="Записатися" />
+            <BookCta programSlug={program.slug} sourceCta={SOURCE_CTA} lead={{ variant: 3, entryPoint: 'page' }} label={ui.book} />
             {paymentNote && <p className="text-[13px] text-text-secondary leading-snug">{paymentNote}</p>}
           </>
         }
@@ -74,11 +77,11 @@ function CatalogFrame({ p, city }: { p: CatalogProgram; city: CheckupCity }) {
         {null}
       </ProgramCard>
       <ProgramLocation
-        kicker={FRAME_KICKER}
+        kicker={lang === 'uk' ? FRAME_KICKER : ui.kicker}
         name={clinic.name}
-        city={`в ${city.loc}`}
+        city={`${ui.inCity} ${city.loc}`}
         branches={branches.map((b) => ({ id: b.id, name: b.name_ua, address: b.address_ua, metro: b.metro_ua }))}
-        moreLabel={FRAME_MORE}
+        moreLabel={lang === 'uk' ? FRAME_MORE : ui.more}
       />
     </div>
   );
@@ -90,12 +93,14 @@ export default function ProgramCatalogBlock({
   city,
   gender,
   tone,
+  lang = 'uk',
 }: {
   catalog: GenderCatalog;
   texts: CatalogTexts;
   city: CheckupCity;
   gender: PlanGender;
   tone: 'white' | 'muted';
+  lang?: HubLang;
 }) {
   if (catalog.programs.length === 0) return null;
   const labels: AgeProgramsZoneLabels = AGE_PROGRAMS_ZONE_LABELS;
@@ -107,6 +112,7 @@ export default function ProgramCatalogBlock({
     programSlug: p.program.slug,
     ageGroup: p.ageGroup,
     price: p.payable,
+    stickyTitle: `${p.program.name_ua} · ${p.clinicShortName}`,
     hasDiscount: p.discount !== null,
     buyId: `buy-${p.key}`,
     card: (
@@ -129,7 +135,7 @@ export default function ProgramCatalogBlock({
         }}
       />
     ),
-    frame: <CatalogFrame p={p} city={city} />,
+    frame: <CatalogFrame p={p} city={city} lang={lang} />,
   }));
 
   const groupGenByAge = Object.fromEntries(CATALOG_AGES.map((a) => [a, groupGen(gender, a)])) as Record<AgeSegment, string>;
@@ -169,7 +175,7 @@ export default function ProgramCatalogBlock({
             groupGen={groupGenByAge}
             ageHref={ageHref}
             sourceCta={SOURCE_CTA}
-            bookLabel={BOOK_LABEL}
+            bookLabel={lang === 'uk' ? BOOK_LABEL : HUB_UI[lang].catalog.bookWithPrice}
           />
         </div>
       </Section>
@@ -184,6 +190,7 @@ export default function ProgramCatalogBlock({
             clinicSlug={first.clinic.slug}
             city={city.slug}
             programsComposition={Object.fromEntries(list.map((p) => [p.program.slug, p.composition.counts]))}
+            labels={lang === 'ru' ? BOOKING_FLOW_LABELS_RU : undefined}
           />
         );
       })}

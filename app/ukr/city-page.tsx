@@ -24,7 +24,8 @@ import {
 } from '@/components/city/HubBlocks';
 import { faqItems, loadCityMdSections, sectionHeading, sectionText, type CityMdDoc } from '@/lib/content/city-md';
 import { getCheckupCity, type CheckupCity, type OtherServiceKey } from '@/lib/cities/checkup-cities';
-import { cityVariant, fetchCityClinics, minPriceFor, SITE, type HubClinic } from '@/lib/cities/hub-data';
+import { cityVariant, clinicsForLang, fetchCityClinics, minPriceFor, SITE, type HubClinic } from '@/lib/cities/hub-data';
+import { cityForLang, hubPath, reviewerForLang, type HubLang } from '@/lib/i18n/hub-ui';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import SiteFooter from '@/components/frame/SiteFooter';
@@ -43,23 +44,34 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 const UPDATED_ISO = '2026-11-01';
 
-function pageCity(citySlug: string) {
-  const city = getCheckupCity(citySlug);
-  if (!city) notFound();
-  const PAGE_PATH = `/ukr/${city.slug}`;
+// RU-версія (Київ, Ігор 19.12): та сама сторінка з lang='ru' – адреса /{slug}, тексти city.ru.md, підписи lib/i18n/hub-ui.ts,
+// hreflang uk/ru на обох версіях, canonical кожна на себе (прецедент /turkey).
+function pageCity(citySlug: string, lang: HubLang = 'uk') {
+  const base = getCheckupCity(citySlug);
+  if (!base || (lang === 'ru' && !base.ru)) notFound();
+  const city = cityForLang(base, lang);
+  const PAGE_PATH = hubPath(city.slug, lang);
   return { city, PAGE_PATH, PAGE_URL: `${SITE}${PAGE_PATH}` };
 }
 
-async function loadHub(city: CheckupCity) {
-  const [clinics, minPrice] = await Promise.all([fetchCityClinics(city), minPriceFor(city, 'all')]);
-  const vars = hubVars(city, clinics, minPrice, { shortNames: true });
-  const pre = loadCityMdSections(city.contentDir, 'city', vars);
+/** hreflang uk/ru – лише для міст з RU-версією на Next.js (city.ru). */
+function hubAlternates(city: CheckupCity, PAGE_URL: string): Metadata['alternates'] {
+  if (!city.ru) return { canonical: PAGE_URL };
+  return { canonical: PAGE_URL, languages: { uk: `${SITE}${hubPath(city.slug, 'uk')}`, ru: `${SITE}${hubPath(city.slug, 'ru')}` } };
+}
+
+async function loadHub(city: CheckupCity, lang: HubLang = 'uk') {
+  const [rawClinics, minPrice] = await Promise.all([fetchCityClinics(city), minPriceFor(city, 'all')]);
+  const clinics = clinicsForLang(rawClinics, lang);
+  const md = lang === 'ru' ? 'city.ru' : 'city';
+  const vars = hubVars(city, clinics, minPrice, { shortNames: true, lang });
+  const pre = loadCityMdSections(city.contentDir, md, vars);
   // Вкладені плейсхолдери FAQ: {faq6} – відповідь варіанта; {faq5_price} – перше речення FAQ 5, без ціни порожнє
   // (CITY-HUB-TEXTS v1.9: без {min_price} перше речення не рендериться, решта відповіді лишається).
   const nested: Record<string, string> = { faq5_price: nestedVar(pre, 'faq5_price', vars) ?? '' };
   const faq6 = nestedVar(pre, `faq6_${cityVariant(city)}`, vars);
   if (faq6) nested.faq6 = faq6;
-  const doc = loadCityMdSections(city.contentDir, 'city', { ...vars, ...nested });
+  const doc = loadCityMdSections(city.contentDir, md, { ...vars, ...nested });
   return { clinics, vars, doc };
 }
 
@@ -69,24 +81,24 @@ function metaFor(doc: CityMdDoc | null, city: CheckupCity, clinics: HubClinic[])
   return clinics.length ? docMeta(doc, ['meta_a', 'meta_a_noprice']) : docMeta(doc, ['meta_noclinic']);
 }
 
-export async function cityHubMetadata(citySlug: string): Promise<Metadata> {
-  const { city, PAGE_URL } = pageCity(citySlug);
-  const { clinics, doc } = await loadHub(city);
+export async function cityHubMetadata(citySlug: string, lang: HubLang = 'uk'): Promise<Metadata> {
+  const { city, PAGE_URL } = pageCity(citySlug, lang);
+  const { clinics, doc } = await loadHub(city, lang);
   const title = docText(doc, 'title') ?? undefined;
   const description = metaFor(doc, city, clinics);
   return {
     title: title ? { absolute: title } : undefined,
     description,
     robots: INDEX_ROBOTS,
-    // Self-canonical; hreflang у хвилі 1 не виводиться (SEO-MIGRATION §4).
-    alternates: { canonical: PAGE_URL },
+    // Self-canonical; hreflang у хвилі 1 не виводиться (SEO-MIGRATION §4), крім міст з RU-версією на Next.js (Київ).
+    alternates: hubAlternates(city, PAGE_URL),
     openGraph: { title, description, url: PAGE_URL, type: 'website' },
   };
 }
 
-export default async function CityHubPage({ citySlug }: { citySlug: string }) {
-  const { city, PAGE_URL } = pageCity(citySlug);
-  const { clinics, vars, doc } = await loadHub(city);
+export default async function CityHubPage({ citySlug, lang = 'uk' }: { citySlug: string; lang?: HubLang }) {
+  const { city, PAGE_URL } = pageCity(citySlug, lang);
+  const { clinics, vars, doc } = await loadHub(city, lang);
   if (!doc) notFound();
   const variant = cityVariant(city);
   const s = doc.sections;
@@ -98,7 +110,7 @@ export default async function CityHubPage({ citySlug }: { citySlug: string }) {
     .map((it) => ({ ...it, href: city.otherServices[it.href as OtherServiceKey] ?? '' }))
     .filter((it) => it.href);
   const faq = faqItems(s.faq);
-  const reviewer = HUB_REVIEWERS.city;
+  const reviewer = reviewerForLang(HUB_REVIEWERS.city, lang);
   const showClinics = clinics.length > 0;
   const showGeo = geoHasContent(city, clinics);
   // «Детальніше про команду» – лише коли сторінку команди погоджено (CITY-HUB-TEXTS [УТОЧНИТИ] 3, специфікація §5.4).
@@ -135,8 +147,8 @@ export default async function CityHubPage({ citySlug }: { citySlug: string }) {
 
   return (
     <>
-      <Header city={city.slug} tone="dark" />
-      <main className="text-ink">
+      <Header city={city.slug} tone="dark" lang={lang} />
+      <main className="text-ink" lang={lang === 'ru' ? 'ru' : undefined}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         {/* 2. Hero – темний, без кнопки, без ціни і без eyebrow (city-hub v0.3.2 §2, ui-kit v1.14 §5.2) */}
@@ -145,6 +157,7 @@ export default async function CityHubPage({ citySlug }: { citySlug: string }) {
           h1={h1}
           h1Sub={h1Sub}
           lead={sectionText(s[`lead_${variant}`])}
+          lang={lang}
         />
 
         {/* 3. Хаби статі – 2 картки */}
@@ -170,16 +183,16 @@ export default async function CityHubPage({ citySlug }: { citySlug: string }) {
         </Section>
 
         {/* 5. Клініки-партнери – рядок ціни і нейтральні картки (без телефону, запису, програм і цін у картці) */}
-        {showClinics && <ClinicsBlock doc={doc} city={city} clinics={clinics} tone={tone('clinics')} shortNames />}
+        {showClinics && <ClinicsBlock doc={doc} city={city} clinics={clinics} tone={tone('clinics')} shortNames lang={lang} />}
 
         {/* 7. Навіщо потрібен Check-up */}
         <Section tone={tone('why')} width="read" id="navishcho">
           <MdSectionBody section={s.why} />
-          <SourcesList section={s.sources} />
+          <SourcesList section={s.sources} lang={lang} />
         </Section>
 
         {/* 8. FAQ і рядок медичного рецензента */}
-        <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={reviewer} tone={tone('faq')} />
+        <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={reviewer} tone={tone('faq')} lang={lang} />
 
         {/* 9. Інші послуги в місті – тематичні сторінки, що лишаються на Tilda */}
         {services.length > 0 && (
@@ -205,7 +218,7 @@ export default async function CityHubPage({ citySlug }: { citySlug: string }) {
         {/* 11. GEO – без H2, статичний текст з даних */}
         {showGeo && <GeoBlock doc={doc} city={city} clinics={clinics} vars={vars} tone={tone('geo')} shortNames />}
       </main>
-      <SiteFooter city={city.slug} />
+      <SiteFooter city={city.slug} lang={lang} />
     </>
   );
 }

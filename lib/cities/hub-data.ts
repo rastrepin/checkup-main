@@ -16,6 +16,9 @@ export interface HubBranch {
   name_ua: string;
   address_ua: string;
   metro_ua: string | null;
+  /** RU-версія адреси і метро (clinic_branches.address_ru, metro_ru); null – немає. */
+  address_ru?: string | null;
+  metro_ru?: string | null;
   schedule: Record<string, string> | null;
 }
 
@@ -51,7 +54,7 @@ export const fetchHubClinic = cache(async (slug: string, tildaPath: string): Pro
     if (error || !clinic?.id || !textOrNull(clinic.name)) return null;
     const { data: branches } = await sb
       .from('clinic_branches')
-      .select('id, name_ua, address_ua, metro_ua, schedule')
+      .select('id, name_ua, address_ua, metro_ua, address_ru, metro_ru, schedule')
       .eq('clinic_id', clinic.id)
       .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
       .order('sort_order', { ascending: true });
@@ -79,6 +82,20 @@ export async function fetchCityClinics(city: CheckupCity): Promise<HubClinic[]> 
     }),
   );
   return rows.filter((c): c is HubClinic => c !== null);
+}
+
+/** Клініки мовою сторінки: ru – адреса і метро філій з address_ru / metro_ru (немає – українські). Поля *_ua
+ *  підміняються, щоб картки, GEO і плейсхолдери не знали про мову. */
+export function clinicsForLang(clinics: HubClinic[], lang: 'uk' | 'ru'): HubClinic[] {
+  if (lang !== 'ru') return clinics;
+  return clinics.map((c) => ({
+    ...c,
+    branches: c.branches.map((b) => ({
+      ...b,
+      address_ua: textOrNull(b.address_ru) ?? b.address_ua,
+      metro_ua: b.address_ru ? (textOrNull(b.metro_ru) ?? null) : b.metro_ua,
+    })),
+  }));
 }
 
 /** Варіант текстів: А – одна клініка в конфігурації міста, Б – кілька (CITY-HUB-TEXTS). */
