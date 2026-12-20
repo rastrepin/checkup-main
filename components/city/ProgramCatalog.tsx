@@ -13,6 +13,7 @@ import { catalogEvents } from '@/lib/ga4';
 import { fillLabel } from '@/lib/format/labels';
 import { formatPrice } from '@/lib/format/price';
 import { ageFromHash, CATALOG_AGES, programMatchesAge } from '@/lib/programs/catalog-age';
+import type { Bank, BankFilterLabels } from '@/components/city/BankFilter';
 import type { AgeSegment } from '@/lib/plan/age-groups';
 
 export interface CatalogItem {
@@ -22,6 +23,8 @@ export interface CatalogItem {
   programSlug: string;
   /** checkup_programs.age_group. */
   ageGroup: string | null;
+  /** Берег клініки (city.clinicBanks, Київ); null – невідомо. */
+  bank?: Bank | null;
   /** Ціна до сплати; null – ціни немає. */
   price: number | null;
   /** Рядок над кнопкою закріпленої панелі: «{назва програми} · {клініка}» (Ігор 20.12: кнопка без назви незрозуміла). */
@@ -90,6 +93,7 @@ export default function ProgramCatalog({
   ageHref,
   sourceCta,
   bookLabel,
+  bankLabels,
 }: {
   items: CatalogItem[];
   texts: CatalogUiTexts;
@@ -101,9 +105,12 @@ export default function ProgramCatalog({
   sourceCta: string;
   /** «Записатися · {price}» – напис панелі mobile. */
   bookLabel: string;
+  /** Підписи фільтра «Берег» (Київ, Ігор 20.12). Фільтр є, лише коли передано підписи і серед програм є обидва береги. */
+  bankLabels?: BankFilterLabels;
 }) {
   const total = items.length;
   const [age, setAge] = useState<AgeSegment | ''>('');
+  const [bank, setBank] = useState<'' | Bank>('');
   const [sort, setSort] = useState<Sort>('default');
   const [expanded, setExpanded] = useState(false);
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -123,7 +130,10 @@ export default function ProgramCatalog({
       .map((x) => x.it);
   }, [items, sort]);
 
-  const passes = useCallback((it: CatalogItem) => (age ? programMatchesAge(it.ageGroup, age) : true), [age]);
+  const passes = useCallback(
+    (it: CatalogItem) => (age ? programMatchesAge(it.ageGroup, age) : true) && (bank ? it.bank === bank : true),
+    [age, bank],
+  );
   const filtered = useMemo(() => ordered.filter(passes), [ordered, passes]);
   const filteredKeys = useMemo(() => new Set(filtered.map((i) => i.key)), [filtered]);
   const n = filtered.length;
@@ -206,14 +216,14 @@ export default function ProgramCatalog({
             program: it.programSlug,
             position,
             sort,
-            filters: age || 'all',
+            filters: [age, bank].filter(Boolean).join(',') || 'all',
             has_discount: it.hasDiscount,
           });
         }
         return key;
       });
     },
-    [items, filtered, sort, age],
+    [items, filtered, sort, age, bank],
   );
 
   // Після відкриття (особливо після відкриття іншої рамки) – прокрутка до рамки.
@@ -240,6 +250,7 @@ export default function ProgramCatalog({
 
   const showControls = total > 1;
   const showSort = total >= SORT_FROM && texts.sortOptions.length >= 2 && texts.sortLabel;
+  const showBank = showControls && Boolean(bankLabels) && new Set(items.map((i) => i.bank).filter(Boolean)).size > 1;
   const showFilter = showControls && Boolean(texts.filterLabel) && Boolean(texts.filterAll) && texts.filterAges.length === CATALOG_AGES.length;
   const kMobile = Math.max(0, n - MOBILE_LIMIT);
   const kDesktop = Math.max(0, n - DESKTOP_LIMIT);
@@ -254,7 +265,7 @@ export default function ProgramCatalog({
   return (
     <Ctx.Provider value={{ openKey, toggle }}>
       <div ref={rootRef} className="scroll-mt-20">
-        {(showFilter || showSort) && (
+        {(showFilter || showSort || showBank) && (
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-end">
             {showFilter && (
               <label className="flex flex-col gap-1 text-[14px] text-text-secondary">
@@ -266,6 +277,25 @@ export default function ProgramCatalog({
                       {texts.filterAges[i]}
                     </option>
                   ))}
+                </select>
+              </label>
+            )}
+            {showBank && bankLabels && (
+              <label className="flex flex-col gap-1 text-[14px] text-text-secondary">
+                {bankLabels.label}
+                <select
+                  value={bank}
+                  onChange={(e) => {
+                    const v = e.target.value === 'left' || e.target.value === 'right' ? e.target.value : '';
+                    setBank(v);
+                    setExpanded(false);
+                    catalogEvents.listFilter({ filter: 'bank', value: v || 'all', source: 'manual' });
+                  }}
+                  className={SELECT}
+                >
+                  <option value="">{bankLabels.all}</option>
+                  <option value="right">{bankLabels.right}</option>
+                  <option value="left">{bankLabels.left}</option>
                 </select>
               </label>
             )}

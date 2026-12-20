@@ -29,15 +29,18 @@ export default function BankFilter({
   items,
   gridClassName,
   labels = BANK_FILTER_LABELS,
+  labelClassName = 'mt-6',
 }: {
   items: { key: string; bank: Bank | null; node: ReactNode }[];
   gridClassName: string;
   labels?: BankFilterLabels;
+  /** Відступ над полем: хаб – mt-6; зона програм вікової сторінки – без відступу. */
+  labelClassName?: string;
 }) {
   const [bank, setBank] = useState<'' | Bank>('');
   return (
     <div>
-      <label className="mt-6 flex flex-col gap-1 text-[14px] text-text-secondary">
+      <label className={`${labelClassName} flex flex-col gap-1 text-[14px] text-text-secondary`}>
         {labels.label}
         <select value={bank} onChange={(e) => setBank(e.target.value === 'left' || e.target.value === 'right' ? e.target.value : '')} className={SELECT}>
           <option value="">{labels.all}</option>

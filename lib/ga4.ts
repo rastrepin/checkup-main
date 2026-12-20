@@ -57,7 +57,7 @@ export const planEvents = {
  *  Це параметри подій аналітики, не поля ліда: у лід каталог передає entry_point 'page' (маршрут заявок не змінюється). */
 export const CATALOG_EVENT_BASE = { variant: 3, entry_point: 'gender-hub' } as const;
 export const catalogEvents = {
-  listFilter: (p: { filter: 'age'; value: string; source: 'link' | 'manual' }) => track('list_filter', { ...p, ...CATALOG_EVENT_BASE }),
+  listFilter: (p: { filter: 'age' | 'bank'; value: string; source: 'link' | 'manual' }) => track('list_filter', { ...p, ...CATALOG_EVENT_BASE }),
   listSort: (p: { value: string }) => track('list_sort', { ...p, ...CATALOG_EVENT_BASE }),
   listMore: (p: { shown: number; total: number }) => track('list_more', { ...p, ...CATALOG_EVENT_BASE }),
   clinicOpen: (p: { clinic: string; program: string; position: number; sort: string; filters: string; has_discount: boolean }) =>
