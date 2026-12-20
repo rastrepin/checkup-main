@@ -63,6 +63,8 @@ export interface ClinicZoneTexts {
   nature: string | null;
   catalogMore: string | null;
   catalogAll: string | null;
+  /** Речення біля посилання на каталог (Київ, ageCardsUnlimited): у каталозі є й програми для будь-якого віку. */
+  catalogNote: string | null;
 }
 
 export function clinicZoneTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment, programsCount: number): ClinicZoneTexts {
@@ -74,6 +76,7 @@ export function clinicZoneTexts(city: CheckupCity, gender: PlanGender, seg: AgeS
     nature: mdString(raw, 'nature', vars),
     catalogMore: mdString(raw, 'catalog_more', { ...vars, n: programsCount }),
     catalogAll: mdString(raw, 'catalog_all', vars),
+    catalogNote: mdString(raw, 'catalog_note', vars),
   };
 }
 

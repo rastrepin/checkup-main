@@ -277,10 +277,10 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
   const catalog = await fetchGenderCatalog(city, 'female');
   const catalogCount = countForAge(catalog, 'vid-50-rokiv');
   const zoneTexts = clinicZoneTexts(city, 'female', 'vid-50-rokiv', catalogCount);
-  const catalogLabel = catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
+  const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
     catalog.programs.length > 0 && catalogLabel
-      ? { href: catalogHref('female', 'vid-50-rokiv', city), label: catalogLabel, filterAge: 'vid-50-rokiv', programsCount: catalogCount }
+      ? { href: catalogHref('female', 'vid-50-rokiv', city), label: catalogLabel, filterAge: 'vid-50-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
       : null;
   // Закріплена панель вікової сторінки – лише панель плану (MyPlanClient): відступ під футером, коли вона є на сторінці.
   const planData = await fetchMyPlan('female', 'vid-50-rokiv', city);
