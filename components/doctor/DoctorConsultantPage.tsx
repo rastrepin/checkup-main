@@ -256,7 +256,7 @@ export default function DoctorConsultantPage({
 
   return (
     <>
-      <Header city={null} tone="light" />
+      <Header city={null} tone="light" lang={lang} />
       <main lang={t.htmlLang} className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -505,7 +505,7 @@ export default function DoctorConsultantPage({
           </div>
         </Section>
       </main>
-      <SiteFooter city={null} stickyPad />
+      <SiteFooter city={null} stickyPad lang={lang} />
       <DoctorStickyCta bookLabel={t.bookShort} navLabel={t.nav.contents} revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
       <DoctorBookingFlow
         doctorName={front.h1}

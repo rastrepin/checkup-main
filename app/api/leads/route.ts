@@ -86,7 +86,7 @@ function notifyTelegram(lead: LeadPayload, warning?: string, extra: string[] = [
     lead.selected_date_label ? `Бажаний день: ${lead.selected_date_label}` : null,
     lead.comment ? lead.comment : null,
     ...extra,
-    `Сторінка: ${lead.source_page}`,
+    `Сторінка: https://check-up.in.ua${lead.source_page.startsWith('/') ? '' : '/'}${lead.source_page}`,
     lead.source_cta ? `CTA: ${lead.source_cta}` : null,
   ].filter(Boolean);
 

@@ -146,6 +146,10 @@ const nextConfig: NextConfig = {
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
+    // RU-версія Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) – content/city-template/*.ru.md.
+    '/kiev': ['./content/city-template/*.md'],
+    '/female-checkup/*': ['./content/city-template/*.md'],
+    '/male-checkup/*': ['./content/city-template/*.md'],
   },
   // Проксі на Tilda під час міграції живе в middleware.ts (allow-list
   // lib/seo/approved-routes.json, рішення Р42). Fallback rewrites тут свідомо

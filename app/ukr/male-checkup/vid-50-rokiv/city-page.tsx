@@ -202,7 +202,7 @@ export default async function MaleAgeVid50CityPage({ citySlug }: { citySlug: str
       firstOfClinic: oi === 0,
       key: `${d.clinic?.slug ?? 'clinic'}-${o?.program.slug ?? 'none'}`,
     })),
-  ).slice(0, MAX_AGE_CARDS);
+  ).slice(0, city.ageCardsUnlimited ? undefined : MAX_AGE_CARDS);
   const multiClinic = clinicsData.length > 1;
 
   // Картка програми видима, коли є програма, клініка і склад; від цього – якір «Програми клінік», ItemList.
@@ -343,7 +343,7 @@ export default async function MaleAgeVid50CityPage({ citySlug }: { citySlug: str
               {zoneTexts.sub && <p className="mt-3 text-[17px] leading-relaxed text-gray-600">{zoneTexts.sub}</p>}
             </div>
             <div className="mt-6">
-              <AgeProgramsZone cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+              <AgeProgramsZone maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
                 {zoneCards.length === 0 ? (
                   <p className={P}>Дані про програму клініки зараз недоступні. Перелік вище можна пройти в будь-якій клініці.</p>
                 ) : (
