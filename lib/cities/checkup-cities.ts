@@ -211,7 +211,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Києві',
     inCity: 'у Києві',
     clinicSlug: 'denis',
-    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo'],
+    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo', 'healthy-happy', 'fayna-klinika'],
     ageAllClinicOffers: true,
     ageCardsUnlimited: true,
     clinics: [
