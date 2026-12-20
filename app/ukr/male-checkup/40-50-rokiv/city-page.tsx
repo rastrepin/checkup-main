@@ -410,8 +410,7 @@ export default async function MaleAge4050CityPage({ citySlug }: { citySlug: stri
             <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-10">
               <div className="max-w-3xl text-[14px] text-gray-600 leading-relaxed">
                 <p>
-                  Чекап для чоловіків 40–50 років у {city.loc} можна пройти в {clinic.name}: {branches.length}{' '}
-                  {branchesWord(branches.length)} –{' '}
+                  Чекап для чоловіків 40–50 років у {city.loc} можна пройти в {clinic.name}: {branches.length > 1 ? `${branches.length} ${branchesWord(branches.length)} – ` : ''}
                   {branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
                   {program ? ` Програма клініки для цього віку – «${program.name_ua}».` : ''}
                 </p>
@@ -419,8 +418,7 @@ export default async function MaleAge4050CityPage({ citySlug }: { citySlug: stri
                   .filter((c, gi) => gi > 0 && c.firstOfClinic && c.branches.length > 0)
                   .map((g) => g.clinic && (
                   <p key={g.key} className="mt-3">
-                    Чекап для чоловіків 40–50 років у {city.loc} можна пройти в {g.clinic.name}: {g.branches.length}{' '}
-                    {branchesWord(g.branches.length)} –{' '}
+                    Чекап для чоловіків 40–50 років у {city.loc} можна пройти в {g.clinic.name}: {g.branches.length > 1 ? `${g.branches.length} ${branchesWord(g.branches.length)} – ` : ''}
                     {g.branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
                     {g.program ? ` Програма клініки для цього віку – «${g.program.name_ua}».` : ''}
                   </p>

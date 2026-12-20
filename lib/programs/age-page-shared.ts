@@ -217,7 +217,9 @@ export function geoText(params: {
   const { subject, cityIn = 'у Харкові', clinicName, branches, programName, missingText } = params;
   const count = BRANCH_COUNT_WORDS[branches.length] ?? String(branches.length);
   const list = branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ');
-  let text = `${subject} ${cityIn} можна пройти в ${clinicName}: ${count} ${branchesWord(branches.length)}, ${list}.`;
+  // Одна філія – лише адреса, без «одна філія, » (Ігор 20.12); кілька – «три філії, …».
+  const head = branches.length > 1 ? `${count} ${branchesWord(branches.length)}, ` : '';
+  let text = `${subject} ${cityIn} можна пройти в ${clinicName}: ${head}${list}.`;
   if (programName) text += ` Програма клініки: «${programName}».`;
   if (missingText) text += ` ${missingText}`;
   return text;
