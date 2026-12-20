@@ -47,7 +47,14 @@ export const metadata: Metadata = {
   description: c.front.description,
   robots: INDEX_ROBOTS,
   alternates: { canonical: URL },
-  openGraph: { title: c.front.title, description: c.front.description, url: URL, locale: 'uk_UA', type: 'website' },
+  openGraph: {
+    title: c.front.title,
+    description: c.front.description,
+    url: URL,
+    locale: 'uk_UA',
+    type: 'website',
+    images: [{ url: `${SITE_URL}/assets/clinics/denis/top-clinic-denis.jpg`, width: 600, height: 400 }],
+  },
 };
 
 interface Row {
@@ -85,6 +92,18 @@ function countsLine(c: ProgramComposition): string | undefined {
   return parts.length ? parts.join(' · ') : undefined;
 }
 
+// Перелінковка (SEO): програма → вікова сторінка Києва, де вона стоїть поруч з програмами інших клінік
+// (platform_program_offers DENIS, перевірено 20.12). Кардіочекапи вікової сторінки не мають – без посилання.
+const COMPARE: Record<string, { href: string; label: string }> = {
+  'zhinky-do-40-denis': { href: '/ukr/female-checkup/do-40-rokiv/kiev', label: 'Чекап для жінок 30–40 років у Києві' },
+  'zhinky-vid-40-denis': { href: '/ukr/female-checkup/40-50-rokiv/kiev', label: 'Чекап для жінок 40–50 років у Києві' },
+  'zhinky-maksi-vid-40-denis': { href: '/ukr/female-checkup/40-50-rokiv/kiev', label: 'Чекап для жінок 40–50 років у Києві' },
+  'cholovik-do-40-denis': { href: '/ukr/male-checkup/do-40-rokiv/kiev', label: 'Чекап для чоловіків 30–40 років у Києві' },
+  'cholovik-40-50-denis': { href: '/ukr/male-checkup/40-50-rokiv/kiev', label: 'Чекап для чоловіків 40–50 років у Києві' },
+  'cholovik-vid-50-denis': { href: '/ukr/male-checkup/vid-50-rokiv/kiev', label: 'Чекап для чоловіків від 50 років у Києві' },
+  'cholovik-maksi-vid-50-denis': { href: '/ukr/male-checkup/vid-50-rokiv/kiev', label: 'Чекап для чоловіків від 50 років у Києві' },
+};
+
 const payable = (p: CheckupProgram) => p.price_discount ?? p.price_regular ?? null;
 
 export default async function Page() {
@@ -106,7 +125,24 @@ export default async function Page() {
         description: c.front.description,
         ...(heroPhoto ? { image: `${SITE_URL}${heroPhoto.src}` } : {}),
         address: { '@type': 'PostalAddress', streetAddress: 'вул. Композитора Мейтуса, 5', addressLocality: 'Київ', addressCountry: 'UA' },
+        geo: { '@type': 'GeoCoordinates', latitude: 50.386515, longitude: 30.462315 },
         openingHours: ['Mo-Sa 08:00-18:00', 'Su 09:00-16:00'],
+        ...(programs.length
+          ? {
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: S.programs.title,
+                itemListElement: programs
+                  .filter((r) => payable(r.program) != null)
+                  .map((r) => ({
+                    '@type': 'Offer',
+                    itemOffered: { '@type': 'MedicalProcedure', name: r.program.name_ua },
+                    price: payable(r.program),
+                    priceCurrency: 'UAH',
+                  })),
+              },
+            }
+          : {}),
       },
       {
         '@type': 'BreadcrumbList',
@@ -187,6 +223,7 @@ export default async function Page() {
               points: [composition.consultationsSummary, composition.instrumentalSummary, composition.labSummary].filter(Boolean),
               price: payable(p),
               priceOld: p.price_discount != null ? p.price_regular : null,
+              compare: COMPARE[p.slug] ?? null,
             }))}
           />
         </Section>
