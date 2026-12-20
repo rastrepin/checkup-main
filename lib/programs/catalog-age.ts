@@ -24,6 +24,8 @@ const GROUP_SEGMENTS: Record<string, AgeSegment[]> = {
   '40+': ['40-50-rokiv', 'vid-50-rokiv'],
   '40-64': ['40-50-rokiv', 'vid-50-rokiv'],
   '65+': ['vid-50-rokiv'],
+  // Файна «Впевненість 30+» (Київ, 20.12).
+  '30+': ['do-40-rokiv', '40-50-rokiv', 'vid-50-rokiv'],
   any: CATALOG_AGES,
 };
 
@@ -39,8 +41,14 @@ export function isCatalogAge(v: string | null | undefined): v is AgeSegment {
 
 /** Значення `#age=` з адреси; null – немає або невідоме. */
 export function ageFromHash(hash: string): AgeSegment | null {
-  const m = hash.match(/^#age=([a-z0-9-]+)$/);
+  const m = hash.match(/^#age=([a-z0-9-]+)(?:&bank=(?:left|right))?$/);
   return m && isCatalogAge(m[1]) ? m[1] : null;
+}
+
+/** Берег з адреси каталогу: `#age=…&bank=left` (посилання з вікової сторінки Києва з вибраним берегом, Ігор 20.12). */
+export function bankFromHash(hash: string): 'left' | 'right' | null {
+  const m = hash.match(/^#age=[a-z0-9-]+&bank=(left|right)$/);
+  return m ? (m[1] as 'left' | 'right') : null;
 }
 
 /** Підпис віку програми в картці (§4.1 п. 3): точна група – з filterAges (за порядком CATALOG_AGES), any / after-40 – окремі підписи. */
