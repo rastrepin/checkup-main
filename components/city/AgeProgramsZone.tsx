@@ -9,7 +9,8 @@
 
 import type { ReactNode } from 'react';
 import { CatalogLink } from '@/components/city/BookingFlow';
-import BankFilter, { type Bank } from '@/components/city/BankFilter';
+import BankFilter from '@/components/city/BankFilter';
+import { hasBothBanks, type ClinicBank } from '@/lib/cities/banks';
 import { mergeLabels } from '@/lib/format/labels';
 import {
   AgeProgramCard,
@@ -68,12 +69,12 @@ export default function AgeProgramsZone({
   /** Межа карток; null – без межі (city.ageCardsUnlimited, Київ, Ігор 19.12 «1Б»). */
   maxCards?: number | null;
   /** Берег клініки за clinics.slug (city.clinicBanks, Київ). Фільтр «Берег» – лише коли серед карток є обидва береги (Ігор 20.12). */
-  banks?: Record<string, Bank>;
+  banks?: Record<string, ClinicBank>;
 }) {
   const L = mergeLabels(AGE_PROGRAMS_ZONE_LABELS, labels);
   const shown = maxCards === null ? cards : cards.slice(0, maxCards);
   const multi = shown.length > 1;
-  const bankMode = new Set(shown.map((c) => banks?.[c.clinic.slug]).filter(Boolean)).size > 1;
+  const bankMode = hasBothBanks(shown.map((c) => banks?.[c.clinic.slug]));
   const link = catalogLink && shown.length > 0 ? catalogLink : null;
   return (
     <div className="max-w-[720px]">

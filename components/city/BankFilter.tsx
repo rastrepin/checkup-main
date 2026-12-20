@@ -7,7 +7,9 @@
 import { useState, type ReactNode } from 'react';
 import { CatalogLink } from '@/components/city/BookingFlow';
 
-export type Bank = 'left' | 'right';
+import { bankMatches, type Bank, type ClinicBank } from '@/lib/cities/banks';
+
+export type { Bank };
 
 const SELECT =
   'min-h-[44px] w-full sm:w-auto rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-white px-3 text-[15px] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]';
@@ -34,7 +36,7 @@ export default function BankFilter({
   after,
   catalogLink,
 }: {
-  items: { key: string; bank: Bank | null; node: ReactNode }[];
+  items: { key: string; bank: ClinicBank | null; node: ReactNode }[];
   gridClassName: string;
   labels?: BankFilterLabels;
   /** Відступ над полем: хаб – mt-6; зона програм вікової сторінки – без відступу. */
@@ -57,7 +59,7 @@ export default function BankFilter({
       </label>
       <div className={gridClassName}>
         {items.map((it) => (
-          <div key={it.key} className={bank !== '' && it.bank !== bank ? 'hidden' : 'contents'}>
+          <div key={it.key} className={bankMatches(it.bank, bank) ? 'contents' : 'hidden'}>
             {it.node}
           </div>
         ))}
