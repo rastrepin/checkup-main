@@ -18,6 +18,12 @@ const GROUP_SEGMENTS: Record<string, AgeSegment[]> = {
   '30-45': ['do-40-rokiv', '40-50-rokiv'],
   '45+': ['40-50-rokiv', 'vid-50-rokiv'],
   'do-45': ['do-30-rokiv', 'do-40-rokiv', '40-50-rokiv'],
+  // Інші групи клінік у базі (DENIS, клініки Стамбула; 20.12) – за тим самим правилом перетину.
+  '18-39': ['do-30-rokiv', 'do-40-rokiv'],
+  '<40': ['do-30-rokiv', 'do-40-rokiv'],
+  '40+': ['40-50-rokiv', 'vid-50-rokiv'],
+  '40-64': ['40-50-rokiv', 'vid-50-rokiv'],
+  '65+': ['vid-50-rokiv'],
   any: CATALOG_AGES,
 };
 
