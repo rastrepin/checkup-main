@@ -36,6 +36,8 @@ export interface AgeCatalogLink {
   filterAge: string;
   /** Кількість програм каталогу для цього віку (не показаних карток) – параметр події і {n} у тексті. */
   programsCount: number;
+  /** Речення під посиланням (Київ): у каталозі є й програми для будь-якого віку. */
+  note?: string | null;
 }
 
 export default function AgeProgramsZone({
@@ -71,11 +73,13 @@ export default function AgeProgramsZone({
   const L = mergeLabels(AGE_PROGRAMS_ZONE_LABELS, labels);
   const shown = maxCards === null ? cards : cards.slice(0, maxCards);
   const multi = shown.length > 1;
+  const bankMode = new Set(shown.map((c) => banks?.[c.clinic.slug]).filter(Boolean)).size > 1;
+  const link = catalogLink && shown.length > 0 ? catalogLink : null;
   return (
     <div className="max-w-[720px]">
       <div className="min-w-0 flex flex-col gap-4">
         {nature && shown.length > 0 && <p className="text-[15px] leading-relaxed text-text-secondary">{nature}</p>}
-        {new Set(shown.map((c) => banks?.[c.clinic.slug]).filter(Boolean)).size > 1 ? (
+        {bankMode ? (
           // Фільтр берега (Київ, Ігор 20.12): той самий select, що на хабі; картки в серверному HTML, фільтр лише ховає.
           <BankFilter
             labelClassName="sm:self-start"
@@ -85,14 +89,21 @@ export default function AgeProgramsZone({
               bank: banks?.[card.clinic.slug] ?? null,
               node: <AgeProgramCard card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />,
             }))}
+            after={multi ? <p className="mt-4 text-[13px] leading-snug text-text-secondary">{L.orderNote}</p> : null}
+            catalogLink={link}
           />
         ) : (
           shown.map((card, i) => (
             <AgeProgramCard key={card.key} card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />
           ))
         )}
-        {multi && <p className="text-[13px] leading-snug text-text-secondary">{L.orderNote}</p>}
-        {catalogLink && shown.length > 0 && <CatalogLink href={catalogLink.href} label={catalogLink.label} filterAge={catalogLink.filterAge} programsCount={catalogLink.programsCount} />}
+        {!bankMode && multi && <p className="text-[13px] leading-snug text-text-secondary">{L.orderNote}</p>}
+        {!bankMode && link && (
+          <div className="flex flex-col gap-1">
+            <CatalogLink href={link.href} label={link.label} filterAge={link.filterAge} programsCount={link.programsCount} />
+            {link.note && <p className="text-[14px] leading-snug text-text-secondary">{link.note}</p>}
+          </div>
+        )}
         {children}
       </div>
     </div>

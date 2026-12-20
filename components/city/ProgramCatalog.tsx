@@ -12,7 +12,7 @@ import { BookCta } from '@/components/city/BookingFlow';
 import { catalogEvents } from '@/lib/ga4';
 import { fillLabel } from '@/lib/format/labels';
 import { formatPrice } from '@/lib/format/price';
-import { ageFromHash, CATALOG_AGES, programMatchesAge } from '@/lib/programs/catalog-age';
+import { ageFromHash, bankFromHash, CATALOG_AGES, programMatchesAge } from '@/lib/programs/catalog-age';
 import type { Bank, BankFilterLabels } from '@/components/city/BankFilter';
 import type { AgeSegment } from '@/lib/plan/age-groups';
 
@@ -167,6 +167,9 @@ export default function ProgramCatalog({
       const a = ageFromHash(hash);
       if (a) {
         setAge(a);
+        // Берег з вікової сторінки Києва (#age=…&bank=…); без нього фільтр берега не змінюється.
+        const b = bankFromHash(hash);
+        if (b) setBank(b);
         setExpanded(false);
         // Перехід з вікової сторінки (#age=…) або зі зміни адреси: фільтр + прокрутка до каталогу.
         scrollToCatalog();

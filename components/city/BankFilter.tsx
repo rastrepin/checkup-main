@@ -5,6 +5,7 @@
 // Вигляд – той самий select, що у фільтрі каталогу (components/city/ProgramCatalog.tsx).
 
 import { useState, type ReactNode } from 'react';
+import { CatalogLink } from '@/components/city/BookingFlow';
 
 export type Bank = 'left' | 'right';
 
@@ -30,12 +31,18 @@ export default function BankFilter({
   gridClassName,
   labels = BANK_FILTER_LABELS,
   labelClassName = 'mt-6',
+  after,
+  catalogLink,
 }: {
   items: { key: string; bank: Bank | null; node: ReactNode }[];
   gridClassName: string;
   labels?: BankFilterLabels;
   /** Відступ над полем: хаб – mt-6; зона програм вікової сторінки – без відступу. */
   labelClassName?: string;
+  /** Під картками (зона вікової сторінки): примітка «Порядок – не рейтинг». */
+  after?: ReactNode;
+  /** Посилання на каталог сторінки статі: вибраний берег додається до адреси (#age=…&bank=…), Київ, Ігор 20.12. */
+  catalogLink?: { href: string; label: string; filterAge: string; programsCount: number; note?: string | null } | null;
 }) {
   const [bank, setBank] = useState<'' | Bank>('');
   return (
@@ -55,6 +62,18 @@ export default function BankFilter({
           </div>
         ))}
       </div>
+      {after}
+      {catalogLink && (
+        <div className="mt-4 flex flex-col gap-1">
+          <CatalogLink
+            href={bank ? `${catalogLink.href}&bank=${bank}` : catalogLink.href}
+            label={catalogLink.label}
+            filterAge={catalogLink.filterAge}
+            programsCount={catalogLink.programsCount}
+          />
+          {catalogLink.note && <p className="text-[14px] leading-snug text-text-secondary">{catalogLink.note}</p>}
+        </div>
+      )}
     </div>
   );
 }
