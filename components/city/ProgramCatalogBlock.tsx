@@ -109,6 +109,7 @@ export default function ProgramCatalogBlock({
   const items: CatalogItem[] = catalog.programs.map((p) => ({
     key: p.key,
     clinicSlug: p.clinic.slug,
+    bank: city.clinicBanks?.[p.clinic.slug] ?? null,
     programSlug: p.program.slug,
     ageGroup: p.ageGroup,
     price: p.payable,
@@ -176,6 +177,7 @@ export default function ProgramCatalogBlock({
             ageHref={ageHref}
             sourceCta={SOURCE_CTA}
             bookLabel={lang === 'uk' ? BOOK_LABEL : HUB_UI[lang].catalog.bookWithPrice}
+            bankLabels={HUB_UI[lang].bank}
           />
         </div>
       </Section>

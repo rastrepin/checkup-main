@@ -9,6 +9,7 @@
 
 import type { ReactNode } from 'react';
 import { CatalogLink } from '@/components/city/BookingFlow';
+import BankFilter, { type Bank } from '@/components/city/BankFilter';
 import { mergeLabels } from '@/lib/format/labels';
 import {
   AgeProgramCard,
@@ -47,6 +48,7 @@ export default function AgeProgramsZone({
   nature,
   catalogLink = null,
   maxCards = MAX_AGE_CARDS,
+  banks,
 }: {
   cards: AgeZoneCard[];
   cityLoc: string;
@@ -63,6 +65,8 @@ export default function AgeProgramsZone({
   catalogLink?: AgeCatalogLink | null;
   /** Межа карток; null – без межі (city.ageCardsUnlimited, Київ, Ігор 19.12 «1Б»). */
   maxCards?: number | null;
+  /** Берег клініки за clinics.slug (city.clinicBanks, Київ). Фільтр «Берег» – лише коли серед карток є обидва береги (Ігор 20.12). */
+  banks?: Record<string, Bank>;
 }) {
   const L = mergeLabels(AGE_PROGRAMS_ZONE_LABELS, labels);
   const shown = maxCards === null ? cards : cards.slice(0, maxCards);
@@ -71,9 +75,22 @@ export default function AgeProgramsZone({
     <div className="max-w-[720px]">
       <div className="min-w-0 flex flex-col gap-4">
         {nature && shown.length > 0 && <p className="text-[15px] leading-relaxed text-text-secondary">{nature}</p>}
-        {shown.map((card, i) => (
-          <AgeProgramCard key={card.key} card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />
-        ))}
+        {new Set(shown.map((c) => banks?.[c.clinic.slug]).filter(Boolean)).size > 1 ? (
+          // Фільтр берега (Київ, Ігор 20.12): той самий select, що на хабі; картки в серверному HTML, фільтр лише ховає.
+          <BankFilter
+            labelClassName="sm:self-start"
+            gridClassName="mt-4 flex flex-col gap-4"
+            items={shown.map((card, i) => ({
+              key: card.key,
+              bank: banks?.[card.clinic.slug] ?? null,
+              node: <AgeProgramCard card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />,
+            }))}
+          />
+        ) : (
+          shown.map((card, i) => (
+            <AgeProgramCard key={card.key} card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />
+          ))
+        )}
         {multi && <p className="text-[13px] leading-snug text-text-secondary">{L.orderNote}</p>}
         {catalogLink && shown.length > 0 && <CatalogLink href={catalogLink.href} label={catalogLink.label} filterAge={catalogLink.filterAge} programsCount={catalogLink.programsCount} />}
         {children}
