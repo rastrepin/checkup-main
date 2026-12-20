@@ -12,7 +12,7 @@ import { countText } from '@/components/frame/ProgramCard';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
-import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
+import ClinicProgramList from '@/components/clinic/ClinicProgramList';
 import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
 import { ClinicSectionHeading, ClinicParagraphs, ClinicInfoGrid } from '@/components/clinic/ClinicText';
 import { readClinic, readClinicData } from '@/lib/clinics/content';
@@ -177,21 +177,18 @@ export default async function Page() {
           </div>
         </Section>
 
-        <Section tone="white" id="prohramy">
+        <Section tone="white" width="read" id="prohramy">
           <ClinicSectionHeading>{S.programs.title}</ClinicSectionHeading>
-          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2 xl:grid-cols-3">
-            {programs.map(({ program: p, composition }) => (
-              <ClinicProgramCard
-                key={p.slug}
-                title={p.name_ua}
-                intro={countsLine(composition)}
-                points={[composition.consultationsSummary, composition.instrumentalSummary, composition.labSummary].filter(Boolean)}
-                price={payable(p)}
-                priceOld={p.price_discount != null ? p.price_regular : null}
-                programSlug={p.slug}
-              />
-            ))}
-          </div>
+          <ClinicProgramList
+            items={programs.map(({ program: p, composition }) => ({
+              slug: p.slug,
+              title: p.name_ua,
+              intro: countsLine(composition),
+              points: [composition.consultationsSummary, composition.instrumentalSummary, composition.labSummary].filter(Boolean),
+              price: payable(p),
+              priceOld: p.price_discount != null ? p.price_regular : null,
+            }))}
+          />
         </Section>
 
         <Section tone="muted" width="read" id="yak-prokhodyt">
