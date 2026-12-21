@@ -230,5 +230,29 @@
     "city": "kiev",
     "match": "tproduct-id",
     "note": "Колоноскопія в TOP CLINIC DENIS, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-664071269651-schorchnii-chek-ap-dlya-zhnok-vkom-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для жінок віком 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-248643186471-schorchnii-chek-ap-dlya-cholovkv-45-v-me",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для чоловіків 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-544234524991-schorchnii-chek-ap-dlya-cholovkv-do-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек-ап для чоловіків до 45 в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
   }
 ]
