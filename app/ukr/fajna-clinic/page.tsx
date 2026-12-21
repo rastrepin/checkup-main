@@ -8,6 +8,7 @@ import SiteFooter from '@/components/frame/SiteFooter';
 import { ButtonLink } from '@/components/frame/Button';
 import { InfoCard, Lead, StageScale } from '@/components/frame/TextBlocks';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import { loadCheckupBranches } from '@/lib/clinics/checkup-branches';
 import { readClinic, readClinicData, type ClinicQuote, type ClinicSection } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -96,7 +97,8 @@ function ItemsGrid({ sec }: { sec: ClinicSection }) {
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const bookingBranches = await loadCheckupBranches(CLINIC_ID);
   const hero = S.hero;
   const branches = S.branches.items;
   const mission = S.mission;
@@ -287,7 +289,7 @@ export default function Page() {
         <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label={BOOK} className="w-full sm:w-auto" />} />
       </main>
       <SiteFooter city={null} />
-      <BookingFlow programs={[]} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+      <BookingFlow programs={[]} branches={bookingBranches} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
 }
