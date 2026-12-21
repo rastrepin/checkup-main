@@ -232,6 +232,134 @@
     "note": "Колоноскопія в TOP CLINIC DENIS, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
   },
   {
+    "source": "/ukr/female-checkup/premium/kiev/tproduct/796994215-983372188092-chek-ap-zdorovya-zhnki-40-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Жінки 40+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/ukr/female-checkup/premium/kiev/tproduct/796994215-319116021572-chek-ap-zdorovya-zhnki-50-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Жінки 50+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/rplus/tproduct/683979874-110126880292-chek-ap-zdorovya-cholovka-40-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Чоловіка 40+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/rplus/tproduct/683979874-619665904932-chek-ap-zdorovya-cholovka-30-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Чоловіка 30+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/rplus/tproduct/683979874-584718108192-chek-ap-zdorovya-cholovka-20-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Чоловіка 20+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/rplus/tproduct/683979874-446872662312-chek-ap-zdorovya-cholovka-50-v-r-plus",
+    "destination": "/ukr/rplus",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка програми «Чек-ап Здоров'я Чоловіка 50+ в R plus» → сторінка клініки (зразок MED OK, DENIS)"
+  },
+  {
+    "source": "/rplus/tproduct/450929581-412674359731-koruna-llya-anatolvna",
+    "destination": "/ukr/doctors/koruna-liliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коруна Лілія Анатоліївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-440874753251-shaposhnk-olga-mikolavna",
+    "destination": "/ukr/doctors/shaposhnik-olha",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Шапошнік Ольга Миколаївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-915188319621-karatava-llya-mikolavna",
+    "destination": "/ukr/doctors/karataieva-liliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Каратаєва Лілія Миколаївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-283107877471-solomenko-olga-mikolavna",
+    "destination": "/ukr/doctors/solomenko-olha",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Соломенко Ольга Миколаївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-553357058371-onischenko-rina-andrvna",
+    "destination": "/ukr/doctors/onyshchenko-iryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Онищенко Ірина Андріївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-419768279241-kvashenko-valentina-pavlvna",
+    "destination": "/ukr/doctors/kvashenko-valentyna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Квашенко Валентина Павлівна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-912380653831-sapozhak-nna-mikolavna",
+    "destination": "/ukr/doctors/sapozhak-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Сапожак Інна Миколаївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-244795667751-dobrogorska-lesya-danilvna",
+    "destination": "/ukr/doctors/dobrohorska-lesia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Доброгорська Леся Данилівна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/proverka-zreniya/kiev/tproduct/759889294-655540926072-lavrik-natalya-sergvna",
+    "destination": "/ukr/doctors/lavryk-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лаврик Наталія Сергіївна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/proverka-zreniya/kiev/tproduct/759889294-921165675132-lisenko-mihailo-grigorovich",
+    "destination": "/ukr/doctors/lysenko-mykhailo",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лисенко Михайло Григорович, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
     "source": "/ukr/medok/tproduct/811870387-664071269651-schorchnii-chek-ap-dlya-zhnok-vkom-45-v",
     "destination": "/ukr/medok",
     "class": "tproduct-program",
