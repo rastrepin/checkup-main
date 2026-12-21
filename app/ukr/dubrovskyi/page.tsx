@@ -268,7 +268,7 @@ export default async function Page() {
           </div>
         </Section>
 
-        <GeoBlock tone="muted" paragraphs={['Євген Дубровський, засновник Клініки Лікаря Дубровського, Київ']} addresses={addresses} />
+        <GeoBlock tone="muted" paragraphs={['Клініка Лікаря Дубровського, Київ']} addresses={addresses} />
 
         <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label="Записатися на консультацію" className="w-full sm:w-auto" />} />
       </main>
