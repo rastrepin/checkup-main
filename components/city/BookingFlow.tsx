@@ -119,7 +119,7 @@ interface BookingFlowProps {
 
 type Contact = 'call' | 'telegram' | 'viber';
 
-function formatPhone(value: string): string {
+export function formatPhone(value: string): string {
   const digits = value.replace(/\D/g, '');
   if (digits.length === 0) return '';
   if (digits.length <= 2) return `+${digits}`;
@@ -129,7 +129,7 @@ function formatPhone(value: string): string {
   return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)} ${digits.slice(10, 12)}`;
 }
 
-function getSessionId(): string {
+export function getSessionId(): string {
   try {
     const KEY = 'cu_session_id';
     let sid = window.sessionStorage.getItem(KEY);
