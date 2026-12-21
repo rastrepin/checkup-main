@@ -273,10 +273,10 @@ export default async function FemaleAge3040CityPage({ citySlug }: { citySlug: st
   const catalog = await fetchGenderCatalog(city, 'female');
   const catalogCount = countForAge(catalog, 'do-40-rokiv');
   const zoneTexts = clinicZoneTexts(city, 'female', 'do-40-rokiv', catalogCount);
-  const catalogLabel = catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
+  const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
     catalog.programs.length > 0 && catalogLabel
-      ? { href: catalogHref('female', 'do-40-rokiv', city), label: catalogLabel, filterAge: 'do-40-rokiv', programsCount: catalogCount }
+      ? { href: catalogHref('female', 'do-40-rokiv', city), label: catalogLabel, filterAge: 'do-40-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
       : null;
   // Закріплена панель вікової сторінки – лише панель плану (MyPlanClient): відступ під футером, коли вона є на сторінці.
   const planData = await fetchMyPlan('female', 'do-40-rokiv', city);
@@ -423,7 +423,7 @@ export default async function FemaleAge3040CityPage({ citySlug }: { citySlug: st
         ))}
         <div className="bg-[var(--zone-program-bg)]">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-14 pt-8 lg:pt-12 pb-[var(--space-section)]">
-            <AgeProgramsZone maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+            <AgeProgramsZone banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
               {zoneCards.length === 0 && (
                 <p className={TEXT}>Дані про програму клініки зараз недоступні. Перелік обстежень із цієї сторінки можна пройти в будь-якій клініці.</p>
               )}

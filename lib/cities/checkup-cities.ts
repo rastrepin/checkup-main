@@ -1,3 +1,4 @@
+import type { ClinicBank } from '@/lib/cities/banks';
 // Міста вікових сторінок чекапу (тип 5a) – конвеєр міграції сторінок з Tilda, 30.10.2026.
 // Шаблон кожної вікової сторінки – app/ukr/{female,male}-checkup/{вік}/city-page.tsx; сторінка міста –
 // тонка обгортка {вік}/{slug}/page.tsx (буквальна папка, як вимагає scripts/check-routes.mjs).
@@ -55,7 +56,7 @@ export interface CheckupCity {
   ageCardsUnlimited?: boolean;
   /** Берег Дніпра філії клініки для фільтра «Лівий / Правий берег» на хабі (Ігор 12.12, Київ). Ключ – clinics.slug.
    *  Тимчасово в конфігу: поля в clinic_branches ще немає (задача Data registry); після неї – читати з бази. */
-  clinicBanks?: Record<string, 'left' | 'right'>;
+  clinicBanks?: Record<string, ClinicBank>;
   /** Клініки-партнери міста для хабу і сторінок статі в порядку показу. Одна – варіант А, кілька – варіант Б
    *  (CITY-HUB-TEXTS: Ужгород – Б). */
   clinics: CityClinic[];
@@ -181,6 +182,21 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
   },
+  // Вінниця (21.12.2026): MED OK (clinics.slug medok), варіант А. 5 програм з сайту medok.vn.ua (ціни 20.12),
+  // записав Дует 21.12. МЦ «Статус» з Tilda поки не мігруємо (Ігор 20.12). На вікових – до 3 карток клініки:
+  // у 40–50 перетинаються дві програми («до 45» і «45+»), тому ageAllClinicOffers, як Львів.
+  vinnytsia: {
+    slug: 'vinnytsia',
+    name: 'Вінниця',
+    loc: 'Вінниці',
+    inCity: 'у Вінниці',
+    clinicSlug: 'medok',
+    ageAllClinicOffers: true,
+    clinics: [{ slug: 'medok', tildaPath: '/ukr/medok', shortName: 'MED OK' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'vinnytsia',
+  },
   // Львів (14.12.2026): Symbiotyka і Оксфорд Медікал Львів (clinics.slug symbiotyka, oxfordmed), варіант Б
   // (рішення Ігоря 14.12). Інші 5 клінік Tilda Львова у базі не записані – на нових сторінках їх немає.
   // Обидві клініки мають піддомен, але сторінки чекапу там ще немає – посилання «Сторінка клініки» не показуємо.
@@ -210,7 +226,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Києві',
     inCity: 'у Києві',
     clinicSlug: 'denis',
-    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo'],
+    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo', 'healthy-happy', 'fayna-klinika'],
     ageAllClinicOffers: true,
     ageCardsUnlimited: true,
     clinics: [
@@ -220,6 +236,8 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ', shortNameRu: 'Медиан Подол' },
       { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина', shortNameRu: 'Медиан Троещина' },
       { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського', shortNameRu: 'Клиника Дубровского' },
+      { slug: 'healthy-happy', tildaPath: '/ukr/healthyandhappy', shortName: 'Healthy & Happy' },
+      { slug: 'fayna-klinika', tildaPath: '/ukr/fajna-clinic', shortName: 'Файна клініка', shortNameRu: 'Файна клиника' },
     ],
     clinicBanks: {
       denis: 'right',
@@ -228,6 +246,10 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
       'median-podil': 'right',
       'kl-dubrovskogo': 'right',
       'median-troieshchyna': 'left',
+      // Healthy & Happy: Саксаганського 39А і Берестейський 65 – обидві філії правий берег (20.12).
+      'healthy-happy': 'right',
+      // Файна: Крістерів і Олеся (Виноградар) – правий; Воскресенка і Харківська (Ревуцького) – лівий (20.12).
+      'fayna-klinika': 'both',
     },
     otherServices: {},
     contentDir: 'city-template',

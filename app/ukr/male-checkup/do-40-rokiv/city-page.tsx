@@ -225,10 +225,10 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
   const catalog = await fetchGenderCatalog(city, 'male');
   const catalogCount = countForAge(catalog, 'do-40-rokiv');
   const zoneTexts = clinicZoneTexts(city, 'male', 'do-40-rokiv', catalogCount);
-  const catalogLabel = catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
+  const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
     catalog.programs.length > 0 && catalogLabel
-      ? { href: catalogHref('male', 'do-40-rokiv', city), label: catalogLabel, filterAge: 'do-40-rokiv', programsCount: catalogCount }
+      ? { href: catalogHref('male', 'do-40-rokiv', city), label: catalogLabel, filterAge: 'do-40-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
       : null;
   // Закріплена панель вікової сторінки – лише панель плану (MyPlanClient): відступ під футером, коли вона є на сторінці.
   const planData = await fetchMyPlan('male', 'do-40-rokiv', city);
@@ -341,7 +341,7 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
               {zoneTexts.sub && <p className="mt-3 text-[17px] leading-relaxed text-gray-600">{zoneTexts.sub}</p>}
             </div>
             <div className="mt-6">
-              <AgeProgramsZone maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+              <AgeProgramsZone banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
                 {zoneCards.length === 0 ? (
                   <p className={P}>Дані про програму клініки зараз недоступні. Перелік вище можна пройти в будь-якій клініці.</p>
                 ) : (
@@ -409,8 +409,7 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
             <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-10">
               <div className="max-w-3xl text-[14px] text-gray-600 leading-relaxed">
                 <p>
-                  Чекап для чоловіків 30–40 років у {city.loc} можна пройти в {clinic.name}: {branches.length}{' '}
-                  {branchesWord(branches.length)} –{' '}
+                  Чекап для чоловіків 30–40 років у {city.loc} можна пройти в {clinic.name}: {branches.length > 1 ? `${branches.length} ${branchesWord(branches.length)} – ` : ''}
                   {branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
                   {program ? ` Програма клініки для цього віку – «${program.name_ua}».` : ''}
                 </p>
@@ -418,8 +417,7 @@ export default async function MaleAge3040CityPage({ citySlug }: { citySlug: stri
                   .filter((c, gi) => gi > 0 && c.firstOfClinic && c.branches.length > 0)
                   .map((g) => g.clinic && (
                   <p key={g.key} className="mt-3">
-                    Чекап для чоловіків 30–40 років у {city.loc} можна пройти в {g.clinic.name}: {g.branches.length}{' '}
-                    {branchesWord(g.branches.length)} –{' '}
+                    Чекап для чоловіків 30–40 років у {city.loc} можна пройти в {g.clinic.name}: {g.branches.length > 1 ? `${g.branches.length} ${branchesWord(g.branches.length)} – ` : ''}
                     {g.branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
                     {g.program ? ` Програма клініки для цього віку – «${g.program.name_ua}».` : ''}
                   </p>

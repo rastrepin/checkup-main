@@ -4,6 +4,7 @@ import Hero from '@/components/frame/Hero';
 import Section from '@/components/frame/Section';
 import ClinicCard from '@/components/city/ClinicCard';
 import BankFilter from '@/components/city/BankFilter';
+import { hasBothBanks } from '@/lib/cities/banks';
 import { HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
 import CityMdBlocks, { MD_LINK, MD_P, MdInlines } from '@/components/city/CityMdBlocks';
 import {
@@ -256,12 +257,12 @@ export function ClinicsBlock({
   const variant = cityVariant(city);
   const section = doc.sections[`clinic_${variant}`];
   const price = docText(doc, 'price_line');
-  const banks = new Set(clinics.map((c) => city.clinicBanks?.[c.slug]).filter(Boolean));
+  const bothBanks = hasBothBanks(clinics.map((c) => city.clinicBanks?.[c.slug]));
   return (
     <Section tone={tone} width="read" id="klinika">
       <MdSectionBody section={section} />
       {price && <p className="mt-5 font-serif text-[20px] font-bold text-text-primary">{price}</p>}
-      {banks.size > 1 ? (
+      {bothBanks ? (
         // Фільтр берега (Київ): лише коли в місті є клініки обох берегів.
         <BankFilter
           gridClassName={`mt-6 grid grid-cols-1 gap-[var(--space-grid)] ${variant === 'b' ? 'md:grid-cols-2' : ''}`}
