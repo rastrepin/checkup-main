@@ -182,6 +182,21 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
   },
+  // Вінниця (21.12.2026): MED OK (clinics.slug medok), варіант А. 5 програм з сайту medok.vn.ua (ціни 20.12),
+  // записав Дует 21.12. МЦ «Статус» з Tilda поки не мігруємо (Ігор 20.12). На вікових – до 3 карток клініки:
+  // у 40–50 перетинаються дві програми («до 45» і «45+»), тому ageAllClinicOffers, як Львів.
+  vinnytsia: {
+    slug: 'vinnytsia',
+    name: 'Вінниця',
+    loc: 'Вінниці',
+    inCity: 'у Вінниці',
+    clinicSlug: 'medok',
+    ageAllClinicOffers: true,
+    clinics: [{ slug: 'medok', tildaPath: '/ukr/medok', shortName: 'MED OK' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'vinnytsia',
+  },
   // Львів (14.12.2026): Symbiotyka і Оксфорд Медікал Львів (clinics.slug symbiotyka, oxfordmed), варіант Б
   // (рішення Ігоря 14.12). Інші 5 клінік Tilda Львова у базі не записані – на нових сторінках їх немає.
   // Обидві клініки мають піддомен, але сторінки чекапу там ще немає – посилання «Сторінка клініки» не показуємо.
