@@ -422,5 +422,237 @@
     "city": "volyn",
     "match": "path-and-children",
     "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-705598427991-check-up-medium-dlya-zhnok-v-on-klnk-che",
+    "destination": "/ukr/female-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Medium для жінок в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-857320726881-check-up-minimum-dlya-zhnok-v-on-klnk-ch",
+    "destination": "/ukr/female-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Minimum для жінок в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-854309695221-check-up-medium-dlya-cholovkv-v-on-klnk",
+    "destination": "/ukr/male-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Medium для чоловіків в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-944419116441-check-up-minimum-dlya-cholovkv-v-on-klnk",
+    "destination": "/ukr/male-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Minimum для чоловіків в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-614988607131-gnekologchnii-onko-skrinng-v-on-klnk-kro",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-362111071432-endokrinologchnii-onko-skrinng-dlya-zhno",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для жінок в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-461285475252-check-up-gormonalne-zdorovya-zhnki-v-on",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гормональне здоров'я жінки\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-114411675462-urologchnii-onko-skrinng-v-on-klnk-kropi",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Урологічний онко-скринінг\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-792871588952-endokrinologchnii-onko-skrinng-dlya-chol",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для чоловіків в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-474227807852-check-up-gormonalne-zdorovya-cholovka-v",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гормональне здоров'я чоловіка\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-777028655442-check-up-gnekologchnii-v-on-klnk-bla-tse",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гінекологічний\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-809982797212-skrinng-shiiki-matki-vpl-tsitologya-v-on",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Скринінг шийки матки (ВПЛ + цитологія)\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-733376603362-gnekologchnii-onko-skrinng-v-on-klnk-bla",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-665839776922-gnekologchnii-onko-skrinng-rozshirenii-v",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг (розширений)\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-149717099522-endokrinologchnii-onko-skrinng-dlya-zhno",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для жінок в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-816038673632-check-up-reproduktologya-zhnocha-v-on-kl",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Репродуктологія жіноча\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-bila-tserkva/tproduct/1276353951-684146500162-endokrinologchnii-onko-skrinng-dlya-chol",
+    "destination": "/ukr/male-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для чоловіків в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-bila-tserkva/tproduct/1276353951-153076112002-check-up-reproduktologya-dlya-cholovkv-v",
+    "destination": "/ukr/male-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Репродуктологія\" для чоловіків в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-chernigiv/tproduct/1305944261-274787302392-check-up-zdorova-zhnka-velikii-v-on-klnk",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здорова жінка великий» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/chernigiv/tproduct/1304663071-225235476622-check-up-zdorovii-organzm-v-on-klnk-cher",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоровий організм» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/chernigiv/tproduct/1304663071-339499556512-check-up-zdorovya-zhnki-v-on-klnk-cherng",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоров'я жінки» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-chernigiv/tproduct/1305944261-663699253082-check-up-zdorovii-organzm-cholovchii-v-o",
+    "destination": "/ukr/male-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоровий організм чоловічий» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-522746309812-check-up-zhnochi-minimum-v-on-klnk-sumi",
+    "destination": "/ukr/female-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up жіночій Minimum в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-497802707902-check-up-zhnochi-medium-v-on-klnk-sumi",
+    "destination": "/ukr/female-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up жіночій Medium в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-964309680512-check-up-cholovchii-medium-v-on-klnk-sum",
+    "destination": "/ukr/male-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up чоловічий Medium в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-946278094362-check-up-cholovchii-minimum-v-on-klnk-su",
+    "destination": "/ukr/male-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up чоловічий Minimum в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-680377977712-gastroenterologchnii-check-up-v-on-klnk",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Гастроентерологічний Check-up в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-802589640852-proktologchnii-check-up-v-on-klnk-sumi",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Проктологічний Check-up в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-573347467762-skrnng-schitovidno-zalozi-v-on-klnk-sumi",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
   }
 ]
