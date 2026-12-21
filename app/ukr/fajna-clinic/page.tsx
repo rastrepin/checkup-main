@@ -17,6 +17,7 @@ import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
 import { ClinicSectionHeading, ClinicParagraphs, ClinicQuote, ClinicInfoGrid } from '@/components/clinic/ClinicText';
 import { formatPrice } from '@/lib/format/price';
 import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
+import { loadCheckupBranches } from '@/lib/clinics/checkup-branches';
 import { readClinic, readClinicData } from '@/lib/clinics/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import type { CheckupProgram } from '@/lib/types';
@@ -72,7 +73,8 @@ const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
 }));
 const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
 
-export default function Page() {
+export default async function Page() {
+  const bookingBranches = await loadCheckupBranches(CLINIC_ID);
   const hero = S.hero;
   const branches = S.branches.items;
   const mission = S.mission;
@@ -268,7 +270,7 @@ export default function Page() {
         hideWhenVisibleId={['prohramy', 'zapys']}
         labels={{ book: 'Обрати програму' }}
       />
-      <BookingFlow programs={bookingPrograms} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+      <BookingFlow programs={bookingPrograms} branches={bookingBranches} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
 }

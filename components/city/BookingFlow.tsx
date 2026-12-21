@@ -463,6 +463,7 @@ export default function BookingFlow({
                   </div>
                 )}
 
+                {branches.length > 0 && (
                 <div className="mb-4">
                   <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.branchLabel}</label>
                   <div className="space-y-2">
@@ -488,6 +489,7 @@ export default function BookingFlow({
                     ))}
                   </div>
                 </div>
+                )}
 
                 <div className="mb-5">
                   <label className="block text-sm font-semibold text-[#0b1a24] mb-2">
