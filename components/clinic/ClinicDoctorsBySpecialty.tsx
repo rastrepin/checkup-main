@@ -1,6 +1,7 @@
 // Лікарі клініки за спеціальностями (нове, 12.12.2026; ui-kit v1.25 §6.12а).
 // Рядок = основна спеціальність лікаря (перша роль без категорії); кожен лікар показується один раз.
 // Під назвою рядка – «також: …» (додаткові спеціальності лікарів групи). «Лікар УЗД», мова, стаж – не спеціальності.
+// Кількість лікарів у рядку – лише коли їх 2 і більше (Ігор 21.12).
 // Рядок – акордеон <details> (6.10: згорнутий вміст лишається в HTML). Усередині – фото 64px, ПІБ, стрілка переходу.
 // Ціна: однакова в усіх – один раз над списком; різна – у рядку лікаря; немає ціни – рядок без ціни.
 // Виняток (ui-kit v1.25 §6.12а, 12.12): лікар лише з «Лікар УЗД» – група «Лікар УЗД».
@@ -55,9 +56,11 @@ export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: 
                   <h3 className="text-[17px] font-bold text-ink leading-snug">{spec}</h3>
                   {also.length > 0 && <span className="block text-[14px] text-text-secondary leading-snug">також: {also.join(', ')}</span>}
                 </span>
-                <span className="text-[14px] text-text-secondary whitespace-nowrap">
-                  {docs.length} {doctorsWord(docs.length)}
-                </span>
+                {docs.length > 1 && (
+                  <span className="text-[14px] text-text-secondary whitespace-nowrap">
+                    {docs.length} {doctorsWord(docs.length)}
+                  </span>
+                )}
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-link transition-transform duration-200 group-open:rotate-180">
                   <path d="M6 9l6 6 6-6" />
                 </svg>
