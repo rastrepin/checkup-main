@@ -135,6 +135,16 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
       ABOUT,
     ],
   },
+  // Вінниця – зі сторінки Tilda /ukr/vinnytsia (21.12.2026). Сторінки лікарів міста на Tilda немає – без «Лікарі»,
+  // як у Миколаєві. «Дітям», «Материнство», «Сертифікат» лишаються на Tilda.
+  vinnytsia: {
+    logoHref: '/ukr/vinnytsia',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/vinnytsia', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/vinnytsia', section: 'female' },
+      ABOUT,
+    ],
+  },
 };
 
 /** Варіант без міста (сторінки /ukr/screening/...): лише «Про сервіс», логотип веде на /ukr. */
