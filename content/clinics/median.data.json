@@ -1,0 +1,31 @@
+{
+  "source": "Лікарів на Tilda /ukr/median немає (store 885810937481 порожній, 21.12.2026). Програми – з бази.",
+  "programs": [],
+  "doctors": [],
+  "branch_photos": {
+    "Median на Троєщині": {
+      "src": "/assets/clinics/median/troieshchyna.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Median на Троєщині, пр-т Червоної Калини, 69"
+    },
+    "Median на Подолі": {
+      "src": "/assets/clinics/median/podil.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Median на Подолі, вул. Ярославська, 55"
+    },
+    "Median в с. Щасливе": {
+      "src": "/assets/clinics/median/shchaslyve.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Median в с. Щасливе, вул. Героїв Майдану, 11"
+    },
+    "Median в м. Бориспіль": {
+      "src": "/assets/clinics/median/boryspil.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Median в м. Бориспіль, вул. Головатого, 89"
+    }
+  }
+}
