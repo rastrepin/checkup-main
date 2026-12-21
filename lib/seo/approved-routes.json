@@ -149,5 +149,16 @@
   "/kiev",
   "/female-checkup/kiev",
   "/male-checkup/kiev",
-  "/ukr/postkovidnyi-syndrom"
+  "/ukr/postkovidnyi-syndrom",
+  "/ukr/cherkasy",
+  "/ukr/female-checkup/cherkasy",
+  "/ukr/male-checkup/cherkasy",
+  "/ukr/female-checkup/do-30-rokiv/cherkasy",
+  "/ukr/female-checkup/do-40-rokiv/cherkasy",
+  "/ukr/female-checkup/40-50-rokiv/cherkasy",
+  "/ukr/female-checkup/vid-50-rokiv/cherkasy",
+  "/ukr/male-checkup/do-30-rokiv/cherkasy",
+  "/ukr/male-checkup/do-40-rokiv/cherkasy",
+  "/ukr/male-checkup/40-50-rokiv/cherkasy",
+  "/ukr/male-checkup/vid-50-rokiv/cherkasy"
 ]
