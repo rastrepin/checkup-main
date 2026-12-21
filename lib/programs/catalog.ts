@@ -12,8 +12,8 @@ import { withoutHiddenCheckupBranches } from '@/lib/clinics/checkup-branches';
 //
 // ПРАВИЛО (рішення Ігоря 26.11, 3А; DATABASE.md, Р39): програма клініки – лише рядок checkup_programs з
 //   program_type = 'clinic', is_active = true, gender = стать сторінки, is_specialized = false.
-//   Загальна сторінка статі (scope 'hub', рішення Ігоря 13.12): програми статі без точної вікової групи
-//   і програми без статі, зокрема спеціалізовані; точні вікові групи (do-30, 30-40, 40-50, 50+) – лише на вікових сторінках.
+//   Загальна сторінка статі (scope 'hub', рішення Ігоря 21.12, скасовує правило 13.12): усі програми статі,
+//   з фільтрами каталогу («Вік», «Берег»), і програми без статі, зокрема спеціалізовані.
 // Рядки program_type = 'standard' («Повне обстеження…», «Регулярне обстеження…») – заморожені сервісні програми,
 // їх ніколи не показують як програми клініки (їх замінює «Мій план»).
 // Читання – лише через цю функцію: прямих запитів до checkup_programs у сторінках і компонентах немає.
@@ -69,13 +69,6 @@ export function discountOf(p: { price_discount: number | null; price_regular: nu
 /** Де показується каталог: 'hub' – загальна сторінка статі (без віку), 'age' – вікова сторінка статі. */
 export type CatalogScope = 'hub' | 'age';
 
-/** Точні вікові групи: такі програми – лише на вікових сторінках, не на загальній сторінці статі (рішення Ігоря 13.12). */
-export const EXACT_AGE_GROUPS = ['do-30', '30-40', '40-50', '50+', '30-45', '45+', 'do-45'] as const;
-
-function hubRows(rows: OfferProgram[]): OfferProgram[] {
-  return rows.filter((r) => !(EXACT_AGE_GROUPS as readonly string[]).includes(r.age_group ?? ''));
-}
-
 async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogScope) {
   try {
     const sb = db() as any;
@@ -91,7 +84,7 @@ async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogSco
         shortName: cfg.shortName,
         clinic: { id: c.id, name: c.name, slug: c.slug, website: c.website ?? null },
         branches: (branches ?? []) as OfferBranch[],
-        rows: scope === 'hub' ? hubRows((rows ?? []) as OfferProgram[]) : ((rows ?? []) as OfferProgram[]),
+        rows: (rows ?? []) as OfferProgram[],
       });
     }
     return out;
@@ -102,15 +95,14 @@ async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogSco
 
 /** Запит програм клініки.
  *  'age' (вікова сторінка): програми статі сторінки, не спеціалізовані – як було з 26.11.
- *  'hub' (загальна сторінка статі, рішення Ігоря 13.12): «чекап для статі» – програми статі сторінки без точної вікової групи
- *  (any, after-40, порожня), і програми без статі (gender порожній), зокрема спеціалізовані. Програми статі сторінки
- *  зі спеціалізацією теж показуються (напр. урологічний – на чоловічій). Програми з точною віковою групою – лише на вікових сторінках. */
+ *  'hub' (загальна сторінка статі, рішення Ігоря 21.12): усі програми статі сторінки з будь-якою віковою групою
+ *  (вибір віку – фільтр «Вік» каталогу) і програми без статі (gender порожній), зокрема спеціалізовані.
+ *  Програми статі сторінки зі спеціалізацією теж показуються (напр. урологічний – на чоловічій). */
 function programsQuery(sb: any, clinicId: string, gender: PlanGender, scope: CatalogScope) {
   let q = sb.from('checkup_programs').select('*').eq('clinic_id', clinicId).eq('program_type', 'clinic').eq('is_active', true);
   if (scope === 'age') {
     q = q.eq('gender', gender).eq('is_specialized', false);
   } else {
-    // Точні вікові групи відсіює hubRows() після запиту: один фільтр .or на запит.
     q = q.or(`gender.eq.${gender},gender.is.null`);
   }
   return q.order('sort_order', { ascending: true });
