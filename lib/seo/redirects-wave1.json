@@ -182,5 +182,189 @@
     "city": "kropivnickij",
     "match": "path-and-children",
     "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-334978363801-check-up-zhnki-do-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up жінки до 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-514074494602-maks-chek-ap-dlya-zhnki-vd-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Максі чек-ап для жінки від 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-250314348731-check-up-cholovka-do-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up чоловіка до 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-878975520211-check-up-cholovka-40-50-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up чоловіка 40-50 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-891241015722-maks-chek-ap-dlya-cholovka-vd-50-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Максі чек-ап для чоловіка від 50 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-294974615732-kolonoskopya-v-top-clinic-denis",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Колоноскопія в TOP CLINIC DENIS, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-664071269651-schorchnii-chek-ap-dlya-zhnok-vkom-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для жінок віком 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-248643186471-schorchnii-chek-ap-dlya-cholovkv-45-v-me",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для чоловіків 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-544234524991-schorchnii-chek-ap-dlya-cholovkv-do-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек-ап для чоловіків до 45 в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-903019987172-bondarchuk-zhanna-gennadvna",
+    "destination": "/ukr/doctors/bondarchuk-zhanna",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бондарчук Жанна Геннадіївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-325230011852-bondar-vktorya-oleksandrvna",
+    "destination": "/ukr/doctors/bondar-viktoriia",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бондар Вікторія Олександрівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-141006802352-korenyuk-rina-anatolvna",
+    "destination": "/ukr/medok",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коренюк І.А., MED OK – приймала лише на Вишеньці, філію прибрано (Ігор 21.12) → сторінка клініки"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-222075684572-demchishin-yaroslav-mihailovich",
+    "destination": "/ukr/doctors/demchyshyn-yaroslav",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Демчишин Ярослав Михайлович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-774505088582-korobko-yuri-vgeniovich",
+    "destination": "/ukr/doctors/korobko-yurii",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коробко Юрій Євгенійович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-957532759752-lavrova-oksana-gorvna",
+    "destination": "/ukr/doctors/lavrova-oksana",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лаврова Оксана Ігорівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-291849593162-leta-oleksi-vanovich",
+    "destination": "/ukr/doctors/leta-oleksii",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лета Олексій Іванович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-342157559772-romanchuk-katerina-yurvna",
+    "destination": "/ukr/doctors/romanchuk-kateryna",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Романчук Катерина Юріївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-559390101612-bedri-natalya-mikolavna",
+    "destination": "/ukr/doctors/bedrii-nataliia",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бедрій Наталія Миколаївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-137621249862-kornnko-olena-petrvna",
+    "destination": "/ukr/doctors/korniienko-olena",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Корнієнко Олена Петрівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-645772934212-chizhevska-alna-vasilvna",
+    "destination": "/ukr/doctors/chyzhevska-alina",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чижевська Аліна Василівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-426107226422-voznyuk-tetyana-olegvna",
+    "destination": "/ukr/doctors/vozniuk-tetiana",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Вознюк Тетяна Олегівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-194602650552-kolsnik-gor-stanslavovich",
+    "destination": "/ukr/doctors/kolisnyk-ihor",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Колісник Ігор Станіславович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-990208687342-gutsal-olena-anatolvna",
+    "destination": "/ukr/doctors/hutsal-olena",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гуцал Олена Анатоліївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
   }
 ]

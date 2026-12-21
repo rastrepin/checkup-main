@@ -90,6 +90,7 @@ export default function DoctorConsultantPage({
   updatedLabel,
   knowsAbout,
   medicalSpecialty,
+  leadsClinicSlug = DOCTORS_LEADS_CLINIC_SLUG,
   lang = 'uk',
 }: {
   doc: DoctorContent;
@@ -101,6 +102,8 @@ export default function DoctorConsultantPage({
   knowsAbout?: string[];
   /** Physician.medicalSpecialty – лише значення з переліку schema.org MedicalSpecialty (напр. 'Genetic'). */
   medicalSpecialty?: string;
+  /** Канал заявок (clinics.slug). Лікар клініки – slug клініки (MED OK – 'medok', Ігор 21.12); за замовчуванням – doctors-consult. */
+  leadsClinicSlug?: string;
   /** Мова сторінки: uk – /ukr/doctors/{slug}, ru – /ru/doctors/{slug} ({slug}.ru.md). */
   lang?: DoctorLang;
 }) {
@@ -510,7 +513,7 @@ export default function DoctorConsultantPage({
       <DoctorStickyCta bookLabel={t.bookShort} navLabel={t.nav.contents} revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
       <DoctorBookingFlow
         doctorName={front.h1}
-        clinicSlug={DOCTORS_LEADS_CLINIC_SLUG}
+        clinicSlug={leadsClinicSlug}
         formats={formats}
         // v2.6+: пише асистент лікаря – у месенджер або дзвонить, як обере пацієнт.
         {...(v2

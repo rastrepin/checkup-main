@@ -151,6 +151,8 @@ const nextConfig: NextConfig = {
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
+    '/ukr/top-clinic-denis': ['./content/clinics/*'],
+    '/ukr/medok': ['./content/clinics/*'],
     // RU-версія Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
     '/female-checkup/*': ['./content/city-template/*.md'],
