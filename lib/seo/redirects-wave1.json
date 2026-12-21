@@ -273,11 +273,11 @@
   },
   {
     "source": "/ukr/medok/tproduct/814160841-141006802352-korenyuk-rina-anatolvna",
-    "destination": "/ukr/doctors/koreniuk-iryna",
+    "destination": "/ukr/medok",
     "class": "tproduct-doctor",
     "city": "vinnytsia",
     "match": "tproduct-id",
-    "note": "Картка лікаря Коренюк Ірина Анатоліївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Коренюк І.А., MED OK – приймала лише на Вишеньці, філію прибрано (Ігор 21.12) → сторінка клініки"
   },
   {
     "source": "/ukr/medok/tproduct/814160841-222075684572-demchishin-yaroslav-mihailovich",
