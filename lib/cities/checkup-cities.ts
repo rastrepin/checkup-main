@@ -128,30 +128,42 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: null,
   },
-  // Рівне (02.11.2026): РОКЛ ім. Юрія Семенюка (clinics.slug rokl, 2 філії). «100% життя» (100zhyttya-rivne)
-  // записано в базу 02.11.2026, але в хвилі 1 місто показує одну клініку (рішення Ігоря 07.11.2026).
+  // Рівне (02.11.2026): РОКЛ ім. Юрія Семенюка (clinics.slug rokl) і «100% життя» (100zhyttya-rivne), варіант Б з 22.12.2026
+  // (Ігор 21.12 «25а»; до того місто показувало одну клініку, рішення 07.11). На вікових – 2 програми РОКЛ + 1 «100% життя»
+  // (межа 3 картки), решта – у каталозі сторінки статі. «100% життя» не має послуг «Мого плану» в базі – у плані лише РОКЛ.
   rivne: {
     slug: 'rivne',
     name: 'Рівне',
     loc: 'Рівному',
     inCity: 'у Рівному',
     clinicSlug: 'rokl',
-    clinics: [{ slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ', pageLink: true }],
+    ageClinicSlugs: ['rokl', '100zhyttya-rivne'],
+    ageAllClinicOffers: true,
+    clinics: [
+      { slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ', pageLink: true },
+      // Окремої сторінки клініки на Tilda немає – запасна адреса хаб міста (посилання в картці не показується).
+      { slug: '100zhyttya-rivne', tildaPath: '/ukr/rivne', shortName: '«100% життя»' },
+    ],
     otherServices: {},
     contentDir: 'city-template',
     // /rovno на Tilda – 404 (02.11.2026).
     ruSlug: null,
   },
-  // Полтава: лише ОН Клінік Полтава (onclinic-poltava) – запуск без ЦМСД (рішення Ігоря 22.11.2026).
-  // ЦМСД (cmsd-poltava) і «100% життя» (100zhyttya-poltava) є в базі, але на сторінках міста не показуються.
+  // Полтава: ОН Клінік, ЦМСД (cmsd-poltava) і «100% життя» (100zhyttya-poltava), варіант Б з 22.12.2026 (Ігор 21.12 «25а»;
+  // запуск 22.11 був лише з ОН Клінік). На вікових – до 3 карток: ОН Клінік 1 + ЦМСД 2. У «100% життя» одна програма
+  // (чоловіки до 30), тому на вікових вона стоїть перед ЦМСД – інакше її відрізала б межа 3 картки.
   poltava: {
     slug: 'poltava',
     name: 'Полтава',
     loc: 'Полтаві',
     inCity: 'у Полтаві',
     clinicSlug: 'onclinic-poltava',
+    ageClinicSlugs: ['onclinic-poltava', '100zhyttya-poltava', 'cmsd-poltava'],
     clinics: [
       { slug: 'onclinic-poltava', tildaPath: '/ukr/onclinic-poltava', shortName: 'ОН Клінік' },
+      { slug: 'cmsd-poltava', tildaPath: '/ukr/cmsd', shortName: 'ЦМСД' },
+      // Окремої сторінки клініки на Tilda немає – запасна адреса хаб міста (посилання в картці не показується).
+      { slug: '100zhyttya-poltava', tildaPath: '/ukr/poltava', shortName: '«100% життя»' },
     ],
     otherServices: {},
     contentDir: 'city-template',
