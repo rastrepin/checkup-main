@@ -19,6 +19,7 @@ import { readClinic, readClinicData } from '@/lib/clinics/content';
 import { fetchProgramComposition, type ProgramComposition } from '@/lib/programs/composition';
 import { formatPrice } from '@/lib/format/price';
 import { db } from '@/lib/supabase';
+import { loadCheckupBranches } from '@/lib/clinics/checkup-branches';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { CheckupProgram } from '@/lib/types';
@@ -107,6 +108,7 @@ const COMPARE: Record<string, { href: string; label: string }> = {
 const payable = (p: CheckupProgram) => p.price_discount ?? p.price_regular ?? null;
 
 export default async function Page() {
+  const bookingBranches = await loadCheckupBranches(CLINIC_ID);
   const programs = await loadPrograms();
   const hero = S.hero;
   const branch = S.branches.items[0];
@@ -268,7 +270,7 @@ export default async function Page() {
           labels={{ book: 'Обрати програму' }}
         />
       )}
-      <BookingFlow programs={programs.map((r) => r.program)} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+      <BookingFlow programs={programs.map((r) => r.program)} branches={bookingBranches} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
     </div>
   );
 }
