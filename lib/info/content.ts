@@ -4,10 +4,10 @@ import { join } from 'node:path';
 // Інформаційні сторінки без даних клінік (міграція з Tilda, крок 1 – тексти дослівно): content/info/<slug>.md.
 // Формат .md: front matter (url, lang, title, description, h1, eyebrow, lead, city, form);
 // розділи «## вид: Заголовок» (заголовок може бути порожній), пункти розділу «### Назва».
-// Вид розділу задає вигляд (components/info/InfoPage.tsx): text | cards | links | steps | accordion | cities | notice | note.
+// Вид розділу задає вигляд (components/info/InfoPage.tsx): text | cards | links | steps | accordion | cities | notice.
 // У тексті: абзаци, «- пункт», «1. пункт», **жирний**, [текст](адреса).
 
-export type InfoKind = 'text' | 'cards' | 'links' | 'steps' | 'accordion' | 'cities' | 'notice' | 'note';
+export type InfoKind = 'text' | 'cards' | 'links' | 'steps' | 'accordion' | 'cities' | 'notice';
 export type InfoBlock =
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
@@ -27,7 +27,7 @@ export interface InfoFront {
 }
 export interface InfoContent { front: InfoFront; sections: InfoSection[] }
 
-const KINDS: readonly string[] = ['text', 'cards', 'links', 'steps', 'accordion', 'cities', 'notice', 'note'];
+const KINDS: readonly string[] = ['text', 'cards', 'links', 'steps', 'accordion', 'cities', 'notice'];
 
 function pushLine(blocks: InfoBlock[], line: string) {
   const last = blocks[blocks.length - 1];
