@@ -193,5 +193,16 @@
   "/ukr/male-checkup/do-30-rokiv/chernigiv",
   "/ukr/male-checkup/do-40-rokiv/chernigiv",
   "/ukr/male-checkup/40-50-rokiv/chernigiv",
-  "/ukr/male-checkup/vid-50-rokiv/chernigiv"
+  "/ukr/male-checkup/vid-50-rokiv/chernigiv",
+  "/ukr/sumy",
+  "/ukr/female-checkup/sumy",
+  "/ukr/male-checkup/sumy",
+  "/ukr/female-checkup/do-30-rokiv/sumy",
+  "/ukr/female-checkup/do-40-rokiv/sumy",
+  "/ukr/female-checkup/40-50-rokiv/sumy",
+  "/ukr/female-checkup/vid-50-rokiv/sumy",
+  "/ukr/male-checkup/do-30-rokiv/sumy",
+  "/ukr/male-checkup/do-40-rokiv/sumy",
+  "/ukr/male-checkup/40-50-rokiv/sumy",
+  "/ukr/male-checkup/vid-50-rokiv/sumy"
 ]
