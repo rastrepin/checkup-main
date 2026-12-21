@@ -366,5 +366,557 @@
     "city": "vinnytsia",
     "match": "tproduct-id",
     "note": "Картка лікаря Гуцал Олена Анатоліївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/corporate/health-checkup/dnipro",
+    "destination": "/ukr/dnipro",
+    "class": "tilda-national-page",
+    "city": "dnipro",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/ukr/corporate/health-checkup/kiev",
+    "destination": "/ukr/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/ukr/corporate/health-checkup/lviv",
+    "destination": "/ukr/lviv",
+    "class": "tilda-national-page",
+    "city": "lviv",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/ukr/corporate/health-checkup/odesa",
+    "destination": "/ukr/odesa",
+    "class": "tilda-national-page",
+    "city": "odesa",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/corporate",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/corporate/programmy",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/corporate/kharkov",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/corporate/kiev",
+    "destination": "/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Корпоративний напрямок закрито (Ігор 07.11.2026: «Це не наш напрямок») (21.12.2026)"
+  },
+  {
+    "source": "/clinics/dnepr",
+    "destination": "/ukr/dnipro",
+    "class": "tilda-national-page",
+    "city": "dnipro",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/clinics/kharkov",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/clinics/kiev",
+    "destination": "/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/clinics/odessa",
+    "destination": "/ukr/odesa",
+    "class": "tilda-national-page",
+    "city": "odesa",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/clinics/poltava",
+    "destination": "/ukr/poltava",
+    "class": "tilda-national-page",
+    "city": "poltava",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/ukr/clinics/kiev",
+    "destination": "/ukr/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Старий каталог клінік міста → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/ukr/proposal-for-doctors",
+    "destination": "/ukr/about",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Пропозиція лікарям → «Про сервіс» (21.12.2026)"
+  },
+  {
+    "source": "/covid-19/testirovanie/kiev",
+    "destination": "/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Застаріла сторінка COVID-19 (21.12.2026)"
+  },
+  {
+    "source": "/covid-19/testirovanie/kharkov",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Застаріла сторінка COVID-19 (21.12.2026)"
+  },
+  {
+    "source": "/ukr/covid-19/testirovanie/kiev",
+    "destination": "/ukr/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Застаріла сторінка COVID-19 (21.12.2026)"
+  },
+  {
+    "source": "/covid-19/lechenie/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла сторінка COVID-19 (21.12.2026)"
+  },
+  {
+    "source": "/ukr/covid-19/lechenie/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла сторінка COVID-19 (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/chernigov",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/dnepr",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/kharkov",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/kiev",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/kropivnickij",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/nikolaev",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/odessa",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/sport-checkup/poltava",
+    "destination": "/ru/special-checkup/sport",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара міська сторінка спортивного чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/cardio-checkup",
+    "destination": "/ukr/special-checkup/complex-cardio",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка кардіочекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/cardio-checkup/checkup-1",
+    "destination": "/ukr/special-checkup/complex-cardio",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка кардіочекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/cardio-checkup/checkup-2",
+    "destination": "/ukr/special-checkup/complex-cardio",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка кардіочекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/cardio-checkup/checkup-3",
+    "destination": "/ukr/special-checkup/complex-cardio",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка кардіочекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/page34638479.html",
+    "destination": "/ukr/special-checkup/complex-cardio",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка кардіочекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/universal-checkup",
+    "destination": "/ukr/special-checkup/universal",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка універсального чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/universal-checkup/checkup-1",
+    "destination": "/ukr/special-checkup/universal",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка універсального чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/universal-checkup/checkup-2",
+    "destination": "/ukr/special-checkup/universal",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка універсального чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/universal-checkup/checkup-3",
+    "destination": "/ukr/special-checkup/universal",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка універсального чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/personal-checkup",
+    "destination": "/ukr/special-checkup/universal",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Стара ru-сторінка універсального чекапу → програма (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup/checkup-1",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup/checkup-2",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup/checkup-3",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup/oncoscreening",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/gastro-checkup/kiev",
+    "destination": "/kiev",
+    "class": "tilda-national-page",
+    "city": "kiev",
+    "match": "path",
+    "note": "Стара сторінка гастрочекапу → хаб міста (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/checkup-1",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/checkup-2",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/checkup-3",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/oncoscreening",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/screening-1",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/screening-2",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/female-checkup/screening-3",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/beauty-checkup/kharkov",
+    "destination": "/ukr/female-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для жінок (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/checkup-1",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/checkup-2",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/checkup-3",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/oncoscreening",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/screening-1",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/screening-2",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/male-checkup/screening-3",
+    "destination": "/ukr/male-checkup/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Стара ru-програма для чоловіків (Харків) → каталог статі (21.12.2026)"
+  },
+  {
+    "source": "/ukr/gift-certificate",
+    "destination": "/ukr/podarunok/odesa",
+    "class": "tilda-national-page",
+    "city": "odesa",
+    "match": "path",
+    "note": "Дубль подарункового сертифіката (дані Одеси) (21.12.2026)"
+  },
+  {
+    "source": "/header",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Службова сторінка Tilda (21.12.2026)"
+  },
+  {
+    "source": "/sheba",
+    "destination": "/turkey",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Службова сторінка Tilda (21.12.2026)"
+  },
+  {
+    "source": "/blog",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/24-programmy",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/avgustovskaya-zhara-pravila-bezopasnosti",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/den-zdorovya",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/parentsday",
+    "destination": "/ukr",
+    "class": "tilda-national-page",
+    "city": "all",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/uzi-shchitovidki-v-podarok",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
+  },
+  {
+    "source": "/blog/uzi-shchitovidki-muzhchinam-v-podarok",
+    "destination": "/ukr/kharkiv",
+    "class": "tilda-national-page",
+    "city": "kharkiv",
+    "match": "path",
+    "note": "Застаріла стаття або акція блогу (21.12.2026)"
   }
 ]
