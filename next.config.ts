@@ -139,6 +139,10 @@ function subdomainRules() {
 }
 
 const nextConfig: NextConfig = {
+  // Фото простору Файної Клініки з її сайту (рішення Ігоря 12.12, «2А»): оптимізує next/image на нашому домені.
+  images: {
+    remotePatterns: [new URL('https://back.fajna.clinic/wp-content/uploads/**')],
+  },
   // Необов'язкові блоки сторінок міста читаються з content/ під час рендеру (lib/content/city-md.ts);
   // при ревалідації (ISR) файли мають бути в серверній збірці.
   outputFileTracingIncludes: {
