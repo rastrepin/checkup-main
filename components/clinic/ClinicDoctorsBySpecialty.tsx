@@ -8,8 +8,8 @@
 
 import type { ClinicDoctor } from '@/lib/clinics/content';
 
-const NOT_SPECIALTY = /англійськ|стаж|^лікар узд$/i;
-const normalize = (r: string) => r.replace(/\s+(першої|другої|вищої)\s+категорії$/i, '').trim();
+const NOT_SPECIALTY = /англійськ|стаж|^лікар узд$|^узд-спеціаліст$/i;
+const normalize = (r: string) => r.replace(/\s+(першої|другої|вищої|\d-ї|[IІ]{1,3})\s+категорії$/i, '').trim();
 
 export function specialtiesOf(d: ClinicDoctor): string[] {
   const list = d.roles.map(normalize).filter((r) => !NOT_SPECIALTY.test(r));
