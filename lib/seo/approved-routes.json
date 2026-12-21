@@ -182,5 +182,16 @@
   "/ukr/male-checkup/do-30-rokiv/bila-tserkva",
   "/ukr/male-checkup/do-40-rokiv/bila-tserkva",
   "/ukr/male-checkup/40-50-rokiv/bila-tserkva",
-  "/ukr/male-checkup/vid-50-rokiv/bila-tserkva"
+  "/ukr/male-checkup/vid-50-rokiv/bila-tserkva",
+  "/ukr/chernigiv",
+  "/ukr/female-checkup/chernigiv",
+  "/ukr/male-checkup/chernigiv",
+  "/ukr/female-checkup/do-30-rokiv/chernigiv",
+  "/ukr/female-checkup/do-40-rokiv/chernigiv",
+  "/ukr/female-checkup/40-50-rokiv/chernigiv",
+  "/ukr/female-checkup/vid-50-rokiv/chernigiv",
+  "/ukr/male-checkup/do-30-rokiv/chernigiv",
+  "/ukr/male-checkup/do-40-rokiv/chernigiv",
+  "/ukr/male-checkup/40-50-rokiv/chernigiv",
+  "/ukr/male-checkup/vid-50-rokiv/chernigiv"
 ]
