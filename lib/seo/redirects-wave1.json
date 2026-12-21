@@ -56,6 +56,54 @@
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/online/doctors"
   },
   {
+    "source": "/ukr/online/doctors/tproduct/564327524-406616772742-dubrovskii-vgen-gorovich",
+    "destination": "/ukr/doctors/dubrovskyi-yevhen",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дубровський Євген Ігорович, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-129095319402-lasitsa-tetyana-stanslavvna",
+    "destination": "/ukr/doctors/lasytsia-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ласица Тетяна Станіславівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-457322222262-yavorovska-oksana-borisvna",
+    "destination": "/ukr/doctors/yavorovska-oksana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Яворовська Оксана Борисівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-453265436842-petropavlvska-vgenya-olegvna",
+    "destination": "/ukr/doctors/petropavlivska-yevheniia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Петропавлівська Євгенія Олегівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-513914152522-potapova-katerina-pavlvna",
+    "destination": "/ukr/doctors/potapova-kateryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Потапова Катерина Павлівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/dubrovskyi/tproduct/851528689-646279676412-mtkalova-svtlana-mikolavna",
+    "destination": "/ukr/doctors/mitkalova-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Міткальова Світлана Миколаївна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
     "source": "/ukr/doctors/kharkiv/tproduct/1573357831-755610071681-volyanskii-andri-yuriovich",
     "destination": "/ukr/doctors/volianskyi-andrii",
     "class": "tproduct-doctor",
