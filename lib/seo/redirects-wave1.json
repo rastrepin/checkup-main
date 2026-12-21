@@ -398,5 +398,29 @@
     "city": "kiev",
     "match": "path-and-children",
     "note": "КМКЛ №4 (Київ), адреса вже 404 – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), хаб – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/female-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для жінок – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/male-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
   }
 ]
