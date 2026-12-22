@@ -39,6 +39,9 @@ import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
 import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
+import { ageTx, type Tx } from '@/lib/i18n/age-ru';
+import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
+import { agePageAlternates, agePagePath, cityForLang, genderHubPath, hubPath, reviewerForLang, ruSlugOf, type HubLang } from '@/lib/i18n/hub-ui';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Вікова сторінка міста – SPRINT-KHARKIV-v0, тип 5a. Шаблон для всіх міст з lib/cities/checkup-cities.ts (конвеєр міграції, 30.10.2026).
@@ -55,11 +58,10 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 // Рецензент вікових сторінок – спільний для всіх міст (lib/cities/hub-reviewers.ts, рішення Ігоря 28.11).
 const REVIEWER = AGE_PAGE_REVIEWERS.female;
 
-const PAGE_BASE = '/ukr/female-checkup/vid-50-rokiv';
 const PLATFORM_PROGRAM = 'female-checkup-vid-50';
 const SOURCE_CTA_BASE = 'age_page_female_vid_50';
 // SEO-STANDARD р.4, Тип 5a. X (мінімальна ціна програм клініки для сторінки) – з Supabase у generateMetadata.
-const titleFor = (city: CheckupCity) => `Чекап для жінок після 50 років: які обстеження проходити, програми в ${city.loc} | check-up.in.ua`;
+const titleFor = (city: CheckupCity, tx: Tx) => tx`Чекап для жінок після 50 років: які обстеження проходити, програми в ${city.loc} | check-up.in.ua`;
 const DESCRIPTION_BASE = "Після 50 жінкам рекомендують мамографію, аналіз калу на приховану кров, ПАП-тест і перевірку тиску, холестерину й цукру.";
 const UPDATED_ISO = '2026-09-29';
 // Латка етапу 1, №3: рядок дат (ДД.ММ.РРРР); рецензент – city.reviewer з lib/cities/checkup-cities.ts.
@@ -71,27 +73,30 @@ const P = `${TEXT} mt-4`;
 const H3 = 'text-lg font-bold text-[#0b1a24] mt-8 scroll-mt-4 lg:scroll-mt-24';
 const LINK = 'text-[#005485] underline hover:no-underline';
 
-const getOffers = cache((clinicSlug: string) => fetchClinicOffers([PLATFORM_PROGRAM], clinicSlug));
+const getOffers = cache((clinicSlug: string, lang: HubLang) => fetchClinicOffers([PLATFORM_PROGRAM], clinicSlug, lang));
 
 /** Дані клінік вікової сторінки в порядку показу (city.ageClinicSlugs): лише клініки з програмами;
  *  програм немає ні в кого – дані першої клініки, як для однієї клініки. */
-async function clinicsOffers(city: CheckupCity) {
-  const all = await Promise.all(ageClinicSlugsFor(city).map((slug) => getOffers(slug)));
+async function clinicsOffers(city: CheckupCity, lang: HubLang) {
+  const all = await Promise.all(ageClinicSlugsFor(city).map((slug) => getOffers(slug, lang)));
   const shown = all.filter((d) => d.clinic && d.offers.length > 0);
   return shown.length > 0 ? shown : [all[0]];
 }
 
 /** Місто сторінки (lib/cities/checkup-cities.ts) і похідні від нього адреса, мітка CTA і title. */
-function pageCity(citySlug: string) {
-  const city = getCheckupCity(citySlug);
-  if (!city) notFound();
-  const PAGE_PATH = `${PAGE_BASE}/${city.slug}`;
+function pageCity(citySlug: string, lang: HubLang) {
+  const base = getCheckupCity(citySlug);
+  if (!base || (lang === 'ru' && !base.ruAgePages)) notFound();
+  const city = cityForLang(base, lang);
+  const tx = ageTx(lang);
+  const PAGE_PATH = agePagePath('female', 'vid-50-rokiv', city, lang);
   return {
     city,
+    tx,
     PAGE_PATH,
     PAGE_URL: `https://check-up.in.ua${PAGE_PATH}`,
     SOURCE_CTA: `${SOURCE_CTA_BASE}_${city.slug}`,
-    TITLE: titleFor(city),
+    TITLE: titleFor(city, tx),
   };
 }
 
@@ -101,18 +106,18 @@ function minPrice(offers: ClinicOffer[]): number | null {
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
-export async function cityPageMetadata(citySlug: string): Promise<Metadata> {
-  const { city, PAGE_URL, TITLE } = pageCity(citySlug);
-  const offers = (await clinicsOffers(city)).flatMap((d) => d.offers);
+export async function cityPageMetadata(citySlug: string, lang: HubLang = 'uk'): Promise<Metadata> {
+  const { city, tx, PAGE_URL, TITLE } = pageCity(citySlug, lang);
+  const offers = (await clinicsOffers(city, lang)).flatMap((d) => d.offers);
   const x = minPrice(offers);
   const description = x
-    ? `${DESCRIPTION_BASE} ${offers.length === 1 ? `Програма в ${city.loc} – ${fmt(x)} грн.` : `Програми в ${city.loc} від ${fmt(x)} грн.`}`
-    : DESCRIPTION_BASE;
+    ? `${tx(DESCRIPTION_BASE)} ${offers.length === 1 ? tx`Програма в ${city.loc} – ${fmt(x)} грн.` : tx`Програми в ${city.loc} від ${fmt(x)} грн.`}`
+    : tx(DESCRIPTION_BASE);
   return {
     title: { absolute: TITLE },
     description,
     robots: INDEX_ROBOTS,
-    alternates: { canonical: PAGE_URL },
+    alternates: agePageAlternates('female', 'vid-50-rokiv', city, lang),
     openGraph: { title: TITLE, description, url: PAGE_URL, type: 'website' },
   };
 }
@@ -149,7 +154,7 @@ const ID = {
 } as const;
 
 /** FAQ: видимий текст і FAQPage Schema будуються з одного масиву. */
-function buildFaq(programName: string | null): { q: string; a: string }[] {
+function buildFaq(programName: string | null, lang: HubLang): { q: string; a: string }[] {
   const ageSentence = programAgeSentence(programName, 50);
   return [
     { q: "Менопауза вже настала. Що змінюється в переліку?", a: "У переліку за віком менопауза впливає лише на денситометрію. Якщо менопауза вже настала і є фактори ризику перелому, її рекомендують і до 65 років. Фактори ризику перелічені в розділі «Що залежить від вашої історії»." },
@@ -157,7 +162,7 @@ function buildFaq(programName: string | null): { q: string; a: string }[] {
     { q: "Чи потрібен ПАП-тест після 65?", a: "Ні, якщо попередні результати були нормальними: два негативні тести на ВПЛ або три нормальні мазки за останні 10 років. Якщо результатів ви не знаєте, скринінг продовжують." },
     faqOtherClinic(),
     ...(ageSentence
-      ? [{ q: `Чому для жінок після 50 програма «${programName}»?`, a: ageSentence }]
+      ? [{ q: ageTx(lang)`Чому для жінок після 50 програма «${programName ?? ''}»?`, a: ageSentence }]
       : []),
   ];
 }
@@ -225,9 +230,10 @@ function GroupLabel({ children, className = '' }: { children: string; className?
   return <p className={`text-[13px] font-bold uppercase tracking-[0.08em] text-gray-500 ${className}`}>{children}</p>;
 }
 
-export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: string }) {
-  const { city, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug);
-  const clinicsData = await clinicsOffers(city);
+export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { citySlug: string; lang?: HubLang }) {
+  const { city, tx, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug, lang);
+  const reviewer = reviewerForLang(REVIEWER, lang);
+  const clinicsData = await clinicsOffers(city, lang);
   const { clinic, branches, offers } = clinicsData[0];
   const offer = offers[0] ?? null;
   // Похідні однієї програми клініки: перша клініка – як і раніше; інші клініки (city.ageClinicSlugs) – картки в зоні програм.
@@ -239,13 +245,13 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
     const tests = items.filter((i) => i.serviceType !== 'consultation');
     const instrumentalAll = tests.filter((i) => i.serviceType === 'instrumental').map((i) => i.name);
     const labAll = tests.filter((i) => i.serviceType === 'lab').map((i) => i.name);
-    const ageShort = programAgeShort(program?.name_ua, PAGE_MIN_AGE);
-    const FAQ = buildFaq(program?.name_ua ?? null);
+    const ageShort = programAgeShort(program?.name_ua, PAGE_MIN_AGE, undefined, lang);
+    const FAQ = buildFaq(program?.name_ua ?? null, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
     const preparation = preparationItems(items);
     const visitCount = composition?.visitCount ?? 0;
     const showVisits = Boolean(program && composition && visitCount > 0);
 
-    const notice = program?.price_date ? priceDateNotice(program.price_date) : undefined;
+    const notice = program?.price_date ? priceDateNotice(program.price_date, lang) : undefined;
     const showComposition = Boolean(program && clinic && composition);
     return { program, composition, items, tests, instrumentalAll, labAll, ageShort, FAQ, preparation, visitCount, showVisits, notice, showComposition };
   };
@@ -276,41 +282,42 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
   const catalog = await fetchGenderCatalog(city, 'female');
   const catalogCount = countForAge(catalog, 'vid-50-rokiv');
-  const zoneTexts = clinicZoneTexts(city, 'female', 'vid-50-rokiv', catalogCount);
+  const zoneTexts = clinicZoneTexts(city, 'female', 'vid-50-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
     catalog.programs.length > 0 && catalogLabel
-      ? { href: catalogHref('female', 'vid-50-rokiv', city), label: catalogLabel, filterAge: 'vid-50-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
+      ? { href: catalogHref('female', 'vid-50-rokiv', city, lang), label: catalogLabel, filterAge: 'vid-50-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
       : null;
   // Закріплена панель вікової сторінки – лише панель плану (MyPlanClient): відступ під футером, коли вона є на сторінці.
-  const planData = await fetchMyPlan('female', 'vid-50-rokiv', city);
+  const planData = await fetchMyPlan('female', 'vid-50-rokiv', city, lang);
   const planPanel = Boolean(planData && planData.clinics.length > 0);
 
   const navItems: InPageNavItem[] = [
-    { id: ID.list, label: 'Що перевірити' },
-    { id: 'plan', label: 'Мій план' },
-    { id: ID.programs, label: 'Програми клінік' },
-    { id: ID.faq, label: 'Питання' },
+    { id: ID.list, label: tx('Що перевірити') },
+    { id: 'plan', label: tx('Мій план') },
+    { id: ID.programs, label: tx('Програми клінік') },
+    { id: ID.faq, label: tx('Питання') },
   ];
 
   const jsonLd: object[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'MedicalWebPage',
-      name: `Чекап для жінок після 50 років – що перевіряти і де пройти в ${city.loc}`,
+      name: tx`Чекап для жінок після 50 років – що перевіряти і де пройти в ${city.loc}`,
       url: PAGE_URL,
       dateModified: UPDATED_ISO,
+      ...(lang === 'ru' ? { inLanguage: 'ru' } : {}),
       // reviewedBy і lastReviewed – лише коли в рецензента вікових сторінок є дата перегляду (порожня – як на хабах).
-      ...ageReviewerLd(REVIEWER),
+      ...ageReviewerLd(reviewer),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: 'https://check-up.in.ua' },
-        { '@type': 'ListItem', position: 2, name: city.name, item: `https://check-up.in.ua/ukr/${city.slug}` },
-        { '@type': 'ListItem', position: 3, name: 'Жінкам', item: `https://check-up.in.ua/ukr/female-checkup/${city.slug}` },
-        { '@type': 'ListItem', position: 4, name: "Після 50 років", item: PAGE_URL },
+        { '@type': 'ListItem', position: 2, name: city.name, item: `https://check-up.in.ua${hubPath(city, lang)}` },
+        { '@type': 'ListItem', position: 3, name: tx('Жінкам'), item: `https://check-up.in.ua${genderHubPath('female', city, lang)}` },
+        { '@type': 'ListItem', position: 4, name: tx("Після 50 років"), item: PAGE_URL },
       ],
     },
     {
@@ -321,7 +328,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
   ];
   // SEO-STANDARD р.5 (тип 5a): ItemList програм блоку 1b; ціна з датою – лише всередині елемента програми.
   const programsLd = programsItemListLd({
-    listName: `Доступні програми в ${city.loc}`,
+    listName: tx`Доступні програми в ${city.loc}`,
     programsUrl: `${PAGE_URL}#${ID.programs}`,
     city: city.name,
     clinic,
@@ -335,8 +342,8 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
 
   return (
     <>
-      <Header city={city.slug} section="female" tone="dark" />
-      <main className="text-[#0b1a24]">
+      <Header city={city.slug} section="female" tone="dark" lang={lang} />
+      <main className="text-[#0b1a24]" lang={lang === 'ru' ? 'ru' : undefined}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         {/* 1. Hero – без ціни */}
@@ -346,17 +353,17 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
             <nav aria-label="Breadcrumb">
                 <Link href="/" className="hover:underline">check-up.in.ua</Link>
                 <span className="mx-1.5">/</span>
-                <Link href={`/ukr/${city.slug}`} className="hover:underline">{city.name}</Link>
+                <Link href={hubPath(city, lang)} className="hover:underline">{city.name}</Link>
                 <span className="mx-1.5">/</span>
-                <Link href={`/ukr/female-checkup/${city.slug}`} className="hover:underline">Жінкам</Link>
+                <Link href={genderHubPath('female', city, lang)} className="hover:underline">{tx('Жінкам')}</Link>
                 <span className="mx-1.5">/</span>
-                <span aria-current="page">Після 50 років</span>
+                <span aria-current="page">{tx('Після 50 років')}</span>
               </nav>
           }
-          kicker="Вам понад 50 і нічого не турбує – ця сторінка для вас"
+          kicker={tx("Вам понад 50 і нічого не турбує – ця сторінка для вас")}
           h1Size="clamp(30px, 5vw, 56px)"
-          h1="Чекап для жінок після 50 років"
-          h1Tail={`що перевіряти і де пройти в ${city.loc}`}
+          h1={tx("Чекап для жінок після 50 років")}
+          h1Tail={tx`що перевіряти і де пройти в ${city.loc}`}
           /* Hero без якорів (age-page-zones v0.7.1 §2, ui-kit §5.6): якорі – лише меню розділів (InPageNav). */
           reassurance={
             <p className="flex items-center gap-2">
@@ -364,51 +371,51 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
                   <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" />
                   <path d="M9 12l2 2 4-4" />
                 </svg>
-                <span>Інформаційний матеріал. Свій план обстеження обговоріть з лікарем.</span>
+                <span>{tx('Інформаційний матеріал. Свій план обстеження обговоріть з лікарем.')}</span>
               </p>
           }
         />
 
         {/* 1a. Внутрішнє меню: «Що перевірити» → «Мій план» → «Програми клінік» → «Питання» (задача НОРМАТИВ 06.11, п. 1). */}
-        <InPageNav items={navItems} />
+        <InPageNav items={navItems} label={tx('Зміст сторінки')} />
 
         {/* ЗОНА РЕКОМЕНДАЦІЙ (макет зон 20.10): рекомендації для всіх. Права колонка порожня. */}
         <div className="max-w-[1200px] mx-auto lg:px-14 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-x-12">
           <div className="min-w-0">
             {/* 2. Які обстеження рекомендують жінкам після 50 – не залежить від партнера */}
-            <Block eyebrow="За клінічними настановами" id={ID.list}>
-              <H2>Які обстеження рекомендують жінкам після 50</H2>
-              <h3 id={ID.breast} className={H3}>Молочні залози</h3>
-              <ClampMobile>
-              <p className={P}>У 50–69 років мамографію роблять кожні 2 роки всім жінкам, навіть якщо факторів ризику немає<S n={[1]} />. Що робити після 69, описано на сторінці «<Link href="/ukr/screening/mamografiia" className={LINK}>Мамографія: що показує і коли потрібна</Link>».</p>
-              <p className={P}>Якщо з&apos;явилося ущільнення в грудях чи під пахвою, зміни шкіри, втягнення соска або виділення із соска, до лікаря звертаються одразу, не чекаючи планової мамографії<S n={[1]} />.</p>
+            <Block eyebrow={tx("За клінічними настановами")} id={ID.list}>
+              <H2>{tx('Які обстеження рекомендують жінкам після 50')}</H2>
+              <h3 id={ID.breast} className={H3}>{tx('Молочні залози')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('У 50–69 років мамографію роблять кожні 2 роки всім жінкам, навіть якщо факторів ризику немає')}<S n={[1]} />{tx('. Що робити після 69, описано на сторінці «')}<Link href="/ukr/screening/mamografiia" className={LINK}>{tx('Мамографія: що показує і коли потрібна')}</Link>».</p>
+              <p className={P}>{tx("Якщо з'явилося ущільнення в грудях чи під пахвою, зміни шкіри, втягнення соска або виділення із соска, до лікаря звертаються одразу, не чекаючи планової мамографії")}<S n={[1]} />.</p>
               </ClampMobile>
-              <h3 id={ID.colon} className={H3}>Колоректальний рак</h3>
-              <ClampMobile>
-              <p className={P}>З 50 до 75 років раз на 2 роки роблять аналіз калу на приховану кров або фекальний імунохімічний тест (ФІТ)<S n={[1]} />. Якщо цикл ще є, тест не здають під час менструації: краще зачекати кілька днів після її завершення, інакше аналіз може показати кров, якої в кишці немає.</p>
-              <p className={P}>Якщо кров знайшли, протягом 1–2 місяців потрібні колоноскопія (огляд кишки зсередини тонкою гнучкою трубкою з камерою) і консультація проктолога або онколога<S n={[1]} />. Кров у калі не обов&apos;язково означає рак: частіше її причиною бувають поліпи, геморой або тріщина заднього проходу. Колоноскопія показує точну причину.</p>
-              <p className={P}>Після 75 років планову перевірку припиняють. Чи потрібне обстеження далі, ви вирішуєте разом із лікарем, з огляду на стан здоров&apos;я і фактори ризику<S n={[1]} />.</p>
+              <h3 id={ID.colon} className={H3}>{tx('Колоректальний рак')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('З 50 до 75 років раз на 2 роки роблять аналіз калу на приховану кров або фекальний імунохімічний тест (ФІТ)')}<S n={[1]} />{tx('. Якщо цикл ще є, тест не здають під час менструації: краще зачекати кілька днів після її завершення, інакше аналіз може показати кров, якої в кишці немає.')}</p>
+              <p className={P}>{tx('Якщо кров знайшли, протягом 1–2 місяців потрібні колоноскопія (огляд кишки зсередини тонкою гнучкою трубкою з камерою) і консультація проктолога або онколога')}<S n={[1]} />{tx(". Кров у калі не обов'язково означає рак: частіше її причиною бувають поліпи, геморой або тріщина заднього проходу. Колоноскопія показує точну причину.")}</p>
+              <p className={P}>{tx("Після 75 років планову перевірку припиняють. Чи потрібне обстеження далі, ви вирішуєте разом із лікарем, з огляду на стан здоров'я і фактори ризику")}<S n={[1]} />.</p>
               </ClampMobile>
-              <h3 id={ID.cervix} className={H3}>Рак шийки матки</h3>
-              <ClampMobile>
-              <p className={P}>До 65 років роблять мазок на клітини шийки матки (ПАП-тест) раз на 3 роки або тест на вірус папіломи людини (ВПЛ) раз на 5–10 років: інтервал ви обираєте разом із гінекологом<S n={[3]} />. Після 65 скринінг припиняють, якщо попередні результати були нормальними<S n={[3]} />. Державний порядок скринінгу передбачає мінімум: тест раз на 10 років до 55 років<S n={[1]} />. Детальніше на сторінці «<Link href="/ukr/screening/pap-test" className={LINK}>ПАП-тест: що показує і коли потрібен</Link>».</p>
+              <h3 id={ID.cervix} className={H3}>{tx('Рак шийки матки')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('До 65 років роблять мазок на клітини шийки матки (ПАП-тест) раз на 3 роки або тест на вірус папіломи людини (ВПЛ) раз на 5–10 років: інтервал ви обираєте разом із гінекологом')}<S n={[3]} />{tx('. Після 65 скринінг припиняють, якщо попередні результати були нормальними')}<S n={[3]} />{tx('. Державний порядок скринінгу передбачає мінімум: тест раз на 10 років до 55 років')}<S n={[1]} />{tx('. Детальніше на сторінці «')}<Link href="/ukr/screening/pap-test" className={LINK}>{tx('ПАП-тест: що показує і коли потрібен')}</Link>».</p>
               </ClampMobile>
-              <h3 id={ID.bones} className={H3}>Щільність кісток</h3>
-              <ClampMobile>
-              <p className={P}>З 65 років рекомендують денситометрію: вимірювання щільності кісток на рентгенівському апараті з низькою дозою опромінення (метод DXA)<S n={[2]} />. Остеопороз, тобто підвищену крихкість кісток, має приблизно кожна четверта жінка 65 років і старше<S n={[2]} />. До 65 її роблять, якщо менопауза вже настала і є фактори ризику перелому: вони перелічені в розділі «<a href={`#${ID.history}`} className={LINK}>Що залежить від вашої історії</a>».</p>
+              <h3 id={ID.bones} className={H3}>{tx('Щільність кісток')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('З 65 років рекомендують денситометрію: вимірювання щільності кісток на рентгенівському апараті з низькою дозою опромінення (метод DXA)')}<S n={[2]} />{tx('. Остеопороз, тобто підвищену крихкість кісток, має приблизно кожна четверта жінка 65 років і старше')}<S n={[2]} />{tx('. До 65 її роблять, якщо менопауза вже настала і є фактори ризику перелому: вони перелічені в розділі «')}<a href={`#${ID.history}`} className={LINK}>{tx('Що залежить від вашої історії')}</a>».</p>
               </ClampMobile>
-              <h3 id={ID.pressure} className={H3}>Артеріальний тиск</h3>
-              <ClampMobile>
-              <p className={P}>Після 50 тиск вимірюють щороку<S n={[4]} />. Для цього достатньо вимірювання на прийомі, окремий аналіз не потрібен.</p>
+              <h3 id={ID.pressure} className={H3}>{tx('Артеріальний тиск')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('Після 50 тиск вимірюють щороку')}<S n={[4]} />{tx('. Для цього достатньо вимірювання на прийомі, окремий аналіз не потрібен.')}</p>
               </ClampMobile>
-              <h3 id={ID.cholesterol} className={H3}>Холестерин</h3>
-              <ClampMobile>
-              <p className={P}>Ліпідограма, тобто аналіз крові на холестерин і його фракції, показує, чи не підвищений ризик для серця і судин. Якщо ви її ще не здавали, аналіз варто зробити зараз. Якщо попередній результат був у нормі, його повторюють раз на 4–6 років<S n={[4]} />. Якщо результат відхиляється від норми, разом із лікарем ви визначаєте, коли повторити аналіз і що робити далі, з огляду на ваш загальний ризик.</p>
+              <h3 id={ID.cholesterol} className={H3}>{tx('Холестерин')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('Ліпідограма, тобто аналіз крові на холестерин і його фракції, показує, чи не підвищений ризик для серця і судин. Якщо ви її ще не здавали, аналіз варто зробити зараз. Якщо попередній результат був у нормі, його повторюють раз на 4–6 років')}<S n={[4]} />{tx('. Якщо результат відхиляється від норми, разом із лікарем ви визначаєте, коли повторити аналіз і що робити далі, з огляду на ваш загальний ризик.')}</p>
               </ClampMobile>
-              <h3 id={ID.diabetes} className={H3}>Цукровий діабет 2 типу</h3>
-              <ClampMobile>
-              <p className={P}>Після 50 рівень цукру в крові рекомендують перевіряти всім, навіть за нормальної ваги: якщо результат у нормі, аналіз повторюють щонайменше раз на 3 роки<S n={[7]} />. Перевіряють аналізом крові на глюкозу натще або на глікований гемоглобін (HbA1c, середній рівень цукру за останні 2–3 місяці)<S n={[5]} />. Аналіз показує діабет 2 типу і переддіабет: стан, коли рівень цукру вже вищий за норму, але ще не досягає рівня діабету.</p>
-              <p className={P}>Особливо важливо не пропускати аналіз, якщо є надлишкова вага (індекс маси тіла 25 і більше), діабет 2 типу був у батьків, братів чи сестер, під час вагітності був гестаційний діабет або є синдром полікістозних яєчників<S n={[5]} />.</p>
+              <h3 id={ID.diabetes} className={H3}>{tx('Цукровий діабет 2 типу')}</h3>
+              <ClampMobile more={tx('Читати далі')}>
+              <p className={P}>{tx('Після 50 рівень цукру в крові рекомендують перевіряти всім, навіть за нормальної ваги: якщо результат у нормі, аналіз повторюють щонайменше раз на 3 роки')}<S n={[7]} />{tx('. Перевіряють аналізом крові на глюкозу натще або на глікований гемоглобін (HbA1c, середній рівень цукру за останні 2–3 місяці)')}<S n={[5]} />{tx('. Аналіз показує діабет 2 типу і переддіабет: стан, коли рівень цукру вже вищий за норму, але ще не досягає рівня діабету.')}</p>
+              <p className={P}>{tx('Особливо важливо не пропускати аналіз, якщо є надлишкова вага (індекс маси тіла 25 і більше), діабет 2 типу був у батьків, братів чи сестер, під час вагітності був гестаційний діабет або є синдром полікістозних яєчників')}<S n={[5]} />.</p>
               </ClampMobile>
             </Block>
           </div>
@@ -416,7 +423,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
 
 
         {/* «Мій план обстеження» – docs/ux/specs/2026-11-my-plan.md v0.7 §0: перед програмами клінік (age-page-zones v0.9.2 §2: «Які обстеження» → «Мій план» → програми); дані з бази, блоку немає без Базового плану. */}
-        <MyPlan gender="female" seg="vid-50-rokiv" city={city} />
+        <MyPlan gender="female" seg="vid-50-rokiv" city={city} lang={lang} />
 
         {/* ЗОНА ПРОГРАМИ (макет v2, 21.10; рішення Ігоря 1А 2А): локація – один раз на клініку, над її програмами;
             програма – картка: перший шар для рішення, решта – акордеон; ціна і запис – у картці. Сайдбара немає.
@@ -427,7 +434,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
         {program && clinic && (zoneTexts.h2 ? (
           <ZoneHeader
             id={ID.programs}
-            eyebrow={multiClinic ? 'Програми клінік' : 'Програма клініки'}
+            eyebrow={multiClinic ? tx('Програми клінік') : tx('Програма клініки')}
             title={zoneTexts.h2}
             sub={zoneTexts.sub ?? undefined}
           />
@@ -436,13 +443,13 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
         ))}
         <div className="bg-[var(--zone-program-bg)]">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-14 pt-8 lg:pt-12 pb-[var(--space-section)]">
-            <AgeProgramsZone banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+            <AgeProgramsZone lang={lang} banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
               {zoneCards.length === 0 && (
-                <p className={TEXT}>Дані про програму клініки зараз недоступні. Перелік обстежень із цієї сторінки можна пройти в будь-якій клініці.</p>
+                <p className={TEXT}>{tx('Дані про програму клініки зараз недоступні. Перелік обстежень із цієї сторінки можна пройти в будь-якій клініці.')}</p>
               )}
               <div className="max-w-3xl mt-4 bg-[var(--teal-soft)] rounded-[var(--radius-lg)] p-4" role="note">
-                <p className="text-ink leading-relaxed">{DOCTOR_DECIDES_TEXT}</p>
-                <p className="text-[15px] text-text-secondary leading-relaxed mt-2">{ANY_CLINIC_TEXT}</p>
+                <p className="text-ink leading-relaxed">{tx(DOCTOR_DECIDES_TEXT)}</p>
+                <p className="text-[15px] text-text-secondary leading-relaxed mt-2">{tx(ANY_CLINIC_TEXT)}</p>
               </div>
             </AgeProgramsZone>
           </div>
@@ -453,35 +460,35 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
         <div className="max-w-[1200px] mx-auto lg:px-14 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-x-12">
           <div className="min-w-0">
             {/* 2b. Що залежить від вашої історії – після зони клініки, перед FAQ (задача НОРМАТИВ 05.11, п. 1) */}
-            <Block eyebrow="Ваша історія" id={ID.history}>
-              <H2>Що залежить від вашої історії</H2>
-              <p className={P}>Перелік вище розрахований на жінку без скарг і без особливої історії. Він змінюється, якщо:</p>
-              <AccordionMobile title={<>Підтверджена мутація BRCA1 або BRCA2</>}>
-                <p className={P}>Якщо у вас підтверджено мутацію в генах BRCA1 або BRCA2 (спадкова зміна, що підвищує ризик раку молочної залози), основним стандартом обстеження в Україні є щорічна МРТ молочних залоз із контрастною речовиною разом із мамографією<S n={[6]} />. Індивідуальну програму спостереження і профілактики ви узгоджуєте з онкологом-мамологом і лікарем-генетиком.</p>
+            <Block eyebrow={tx("Ваша історія")} id={ID.history}>
+              <H2>{tx('Що залежить від вашої історії')}</H2>
+              <p className={P}>{tx('Перелік вище розрахований на жінку без скарг і без особливої історії. Він змінюється, якщо:')}</p>
+              <AccordionMobile title={<>{tx('Підтверджена мутація BRCA1 або BRCA2')}</>}>
+                <p className={P}>{tx('Якщо у вас підтверджено мутацію в генах BRCA1 або BRCA2 (спадкова зміна, що підвищує ризик раку молочної залози), основним стандартом обстеження в Україні є щорічна МРТ молочних залоз із контрастною речовиною разом із мамографією')}<S n={[6]} />{tx('. Індивідуальну програму спостереження і профілактики ви узгоджуєте з онкологом-мамологом і лікарем-генетиком.')}</p>
               </AccordionMobile>
-              <AccordionMobile title={<>Фактори ризику колоректального раку</>}>
-                <p className={P}>Якщо є фактори ризику колоректального раку, аналіз калу на приховану кров або ФІТ роблять щороку<S n={[1]} />. До факторів ризику належать<S n={[1]} />:</p>
+              <AccordionMobile title={<>{tx('Фактори ризику колоректального раку')}</>}>
+                <p className={P}>{tx('Якщо є фактори ризику колоректального раку, аналіз калу на приховану кров або ФІТ роблять щороку')}<S n={[1]} />{tx('. До факторів ризику належать')}<S n={[1]} />:</p>
                 <ul className={`mt-3 list-disc pl-5 space-y-1 ${TEXT}`}>
-                  <li>колоректальний рак або поліпи кишечника в близьких родичів;</li>
-                  <li>поліпи кишечника, знайдені у вас раніше;</li>
-                  <li>запальні захворювання кишечника: хвороба Крона або виразковий коліт;</li>
-                  <li>спадкові синдроми, зокрема сімейний аденоматозний поліпоз.</li>
+                  <li>{tx('колоректальний рак або поліпи кишечника в близьких родичів;')}</li>
+                  <li>{tx('поліпи кишечника, знайдені у вас раніше;')}</li>
+                  <li>{tx('запальні захворювання кишечника: хвороба Крона або виразковий коліт;')}</li>
+                  <li>{tx('спадкові синдроми, зокрема сімейний аденоматозний поліпоз.')}</li>
                 </ul>
-                <p className={P}>Чи є у вас інші фактори ризику, ви оцінюєте разом із лікарем.</p>
+                <p className={P}>{tx('Чи є у вас інші фактори ризику, ви оцінюєте разом із лікарем.')}</p>
               </AccordionMobile>
-              <AccordionMobile title={<>Невідомі результати попередніх ПАП-тестів</>}>
-                <p className={P}>Якщо вам більше 65 і ви не знаєте результатів попередніх мазків, скринінг продовжують, доки не буде двох негативних тестів на ВПЛ або трьох нормальних мазків за останні 10 років<S n={[3]} />.</p>
+              <AccordionMobile title={<>{tx('Невідомі результати попередніх ПАП-тестів')}</>}>
+                <p className={P}>{tx('Якщо вам більше 65 і ви не знаєте результатів попередніх мазків, скринінг продовжують, доки не буде двох негативних тестів на ВПЛ або трьох нормальних мазків за останні 10 років')}<S n={[3]} />.</p>
               </AccordionMobile>
-              <AccordionMobile title={<>ВІЛ або інший стан, що пригнічує імунітет</>}>
-                <p className={P}>Графік скринінгу інший: ПАП-тест або тест на ВПЛ роблять кожні 5 років<S n={[1]} />, і з віком скринінг не припиняють<S n={[3]} />.</p>
+              <AccordionMobile title={<>{tx('ВІЛ або інший стан, що пригнічує імунітет')}</>}>
+                <p className={P}>{tx('Графік скринінгу інший: ПАП-тест або тест на ВПЛ роблять кожні 5 років')}<S n={[1]} />{tx(', і з віком скринінг не припиняють')}<S n={[3]} />.</p>
               </AccordionMobile>
-              <AccordionMobile title={<>Менопауза і фактори ризику перелому</>}>
-                <p className={P}>Якщо менопауза вже настала, денситометрію рекомендують і до 65 років за таких факторів ризику перелому<S n={[2]} />:</p>
+              <AccordionMobile title={<>{tx('Менопауза і фактори ризику перелому')}</>}>
+                <p className={P}>{tx('Якщо менопауза вже настала, денситометрію рекомендують і до 65 років за таких факторів ризику перелому')}<S n={[2]} />:</p>
                 <ul className={`mt-3 list-disc pl-5 space-y-1 ${TEXT}`}>
-                  <li>низька маса тіла;</li>
-                  <li>перелом стегна в батька чи матері;</li>
-                  <li>куріння;</li>
-                  <li>надмірне вживання алкоголю.</li>
+                  <li>{tx('низька маса тіла;')}</li>
+                  <li>{tx('перелом стегна в батька чи матері;')}</li>
+                  <li>{tx('куріння;')}</li>
+                  <li>{tx('надмірне вживання алкоголю.')}</li>
                 </ul>
               </AccordionMobile>
             </Block>
@@ -491,8 +498,8 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
         <div className="max-w-[1200px] mx-auto lg:px-14 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-x-12">
           <div className="min-w-0">
             {/* 8. FAQ – нативний <details>, відповіді в DOM */}
-            <Block eyebrow="Питання" id={ID.faq}>
-              <H2>Часті запитання</H2>
+            <Block eyebrow={tx("Питання")} id={ID.faq}>
+              <H2>{tx('Часті запитання')}</H2>
               <div className="mt-6 [&>.acc:last-child]:border-b [&>.acc:last-child]:border-section-border">
                 {FAQ.map((f) => (
                   <Accordion key={f.q} as="h3" summary={f.q}>
@@ -507,15 +514,15 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
         {/* Другорядна інформація (правка Ігоря 26.09.2026): окрема смуга на всю ширину, поза колонками –
             картка програм сюди вже не заходить. Нижній відступ під закріплену кнопку запису на mobile – під футером
             (SiteFooter stickyPad, HEADER-SPEC v1.2 10.3). */}
-        <section aria-label="Додаткова інформація" className="bg-[#e9edf1] border-t border-[#dde2e8]">
+        <section aria-label={tx("Додаткова інформація")} className="bg-[#e9edf1] border-t border-[#dde2e8]">
           <div className="max-w-[1200px] mx-auto lg:px-14">
             {/* 8a. Інші вікові групи */}
             <div className="px-5 sm:px-6 lg:px-0 pt-10 pb-8">
               <div className="max-w-3xl">
-                <CrossAgeNav currentHref={PAGE_PATH} citySlug={city.slug} typographicDash />
+                <CrossAgeNav currentHref={PAGE_PATH} citySlug={city.slug} ruSlug={lang === 'ru' ? ruSlugOf(city) : undefined} typographicDash />
                 <p className="text-[15px] mt-2">
-                  <Link href={`/ukr/male-checkup/${city.slug}`} className="font-semibold text-[#005485] hover:underline">
-                    Чекап для чоловіків у {city.loc} →
+                  <Link href={genderHubPath('male', city, lang)} className="font-semibold text-[#005485] hover:underline">
+                    {tx('Чекап для чоловіків у ')}{city.loc} →
                   </Link>
                 </p>
               </div>
@@ -526,8 +533,9 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
               <div className="mx-5 sm:mx-6 lg:mx-0 lg:max-w-3xl px-5 sm:px-6 py-6 bg-white rounded-[12px]">
                 <p className="max-w-3xl text-sm text-[#4a5a6b] leading-relaxed">
                   {geoText({
-                    cityIn: `у ${city.loc}`,
-                    subject: 'Чекап для жінок після 50 років',
+                    lang,
+                    cityIn: tx`у ${city.loc}`,
+                    subject: tx('Чекап для жінок після 50 років'),
                     clinicName: clinic.name,
                     branches,
                     programName: program?.name_ua,
@@ -535,8 +543,9 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
                   {cards
                     .filter((g, gi) => gi > 0 && g.firstOfClinic && g.clinic && g.branches.length > 0)
                     .map((g) => g.clinic && ` ${geoText({
-                    cityIn: `у ${city.loc}`,
-                    subject: 'Чекап для жінок після 50 років',
+                    lang,
+                    cityIn: tx`у ${city.loc}`,
+                    subject: tx('Чекап для жінок після 50 років'),
                     clinicName: g.clinic.name,
                     branches: g.branches,
                     programName: g.program?.name_ua,
@@ -548,28 +557,28 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
             {/* 10. Автор, рецензент, розкриття, джерела */}
             <div className="px-5 sm:px-6 lg:px-0 pt-8 pb-12">
               <div className="max-w-3xl text-[#374151] leading-relaxed space-y-3">
-                <p className="text-[#0b1a24]">{EDITORIAL_TEXT_V2}</p>
+                <p className="text-[#0b1a24]">{tx(EDITORIAL_TEXT_V2)}</p>
                 <p className="text-[15px]">
-                  <span className="font-semibold text-[#0b1a24]">Медичний рецензент:</span> {ageReviewerText(REVIEWER)}
+                  <span className="font-semibold text-[#0b1a24]">{tx('Медичний рецензент:')}</span> {ageReviewerText(reviewer)}
                 </p>
-                <GroupLabel className="pt-2">{DISCLOSURE_TITLE}</GroupLabel>
-                <p className="text-sm text-gray-500">{DISCLOSURE_TEXT_NO_REVIEWER}</p>
-                <p className="font-bold text-[#0b1a24] pt-2">Джерела</p>
+                <GroupLabel className="pt-2">{tx(DISCLOSURE_TITLE)}</GroupLabel>
+                <p className="text-sm text-gray-500">{tx(DISCLOSURE_TEXT_NO_REVIEWER)}</p>
+                <p className="font-bold text-[#0b1a24] pt-2">{tx('Джерела')}</p>
                 <ol className="space-y-1.5 list-none text-sm">
                   {SOURCES.map((s, i) => (
                     <li key={i} id={`source-${i + 1}`} className="flex gap-2 scroll-mt-4 lg:scroll-mt-24">
                       <span className="font-semibold text-gray-700 shrink-0">{i + 1}.</span>
-                      <span>{s}</span>
+                      <span>{tx(s)}</span>
                     </li>
                   ))}
                 </ol>
-                <p className="text-[13px] text-gray-500 pt-2">{pageDatesText(PUBLISHED_LABEL, UPDATED_LABEL)}</p>
+                <p className="text-[13px] text-gray-500 pt-2">{pageDatesText(PUBLISHED_LABEL, UPDATED_LABEL, lang)}</p>
               </div>
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter city={city.slug} stickyPad={planPanel} />
+      <SiteFooter lang={lang} city={city.slug} stickyPad={planPanel} />
 
       {program && clinic && composition && (
         <BookingFlow
@@ -578,6 +587,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
           clinicId={clinic.id}
           clinicSlug={clinic.slug}
           city={city.slug}
+          labels={lang === 'ru' ? BOOKING_FLOW_LABELS_RU : undefined}
           programsComposition={
             city.ageAllClinicOffers
               ? Object.fromEntries(offers.map((o) => [o.program.slug, o.composition.counts]))
@@ -595,6 +605,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug }: { citySlug: s
             clinicId={d.clinic.id}
             clinicSlug={d.clinic.slug}
             city={city.slug}
+            labels={lang === 'ru' ? BOOKING_FLOW_LABELS_RU : undefined}
             programsComposition={Object.fromEntries(d.offers.map((o) => [o.program.slug, o.composition.counts]))}
           />
         ) : null,

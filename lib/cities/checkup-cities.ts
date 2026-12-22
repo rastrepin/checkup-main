@@ -72,6 +72,8 @@ export interface CheckupCity {
   /** RU-версія хабу і сторінок статі на Next.js (/{ruSlug}, /{female,male}-checkup/{ruSlug}): Київ – Ігор 19.12, Харків – 22.12.
    *  Назва і відмінки російською для текстів .ru.md; немає – RU-сторінок на Next.js немає. */
   ru?: { name: string; loc: string; inCity: string };
+  /** RU-версія 8 вікових сторінок (/{female,male}-checkup/{вік}/{ruSlug}): Харків – Ігор 22.12 «1а». Немає – RU-хаби ведуть на українські. */
+  ruAgePages?: boolean;
 }
 
 export const CHECKUP_CITIES: Record<string, CheckupCity> = {
@@ -87,6 +89,7 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     ruSlug: 'kharkov',
     // RU-версія – /kharkov, /female-checkup/kharkov, /male-checkup/kharkov, ті самі адреси Tilda (Ігор 22.12), як Київ.
     ru: { name: 'Харьков', loc: 'Харькове', inCity: 'в Харькове' },
+    ruAgePages: true,
   },
   // Дніпро й Одеса (31.10.2026): клініка – ОН Клінік міста (clinics.slug перевірено в базі і в
   // checkup-tilda-content/{dnipro,odesa}.json → clinics[].db_slug).

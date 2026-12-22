@@ -62,13 +62,14 @@ export async function fetchType5aData(checkupProgramSlug: string): Promise<Type5
 
 /** Позначка свіжості ціни (Р27): старша 2 місяців → текст-застереження. Сторінка
  *  обчислює це ДО рендеру ProgramSidebar — сам компонент дату не рахує (§3). */
-export function priceDateNotice(priceDate: string | null): string | undefined {
+export function priceDateNotice(priceDate: string | null, lang: 'uk' | 'ru' = 'uk'): string | undefined {
   if (!priceDate) return undefined;
   const date = new Date(priceDate);
   const twoMonthsAgo = new Date();
   twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
   if (date < twoMonthsAgo) {
-    const label = date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+    const label = date.toLocaleDateString(lang === 'ru' ? 'ru-UA' : 'uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (lang === 'ru') return `Цена уточнена ${label}, может отличаться, менеджер подтвердит при записи.`;
     return `Ціну уточнено ${label}, може відрізнятися, менеджер підтвердить під час запису.`;
   }
   return undefined;

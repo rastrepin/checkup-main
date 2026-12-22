@@ -1,4 +1,6 @@
 import { db } from '@/lib/supabase';
+import { compositionNamesRu } from '@/lib/i18n/age-ru';
+import type { SiteLang } from '@/lib/nav/header';
 
 // Задача Cowork "Наповнення складу програми" (29.08.2026), доповнено задачею
 // "Скорочення складу і розділення сторінки" (29.08.2026, Частина 1). Джерело
@@ -439,6 +441,18 @@ function compositionFromStored(stored: StoredComposition): ProgramComposition {
     visit2Items: [],
     preparationNotes: derivePreparationNotes(items),
   };
+}
+
+/** Склад російською (RU-сторінки): переклад назв зі словника, решта – як у compositionFromStored.
+ *  Склад зі program_services або назва без перекладу – склад без змін. */
+export function compositionForLang(composition: ProgramComposition, stored: unknown, lang: SiteLang): ProgramComposition {
+  if (lang !== 'ru' || composition.visitsKnown) return composition;
+  const parsed = parseStoredComposition(stored);
+  if (!parsed) return composition;
+  const ru = compositionNamesRu([...parsed.consultations, ...parsed.diagnostics, ...parsed.analyses].map((i) => i.name));
+  if (!ru) return composition;
+  const tr = (list: StoredItem[]) => list.map((i) => ({ ...i, name: ru.get(i.name) ?? i.name }));
+  return compositionFromStored({ ...parsed, consultations: tr(parsed.consultations), diagnostics: tr(parsed.diagnostics), analyses: tr(parsed.analyses) });
 }
 
 /**

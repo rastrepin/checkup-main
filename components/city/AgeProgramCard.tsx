@@ -48,6 +48,12 @@ export const AGE_PROGRAMS_ZONE_LABELS: AgeProgramsZoneLabels = {
   orderNote: 'Порядок – не рейтинг.',
 };
 
+export const AGE_PROGRAMS_ZONE_LABELS_RU: AgeProgramsZoneLabels = {
+  branchesCount: HUB_UI.ru.branchWords,
+  branchesLine: '{count} в {cityLoc}',
+  orderNote: 'Порядок – не рейтинг.',
+};
+
 /** Адреса і метро філії для показу: готові рядки сторінки, інакше address_ua / metro_ua. */
 function branchText(b: OfferBranch): string {
   const metro = b.metro !== undefined ? b.metro : b.metro_ua;
@@ -237,7 +243,7 @@ export function AgeProgramCard({
   variant?: 'age' | 'catalog';
   /** Обов'язковий для variant="catalog". */
   catalog?: CatalogCardData;
-  /** Мова підписів варіанта catalog. */
+  /** Мова підписів картки. */
   lang?: HubLang;
 }) {
   if (variant === 'catalog' && catalog) {
@@ -245,7 +251,8 @@ export function AgeProgramCard({
   }
   const { program, clinic, branches, composition, notice } = card;
   const id = index === 0 ? 'sklad-prohramy' : `sklad-prohramy-${index}`;
-  const meta = [...(card.meta ?? []), ...countsMeta(composition)];
+  const ui = HUB_UI[lang];
+  const meta = [...(card.meta ?? []), ...countsMeta(composition, ui.program)];
   const disc = priceDiscount(program.price_regular, program.price_discount);
   return (
     <article
@@ -270,7 +277,7 @@ export function AgeProgramCard({
       {card.note && <p className="mt-1 text-[14px] text-text-secondary">{card.note}</p>}
 
       <div className="mt-4">
-        <ProgramIncludes composition={composition} />
+        <ProgramIncludes composition={composition} ui={ui.program} />
       </div>
 
       {/* Ціна і одна дія (рішення 13.11). id – панель плану ховається, поки кнопку видно (одна програма). */}
@@ -287,13 +294,13 @@ export function AgeProgramCard({
               </>
             )}
           </p>
-          {program.price_date && <p className="text-[13px] text-text-secondary mt-1">Ціна клініки станом на {fmtDate(program.price_date)}</p>}
+          {program.price_date && <p className="text-[13px] text-text-secondary mt-1">{ui.catalog.priceAt} {fmtDate(program.price_date)}</p>}
           {notice && <p className="text-[13px] text-text-secondary mt-1">{notice}</p>}
         </div>
         <BookCta
           programSlug={program.slug}
           sourceCta={`${sourceCta}_card`}
-          label="Записатися"
+          label={ui.catalog.book}
           variant={multi ? 'secondary' : 'primary' /* booking: crimson, одна програма */}
         />
       </div>

@@ -1,6 +1,8 @@
 import { cache } from 'react';
 import { db } from '@/lib/supabase';
 import type { CheckupCity } from '@/lib/cities/checkup-cities';
+import { planDbText } from '@/lib/i18n/age-ru';
+import type { SiteLang } from '@/lib/nav/header';
 import { AGE_GROUPS, ageOverlaps, groupSlug, type AgeSegment, type PlanGender } from './age-groups';
 import { MY_PLAN_CONFIG } from './config';
 import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
@@ -84,7 +86,7 @@ function hasAnyPrice(clinics: PlanClinic[], slug: string): boolean {
   return clinics.some((c) => typeof c.prices[slug] === 'object');
 }
 
-export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, city: CheckupCity): Promise<MyPlanData | null> => {
+export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, city: CheckupCity, lang: SiteLang = 'uk'): Promise<MyPlanData | null> => {
   try {
     const sb = db() as any;
     const group = AGE_GROUPS[seg];
@@ -111,20 +113,20 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
       examMeta[e.slug] = e;
       exams[e.slug] = {
         slug: e.slug,
-        name: e.name_ua.trim(),
-        purpose: str(e.purpose_ua),
+        name: planDbText(e.name_ua.trim() as string, lang),
+        purpose: planDbText(str(e.purpose_ua), lang),
         rationaleType: (['guideline', 'know_your_norm', 'doctor'] as const).includes(e.rationale_type) ? e.rationale_type : null,
-        rationale: str(e.rationale_ua),
+        rationale: planDbText(str(e.rationale_ua), lang),
         // Позначка джерела на картці – без початкового коду джерела «[Д12] » (задача НОРМАТИВ 05.11, п. 5).
-        sourceRef: str(str(e.source_ref)?.replace(/^\[Д\d+\]\s*/, '')),
-        harm: e.harm_reviewed_at ? str(e.harm_ua) : null,
+        sourceRef: planDbText(str(str(e.source_ref)?.replace(/^\[Д\d+\]\s*/, '')), lang),
+        harm: e.harm_reviewed_at ? planDbText(str(e.harm_ua), lang) : null,
         includedIn: str(e.included_in_slug),
       };
     }
 
     const base: PlanRow[] = baseRecs
       .filter((r) => exams[r.examination_slug])
-      .map((r) => ({ slug: r.examination_slug, condition: str(r.condition_ua) ?? str(r.periodicity_ua), locked: Boolean(r.locked) }));
+      .map((r) => ({ slug: r.examination_slug, condition: planDbText(str(r.condition_ua) ?? str(r.periodicity_ua), lang), locked: Boolean(r.locked) }));
     if (base.length === 0) return null;
     const baseSet = new Set(base.map((r) => r.slug));
 
@@ -135,7 +137,7 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
       if (!ageOverlaps(group, f.min_age, f.max_age)) continue;
       const slugs = [...new Set(recRows.filter((r) => r.risk_factor_code === f.code && exams[r.examination_slug]).map((r) => r.examination_slug as string))];
       if (slugs.length === 0) continue;
-      risk.push({ code: f.code, name: f.name_ua, slugs });
+      risk.push({ code: f.code, name: planDbText(f.name_ua as string, lang), slugs });
     }
 
     // Кандидати «Додати дослідження» до перевірки цін.
@@ -159,7 +161,7 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
     if (ids.length > 0) {
       const { data: br } = await sb
         .from('clinic_branches')
-        .select('id, clinic_id, address_ua, metro_ua, sort_order')
+        .select('id, clinic_id, address_ua, metro_ua, address_ru, metro_ru, sort_order')
         .in('clinic_id', ids)
         .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
         .order('sort_order', { ascending: true });
@@ -210,7 +212,10 @@ export const fetchMyPlan = cache(async (gender: PlanGender, seg: AgeSegment, cit
       if (Object.keys(used).length === 0) continue;
       const branches: PlanBranch[] = branchRows
         .filter((b) => b.clinic_id === id && str(b.address_ua))
-        .map((b) => ({ id: b.id, address: b.address_ua.trim(), metro: str(b.metro_ua) }));
+        .map((b) => {
+          const addressRu = lang === 'ru' ? str(b.address_ru) : null;
+          return { id: b.id, address: addressRu ?? b.address_ua.trim(), metro: str(addressRu ? b.metro_ru : b.metro_ua) };
+        });
       clinics.push({ slug: cfg.slug, id, shortName: cfg.shortName, branches, priceDate: oldest, services: used, prices });
     }
 
