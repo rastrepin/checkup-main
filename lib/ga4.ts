@@ -46,9 +46,13 @@ export const planEvents = {
   clinicPick: (p: PlanEventBase & { clinic: string; position: number }) => track('plan_clinic_pick', p),
   itemDrop: (p: PlanEventBase & { slug: string }) => track('plan_item_drop', p),
   itemBack: (p: PlanEventBase & { slug: string }) => track('plan_item_back', p),
-  examAdd: (p: PlanEventBase & { slug: string; source: 'extra' | 'risk' }) => track('plan_exam_add', p),
-  examRemove: (p: PlanEventBase & { slug: string; source: 'extra' | 'risk' }) => track('plan_exam_remove', p),
-  cardFlip: (p: PlanEventBase & { slug: string }) => track('exam_card_flip', p),
+  /** Лише з ризик-флоу (my-plan v0.9 §9): slug, без назви фактора. */
+  examAdd: (p: PlanEventBase & { slug: string; source: 'risk' }) => track('plan_exam_add', p),
+  examRemove: (p: PlanEventBase & { slug: string; source: 'risk' }) => track('plan_exam_remove', p),
+  cardFlip: (p: PlanEventBase & ({ slug: string } | { system: string })) => track('exam_card_flip', p),
+  /** Набір системи додано / прибрано (§9): система і рівень. Заміна рівня – remove старого і add нового. */
+  setAdd: (p: PlanEventBase & { system: string; level: 'base' | 'extended' }) => track('plan_set_add', p),
+  setRemove: (p: PlanEventBase & { system: string; level: 'base' | 'extended' }) => track('plan_set_remove', p),
   riskFlowOpen: (p: PlanEventBase) => track('risk_flow_open', p),
   bookStart: (p: PlanEventBase & { items: number; clinic: string; price: number }) => track('plan_book_start', p),
 };
