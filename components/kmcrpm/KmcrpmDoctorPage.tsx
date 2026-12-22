@@ -55,6 +55,8 @@ function Block({ b }: { b: KmcrpmBlock }) {
 export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
   const url = `${SITE_URL}${doc.path}`;
   const { disclaimer } = DOCTOR_UI.uk;
+  // Без номерів реєстратури (лікарі акушерського відділення) – сторінка без кнопок запису.
+  const canBook = doc.booking.length > 0;
   let n = 0;
   const tone = (): 'white' | 'muted' => (n++ % 2 === 0 ? 'white' : 'muted');
   const nav = [
@@ -122,8 +124,8 @@ export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
           experience={doc.experience}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
           leadChars={doc.lead?.length}
-          cta={<DoctorBookCta sourceCta="doctor_hero" label="Записатися" className="w-full lg:w-auto" />}
-          reassurance="Реєстратура КМЦРПМ працює з 8:00 до 15:00"
+          cta={canBook ? <DoctorBookCta sourceCta="doctor_hero" label="Записатися" className="w-full lg:w-auto" /> : null}
+          reassurance={canBook ? 'Реєстратура КМЦРПМ працює з 8:00 до 15:00' : doc.department}
           disclaimer={disclaimer}
           photo={doc.photo}
         />
@@ -156,14 +158,16 @@ export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
           </p>
         </Section>
 
-        <CtaBanner
-          id={CTA_ID}
-          tone={tone()}
-          h2="Записатися до лікаря"
-          text={<p>Запис веде реєстратура КМЦРПМ за телефоном, з 8:00 до 15:00.</p>}
-          cta={<DoctorBookCta sourceCta="doctor_cta_banner" label="Записатися" className="w-full sm:w-auto" />}
-          caption={doc.bookingNote}
-        />
+        {canBook && (
+          <CtaBanner
+            id={CTA_ID}
+            tone={tone()}
+            h2="Записатися до лікаря"
+            text={<p>Запис веде реєстратура КМЦРПМ за телефоном, з 8:00 до 15:00.</p>}
+            cta={<DoctorBookCta sourceCta="doctor_cta_banner" label="Записатися" className="w-full sm:w-auto" />}
+            caption={doc.bookingNote}
+          />
+        )}
 
         <Section tone={tone()} width="read">
           <div className="space-y-2 text-text-secondary">
@@ -173,9 +177,9 @@ export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
           </div>
         </Section>
       </main>
-      <SiteFooter city={null} stickyPad />
-      <DoctorStickyCta revealAfterId="hero" hideWhenVisibleId={CTA_ID} navId="zmist" />
-      <RegistryPhones doctorName={doc.h1} services={doc.booking} note={doc.bookingNote} />
+      <SiteFooter city={null} stickyPad={canBook} />
+      {canBook && <DoctorStickyCta revealAfterId="hero" hideWhenVisibleId={CTA_ID} navId="zmist" />}
+      {canBook && <RegistryPhones doctorName={doc.h1} services={doc.booking} note={doc.bookingNote} />}
     </>
   );
 }
