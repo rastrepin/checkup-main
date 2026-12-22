@@ -148,6 +148,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/ukr': ['./content/home/*.md', './content/city-template/*.md'],
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
+    // Ціни міст із бази (ISR), текст – content/info.
+    '/ukr/female-checkup/first-checkup-over-50': ['./content/info/*.md'],
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
