@@ -10,7 +10,7 @@ import { buttonClass } from '@/components/frame/Button';
 import { DOCTOR_BOOKING_EVENT } from '@/components/doctor/DoctorBookingFlow';
 import { REGISTRY_HOURS, REGISTRY_PHONES, isRegistryClosed, type RegistryService } from '@/lib/kmcrpm/registry';
 
-export default function RegistryPhones({ doctorName, services, note }: { doctorName: string; services: RegistryService[]; note?: string }) {
+export default function RegistryPhones({ doctorName, services, note }: { /** Немає – вікно закладу, без рядка «Запис до лікаря». */ doctorName?: string; services: RegistryService[]; note?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [closed, setClosed] = useState(false);
 
@@ -42,7 +42,7 @@ export default function RegistryPhones({ doctorName, services, note }: { doctorN
           ✕
         </button>
         <h2 id="registry-title" className="text-[20px] font-bold text-ink pr-10">Реєстратура КМЦРПМ</h2>
-        <p className="mt-1 text-[15px] text-text-secondary">Запис до лікаря: {doctorName}</p>
+        {doctorName && <p className="mt-1 text-[15px] text-text-secondary">Запис до лікаря: {doctorName}</p>}
         <p className="mt-4 text-[17px] font-semibold text-ink">Телефонуйте з 8:00 до 15:00</p>
         {closed && (
           <p role="status" className="mt-3 bg-[var(--bg-muted)] border border-[var(--border)] rounded-[var(--radius-md)] px-4 py-3 text-[15px] text-ink">
