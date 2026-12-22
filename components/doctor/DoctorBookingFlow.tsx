@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 export interface DoctorBookingFormat {
   /** Унікальний ключ варіанта у формі (два місця в одному місті мають однаковий value). */
@@ -213,7 +214,8 @@ export default function DoctorBookingFlow({
   const shown = inPersonOnly ? formats.filter((f) => f.value !== 'online') : formats;
   const chosen = shown.find((f) => f.id === format) ?? (shown.length === 1 ? shown[0] : null);
   const phoneDigits = phone.replace(/\D/g, '');
-  const canSubmit = name.trim().length >= 2 && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
+  const fullNameRequired = requiresFullName(clinicSlug);
+  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
   const close = () => setOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -318,8 +320,9 @@ export default function DoctorBookingFlow({
             )}
 
             <div className="mt-5">
-              <label htmlFor="doctor-booking-name" className={LABEL}>{L.nameLabel}</label>
-              <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={FIELD} style={{ fontSize: 16 }} />
+              <label htmlFor="doctor-booking-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}</label>
+              <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} style={{ fontSize: 16 }} />
+              {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
 
             <div className="mt-4">
