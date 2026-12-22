@@ -1,10 +1,10 @@
 ---
 source: переклад content/city-template/female-checkup.md (CITY-HUB-TEXTS v1.10–v1.18, §9.1) російською, 19.12.2026 – на погодження Ігорю
-path: /female-checkup/{slug}
+path: /female-checkup/{ru_slug}
 updated: 2026-12-19
 ---
 
-<!-- RU-версія сторінки статі /female-checkup/{slug} (Київ, Ігор 19.12). Шаблон – components/city/GenderHubPage.tsx з lang='ru'.
+<!-- RU-версія сторінки статі /female-checkup/{ru_slug} (Київ, Ігор 19.12; Харків, 22.12). Шаблон – components/city/GenderHubPage.tsx з lang='ru'.
 Текст – переклад female-checkup.md без змін змісту; змінювати лише разом з ним. Вікових RU-сторінок немає –
 вікові картки ведуть на українські сторінки /ukr/female-checkup/{вік}/{slug}. Плейсхолдери – як у female-checkup.md. -->
 
@@ -53,7 +53,7 @@ H2: Чекап для женщин по возрасту
 
 ## cross
 
-[Чекап для мужчин {in_city}](/male-checkup/{slug})
+[Чекап для мужчин {in_city}](/male-checkup/{ru_slug})
 
 ## age_plan
 

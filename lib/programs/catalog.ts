@@ -77,7 +77,7 @@ async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogSco
       const { data: c } = await sb.from('clinics').select('id, name, slug, website').eq('slug', cfg.slug).maybeSingle();
       if (!c?.id) continue;
       const [{ data: branches }, { data: rows }] = await Promise.all([
-        withoutHiddenCheckupBranches(sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua').eq('clinic_id', c.id)).order('sort_order', { ascending: true }),
+        withoutHiddenCheckupBranches(sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua, name_ru, address_ru, metro_ru').eq('clinic_id', c.id)).order('sort_order', { ascending: true }),
         programsQuery(sb, c.id, gender, scope),
       ]);
       out.push({
