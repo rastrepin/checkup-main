@@ -7,6 +7,7 @@
 // з правила суми), price (сума), variant = 2, entry_point, філія, бажаний день. Назви плану, прибраних рядків і
 // факторів ризику в заявці немає (PLATFORM-LINE 7.1).
 
+import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { countText } from '@/components/frame/ProgramCard';
@@ -16,16 +17,6 @@ import { fmtUah } from '@/lib/plan/texts';
 import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 type Contact = 'call' | 'telegram' | 'viber';
-
-function formatPhone(value: string): string {
-  const d = value.replace(/\D/g, '');
-  if (d.length === 0) return '';
-  if (d.length <= 2) return `+${d}`;
-  if (d.length <= 5) return `+${d.slice(0, 2)} ${d.slice(2)}`;
-  if (d.length <= 8) return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;
-  if (d.length <= 10) return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)}`;
-  return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10, 12)}`;
-}
 
 function sessionId(): string {
   try {
