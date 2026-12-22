@@ -121,7 +121,6 @@ export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
           subtitle={doc.specialty}
           experience={doc.experience}
           lead={doc.lead ? <p>{doc.lead}</p> : undefined}
-          leadChars={doc.lead?.length}
           cta={<DoctorBookCta sourceCta="doctor_hero" label="Записатися" className="w-full lg:w-auto" />}
           reassurance="Реєстратура КМЦРПМ працює з 8:00 до 15:00"
           disclaimer={disclaimer}
