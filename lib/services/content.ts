@@ -1,0 +1,160 @@
+import { readClinic, type ClinicContent, type ClinicItem } from '@/lib/clinics/content';
+import { formatPrice } from '@/lib/format/price';
+import { isApprovedRoute } from '@/lib/seo/approved-routes';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
+import { db } from '@/lib/supabase';
+import type { BranchLite } from '@/components/city/BookingFlow';
+import type { Metadata } from 'next';
+
+// Формат «хаб послуги + міста» (рішення 23.12.2026; Ігор доручив обрати формат, придатний для багатьох послуг).
+//   Хаб      /ukr/<послуга>          – запит без міста: пояснення, способи, ціни і клініки всіх міст.
+//   Місто    /ukr/<послуга>/<місто>  – лише де є ціна послуги і місцеві дані. Клініка з піддоменом має сторінку там.
+// Нова послуга = папка content/services/<послуга>/ (hub.md, common.md, offers.md, <місто>.md) і тонкі page.tsx.
+// Формат .md – як у lib/clinics/content.ts. Адреса поза approved-routes.json – чернетка: noindex, посилань на неї немає.
+
+export interface ServiceBranch extends BranchLite {
+  name_ua: string;
+  schedule: { mon_fri?: string; sat?: string; sun?: string } | null;
+}
+
+export interface ServiceClinic {
+  id: string;
+  branches: ServiceBranch[];
+}
+
+export interface ServiceOffer {
+  city: string;
+  cityName: string;
+  clinic: string;
+  clinicSlug: string;
+  clinicId: string;
+  method: string;
+  /** Ціна послуги, вже з «грн»; немає на сайті клініки – null. */
+  price: string | null;
+  visit: string | null;
+  visitDermoscopy: string | null;
+  addresses: string[];
+  /** Філія для заявки – лише коли вона в місті одна. */
+  branches: BranchLite[];
+  page: string | null;
+}
+
+const NO_CLINIC: ServiceClinic = { id: '', branches: [] };
+
+export function readService(service: string, file: string): ClinicContent {
+  return readClinic(file, `content/services/${service}`);
+}
+
+export const servicePath = (service: string, city?: string) => `/ukr/${service}${city ? `/${city}` : ''}`;
+
+/** Погоджена адреса індексується, чернетка – ні. */
+export function serviceRobots(path: string): Metadata['robots'] {
+  return isApprovedRoute(path) ? INDEX_ROBOTS : { index: false, follow: false };
+}
+
+/** «1000» → «1 000 грн»; «від 750» і «900–1050» – так само, зі словом чи діапазоном. */
+export function priceLabel(raw: string): string {
+  const range = raw.match(/^(\d+)–(\d+)$/);
+  if (range) return `${formatPrice(Number(range[1])).replace(/\s*грн$/, '')}–${formatPrice(Number(range[2]))}`;
+  const from = raw.match(/^від (\d+)$/);
+  if (from) return `від ${formatPrice(Number(from[1]))}`;
+  if (!/^\d+$/.test(raw)) throw new Error(`Ціна в .md не розпізнана: «${raw}»`);
+  return formatPrice(Number(raw));
+}
+
+/** Рядок .md «назва | значення». */
+export function pair(line: string): [string, string] {
+  const i = line.lastIndexOf(' | ');
+  return [line.slice(0, i), line.slice(i + 3)];
+}
+
+const minPrice = (raw: (string | undefined)[]) => {
+  const all = raw.filter((v): v is string => Boolean(v)).map((v) => Number(v.match(/\d+/)?.[0]));
+  return all.length ? Math.min(...all) : null;
+};
+
+/** Клініки з філіями за clinics.slug. Помилка бази → порожньо, сторінка бере запасні адреси з .md. */
+export async function loadServiceClinics(slugs: string[]): Promise<Record<string, ServiceClinic>> {
+  try {
+    const sb = db() as any;
+    const { data: clinics } = await sb.from('clinics').select('id, slug').in('slug', slugs);
+    const list = (clinics ?? []) as { id: string; slug: string }[];
+    if (list.length === 0) return {};
+    // Без фільтра checkup-branches: він ховає філії, які не роблять чекапів, але лікар послуги там приймає.
+    const { data: branches } = await sb
+      .from('clinic_branches')
+      .select('id, clinic_id, name_ua, address_ua, metro_ua, schedule')
+      .in('clinic_id', list.map((c) => c.id))
+      .order('sort_order', { ascending: true });
+    const rows = (branches ?? []) as (ServiceBranch & { clinic_id: string })[];
+    return Object.fromEntries(
+      list.map((c) => [
+        c.slug,
+        {
+          id: c.id,
+          branches: rows
+            .filter((b) => b.clinic_id === c.id)
+            .map(({ id, name_ua, address_ua, metro_ua, schedule }) => ({ id, name_ua, address_ua, metro_ua, schedule })),
+        },
+      ]),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export const clinicOf = (clinics: Record<string, ServiceClinic>, slug: string) => clinics[slug] ?? NO_CLINIC;
+
+/** Сторінка міста, на яку можна посилатися: відкрита, або чернетка з чернетки хабу (для перегляду на прев'ю). */
+function linkablePage(item: ClinicItem, hubPath: string): string | null {
+  const page = item.fields['сторінка'];
+  if (!page || item.fields['сторінка відкрита'] === 'ні') return null;
+  if (page.startsWith('/') && isApprovedRoute(hubPath) && !isApprovedRoute(page)) return null;
+  return page;
+}
+
+export function serviceOffers(service: string): { front: Record<string, string>; items: ClinicItem[] } {
+  const { front, sections } = readService(service, 'offers');
+  return { front, items: sections.offers.items };
+}
+
+export async function loadServiceOffers(service: string): Promise<ServiceOffer[]> {
+  const { items } = serviceOffers(service);
+  const clinics = await loadServiceClinics(items.map((i) => i.fields['канал']));
+  const label = (v?: string) => (v ? priceLabel(v) : null);
+  return items.map((i) => {
+    const f = i.fields;
+    const clinic = clinicOf(clinics, f['канал']);
+    return {
+      city: f['слаг'],
+      cityName: i.title,
+      clinic: f['клініка'],
+      clinicSlug: f['канал'],
+      clinicId: clinic.id,
+      method: f['спосіб'],
+      price: label(f['видалення'] ?? f['ціна']),
+      visit: label(f['огляд']),
+      visitDermoscopy: label(f['з дерматоскопією']),
+      addresses: clinic.branches.length ? clinic.branches.map((b) => b.address_ua) : (f['адреси'] ?? '').split('; ').filter(Boolean),
+      branches: clinic.branches.length === 1 ? clinic.branches : [],
+      page: linkablePage(i, servicePath(service)),
+    };
+  });
+}
+
+/** Підстановки в тексти хабу: числа рахуються з offers.md, тому не розходяться з картками. */
+export function serviceFill(service: string): (text: string) => string {
+  const { items } = serviceOffers(service);
+  const removal = minPrice(items.map((i) => i.fields['видалення'] ?? i.fields['ціна']));
+  const visit = minPrice(items.flatMap((i) => [i.fields['огляд'], i.fields['з дерматоскопією']]));
+  const vars: Record<string, string> = {
+    cities: String(new Set(items.map((i) => i.fields['слаг'])).size),
+    removal_min: removal === null ? '' : formatPrice(removal),
+    visit_min: visit === null ? '' : formatPrice(visit),
+  };
+  return (text) =>
+    text.replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
+      if (!vars[key]) throw new Error(`Немає значення {{${key}}} у послузі ${service}`);
+      return vars[key];
+    });
+}

@@ -1,6 +1,6 @@
 ---
 slug: common
-source: Спільний текст сторінок «родимки + місто». Основа – content/onclinic/moles/text.md у checkup-platform (PR #375). Чернетка, Ігор не затвердив.
+source: Спільний текст сторінок міст і хабу. Основа – content/onclinic/moles/text.md у checkup-platform (PR #375). Чернетка, Ігор не затвердив.
 ---
 
 ## fits: Коли звертатися до дерматолога
@@ -26,5 +26,8 @@ source: Спільний текст сторінок «родимки + міст
 
 ## sources: Джерела
 - NHS. Symptoms of melanoma skin cancer | https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms-of-melanoma-skin-cancer
+- NHS. Tests and next steps for melanoma skin cancer | https://www.nhs.uk/conditions/melanoma-skin-cancer/tests-and-next-steps/
 - American Academy of Dermatology. When is a mole a problem? | https://www.aad.org/public/diseases/a-z/when-is-a-mole-a-problem
+- American Academy of Dermatology. Moles: Diagnosis and treatment | https://www.aad.org/public/diseases/a-z/moles-treatment
+- DermNet. Benign melanocytic lesions | https://dermnetnz.org/cme/lesions/benign-melanocytic-lesions
 - Accelerated Use of Non-Surgical Techniques for Nevi Removal: Primum Non-Nocere | https://pmc.ncbi.nlm.nih.gov/articles/PMC8480462/

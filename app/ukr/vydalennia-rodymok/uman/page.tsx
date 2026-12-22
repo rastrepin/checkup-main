@@ -1,11 +1,11 @@
-import MolesCityPage, { molesMetadata } from '../city-page';
+import ServiceCityPage, { serviceCityMetadata } from '@/components/service/ServiceCityPage';
 
-// «Видалення родимок + місто»: шаблон ../city-page.tsx, тексти content/moles/uman.md і common.md.
+// Формат «хаб послуги + міста» – lib/services/content.ts; тексти – content/services/vydalennia-rodymok/.
 
 export const revalidate = 3600;
 
-export const metadata = molesMetadata('uman');
+export const metadata = serviceCityMetadata('vydalennia-rodymok', 'uman');
 
 export default function Page() {
-  return <MolesCityPage city="uman" />;
+  return <ServiceCityPage service="vydalennia-rodymok" city="uman" />;
 }

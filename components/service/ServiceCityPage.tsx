@@ -11,103 +11,44 @@ import { ClinicParagraphs, ClinicSectionHeading } from '@/components/clinic/Clin
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
 import BookingFlow, { BookCta, type BranchLite } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
-import { readClinic, type ClinicItem } from '@/lib/clinics/content';
-import { formatPrice } from '@/lib/format/price';
+import PriceRows from '@/components/service/PriceRows';
+import SourcesAccordion from '@/components/service/SourcesAccordion';
+import type { ClinicItem } from '@/lib/clinics/content';
+import { serviceBookingLabels } from '@/lib/services/booking';
+import { clinicOf, loadServiceClinics, readService, servicePath, serviceRobots, type ServiceBranch } from '@/lib/services/content';
 import { HEADER_NAV } from '@/lib/nav/header';
-import { db } from '@/lib/supabase';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
-// Шаблон «видалення родимок + місто» для міст, де клініка-партнер одна і не має піддомену
-// (SEO-INTENT-MAP §4б; рішення Ігоря 22.12.2026 «На основному домені»). Клініка погодить піддомен – 301 туди.
-// Тексти і ціни – content/moles/<місто>.md, спільна частина – content/moles/common.md. Філії – з бази.
-// Чернетка: noindex, адрес немає в approved-routes.json, на прев'ю відкривається з ?drafts=1.
-// Перед увімкненням: підтвердження цін клінікою, канал заявок клініки, INDEX_ROBOTS.
+// Послуга в місті, де клініка-партнер одна і не має піддомену (SEO-INTENT-MAP §4б; рішення Ігоря 22.12.2026
+// «На основному домені»). Клініка погодить піддомен – 301 туди. Формат – lib/services/content.ts.
+// Тексти і ціни – content/services/<послуга>/<місто>.md, спільна частина – common.md, назви – hub.md. Філії – з бази.
 
-const DIR = 'content/moles';
-const PATH = '/ukr/vydalennia-rodymok';
-const SERVICE = 'Огляд дерматолога і видалення родимки';
-
-export type MolesCity = 'zhytomyr' | 'vinnytsia' | 'uman';
-
-export function molesMetadata(city: MolesCity): Metadata {
-  const { front } = readClinic(city, DIR);
-  const url = `${SITE_URL}${PATH}/${city}`;
+export function serviceCityMetadata(service: string, city: string): Metadata {
+  const { front } = readService(service, city);
+  const path = servicePath(service, city);
   return {
     title: { absolute: front.title },
     description: front.description,
-    robots: { index: false, follow: false },
-    alternates: { canonical: url },
-    openGraph: { title: front.title, description: front.description, url, locale: 'uk_UA', type: 'website' },
+    robots: serviceRobots(path),
+    alternates: { canonical: `${SITE_URL}${path}` },
+    openGraph: { title: front.title, description: front.description, url: `${SITE_URL}${path}`, locale: 'uk_UA', type: 'website' },
   };
 }
 
-/** «1000» → «1 000 грн»; «від 750» і «900–1050» – так само, зі словом чи діапазоном. */
-function priceLabel(raw: string): string {
-  const range = raw.match(/^(\d+)–(\d+)$/);
-  if (range) return `${formatPrice(Number(range[1])).replace(/\s*грн$/, '')}–${formatPrice(Number(range[2]))}`;
-  const from = raw.match(/^від (\d+)$/);
-  if (from) return `від ${formatPrice(Number(from[1]))}`;
-  return formatPrice(Number(raw));
-}
-
-/** Рядок .md «назва | значення». */
-function pair(line: string): [string, string] {
-  const i = line.lastIndexOf(' | ');
-  return [line.slice(0, i), line.slice(i + 3)];
-}
-
-function PriceRows({ rows }: { rows: string[] }) {
-  return (
-    <dl>
-      {rows.map((r) => {
-        const [name, price] = pair(r);
-        return (
-          <div key={r} className="flex items-baseline justify-between gap-4 py-2.5 border-t border-section-border first:border-t-0">
-            <dt className="text-[15px] text-text-secondary leading-snug">{name}</dt>
-            <dd className="shrink-0 whitespace-nowrap font-semibold text-ink">{priceLabel(price)}</dd>
-          </div>
-        );
-      })}
-    </dl>
-  );
-}
-
-interface BranchRow extends BranchLite {
-  name_ua: string;
-  schedule: { mon_fri?: string; sat?: string; sun?: string } | null;
-}
-
-async function loadClinic(slug: string): Promise<{ id: string; branches: BranchRow[] }> {
-  try {
-    const sb = db() as any;
-    const { data: clinic } = await sb.from('clinics').select('id').eq('slug', slug).maybeSingle();
-    if (!clinic) return { id: '', branches: [] };
-    // Без фільтра checkup-branches: він ховає філії, які не роблять чекапів, але дерматолог там приймає.
-    const { data } = await sb
-      .from('clinic_branches')
-      .select('id, name_ua, address_ua, metro_ua, schedule')
-      .eq('clinic_id', clinic.id)
-      .order('sort_order', { ascending: true });
-    return { id: clinic.id, branches: (data ?? []) as BranchRow[] };
-  } catch {
-    return { id: '', branches: [] };
-  }
-}
-
-function hoursLabel(s: BranchRow['schedule']): string | undefined {
+function hoursLabel(s: ServiceBranch['schedule']): string | undefined {
   const time = (v: string) => v.replace('-', '–');
   const parts = [s?.mon_fri && `Пн–Пт ${time(s.mon_fri)}`, s?.sat && `Сб ${time(s.sat)}`, s?.sun && `Нд ${time(s.sun)}`].filter(Boolean);
   return parts.length ? parts.join(' · ') : undefined;
 }
 
-export default async function MolesCityPage({ city }: { city: MolesCity }) {
-  const page = readClinic(city, DIR);
-  const common = readClinic('common', DIR);
-  const { front, sections: S } = page;
-  const C = common.sections;
-  const clinic = await loadClinic(front.clinic_slug);
-  const url = `${SITE_URL}${PATH}/${city}`;
-  // Меню і крихта міста – лише там, де в міста є хаб на основному домені.
+export default async function ServiceCityPage({ service, city }: { service: string; city: string }) {
+  const { front, sections: S } = readService(service, city);
+  const C = readService(service, 'common').sections;
+  const { front: hub } = readService(service, 'hub');
+  const clinic = clinicOf(await loadServiceClinics([front.clinic_slug]), front.clinic_slug);
+  const hubPath = servicePath(service);
+  const url = `${SITE_URL}${servicePath(service, city)}`;
+  // Меню міста – лише там, де в міста є хаб на основному домені.
   const navCity = HEADER_NAV[city] ? city : null;
 
   const priceNote = S.prices.items.find((i) => i.title === 'note');
@@ -115,10 +56,10 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
   const faq: ClinicItem[] = [...S.faq.items, ...C.faq.items];
   const pricesDate = `Ціни з сайту клініки від ${front.price_date}`;
   // Філію у формі обирають лише там, де відомо, що дерматолог приймає в кожній з них.
-  const bookingBranches: BranchLite[] = city === 'zhytomyr' ? [] : clinic.branches;
+  const bookingBranches: BranchLite[] = front.branch_choice === 'yes' ? clinic.branches : [];
 
   const cta = (sourceCta: string) => (
-    <BookCta sourceCta={sourceCta} label="Записатися до дерматолога" className="sm:!w-auto" selectedAdditionalServices={[SERVICE]} />
+    <BookCta sourceCta={sourceCta} label={hub.offers_cta} className="sm:!w-auto" selectedAdditionalServices={[hub.service]} />
   );
 
   const jsonLd = {
@@ -151,8 +92,8 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Check-up', item: `${SITE_URL}/ukr` },
-          ...(navCity ? [{ '@type': 'ListItem', position: 2, name: front.city_name, item: `${SITE_URL}/ukr/${city}` }] : []),
-          { '@type': 'ListItem', position: navCity ? 3 : 2, name: 'Видалення родимок', item: url },
+          { '@type': 'ListItem', position: 2, name: hub.label, item: `${SITE_URL}${hubPath}` },
+          { '@type': 'ListItem', position: 3, name: front.city_name, item: url },
         ],
       },
       {
@@ -179,20 +120,16 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
             <nav aria-label="Breadcrumb">
               <a href="/ukr">Check-up</a>
               <span className="mx-1.5">/</span>
-              {navCity && (
-                <>
-                  <a href={`/ukr/${city}`}>{front.city_name}</a>
-                  <span className="mx-1.5">/</span>
-                </>
-              )}
-              <span aria-current="page">Видалення родимок</span>
+              <a href={hubPath}>{hub.label}</a>
+              <span className="mx-1.5">/</span>
+              <span aria-current="page">{front.city_name}</span>
             </nav>
           }
           eyebrow={`Клініка ${front.clinic}`}
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           summary={<PriceRows rows={S.hero.list} />}
-          cta={cta('moles_hero')}
+          cta={cta('service_city_hero')}
           reassurance={pricesDate}
         />
 
@@ -269,26 +206,15 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
           </div>
         </Section>
 
-        <CtaBanner id="zapys" tone="muted" h2={S.cta.title} text={S.cta.paragraphs[0]} cta={cta('moles_banner')} />
+        <CtaBanner id="zapys" tone="muted" h2={S.cta.title} text={S.cta.paragraphs[0]} cta={cta('service_city_banner')} />
 
         <Section tone="white" width="read" id="dzherela">
-          <Accordion size="sm" summary={C.sources.title}>
-            <ul className="space-y-2 text-[15px]">
-              {C.sources.list.map((l) => {
-                const [name, href] = pair(l);
-                return (
-                  <li key={href}>
-                    <a href={href} target="_blank" rel="noopener" className="text-link underline">{name}</a>
-                  </li>
-                );
-              })}
-            </ul>
-          </Accordion>
+          <SourcesAccordion title={C.sources.title} list={C.sources.list} />
         </Section>
 
         <GeoBlock
           tone="muted"
-          paragraphs={[`Видалення родимок ${front.city_in}, ${front.clinic}`]}
+          paragraphs={[`${hub.label} ${front.city_in}, ${front.clinic}`]}
           addresses={clinic.branches.map((b) => b.address_ua)}
         />
       </main>
@@ -296,7 +222,7 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
       <StickyMobileCta
         programNameShort={front.sticky}
         price={Number(front.sticky_price)}
-        sourceCta="moles_sticky"
+        sourceCta="service_city_sticky"
         revealAfterId="hero"
         hideWhenVisibleId="zapys"
       />
@@ -306,12 +232,7 @@ export default async function MolesCityPage({ city }: { city: MolesCity }) {
         clinicId={clinic.id}
         clinicSlug={front.clinic_slug}
         city={city}
-        labels={{
-          noProgramHint: `${SERVICE}. ${front.clinic}, ${front.city_name}.`,
-          successTextNoProgram: "Менеджер зв'яжеться з вами найближчим часом і запише на зручний час.",
-          consentAfter: 'для запису до лікаря',
-          leadAdditional: 'Послуга: {list}',
-        }}
+        labels={serviceBookingLabels(hub.service, front.clinic, front.city_name)}
       />
     </div>
   );
