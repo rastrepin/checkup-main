@@ -2,7 +2,7 @@
 
 // Заявка на скринінг 40+ (/ukr/screening-40): кнопка ScreeningCta і одна форма на сторінку ScreeningRequest.
 // Окремо від BookingFlow: там – програма клініки з ціною і філії однієї клініки, тут – без програми й ціни,
-// а клініку й адресу людина обирає з усіх закладів сторінки. Маршрут заявки той самий – POST /api/leads.
+// а людина обирає місто, потім клініку й адресу в ньому. Маршрут заявки той самий – POST /api/leads.
 
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
@@ -58,6 +58,7 @@ const LABEL = 'block text-[15px] font-semibold text-ink mb-2';
 
 export default function ScreeningRequest({ places, note, leadNote }: { places: ScreeningPlace[]; note: string; leadNote: string }) {
   const [open, setOpen] = useState(false);
+  const [citySlug, setCitySlug] = useState('');
   const [placeKey, setPlaceKey] = useState('');
   const [sourceCta, setSourceCta] = useState('');
   const [name, setName] = useState('');
@@ -73,14 +74,19 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent).detail as { placeKey: string; sourceCta: string };
       opener.current = document.activeElement as HTMLElement | null;
-      setPlaceKey(d.placeKey);
+      // Кнопка картки клініки задає і місто, і адресу; загальна кнопка лишає попередній вибір людини.
+      const preset = places.find((p) => p.key === d.placeKey);
+      if (preset) {
+        setCitySlug(preset.citySlug);
+        setPlaceKey(preset.key);
+      }
       setSourceCta(d.sourceCta);
       setState('idle');
       setOpen(true);
     };
     window.addEventListener(EVENT, onOpen);
     return () => window.removeEventListener(EVENT, onOpen);
-  }, []);
+  }, [places]);
 
   useEffect(() => {
     if (!open) return;
@@ -107,8 +113,16 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   if (!open) return null;
 
   const place = places.find((p) => p.key === placeKey) ?? null;
-  const cities = [...new Set(places.map((p) => p.cityName))];
+  const cities = [...new Map(places.map((p) => [p.citySlug, p.cityName]))];
+  const cityPlaces = places.filter((p) => p.citySlug === citySlug);
   const ready = place !== null && name.trim().length >= 2 && phone.replace(/\D/g, '').length >= 12 && consent && state !== 'sending';
+
+  const onCity = (slug: string) => {
+    const inCity = places.filter((p) => p.citySlug === slug);
+    setCitySlug(slug);
+    // Одна адреса в місті – обирати нічого.
+    setPlaceKey(inCity.length === 1 ? inCity[0].key : '');
+  };
 
   const onPhone = (raw: string) => {
     let v = raw;
@@ -186,25 +200,34 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             <p className="mt-3 mb-5 text-[15px] text-text-secondary leading-relaxed">{note}</p>
 
             <div className="mb-4">
-              <label htmlFor="sr-place" className={LABEL}>Клініка й адреса</label>
-              <select id="sr-place" value={placeKey} onChange={(e) => setPlaceKey(e.target.value)} className={FIELD}>
-                <option value="">Оберіть клініку</option>
-                {cities.map((c) => (
-                  <optgroup key={c} label={c}>
-                    {places.filter((p) => p.cityName === c).map((p) => (
-                      <option key={p.key} value={p.key}>
-                        {p.clinicName} – {p.address}
-                      </option>
-                    ))}
-                  </optgroup>
+              <label htmlFor="sr-city" className={LABEL}>Місто</label>
+              <select id="sr-city" value={citySlug} onChange={(e) => onCity(e.target.value)} className={FIELD}>
+                <option value="">Оберіть місто</option>
+                {cities.map(([slug, cityName]) => (
+                  <option key={slug} value={slug}>{cityName}</option>
                 ))}
               </select>
-              {place && (
-                <p className="mt-2 text-[14px] text-text-secondary">
-                  {place.cityName}, {place.clinicName}: {place.address}
-                </p>
-              )}
             </div>
+
+            {cityPlaces.length > 0 && (
+              <fieldset className="mb-4">
+                <legend className={LABEL}>Клініка й адреса</legend>
+                <div className="flex flex-col gap-2">
+                  {cityPlaces.map((p) => (
+                    <label
+                      key={p.key}
+                      className={`flex items-start gap-3 min-h-12 px-4 py-3 rounded-[var(--radius-md)] border cursor-pointer ${placeKey === p.key ? 'border-brand-primary bg-brand-primary-soft' : 'border-[var(--border-strong)]'}`}
+                    >
+                      <input type="radio" name="sr-place" value={p.key} checked={placeKey === p.key} onChange={() => setPlaceKey(p.key)} className="mt-0.5 w-5 h-5 shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block text-[16px] font-semibold text-ink">{p.clinicName}</span>
+                        <span className="block text-[14px] text-text-secondary">{p.address}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
 
             <div className="mb-4">
               <label htmlFor="sr-name" className={LABEL}>Ім&apos;я</label>
