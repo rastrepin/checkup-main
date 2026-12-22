@@ -23,7 +23,7 @@ import {
 import { faqItems, loadCityMdSections, resolvedBlocks, sectionHeading, sectionText, type CityMdSection, type MdBlock } from '@/lib/content/city-md';
 import { getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
 import { cityVariant, clinicsForLang, fetchCityClinics, SITE } from '@/lib/cities/hub-data';
-import { cityForLang, genderHubPath, HUB_UI, hubPath, reviewerForLang, type HubLang } from '@/lib/i18n/hub-ui';
+import { cityForLang, clinicNameFor, genderHubPath, HUB_UI, hubPath, programNameFor, reviewerForLang, type HubLang } from '@/lib/i18n/hub-ui';
 import ProgramCatalogBlock from '@/components/city/ProgramCatalogBlock';
 import { catalogTexts } from '@/lib/content/age-page-texts';
 import { fetchGenderCatalog } from '@/lib/programs/catalog';
@@ -56,12 +56,12 @@ const G: Record<HubGender, { crumb: string }> = {
   },
 };
 
-// RU-версія (Київ, Ігор 19.12): /{female,male}-checkup/{slug}, тексти {gender}-checkup.ru.md, підписи lib/i18n/hub-ui.ts.
+// RU-версія (Київ, Ігор 19.12; Харків, 22.12): /{female,male}-checkup/{ruSlug}, тексти {gender}-checkup.ru.md, підписи lib/i18n/hub-ui.ts.
 function pageCity(gender: HubGender, citySlug: string, lang: HubLang = 'uk') {
   const base = getCheckupCity(citySlug);
   if (!base || (lang === 'ru' && !base.ru)) notFound();
   const city = cityForLang(base, lang);
-  const PAGE_PATH = genderHubPath(gender, city.slug, lang);
+  const PAGE_PATH = genderHubPath(gender, city, lang);
   return { city, PAGE_PATH, PAGE_URL: `${SITE}${PAGE_PATH}` };
 }
 
@@ -70,7 +70,7 @@ function genderAlternates(gender: HubGender, city: CheckupCity, PAGE_URL: string
   if (!city.ru) return { canonical: PAGE_URL };
   return {
     canonical: PAGE_URL,
-    languages: { uk: `${SITE}${genderHubPath(gender, city.slug, 'uk')}`, ru: `${SITE}${genderHubPath(gender, city.slug, 'ru')}` },
+    languages: { uk: `${SITE}${genderHubPath(gender, city, 'uk')}`, ru: `${SITE}${genderHubPath(gender, city, 'ru')}` },
   };
 }
 
@@ -124,7 +124,7 @@ export default async function GenderHubPage({ gender, citySlug, lang = 'uk' }: {
   const { clinics, vars, doc, catalog } = await loadGenderHub(gender, city, lang);
   if (!doc) notFound();
   const g = lang === 'ru' ? { crumb: HUB_UI.ru.crumbs[gender] } : G[gender];
-  const cityHref = hubPath(city.slug, lang);
+  const cityHref = hubPath(city, lang);
   const variant = cityVariant(city);
   const s = doc.sections;
   const h1 = sectionText(s.h1) ?? '';
@@ -157,12 +157,13 @@ export default async function GenderHubPage({ gender, citySlug, lang = 'uk' }: {
     ],
     // ItemList – лише програми каталогу, що є в серверному HTML (gender-hub §7): назва програми, ціна до сплати, UAH.
     itemList: catalog.programs.map((p) => ({
-      name: p.program.name_ua,
+      name: programNameFor(p.program, lang),
       url: `${PAGE_URL}#clinic-${p.key}`,
       price: p.payable,
-      clinic: p.clinic.name,
+      clinic: clinicNameFor(p, city, lang),
     })),
     faq,
+    lang,
   });
 
   return (

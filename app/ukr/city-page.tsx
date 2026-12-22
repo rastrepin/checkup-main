@@ -44,20 +44,20 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 const UPDATED_ISO = '2026-11-01';
 
-// RU-версія (Київ, Ігор 19.12): та сама сторінка з lang='ru' – адреса /{slug}, тексти city.ru.md, підписи lib/i18n/hub-ui.ts,
+// RU-версія (Київ, Ігор 19.12; Харків, 22.12): та сама сторінка з lang='ru' – адреса /{ruSlug}, тексти city.ru.md, підписи lib/i18n/hub-ui.ts,
 // hreflang uk/ru на обох версіях, canonical кожна на себе (прецедент /turkey).
 function pageCity(citySlug: string, lang: HubLang = 'uk') {
   const base = getCheckupCity(citySlug);
   if (!base || (lang === 'ru' && !base.ru)) notFound();
   const city = cityForLang(base, lang);
-  const PAGE_PATH = hubPath(city.slug, lang);
+  const PAGE_PATH = hubPath(city, lang);
   return { city, PAGE_PATH, PAGE_URL: `${SITE}${PAGE_PATH}` };
 }
 
 /** hreflang uk/ru – лише для міст з RU-версією на Next.js (city.ru). */
 function hubAlternates(city: CheckupCity, PAGE_URL: string): Metadata['alternates'] {
   if (!city.ru) return { canonical: PAGE_URL };
-  return { canonical: PAGE_URL, languages: { uk: `${SITE}${hubPath(city.slug, 'uk')}`, ru: `${SITE}${hubPath(city.slug, 'ru')}` } };
+  return { canonical: PAGE_URL, languages: { uk: `${SITE}${hubPath(city, 'uk')}`, ru: `${SITE}${hubPath(city, 'ru')}` } };
 }
 
 async function loadHub(city: CheckupCity, lang: HubLang = 'uk') {
@@ -143,6 +143,7 @@ export default async function CityHubPage({ citySlug, lang = 'uk' }: { citySlug:
     // ItemList – лише видимі посилання: картки хабів статі (SEO-MIGRATION §7, Н2).
     itemList: genderCards.map((it) => ({ name: it.label, url: absUrl(it.href) })),
     faq,
+    lang,
   });
 
   return (
