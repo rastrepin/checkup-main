@@ -1,15 +1,8 @@
-import { Metadata } from 'next';
-import ProgramPage from '@/components/program-page/ProgramPage';
-import { femaleFullFiftyPlus } from '@/lib/programs/data';
+import InfoPage, { infoMetadata } from '@/components/info/InfoPage';
 
-export const revalidate = 3600;
-
-export const metadata: Metadata = {
-  title: `${femaleFullFiftyPlus.title}`,
-  description: femaleFullFiftyPlus.description,
-  robots: { index: false, follow: false }, // freeze 09.08.2026 (Ihor) — старий Program Page, поза Типом 5/5a
-};
+// Текст Tilda дослівно; міста з готовою сторінкою «від 50» ведуть на неї (Ігор 22.12.2026, 2Б): content/info/female-first-over-50.md
+export const metadata = infoMetadata('female-first-over-50');
 
 export default function Page() {
-  return <ProgramPage program={femaleFullFiftyPlus} basePath="female-checkup" />;
+  return <InfoPage slug="female-first-over-50" tone="dark" crumbs={[{ name: 'Check-Up Центр', href: '/ukr' }]} />;
 }
