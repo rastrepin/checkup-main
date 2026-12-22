@@ -31,7 +31,7 @@ const jsonLd = {
         '@type': 'ItemList',
         itemListElement: groups
           .flatMap((g) => g.doctors)
-          .map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${SITE_URL}${d.path}` })),
+          .map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: new URL(d.path, SITE_URL).href })),
       },
     },
     {
