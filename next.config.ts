@@ -153,8 +153,9 @@ const nextConfig: NextConfig = {
     '/ukr/fajna-clinic': ['./content/clinics/*'],
     '/ukr/top-clinic-denis': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
-    // RU-версія Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) – content/city-template/*.ru.md.
+    // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) і Харкова (…/kharkov) – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
+    '/kharkov': ['./content/city-template/*.md'],
     '/female-checkup/*': ['./content/city-template/*.md'],
     '/male-checkup/*': ['./content/city-template/*.md'],
   },
@@ -181,21 +182,9 @@ const nextConfig: NextConfig = {
     const rules = [
       { source: '/', destination: '/ukr', permanent: true },
 
-      // Спорт-чекап → загальна (76 кліків)
-      { source: '/sport-checkup/kharkov', destination: '/kharkov', permanent: true },
-
-      // Дитячий чекап → загальна (53 кліків)
-      { source: '/child-checkup/kharkov', destination: '/kharkov', permanent: true },
-
-      // === Пріоритет 4: застарілі (0 кліків) ===
-      { source: '/covid-19/testirovanie/kharkov', destination: '/kharkov', permanent: true },
-      { source: '/covid-19/post-covid/kharkov', destination: '/kharkov', permanent: true },
-      { source: '/beauty-checkup/kharkov', destination: '/kharkov', permanent: true },
-      { source: '/corporate/kharkov', destination: '/kharkov', permanent: true },
-      { source: '/clinics/kharkov', destination: '/kharkov', permanent: true },
-
-      // Планування вагітності (тимчасово, 302 — не permanent)
-      { source: '/akusherstvo/planirovanie-beremennosti/kharkov', destination: '/kharkov', permanent: false },
+      // Правила «тематичні RU-сторінки Харкова → /kharkov» (спорт, дитячий, beauty, корпоративний, клініки, COVID,
+      // планування вагітності) прибрано 22.12: вони увімкнулися б разом із /kharkov, а ці сторінки лишаються на Tilda
+      // до свого рішення (задача ru-чекапів Харкова). Їхні 301 – у lib/seo/redirects-wave1.json.
     ];
     return [
       // abroad першим: інакше `/` спіймало б правило '/' → '/ukr' (воно без умови на хост).

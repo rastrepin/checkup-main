@@ -47,6 +47,7 @@
   "/ukr/screening/mamografiia",
   "/ukr/screening/pap-test",
   "/ukr/screening/psa",
+  "/ukr/screening-40",
   "/ukr/prolaps-tazovykh-orhaniv",
   "/ukr/mioma-matky",
   "/turkey/livhospital",
@@ -122,6 +123,9 @@
   "/ukr/male-checkup/vid-50-rokiv/kiev",
   "/kiev",
   "/female-checkup/kiev",
+  "/kharkov",
+  "/female-checkup/kharkov",
+  "/male-checkup/kharkov",
   "/male-checkup/kiev",
   "/ukr/postkovidnyi-syndrom"
 ]
