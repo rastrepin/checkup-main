@@ -79,12 +79,15 @@ export function splitPair(row: string): [string, string] {
 }
 
 export interface DoctorCard {
+  /** Адреса сторінки на цьому домені або повна адреса власного сайту лікаря. */
   path: string;
   name: string;
   specialty: string;
   department?: string;
   experience?: string;
   photo: { src: string; alt: string; width: number; height: number };
+  /** Підпис переходу; немає – «Сторінка лікаря». */
+  linkLabel?: string;
 }
 
 const fromFile = (slug: string): DoctorCard => {
@@ -92,9 +95,10 @@ const fromFile = (slug: string): DoctorCard => {
   return { path, name: h1, specialty, department, experience, photo };
 };
 
-// Сторінка Бондарука лишається на Tilda до окремого 301 на його сайт, тому картка – тут, без .md.
+// У Бондарука власний сайт (стара картка Tilda – 301 туди, lib/seo/redirects-subdomain.json), тому картка – тут, без .md.
 const BONDARUK: DoctorCard = {
-  path: '/ukr/doctors/kyiv/tproduct/799027467-718239902302-bondaruk-volodimir-petrovich',
+  path: 'https://bondaruk.com.ua/',
+  linkLabel: 'Сайт лікаря',
   name: 'Бондарук Володимир Петрович',
   specialty: 'Акушер-гінеколог вищої категорії',
   department: 'Відділення ендоскопічної гінекології',
