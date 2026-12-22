@@ -41,7 +41,7 @@ import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
 import { ageTx, type Tx } from '@/lib/i18n/age-ru';
 import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
-import { agePageAlternates, agePagePath, cityForLang, genderHubPath, hubPath, reviewerForLang, ruSlugOf, type HubLang } from '@/lib/i18n/hub-ui';
+import { agePageAlternates, agePagePath, cityForLang, genderHubPath, HUB_UI, hubPath, reviewerForLang, ruSlugOf, type HubLang } from '@/lib/i18n/hub-ui';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Вікова сторінка міста – SPRINT-KHARKIV-v0, тип 5a. Шаблон для всіх міст з lib/cities/checkup-cities.ts (конвеєр міграції, 30.10.2026).
