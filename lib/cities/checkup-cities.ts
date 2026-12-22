@@ -66,10 +66,10 @@ export interface CheckupCity {
    *  Хвиля 1 (Харків, Дніпро, Одеса, Ужгород) – 'city-template': тексти хабу міста – CITY-HUB-TEXTS v1.9 дослівно,
    *  з плейсхолдерами. Старі v0-тексти Харкова в content/kharkiv/ шаблони більше не читають. */
   contentDir: 'city-template';
-  /** Слаг російськомовних сторінок Tilda («kharkov» → /kharkov). Довідково: hreflang у хвилі 1 не виводиться
-   *  (SEO-MIGRATION §4), RU-сторінки не змінюються (рішення 1А). */
+  /** Слаг російськомовних сторінок («kharkov» → /kharkov), як на Tilda. Є ru – з нього будуються адреси RU-версії
+   *  на Next.js; немає ru – довідково (RU-сторінки міста лишаються на Tilda). */
   ruSlug: string | null;
-  /** RU-версія хабу і сторінок статі на Next.js (/{slug}, /{female,male}-checkup/{slug}), Київ – Ігор 19.12.
+  /** RU-версія хабу і сторінок статі на Next.js (/{ruSlug}, /{female,male}-checkup/{ruSlug}): Київ – Ігор 19.12, Харків – 22.12.
    *  Назва і відмінки російською для текстів .ru.md; немає – RU-сторінок на Next.js немає. */
   ru?: { name: string; loc: string; inCity: string };
 }
@@ -81,10 +81,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Харкові',
     inCity: 'у Харкові',
     clinicSlug: 'onclinic-kharkiv',
-    clinics: [{ slug: 'onclinic-kharkiv', tildaPath: '/ukr/onclinic-kharkiv', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-kharkiv', tildaPath: '/ukr/onclinic-kharkiv', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'kharkov',
+    // RU-версія – /kharkov, /female-checkup/kharkov, /male-checkup/kharkov, ті самі адреси Tilda (Ігор 22.12), як Київ.
+    ru: { name: 'Харьков', loc: 'Харькове', inCity: 'в Харькове' },
   },
   // Дніпро й Одеса (31.10.2026): клініка – ОН Клінік міста (clinics.slug перевірено в базі і в
   // checkup-tilda-content/{dnipro,odesa}.json → clinics[].db_slug).

@@ -11,7 +11,7 @@ import { countText } from '@/components/frame/ProgramCard';
 import { BookCta } from '@/components/city/BookingFlow';
 import type { OfferBranch, OfferClinic, OfferProgram } from '@/lib/programs/clinic-offer';
 import type { ProgramComposition } from '@/lib/programs/composition';
-import { visitsText } from '@/lib/programs/age-page-shared';
+import { HUB_UI, type HubLang, type ProgramUi } from '@/lib/i18n/hub-ui';
 import { priceDiscount } from '@/lib/programs/price';
 import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, type PluralForms } from '@/lib/format/labels';
@@ -62,17 +62,18 @@ function fmtDate(iso: string) {
 const TEXT = 'text-text-secondary leading-relaxed';
 
 /** Лічильники складу з бази: «3 консультації · 3 обстеження · 6 аналізів». */
-function countsMeta(c: ProgramComposition): string[] {
+function countsMeta(c: ProgramComposition, ui: ProgramUi = HUB_UI.uk.program): string[] {
   return [
-    ...(c.counts.consultations > 0 ? [countText(c.counts.consultations, ['консультація', 'консультації', 'консультацій'])] : []),
-    ...(c.counts.diagnostics > 0 ? [countText(c.counts.diagnostics, ['обстеження', 'обстеження', 'обстежень'])] : []),
-    ...(c.counts.analyses > 0 ? [countText(c.counts.analyses, ['аналіз', 'аналізи', 'аналізів'])] : []),
+    ...(c.counts.consultations > 0 ? [countText(c.counts.consultations, ui.consultations)] : []),
+    ...(c.counts.diagnostics > 0 ? [countText(c.counts.diagnostics, ui.diagnostics)] : []),
+    ...(c.counts.analyses > 0 ? [countText(c.counts.analyses, ui.analyses)] : []),
   ];
 }
 
 /** Рядок програми з кількістю візитів – так, як його будували шаблони (перша літера велика). */
-export function visitsMeta(composition: ProgramComposition | null, prefix: (string | null | undefined)[] = []): string[] {
-  const v = composition && composition.visitCount > 0 ? visitsText(composition.visitCount) : null;
+export function visitsMeta(composition: ProgramComposition | null, prefix: (string | null | undefined)[] = [], ui: ProgramUi = HUB_UI.uk.program): string[] {
+  const n = composition?.visitCount ?? 0;
+  const v = n > 0 ? countText(n, ui.visits).replace(/^\d+/, (d) => ui.visitNumbers[n - 1] ?? d) : null;
   return [...prefix, v]
     .filter((t): t is string => Boolean(t))
     .map((t, i) => (i === 0 ? t.charAt(0).toUpperCase() + t.slice(1) : t));
@@ -96,32 +97,32 @@ function ClinicRow({ clinic, branches, cityLoc, labels }: { clinic: OfferClinic;
 }
 
 /** «Що входить» – єдиний акордеон картки і рамки, нативний <details>: склад у серверному HTML (age-page-zones v0.9.2 §4.1). */
-export function ProgramIncludes({ composition }: { composition: ProgramComposition }) {
+export function ProgramIncludes({ composition, ui = HUB_UI.uk.program }: { composition: ProgramComposition; ui?: ProgramUi }) {
   const items = composition.items;
   const lab = items.filter((i) => i.serviceType === 'lab').map((i) => i.name);
   const instrumental = items.filter((i) => i.serviceType === 'instrumental').map((i) => i.name);
   return (
-    <Accordion as="h4" summary="Що входить">
+    <Accordion as="h4" summary={ui.includes}>
       <div className={`space-y-4 text-[15px] ${TEXT} pb-2`}>
         {composition.consultationsSummary && (
           composition.visitsKnown ? (
             <div>
-              <p className="font-semibold text-ink mb-1">Консультації</p>
+              <p className="font-semibold text-ink mb-1">{ui.consultationsTitle}</p>
               <p>
-                Перший візит: {composition.consultationsSummary}.
-                {composition.visit2ConsultationsSummary && ` Другий візит: ${composition.visit2ConsultationsSummary}.`}
+                {ui.firstVisit}: {composition.consultationsSummary}.
+                {composition.visit2ConsultationsSummary && ` ${ui.secondVisit}: ${composition.visit2ConsultationsSummary}.`}
               </p>
             </div>
           ) : (
             /* Склад зі stored composition: візит позиції невідомий – рядок без «Перший візит» і «Другий візит». */
             <p>
-              <span className="font-semibold text-ink">Консультації:</span> {composition.consultationsSummary}.
+              <span className="font-semibold text-ink">{ui.consultationsTitle}:</span> {composition.consultationsSummary}.
             </p>
           )
         )}
         {lab.length > 0 && (
           <div>
-            <p className="font-semibold text-ink mb-1">Аналізи</p>
+            <p className="font-semibold text-ink mb-1">{ui.analysesTitle}</p>
             <ul className="list-disc pl-5 space-y-1">
               {lab.map((n) => (
                 <li key={n}>{n}</li>
@@ -131,7 +132,7 @@ export function ProgramIncludes({ composition }: { composition: ProgramCompositi
         )}
         {instrumental.length > 0 && (
           <div>
-            <p className="font-semibold text-ink mb-1">Обстеження</p>
+            <p className="font-semibold text-ink mb-1">{ui.diagnosticsTitle}</p>
             <ul className="list-disc pl-5 space-y-1">
               {instrumental.map((n) => (
                 <li key={n}>{n}</li>
@@ -152,12 +153,14 @@ function CatalogCardView({
   currency,
   labels,
   data,
+  lang,
 }: {
   card: AgeZoneCard;
   cityLoc: string;
   currency: Currency;
   labels: AgeProgramsZoneLabels;
   data: CatalogCardData;
+  lang: HubLang;
 }) {
   const { program, branches, composition } = card;
   const one = branches.length === 1 ? branches[0] : null;
@@ -166,7 +169,7 @@ function CatalogCardView({
     : branches.length > 1
       ? countText(branches.length, labels.branchesCount)
       : null;
-  const counts = countsMeta(composition);
+  const counts = countsMeta(composition, HUB_UI[lang].program);
   return (
     <article id={data.id} aria-labelledby={`${data.id}-h`} className="flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-4 sm:p-5">
       <h3 id={`${data.id}-h`} className="text-[18px] font-bold text-ink leading-snug [text-wrap:balance]">
@@ -222,6 +225,7 @@ export function AgeProgramCard({
   labels,
   variant = 'age',
   catalog,
+  lang = 'uk',
 }: {
   card: AgeZoneCard;
   index: number;
@@ -233,9 +237,11 @@ export function AgeProgramCard({
   variant?: 'age' | 'catalog';
   /** Обов'язковий для variant="catalog". */
   catalog?: CatalogCardData;
+  /** Мова підписів варіанта catalog. */
+  lang?: HubLang;
 }) {
   if (variant === 'catalog' && catalog) {
-    return <CatalogCardView card={card} cityLoc={cityLoc} currency={currency} labels={labels} data={catalog} />;
+    return <CatalogCardView card={card} cityLoc={cityLoc} currency={currency} labels={labels} data={catalog} lang={lang} />;
   }
   const { program, clinic, branches, composition, notice } = card;
   const id = index === 0 ? 'sklad-prohramy' : `sklad-prohramy-${index}`;
