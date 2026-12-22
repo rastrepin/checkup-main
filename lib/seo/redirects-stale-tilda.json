@@ -18,5 +18,35 @@
     "source": "/ukr/impulsemedical/tproduct/845848456-135875067022-kolomatska-olena-vanvna",
     "destination": "/ukr/impulsemedical",
     "note": "Коломацька О.І. – більше не працює в Impulse Medical"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621467-162420256352-dragan-ganna-oleksandrvna",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621467-460479141422-datsenko-valerya-oleksandrvna",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621467-199223180312-pilipenko-vgeni-vtaliovich",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621467-459530879122-basanets-anastasya-gorvna",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621470-661602462522-chekap-kontrol-vtamnv-ta-mkroelementv",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
+  },
+  {
+    "source": "/ukr/fajna-clinic/tproduct/871621470-828758943932-rozshirena-programa-vedennya-vagtnost",
+    "destination": "/ukr/fajna-clinic",
+    "note": "Файна клініка: немає на fajna.clinic (звірка 12.12.2026, рішення Ігоря 2А/3А)"
   }
 ]
