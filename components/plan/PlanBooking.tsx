@@ -13,6 +13,7 @@ import { countText } from '@/components/frame/ProgramCard';
 import type { PlanBranch } from '@/lib/plan/data';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import { fmtUah } from '@/lib/plan/texts';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 type Contact = 'call' | 'telegram' | 'viber';
 
@@ -77,7 +78,8 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
 
   const branch = request.branches.find((b) => b.id === branchId) ?? null;
   const digits = phone.replace(/\D/g, '');
-  const canSubmit = name.trim().length >= 2 && digits.length >= 12 && consent && !submitting;
+  const fullNameRequired = requiresFullName(request.clinicSlug);
+  const canSubmit = isNameValid(name, request.clinicSlug) && digits.length >= 12 && consent && !submitting;
 
   const submit = async () => {
     if (!canSubmit || website !== '') return;
@@ -189,8 +191,9 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
             ) : (
               <>
                 <div className="mb-4">
-                  <label htmlFor="pb-name" className={label}>Ім&apos;я</label>
-                  <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={field} />
+                  <label htmlFor="pb-name" className={label}>{fullNameRequired ? FULL_NAME_LABEL : <>Ім&apos;я</>}</label>
+                  <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={field} />
+                  {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
                 <div className="mb-4">
                   <label htmlFor="pb-phone" className={label}>Телефон</label>
