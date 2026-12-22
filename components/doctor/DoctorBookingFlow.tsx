@@ -11,6 +11,7 @@
 // (рядок clinics.slug = 'doctors-consult', LEADS-TRANSPORT-STANDARD §5); program_name – «Консультація: {ПІБ}»;
 // формат – у city (slug) і branch_address (місто, клініка, адреса). entry_point = 'page'.
 
+import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
@@ -115,13 +116,6 @@ export function DoctorBookCta({
       {label}
     </button>
   );
-}
-
-function formatPhone(value: string): string {
-  const d = value.replace(/\D/g, '').slice(0, 12);
-  if (d.length === 0) return '';
-  const parts = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
-  return `+${parts.join(' ')}`;
 }
 
 function getSessionId(): string {
