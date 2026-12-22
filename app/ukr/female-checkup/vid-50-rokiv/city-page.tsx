@@ -155,7 +155,7 @@ const ID = {
 
 /** FAQ: видимий текст і FAQPage Schema будуються з одного масиву. */
 function buildFaq(programName: string | null, lang: HubLang): { q: string; a: string }[] {
-  const ageSentence = programAgeSentence(programName, 50);
+  const ageSentence = programAgeSentence(programName, 50, undefined, lang);
   return [
     { q: "Менопауза вже настала. Що змінюється в переліку?", a: "У переліку за віком менопауза впливає лише на денситометрію. Якщо менопауза вже настала і є фактори ризику перелому, її рекомендують і до 65 років. Фактори ризику перелічені в розділі «Що залежить від вашої історії»." },
     { q: "Чи потрібна колоноскопія, якщо нічого не турбує?", a: "За порядком скринінгу МОЗ планова перевірка після 50 починається з аналізу калу на приховану кров раз на 2 роки. Колоноскопію роблять протягом 1–2 місяців, якщо в аналізі знайшли кров." },
@@ -274,7 +274,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: 
   // Картки списку програм (age-page-zones v0.7.1 §4.1): видимі – коли є програма, клініка і склад; порядок – як у cards.
   const zoneCards: AgeZoneCard[] = cards.flatMap((c) =>
     c.program && c.clinic && c.composition
-      ? [{ key: c.key, program: c.program, clinic: c.clinic, branches: c.branches, composition: c.composition, meta: visitsMeta(c.composition), note: c.ageShort, notice: c.notice }]
+      ? [{ key: c.key, program: c.program, clinic: c.clinic, branches: c.branches, composition: c.composition, meta: visitsMeta(c.composition, [], HUB_UI[lang].program), note: c.ageShort, notice: c.notice }]
       : [],
   );
   // Тексти зони програм – ключ 6c_clinic_zone у .md; ключа немає – тексту немає (lib/content/age-page-texts.ts).
