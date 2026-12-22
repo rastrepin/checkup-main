@@ -24,6 +24,12 @@ export interface OfferBranch {
   name_ua: string;
   address_ua: string;
   metro_ua: string | null;
+  /** RU-версія назви, адреси і метро; запитує каталог статі (lib/programs/catalog.ts). */
+  name_ru?: string | null;
+  address_ru?: string | null;
+  metro_ru?: string | null;
+  /** Готова назва філії для показу (мова сторінки). Немає – name_ua. */
+  name?: string;
   /** Готова адреса для показу (мова сторінки). Немає – address_ua (ui-kit v1.16.1 §6.14 п. 2). */
   address?: string;
   /** Готове метро для показу. undefined – metro_ua; null – метро немає. */
