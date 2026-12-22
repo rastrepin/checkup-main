@@ -6,7 +6,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
-import { formatPhone, getSessionId } from '@/components/city/BookingFlow';
+import { getSessionId } from '@/components/city/BookingFlow';
+import { formatPhone } from '@/lib/format/phone';
 import { ga4 } from '@/lib/ga4';
 import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 

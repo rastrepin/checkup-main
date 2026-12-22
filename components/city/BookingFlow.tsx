@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPhone } from '@/lib/format/phone';
 import { buttonClass } from '@/components/frame/Button';
 import { programEvents } from '@/lib/ga4';
 
@@ -119,16 +120,6 @@ interface BookingFlowProps {
 }
 
 type Contact = 'call' | 'telegram' | 'viber';
-
-export function formatPhone(value: string): string {
-  const digits = value.replace(/\D/g, '');
-  if (digits.length === 0) return '';
-  if (digits.length <= 2) return `+${digits}`;
-  if (digits.length <= 5) return `+${digits.slice(0, 2)} ${digits.slice(2)}`;
-  if (digits.length <= 8) return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
-  if (digits.length <= 10) return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)}`;
-  return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)} ${digits.slice(10, 12)}`;
-}
 
 export function getSessionId(): string {
   try {
