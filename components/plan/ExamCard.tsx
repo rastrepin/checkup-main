@@ -9,7 +9,8 @@
 import { useEffect, useRef } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import type { PlanExam } from '@/lib/plan/data';
-import { PLAN_T } from '@/lib/plan/texts';
+import type { SiteLang } from '@/lib/nav/header';
+import { planT } from '@/lib/plan/texts';
 
 export default function ExamCard({
   exam,
@@ -19,6 +20,7 @@ export default function ExamCard({
   onToggle,
   flipped,
   onFlip,
+  lang = 'uk',
 }: {
   exam: PlanExam;
   /** Префікс id: одне дослідження може стояти і в «Додати дослідження», і в ризик-флоу. */
@@ -29,7 +31,9 @@ export default function ExamCard({
   onToggle: () => void;
   flipped: boolean;
   onFlip: (open: boolean) => void;
+  lang?: SiteLang;
 }) {
+  const T = planT(lang);
   const backId = `${idPrefix}-${exam.slug}-back`;
   const flipBtn = useRef<HTMLButtonElement>(null);
   const backTitle = useRef<HTMLHeadingElement>(null);
@@ -43,11 +47,11 @@ export default function ExamCard({
 
   const badge =
     exam.rationaleType === 'guideline'
-      ? PLAN_T.badgeGuideline(exam.sourceRef)
+      ? T.badgeGuideline(exam.sourceRef)
       : exam.rationaleType === 'know_your_norm'
-        ? PLAN_T.badgeNorm
+        ? T.badgeNorm
         : exam.rationaleType === 'doctor'
-          ? PLAN_T.badgeDoctor
+          ? T.badgeDoctor
           : null;
 
   const addBtn = (
@@ -57,7 +61,7 @@ export default function ExamCard({
       onClick={onToggle}
       className={`${buttonClass({ variant: 'secondary', size: 'md' })} shrink-0 ${added ? '!bg-link !text-white hover:!bg-brand-primary-hover' : ''}`}
     >
-      {added ? PLAN_T.addedBtn : PLAN_T.add}
+      {added ? T.addedBtn : T.add}
       <span className="sr-only">: {exam.name}</span>
     </button>
   );
@@ -83,7 +87,7 @@ export default function ExamCard({
               onClick={() => onFlip(true)}
               className="relative shrink-0 inline-flex items-center min-h-9 px-3 rounded-[var(--radius-md)] border border-border-strong bg-white text-ink text-[13px] font-semibold hover:bg-bg-muted after:absolute after:-inset-y-1 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]"
             >
-              {PLAN_T.flip}
+              {T.flip}
             </button>
           )}
         </div>
@@ -106,7 +110,7 @@ export default function ExamCard({
           hidden={!flipped}
           className="exam-flip-in flex-1 flex flex-col bg-bg-muted border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]"
         >
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{PLAN_T.backEyebrow}</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{T.backEyebrow}</p>
           <h4 ref={backTitle} tabIndex={-1} className="mt-2 text-[17px] font-bold leading-snug text-ink outline-none">
             {exam.name}
           </h4>
@@ -117,7 +121,7 @@ export default function ExamCard({
               onClick={() => onFlip(false)}
               className="inline-flex items-center min-h-11 text-[14px] font-semibold text-link underline decoration-1 underline-offset-[3px] hover:decoration-2"
             >
-              {PLAN_T.flipBack}
+              {T.flipBack}
             </button>
             {addBtn}
           </div>

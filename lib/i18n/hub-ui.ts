@@ -149,7 +149,7 @@ export function clinicNameFor(p: { clinic: { slug: string; name: string } }, cit
   return (lang === 'ru' && city.clinics.find((c) => c.slug === p.clinic.slug)?.shortNameRu) || p.clinic.name;
 }
 
-type CitySlugs = Pick<CheckupCity, 'slug' | 'ruSlug'>;
+type CitySlugs = Pick<CheckupCity, 'slug' | 'ruSlug' | 'ruAgePages'>;
 
 /** Слаг міста в адресах RU-сторінок: kharkiv → kharkov, kiev → kiev. */
 export function ruSlugOf(city: CitySlugs): string {
@@ -164,6 +164,17 @@ export function hubPath(city: CitySlugs, lang: HubLang): string {
 /** Адреса сторінки статі мовою сторінки. */
 export function genderHubPath(gender: 'female' | 'male', city: CitySlugs, lang: HubLang): string {
   return lang === 'ru' ? `/${gender}-checkup/${ruSlugOf(city)}` : `/ukr/${gender}-checkup/${city.slug}`;
+}
+
+/** Адреса вікової сторінки мовою сторінки; RU – лише для міст з ruAgePages, інакше українська. */
+export function agePagePath(gender: 'female' | 'male', seg: string, city: CitySlugs, lang: HubLang): string {
+  return lang === 'ru' && city.ruAgePages ? `/${gender}-checkup/${seg}/${ruSlugOf(city)}` : `/ukr/${gender}-checkup/${seg}/${city.slug}`;
+}
+
+/** canonical і hreflang вікової сторінки: hreflang – лише для міст з RU-версією (ruAgePages). */
+export function agePageAlternates(gender: 'female' | 'male', seg: string, city: CitySlugs, lang: HubLang) {
+  const url = (l: HubLang) => `https://check-up.in.ua${agePagePath(gender, seg, city, l)}`;
+  return city.ruAgePages ? { canonical: url(lang), languages: { uk: url('uk'), ru: url('ru') } } : { canonical: url(lang) };
 }
 
 /** Рецензент мовою сторінки: ru – ім'я, дієслово, посада російською; дата, профіль і schema – ті самі. */

@@ -16,8 +16,9 @@ import { planEvents } from '@/lib/ga4';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import type { MyPlanData, PlanClinic } from '@/lib/plan/data';
 import { decodePlanState, EMPTY_STATE, encodePlanState, PLAN_HASH, type AddSource, type PlanUserState } from '@/lib/plan/state';
-import { fmtDate, fmtUah, groupText, PLAN_T } from '@/lib/plan/texts';
-import { AGE_GROUPS } from '@/lib/plan/age-groups';
+import { fmtDate, fmtUah, groupText, planT } from '@/lib/plan/texts';
+import type { SiteLang } from '@/lib/nav/header';
+import { AGE_GROUPS, groupGenRu } from '@/lib/plan/age-groups';
 
 const EV = { variant: MY_PLAN_CONFIG.leadVariant, entry_point: MY_PLAN_CONFIG.entryPoint };
 
@@ -37,7 +38,8 @@ export interface MyPlanTexts {
   disclaimer: string | null;
 }
 
-export default function MyPlanClient({ data, header, texts }: { data: MyPlanData; header?: ReactNode; texts?: MyPlanTexts }) {
+export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { data: MyPlanData; header?: ReactNode; texts?: MyPlanTexts; lang?: SiteLang }) {
+  const T = planT(lang);
   const [state, setState] = useState<PlanUserState>(EMPTY_STATE);
   const [riskOpen, setRiskOpen] = useState(false);
   const [flipped, setFlipped] = useState<string | null>(null);
@@ -141,7 +143,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
   // Сайдбар desktop: top 24 (§1.1). На жіночих сторінках з 1024 закріплене внутрішнє меню – сайдбар стає під ним.
   useEffect(() => {
     const measure = () => {
-      const nav = document.querySelector('nav[aria-label="Зміст сторінки"]');
+      const nav = document.querySelector('nav[data-in-page-nav]');
       const fixedNav = nav && getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().height : 0;
       setSideTop(Math.round(fixedNav) + 24);
     };
@@ -158,11 +160,11 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
   const cardPrice = (slug: string): { text: string; strong: boolean } | null => {
     if (exams[slug]?.includedIn || clinics.length === 0) return null;
     if (!active) {
-      if (multi && !MY_PLAN_CONFIG.showPriceBeforeClinicPick) return { text: PLAN_T.priceAfterPick, strong: false };
+      if (multi && !MY_PLAN_CONFIG.showPriceBeforeClinicPick) return { text: T.priceAfterPick, strong: false };
       return null;
     }
     const p = priced(active, slug);
-    return p ? { text: fmtUah(p.total), strong: true } : { text: PLAN_T.notIn(active.shortName), strong: false };
+    return p ? { text: fmtUah(p.total), strong: true } : { text: T.notIn(active.shortName), strong: false };
   };
 
   const drop = (slug: string) => {
@@ -216,7 +218,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
     setStatus('');
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title: PLAN_T.title, url });
+        await navigator.share({ title: T.title, url });
         return;
       } catch (e) {
         if (e instanceof DOMException && e.name === 'AbortError') return;
@@ -224,11 +226,11 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
     }
     try {
       await navigator.clipboard.writeText(url);
-      setStatus(PLAN_T.copied);
+      setStatus(T.copied);
     } catch {
       setStatus('');
     }
-  }, [data.gender, data.seg, state]);
+  }, [data.gender, data.seg, state, T]);
 
   const book = () => {
     if (!active || !sum) return;
@@ -256,11 +258,11 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
       <div ref={planRef} className="max-w-[720px] lg:max-w-none lg:col-start-1 lg:row-start-2 scroll-mt-20">
         {/* 2а. Рядок-підсумок над карткою (v0.7 §1): число без суми, оновлюється разом зі списком. */}
         <p aria-live="polite" className="mt-[var(--space-block)] text-[15px] font-semibold text-ink">
-          {PLAN_T.planCount(planCount)}
+          {T.planCount(planCount)}
         </p>
         {/* 3. Базовий план + 4. «Додано вами» + 5. «Я в групі ризику →» – картка плану. Тінь – лише в неї (v0.7 §1). */}
         <div className="mt-3 bg-white border border-[var(--border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] px-[var(--space-card)]">
-          <ul aria-label={PLAN_T.title}>
+          <ul aria-label={T.title}>
             {base.map((r) => {
               const e = exams[r.slug];
               const out = state.dropped.includes(r.slug);
@@ -272,7 +274,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                     <div className="flex-1 min-w-0">
                       <p className="text-[16px] font-semibold leading-snug text-text-secondary">{e.name}</p>
                       {r.condition && <p className="mt-0.5 text-[13px] text-text-secondary">{r.condition}</p>}
-                      <p className="mt-0.5 text-[13px] text-text-secondary">{PLAN_T.notPerformed}</p>
+                      <p className="mt-0.5 text-[13px] text-text-secondary">{T.notPerformed}</p>
                     </div>
                   </li>
                 );
@@ -283,20 +285,20 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                   <div className="flex-1 min-w-0">
                     <p className={`text-[16px] font-semibold leading-snug ${out ? 'text-text-secondary line-through' : 'text-ink'}`}>{e.name}</p>
                     {r.condition && <p className="mt-0.5 text-[13px] text-text-secondary">{r.condition}</p>}
-                    {out && <span className="inline-flex mt-1.5 px-2.5 py-1 rounded-[var(--radius-pill)] bg-bg-subtle text-[13px] text-ink">{PLAN_T.dropped}</span>}
+                    {out && <span className="inline-flex mt-1.5 px-2.5 py-1 rounded-[var(--radius-pill)] bg-bg-subtle text-[13px] text-ink">{T.dropped}</span>}
                   </div>
                   {r.locked ? (
-                    <span className="shrink-0 pt-0.5 text-[14px] text-text-secondary">{PLAN_T.always}</span>
+                    <span className="shrink-0 pt-0.5 text-[14px] text-text-secondary">{T.always}</span>
                   ) : e.includedIn ? (
-                    <span className="shrink-0 pt-0.5 text-[14px] text-text-secondary">{PLAN_T.inConsultation}</span>
+                    <span className="shrink-0 pt-0.5 text-[14px] text-text-secondary">{T.inConsultation}</span>
                   ) : out ? (
                     <button type="button" className={textBtn} onClick={() => back(r.slug)}>
-                      {PLAN_T.restore}
+                      {T.restore}
                       <span className="sr-only">: {e.name}</span>
                     </button>
                   ) : (
                     <button type="button" className={textBtn} onClick={() => drop(r.slug)}>
-                      {PLAN_T.drop}
+                      {T.drop}
                       <span className="sr-only">: {e.name}</span>
                     </button>
                   )}
@@ -307,7 +309,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
 
           {addedSlugs.length > 0 && (
             <div className="pt-4">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{PLAN_T.addedTitle}</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{T.addedTitle}</p>
               <ul>
                 {addedSlugs.map((s) => {
                   const p = priced(active, s);
@@ -316,11 +318,11 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                       <Mark on />
                       <div className="flex-1 min-w-0">
                         <p className="text-[16px] font-semibold leading-snug text-ink">{exams[s].name}</p>
-                        <p className="mt-0.5 text-[13px] text-text-secondary">{state.added[s] === 'risk' ? PLAN_T.addedRisk : PLAN_T.addedExtra}</p>
+                        <p className="mt-0.5 text-[13px] text-text-secondary">{state.added[s] === 'risk' ? T.addedRisk : T.addedExtra}</p>
                       </div>
-                      {active && <span className="shrink-0 pt-0.5 text-[14px] text-ink">{p ? fmtUah(p.total) : PLAN_T.notInClinicShort}</span>}
+                      {active && <span className="shrink-0 pt-0.5 text-[14px] text-ink">{p ? fmtUah(p.total) : T.notInClinicShort}</span>}
                       <button type="button" className={textBtn} onClick={() => toggleAdd(s, state.added[s])}>
-                        {PLAN_T.removeAdded}
+                        {T.removeAdded}
                         <span className="sr-only">: {exams[s].name}</span>
                       </button>
                     </li>
@@ -332,7 +334,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
 
           <p className="py-3">
             <button type="button" aria-expanded={riskOpen} aria-controls="plan-risk" onClick={openRisk} className={textBtn}>
-              {PLAN_T.riskLink}
+              {T.riskLink}
             </button>
           </p>
         </div>
@@ -345,11 +347,11 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
           className="mt-6 max-w-[720px] lg:max-w-none lg:mt-0 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:self-start lg:sticky lg:top-[var(--plan-side-top)] lg:bg-white lg:border lg:border-[var(--border)] lg:rounded-[var(--radius-lg)] lg:p-[18px]"
         >
           {clinics.length === 0 ? (
-            <p className="text-[15px] leading-relaxed text-ink">{PLAN_T.noPricesCity(data.city.inCity)}</p>
+            <p className="text-[15px] leading-relaxed text-ink">{T.noPricesCity(data.city.inCity)}</p>
           ) : (
             multi && (
               <fieldset ref={clinicSet}>
-                <legend className="text-[15px] font-semibold text-ink mb-2">{PLAN_T.clinicLegend}</legend>
+                <legend className="text-[15px] font-semibold text-ink mb-2">{T.clinicLegend}</legend>
                 <div className="flex flex-col gap-2">
                   {clinics.map((c, i) => (
                     <label
@@ -368,12 +370,12 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                       />
                       <span className="flex-1 min-w-0">
                         <span className="block text-[16px] font-semibold text-ink">{c.shortName}</span>
-                        {c.priceDate && <span className="block text-[13px] text-text-secondary">{PLAN_T.clinicPriceFrom(fmtDate(c.priceDate))}</span>}
+                        {c.priceDate && <span className="block text-[13px] text-text-secondary">{T.clinicPriceFrom(fmtDate(c.priceDate))}</span>}
                       </span>
                     </label>
                   ))}
                 </div>
-                <p className="mt-2 text-[13px] text-text-secondary">{PLAN_T.clinicOrderNote}</p>
+                <p className="mt-2 text-[13px] text-text-secondary">{T.clinicOrderNote}</p>
               </fieldset>
             )
           )}
@@ -381,17 +383,17 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
           {active && sum && (
             <div className="mt-5">
               <div aria-live="polite">
-                <p className="text-[15px] text-text-secondary">{PLAN_T.totalIn(active.shortName)}</p>
+                <p className="text-[15px] text-text-secondary">{T.totalIn(active.shortName)}</p>
                 <p className="mt-1 text-[26px] font-bold leading-tight text-text-primary" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>
                   {fmtUah(sum.total)}
                 </p>
               </div>
-              {sum.date && <p className="mt-1 text-[13px] text-text-secondary">{PLAN_T.priceNote(fmtDate(sum.date))}</p>}
+              {sum.date && <p className="mt-1 text-[13px] text-text-secondary">{T.priceNote(fmtDate(sum.date))}</p>}
               {MY_PLAN_CONFIG.excludeMissingFromSum && sum.missing.length > 0 && (
-                <p className="mt-1 text-[13px] text-text-secondary">{PLAN_T.notInSum(sum.missing.join(', '))}</p>
+                <p className="mt-1 text-[13px] text-text-secondary">{T.notInSum(sum.missing.join(', '))}</p>
               )}
               <button type="button" onClick={book} disabled={sum.items === 0} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} mt-4 disabled:opacity-50`}>
-                {PLAN_T.book}
+                {T.book}
               </button>
             </div>
           )}
@@ -401,7 +403,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
             onClick={save}
             className={`${buttonClass({ variant: 'secondary', size: 'lg', fullWidth: true })} ${active ? 'mt-2' : 'mt-5'}`}
           >
-            {PLAN_T.save}
+            {T.save}
           </button>
           <p role="status" className={`text-[14px] font-semibold text-ink ${status ? 'mt-2' : ''}`}>
             {status}
@@ -413,17 +415,18 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
       {/* 7. «Додати дослідження» – на desktop картки по 2 в ряд у лівій колонці */}
       <div className="mt-12 lg:col-start-1 lg:row-start-3">
         {extras.length === 0 ? (
-          <p className="max-w-[720px] text-[15px] text-text-secondary">{PLAN_T.extraNone(data.city.loc)}</p>
+          <p className="max-w-[720px] text-[15px] text-text-secondary">{T.extraNone(data.city.loc)}</p>
         ) : (
           <>
-            <h3 className="text-[22px] font-bold text-ink">{PLAN_T.extraTitle}</h3>
-            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{PLAN_T.extraLead}</p>
-            {multi && active && <p className="mt-2 max-w-[720px] text-[15px] font-semibold text-ink">{PLAN_T.extraPricesIn(active.shortName)}</p>}
+            <h3 className="text-[22px] font-bold text-ink">{T.extraTitle}</h3>
+            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{T.extraLead}</p>
+            {multi && active && <p className="mt-2 max-w-[720px] text-[15px] font-semibold text-ink">{T.extraPricesIn(active.shortName)}</p>}
             <div className="mt-5 grid gap-3 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
               {extras.map((s, i) => (
                 <div key={s} hidden={!showAll && i >= MY_PLAN_CONFIG.extraVisible}>
                   <ExamCard
                     exam={exams[s]}
+                lang={lang}
                     idPrefix="extra"
                     price={cardPrice(s)}
                     added={Boolean(state.added[s])}
@@ -436,7 +439,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
             </div>
             {!showAll && extras.length > MY_PLAN_CONFIG.extraVisible && (
               <button type="button" onClick={() => setShowAll(true)} className={`${buttonClass({ variant: 'secondary', size: 'md' })} mt-4`}>
-                {PLAN_T.showMore(extras.length - MY_PLAN_CONFIG.extraVisible)}
+                {T.showMore(extras.length - MY_PLAN_CONFIG.extraVisible)}
               </button>
             )}
           </>
@@ -445,14 +448,14 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
 
       {/* 8. Ризик-флоу */}
       <div id="plan-risk" ref={riskRef} hidden={!riskOpen} className="mt-12 lg:col-start-1 lg:row-start-4 scroll-mt-20">
-        <h3 className="text-[22px] font-bold text-ink">{PLAN_T.riskTitle}</h3>
+        <h3 className="text-[22px] font-bold text-ink">{T.riskTitle}</h3>
         {risk.length === 0 ? (
           <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">
-            {PLAN_T.riskNone(groupText(data.gender, AGE_GROUPS[data.seg].label))}
+            {T.riskNone(lang === 'ru' ? groupGenRu(data.gender, data.seg) : groupText(data.gender, AGE_GROUPS[data.seg].label))}
           </p>
         ) : (
           <>
-            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{PLAN_T.riskLead}</p>
+            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{T.riskLead}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {risk.map((f) => {
                 const on = state.factors.includes(f.code);
@@ -477,6 +480,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                   <ExamCard
                     key={s}
                     exam={exams[s]}
+                lang={lang}
                     idPrefix="risk"
                     price={cardPrice(s)}
                     added={Boolean(state.added[s])}
@@ -491,7 +495,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
         )}
         <p className="mt-5">
           <button type="button" onClick={closeRisk} className={textBtn}>
-            {PLAN_T.riskBack}
+            {T.riskBack}
           </button>
         </p>
       </div>
@@ -510,7 +514,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
           {active && sum ? (
             <>
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] leading-tight text-text-secondary truncate">{PLAN_T.totalIn(active.shortName)}</p>
+                <p className="text-[13px] leading-tight text-text-secondary truncate">{T.totalIn(active.shortName)}</p>
                 <p
                   aria-live="polite"
                   className={`inline-block mt-0.5 -mx-1 px-1 rounded-[var(--radius-sm)] text-[20px] font-bold leading-tight text-text-primary transition-colors duration-300 ${flash ? 'bg-bg-subtle' : ''}`}
@@ -520,14 +524,14 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
                 </p>
               </div>
               <button type="button" onClick={book} disabled={sum.items === 0} className={`${buttonClass({ variant: 'booking', size: 'lg' })} shrink-0 px-6 disabled:opacity-50`}>
-                {PLAN_T.panelBook}
+                {T.panelBook}
               </button>
             </>
           ) : multi ? (
             <>
-              <p className="min-w-0 flex-1 text-[15px] leading-snug text-ink">{PLAN_T.panelPick}</p>
+              <p className="min-w-0 flex-1 text-[15px] leading-snug text-ink">{T.panelPick}</p>
               <button type="button" onClick={chooseClinic} className={`${buttonClass({ variant: 'secondary', size: 'md' })} shrink-0`}>
-                {PLAN_T.panelPickBtn}
+                {T.panelPickBtn}
               </button>
             </>
           ) : null}
@@ -538,6 +542,7 @@ export default function MyPlanClient({ data, header, texts }: { data: MyPlanData
         <PlanBooking
           city={data.city.slug}
           request={booking}
+          lang={lang}
           onClose={() => setBooking(null)}
         />
       )}
