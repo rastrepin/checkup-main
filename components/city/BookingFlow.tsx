@@ -10,6 +10,7 @@ import { countText } from '@/components/frame/ProgramCard';
 import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, mergeLabels, type PluralForms } from '@/lib/format/labels';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 export interface BranchLite {
   id: string;
@@ -283,7 +284,8 @@ export default function BookingFlow({
   const branch = branches.find((b) => b.id === branchId) ?? null;
 
   const phoneDigits = phone.replace(/\D/g, '');
-  const canSubmit = name.trim().length >= 2 && phoneDigits.length >= 12 && consent && !submitting;
+  const fullNameRequired = requiresFullName(clinicSlug);
+  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && !submitting;
 
   const close = () => setOpen(false);
 
@@ -516,15 +518,17 @@ export default function BookingFlow({
             ) : (
               <>
                 <div className="mb-4">
-                  <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.nameLabel}</label>
+                  <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}</label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoComplete="name"
+                    placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined}
                     className="w-full border border-gray-300 rounded-[10px] px-4 py-3"
                     style={{ fontSize: 16 }}
                   />
+                  {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
 
                 <div className="mb-4">
