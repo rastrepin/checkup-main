@@ -47,6 +47,7 @@
   "/ukr/screening/mamografiia",
   "/ukr/screening/pap-test",
   "/ukr/screening/psa",
+  "/ukr/screening-40",
   "/ukr/prolaps-tazovykh-orhaniv",
   "/ukr/mioma-matky",
   "/turkey/livhospital",
@@ -66,6 +67,7 @@
   "/ukr/doctors/pinskyi-leonid",
   "/ukr/doctors/rubish-nataliia",
   "/ukr/top-clinic-denis",
+  "/ukr/fajna-clinic",
   "/ukr/medok",
   "/ukr/doctors/bedrii-nataliia",
   "/ukr/doctors/bondar-viktoriia",
@@ -148,6 +150,9 @@
   "/ukr/male-checkup/vid-50-rokiv/kiev",
   "/kiev",
   "/female-checkup/kiev",
+  "/kharkov",
+  "/female-checkup/kharkov",
+  "/male-checkup/kharkov",
   "/male-checkup/kiev",
   "/ukr/postkovidnyi-syndrom",
   "/ukr/child-checkup/basic-checkup-14-17",
@@ -178,5 +183,6 @@
   "/ukr/podarunok/odesa",
   "/ukr/podarunok/poltava",
   "/ukr/podarunok/uzhgorod",
-  "/ukr/podarunok/vinnytsia"
+  "/ukr/podarunok/vinnytsia",
+  "/ukr/female-checkup/first-checkup-over-50"
 ]

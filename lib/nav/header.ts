@@ -161,6 +161,14 @@ const ABOUT_RU: HeaderItem = { label: 'О сервисе', href: '/about', secti
 
 /** Міський варіант ru: адреси російських сторінок міста (без префікса /ukr, як на Tilda). */
 export const HEADER_NAV_RU: Record<string, HeaderNav> = {
+  kharkiv: {
+    logoHref: '/kharkov',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/kharkov', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/kharkov', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
   kiev: {
     logoHref: '/kiev',
     items: [

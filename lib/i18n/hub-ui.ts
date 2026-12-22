@@ -1,5 +1,5 @@
-// Мовні версії хабу міста і сторінок статі (Київ, Ігор 19.12: ru-версія паралельно, за прецедентом /turkey).
-// uk – /ukr/{slug}, /ukr/{female,male}-checkup/{slug}; ru – ті самі адреси Tilda без префікса: /{slug}, /{female,male}-checkup/{slug}.
+// Мовні версії хабу міста і сторінок статі (Київ, Ігор 19.12; Харків, 22.12: ru-версія паралельно, за прецедентом /turkey).
+// uk – /ukr/{slug}, /ukr/{female,male}-checkup/{slug}; ru – ті самі адреси Tilda без префікса: /{ruSlug}, /{female,male}-checkup/{ruSlug}.
 // Тексти сторінок – content/{contentDir}/{name}.ru.md (переклад затвердженого укр. тексту, вмикається після «так» Ігоря).
 // Тут – лише підписи компонентів і дані міста мовою сторінки. Українські значення – як були в компонентах.
 
@@ -8,6 +8,23 @@ import type { SiteLang } from '@/lib/nav/header';
 import type { HubReviewer } from '@/lib/cities/hub-reviewers';
 
 export type HubLang = SiteLang;
+
+/** Підписи складу програми (AgeProgramCard, ProgramLocation) мовою сторінки. */
+export interface ProgramUi {
+  consultations: [string, string, string];
+  diagnostics: [string, string, string];
+  analyses: [string, string, string];
+  /** Кількість візитів словом: 1–4; далі – число. */
+  visitNumbers: [string, string, string, string];
+  visits: [string, string, string];
+  includes: string;
+  consultationsTitle: string;
+  analysesTitle: string;
+  diagnosticsTitle: string;
+  firstVisit: string;
+  secondVisit: string;
+  metroStations: string;
+}
 
 export interface HubUi {
   /** Підпис-застереження під лідом hero. */
@@ -27,6 +44,10 @@ export interface HubUi {
   crumbs: { female: string; male: string };
   bank: { label: string; all: string; right: string; left: string };
   catalog: { book: string; bookWithPrice: string; kicker: string; more: string; priceAt: string; inCity: string };
+  /** Картка і рамка програми каталогу: лічильники, візити, «Що входить», станції метро. */
+  program: ProgramUi;
+  /** Родовий відмінок статі для «План обстеження для {group_gen}»; немає – groupGen (uk). */
+  genderGen: { female: string; male: string } | null;
   /** Форматування ціни – локаль Intl. */
   numberLocale: string;
 }
@@ -46,6 +67,21 @@ export const HUB_UI: Record<HubLang, HubUi> = {
     crumbs: { female: 'Жінкам', male: 'Чоловікам' },
     bank: { label: 'Берег', all: 'Усі', right: 'Правий берег', left: 'Лівий берег' },
     catalog: { book: 'Записатися', bookWithPrice: 'Записатися · {price}', kicker: 'Клініка', more: 'Адреси філій', priceAt: 'Ціна клініки станом на', inCity: 'в' },
+    program: {
+      consultations: ['консультація', 'консультації', 'консультацій'],
+      diagnostics: ['обстеження', 'обстеження', 'обстежень'],
+      analyses: ['аналіз', 'аналізи', 'аналізів'],
+      visitNumbers: ['один', 'два', 'три', 'чотири'],
+      visits: ['візит', 'візити', 'візитів'],
+      includes: 'Що входить',
+      consultationsTitle: 'Консультації',
+      analysesTitle: 'Аналізи',
+      diagnosticsTitle: 'Обстеження',
+      firstVisit: 'Перший візит',
+      secondVisit: 'Другий візит',
+      metroStations: 'Станції метро',
+    },
+    genderGen: null,
     numberLocale: 'uk-UA',
   },
   ru: {
@@ -62,6 +98,21 @@ export const HUB_UI: Record<HubLang, HubUi> = {
     crumbs: { female: 'Женщинам', male: 'Мужчинам' },
     bank: { label: 'Берег', all: 'Все', right: 'Правый берег', left: 'Левый берег' },
     catalog: { book: 'Записаться', bookWithPrice: 'Записаться · {price}', kicker: 'Клиника', more: 'Адреса филиалов', priceAt: 'Цена клиники на', inCity: 'в' },
+    program: {
+      consultations: ['консультация', 'консультации', 'консультаций'],
+      diagnostics: ['обследование', 'обследования', 'обследований'],
+      analyses: ['анализ', 'анализа', 'анализов'],
+      visitNumbers: ['один', 'два', 'три', 'четыре'],
+      visits: ['визит', 'визита', 'визитов'],
+      includes: 'Что входит',
+      consultationsTitle: 'Консультации',
+      analysesTitle: 'Анализы',
+      diagnosticsTitle: 'Обследования',
+      firstVisit: 'Первый визит',
+      secondVisit: 'Второй визит',
+      metroStations: 'Станции метро',
+    },
+    genderGen: { female: 'женщин', male: 'мужчин' },
     numberLocale: 'uk-UA',
   },
 };
@@ -88,14 +139,31 @@ export function cityForLang(city: CheckupCity, lang: HubLang): CheckupCity {
   };
 }
 
+/** Назва програми мовою сторінки: ru – checkup_programs.name_ru (порожня – українська). */
+export function programNameFor(p: { name_ua: string; name_ru?: string | null }, lang: HubLang): string {
+  return (lang === 'ru' && p.name_ru?.trim()) || p.name_ua;
+}
+
+/** Назва клініки в каталозі: ru – коротка російська назва з конфігурації міста (shortNameRu), якщо є; інакше clinics.name. */
+export function clinicNameFor(p: { clinic: { slug: string; name: string } }, city: CheckupCity, lang: HubLang): string {
+  return (lang === 'ru' && city.clinics.find((c) => c.slug === p.clinic.slug)?.shortNameRu) || p.clinic.name;
+}
+
+type CitySlugs = Pick<CheckupCity, 'slug' | 'ruSlug'>;
+
+/** Слаг міста в адресах RU-сторінок: kharkiv → kharkov, kiev → kiev. */
+export function ruSlugOf(city: CitySlugs): string {
+  return city.ruSlug ?? city.slug;
+}
+
 /** Адреса хабу міста мовою сторінки. */
-export function hubPath(citySlug: string, lang: HubLang): string {
-  return lang === 'ru' ? `/${citySlug}` : `/ukr/${citySlug}`;
+export function hubPath(city: CitySlugs, lang: HubLang): string {
+  return lang === 'ru' ? `/${ruSlugOf(city)}` : `/ukr/${city.slug}`;
 }
 
 /** Адреса сторінки статі мовою сторінки. */
-export function genderHubPath(gender: 'female' | 'male', citySlug: string, lang: HubLang): string {
-  return lang === 'ru' ? `/${gender}-checkup/${citySlug}` : `/ukr/${gender}-checkup/${citySlug}`;
+export function genderHubPath(gender: 'female' | 'male', city: CitySlugs, lang: HubLang): string {
+  return lang === 'ru' ? `/${gender}-checkup/${ruSlugOf(city)}` : `/ukr/${gender}-checkup/${city.slug}`;
 }
 
 /** Рецензент мовою сторінки: ru – ім'я, дієслово, посада російською; дата, профіль і schema – ті самі. */
