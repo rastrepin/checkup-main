@@ -153,6 +153,14 @@
   "/kharkov",
   "/female-checkup/kharkov",
   "/male-checkup/kharkov",
+  "/female-checkup/do-30-rokiv/kharkov",
+  "/female-checkup/do-40-rokiv/kharkov",
+  "/female-checkup/40-50-rokiv/kharkov",
+  "/female-checkup/vid-50-rokiv/kharkov",
+  "/male-checkup/do-30-rokiv/kharkov",
+  "/male-checkup/do-40-rokiv/kharkov",
+  "/male-checkup/40-50-rokiv/kharkov",
+  "/male-checkup/vid-50-rokiv/kharkov",
   "/male-checkup/kiev",
   "/ukr/postkovidnyi-syndrom"
 ]
