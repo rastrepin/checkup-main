@@ -29,7 +29,7 @@ export interface KmcrpmDoctor {
   experience?: string;
   lead?: string;
   photo: { src: string; alt: string; width: number; height: number };
-  /** Які номери реєстратури показує вікно «Записатися». */
+  /** Які номери реєстратури показує вікно «Записатися». Порожньо (booking: none) – запису немає, лікар відділення (Ігор 22.12.2026). */
   booking: RegistryService[];
   bookingNote?: string;
   price?: { label: string; value: string };
@@ -71,7 +71,7 @@ export function readKmcrpmDoctor(slug: string): KmcrpmDoctor {
   for (const k of REQUIRED) if (!front[k]) throw new Error(`[kmcrpm] ${slug}.md: немає «${k}»`);
   if (front.slug !== slug) throw new Error(`[kmcrpm] ${slug}.md: slug у файлі – «${front.slug}»`);
 
-  const booking = front.booking.split(',').map((s) => s.trim());
+  const booking = front.booking === 'none' ? [] : front.booking.split(',').map((s) => s.trim());
   for (const b of booking) if (b !== 'consultation' && b !== 'uzd') throw new Error(`[kmcrpm] ${slug}.md: невідомий booking «${b}»`);
   const [width, height] = front.photo_size.split('x').map(Number);
   const [priceLabel, priceValue] = (front.price ?? '').split('|').map((s) => s.trim());
