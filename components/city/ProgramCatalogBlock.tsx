@@ -6,6 +6,7 @@
 // Одна booking-кнопка на рамку, відкрита одна рамка. Заявка: source_cta 'catalog', variant 3, entry_point 'page'
 // (маршрут заявок не змінюється; рішення Ігоря 26.11).
 
+import { compositionForLang } from '@/lib/programs/composition';
 import Section from '@/components/frame/Section';
 import Eyebrow from '@/components/frame/Eyebrow';
 import ProgramCard from '@/components/frame/ProgramCard';
@@ -23,7 +24,7 @@ import type { OfferBranch } from '@/lib/programs/clinic-offer';
 import { groupGen, type AgeSegment, type PlanGender } from '@/lib/plan/age-groups';
 import { formatPrice } from '@/lib/format/price';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
-import { clinicNameFor, HUB_UI, programNameFor, type HubLang } from '@/lib/i18n/hub-ui';
+import { agePagePath, clinicNameFor, HUB_UI, programNameFor, type HubLang } from '@/lib/i18n/hub-ui';
 import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
 
 export const CATALOG_ANCHOR = 'katalog';
@@ -116,7 +117,7 @@ export default function ProgramCatalogBlock({
   lang?: HubLang;
 }) {
   if (source.programs.length === 0) return null;
-  const catalog = lang === 'ru' ? { ...source, programs: source.programs.map((p) => ({ ...p, branches: branchesRu(p.branches) })) } : source;
+  const catalog = lang === 'ru' ? { ...source, programs: source.programs.map((p) => ({ ...p, branches: branchesRu(p.branches), composition: compositionForLang(p.composition, p.program.composition, 'ru') })) } : source;
   const labels: AgeProgramsZoneLabels = lang === 'ru' ? { ...AGE_PROGRAMS_ZONE_LABELS, branchesCount: HUB_UI.ru.branchWords } : AGE_PROGRAMS_ZONE_LABELS;
   const ageText = { filterAges: texts.filterAges, any: texts.ageAny, after40: texts.ageAfter40 };
 
@@ -156,7 +157,7 @@ export default function ProgramCatalogBlock({
 
   const genderGen = HUB_UI[lang].genderGen;
   const groupGenByAge = Object.fromEntries(CATALOG_AGES.map((a, i) => [a, genderGen ? `${genderGen[gender]} ${texts.filterAges[i] ?? ''}` : groupGen(gender, a)])) as Record<AgeSegment, string>;
-  const ageHref = Object.fromEntries(CATALOG_AGES.map((a) => [a, `/ukr/${gender}-checkup/${a}/${city.slug}`])) as Record<AgeSegment, string>;
+  const ageHref = Object.fromEntries(CATALOG_AGES.map((a) => [a, agePagePath(gender, a, city, lang)])) as Record<AgeSegment, string>;
 
   // По модалу запису на клініку: відкривається лише для її програм (BookingFlow фільтрує за slug програми).
   const byClinic = new Map<string, CatalogProgram[]>();

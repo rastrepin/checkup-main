@@ -39,6 +39,18 @@ export function ageOverlaps(g: AgeGroup, min: number | null, max: number | null)
 /** {genderGen} у .md: стать у родовому. */
 export const GENDER_GEN: Record<PlanGender, string> = { female: 'жінок', male: 'чоловіків' };
 
+const GEN_RU: Record<AgeSegment, string> = {
+  'do-30-rokiv': 'до 30 лет',
+  'do-40-rokiv': '30–40 лет',
+  '40-50-rokiv': '40–50 лет',
+  'vid-50-rokiv': 'после 50 лет',
+};
+
+/** {groupGen} російською: «женщин до 30 лет», «мужчин после 50 лет». */
+export function groupGenRu(gender: PlanGender, seg: AgeSegment): string {
+  return `${gender === 'female' ? 'женщин' : 'мужчин'} ${GEN_RU[seg]}`;
+}
+
 /** {groupGen} у .md: «жінок до 30 років», «чоловіків після 50 років». */
 export function groupGen(gender: PlanGender, seg: AgeSegment): string {
   return `${GENDER_GEN[gender]} ${AGE_GROUPS[seg].gen}`;
