@@ -11,8 +11,8 @@ export interface ClinicItem { title: string; paragraphs: string[]; list: string[
 export interface ClinicSection { key: string; title: string; paragraphs: string[]; list: string[]; quote?: ClinicQuote; items: ClinicItem[] }
 export interface ClinicContent { front: Record<string, string>; sections: Record<string, ClinicSection> }
 
-export interface ClinicProgram { uid: string; title: string; price: number; price_old?: number | null; url: string; blocks: ({ text: string[] } | { list: string[] })[] }
-export interface ClinicDoctor { uid: string; name: string; roles: string[]; experience: string | null; focus: string[]; price: number; photo: string | null; url: string }
+export interface ClinicProgram { uid: string; /** Група програм на сторінці (Кредоклінік: t – цільові, v – ведення вагітності). */ group?: string; title: string; price: number; price_old?: number | null; url: string; blocks: ({ text: string[] } | { list: string[] })[] }
+export interface ClinicDoctor { uid: string; name: string; roles: string[]; experience: string | null; focus: string[]; price: number | null; /** Ціна залежить від спеціальності або категорії – показ «від N грн». */ price_from?: boolean; /** Що саме коштує price; немає – «Консультація». */ price_label?: string; photo: string | null; /** null – сторінки лікаря немає: рядок без посилання. */ url: string | null }
 export interface ClinicPhoto { src: string; w: number; h: number; alt: string; caption?: string; branch?: string | null }
 export interface ClinicData {
   programs: ClinicProgram[];
