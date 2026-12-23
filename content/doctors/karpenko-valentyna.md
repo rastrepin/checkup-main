@@ -43,7 +43,7 @@ author: Автор: Ігор Растрепін, засновник check-up.in.
 
 ## Джерела
 - Картка Tilda https://check-up.in.ua/ukr/female-checkup/khmelnytskyi/tproduct/653467742-307454704871-karpenko-valentina-petrvna (store part 223621462281, uid 307454704871), прочитана 23.12.2026.
-- Лікар є на profimed.com.ua (team-members) 23.12.2026.
+- Лікар є на profimed.com.ua або family.profimed.com.ua 23.12.2026; адреса прийому – звідти ж.
 
 ## Відкрито (крок 2)
 - Ціна консультації – рішення Ігоря.

@@ -48,7 +48,7 @@ export default async function Page() {
       heroPhoto={PHOTO}
       locations={[
         { name: 'Приватна поліклініка «ПрофіМед»', street: 'вул. Володимирська, 66', hours: ['Mo-Fr 08:00-20:00', 'Sa 09:00-15:00', 'Su 09:00-12:00'] },
-        { name: 'Сімейна клініка «ПрофіМед»', street: 'вул. Січових Стрільців, 2/3', hours: ['Mo-Fr 08:30-19:00', 'Sa 09:00-12:00'] },
+        { name: 'Сімейна клініка «ПрофіМед»', street: 'вул. Січових Стрільців, 2/3', hours: ['Mo-Fr 08:30-19:00', 'Sa 09:00-13:00'] },
       ]}
       bookingBranches={bookingBranches}
       clinicId={CLINIC_ID}

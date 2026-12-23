@@ -41,7 +41,7 @@ author: Автор: Ігор Растрепін, засновник check-up.in.
 
 ## Джерела
 - Картка Tilda https://check-up.in.ua/ukr/profimed/tproduct/521819714-194598730251-banas-olga-sergvna (store part 223621462281, uid 194598730251), прочитана 23.12.2026.
-- Лікар є на profimed.com.ua (team-members) 23.12.2026.
+- Лікар є на profimed.com.ua або family.profimed.com.ua 23.12.2026; адреса прийому – звідти ж.
 
 ## Відкрито (крок 2)
 - Ціна консультації – рішення Ігоря.
