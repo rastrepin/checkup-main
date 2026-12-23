@@ -1,0 +1,199 @@
+{
+  "source": "Tilda store, storepart 547216048652 (лікарі CenterUP), знімок 23.12.2026. Ціни консультацій – з карток Tilda, звіряє Дует (сайт клініки закритий проксі). Фото – локальні копії з карток Tilda.",
+  "programs": [],
+  "doctors": [
+    {
+      "uid": 548490811052,
+      "name": "Хабак Лілія Андріївна",
+      "roles": [
+        "Акушер-гінеколог",
+        "Естетичний гінеколог"
+      ],
+      "experience": "Стаж з 2022 року.",
+      "focus": [
+        "комплексне ведення вагітності різного ступеня складності",
+        "діагностика та лікування гінекологічних захворювань",
+        "естетична гінекологія та інтимне омолодження",
+        "післяпологова реабілітація та відновлення"
+      ],
+      "price": 1200,
+      "photo": "/assets/clinics/medicalcenterup/doctors/khabak-liliia.webp",
+      "url": "/ukr/doctors/khabak-liliia"
+    },
+    {
+      "uid": 166628119352,
+      "name": "Юхименко Олена Михайлівна",
+      "roles": [
+        "Дитячий кардіолог"
+      ],
+      "experience": "Стаж з 2018 року.",
+      "focus": [
+        "діагностика та лікування вроджених вад серця",
+        "спостереження дітей після кардіохірургічних втручань",
+        "ехокардіографія та функціональна діагностика",
+        "профілактика серцево-судинних захворювань у дітей"
+      ],
+      "price": 1000,
+      "photo": "/assets/clinics/medicalcenterup/doctors/yukhymenko-olena.webp",
+      "url": "/ukr/doctors/yukhymenko-olena"
+    },
+    {
+      "uid": 876697860922,
+      "name": "Білинська Лідія Михайлівна",
+      "roles": [
+        "Дерматовенеролог"
+      ],
+      "experience": "Стаж з 2016 року.",
+      "focus": [
+        "діагностика та лікування захворювань шкіри",
+        "дерматоскопія новоутворень шкіри",
+        "лікування акне та проблемної шкіри",
+        "видалення новоутворень сучасними методами"
+      ],
+      "price": 1000,
+      "photo": "/assets/clinics/medicalcenterup/doctors/bilynska-lidiia.webp",
+      "url": "/ukr/doctors/bilynska-lidiia"
+    },
+    {
+      "uid": 692318768962,
+      "name": "Печеник Сергій Олегович",
+      "roles": [
+        "Лікар УЗД першої категорії"
+      ],
+      "experience": "Стаж з 1994 року.",
+      "focus": [
+        "ультразвукова діагностика педіатричного профілю",
+        "нейросонографія та діагностика тимусу",
+        "ультразвукове дослідження суглобів та м'яких тканин",
+        "комплексна діагностика внутрішніх органів"
+      ],
+      "price": null,
+      "photo": "/assets/clinics/medicalcenterup/doctors/pechenyk-serhii.webp",
+      "url": "/ukr/doctors/pechenyk-serhii"
+    },
+    {
+      "uid": 773707923342,
+      "name": "Капустинська Оксана Степанівна",
+      "roles": [
+        "Терапевт вищої категорії",
+        "Ендокринолог",
+        "Кардіолог"
+      ],
+      "experience": "Стаж з 2004 року.",
+      "focus": [
+        "діагностика та лікування ендокринних захворювань",
+        "лікування серцево-судинних патологій",
+        "виявлення та лікування орфанних захворювань",
+        "терапія поєднаних внутрішніх патологій"
+      ],
+      "price": 1200,
+      "photo": "/assets/clinics/medicalcenterup/doctors/kapustynska-oksana.webp",
+      "url": "/ukr/doctors/kapustynska-oksana"
+    },
+    {
+      "uid": 558720281352,
+      "name": "Гнатишин Наталія Михайлівна",
+      "roles": [
+        "Педіатр",
+        "Консультант з грудного вигодовування",
+        "Дитячий нутриціолог"
+      ],
+      "experience": "Стаж з 2018 року.",
+      "focus": [
+        "спостереження дітей від народження до року",
+        "консультування з питань грудного вигодовування",
+        "діагностика та лікування педіатричних захворювань",
+        "складання індивідуальних планів вакцинації"
+      ],
+      "price": 1200,
+      "photo": "/assets/clinics/medicalcenterup/doctors/hnatyshyn-nataliia.webp",
+      "url": "/ukr/doctors/hnatyshyn-nataliia"
+    },
+    {
+      "uid": 814376414072,
+      "name": "Рій Богдан Григорович",
+      "roles": [
+        "Акушер-гінеколог"
+      ],
+      "experience": "Стаж з 2020 року.",
+      "focus": [
+        "діагностика та лікування патологій шийки матки",
+        "планування та ведення вагітності",
+        "малоінвазивні гінекологічні втручання",
+        "інтимна гінекологічна естетика"
+      ],
+      "price": 1200,
+      "photo": "/assets/clinics/medicalcenterup/doctors/rii-bohdan.webp",
+      "url": "/ukr/doctors/rii-bohdan"
+    },
+    {
+      "uid": 551774536342,
+      "name": "Бокотей Іванна Андріївна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": "Стаж з 2024 року.",
+      "focus": [
+        "ультразвукова діагностика органів ендокринної системи",
+        "ультразвукове обстеження органів черевної порожнини",
+        "діагностика органів малого тазу",
+        "ультразвукове дослідження молочних залоз та м'яких тканин"
+      ],
+      "price": null,
+      "photo": "/assets/clinics/medicalcenterup/doctors/bokotei-ivanna.webp",
+      "url": "/ukr/doctors/bokotei-ivanna"
+    }
+  ],
+  "branch_photos": {
+    "Медичний CenterUP": {
+      "src": "/assets/clinics/medicalcenterup/fasad.webp",
+      "w": 600,
+      "h": 400,
+      "alt": "Будівля медичного центру CenterUP на вул. Шевченка, 62, Львів"
+    }
+  },
+  "gallery": [
+    {
+      "src": "/assets/clinics/medicalcenterup/khol.webp",
+      "w": 600,
+      "h": 400,
+      "alt": "Рецепція медичного центру CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/kabinety.webp",
+      "w": 600,
+      "h": 400,
+      "alt": "Коридор з кабінетами CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/foto-6.webp",
+      "w": 800,
+      "h": 1200,
+      "alt": "Дитяча зона очікування CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/foto-9.webp",
+      "w": 798,
+      "h": 1200,
+      "alt": "Зона відпочинку CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/foto-5.webp",
+      "w": 798,
+      "h": 1200,
+      "alt": "Зона очікування біля кабінетів CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/foto-10.webp",
+      "w": 798,
+      "h": 1200,
+      "alt": "Пацієнтка в зоні відпочинку CenterUP"
+    },
+    {
+      "src": "/assets/clinics/medicalcenterup/foto-1.webp",
+      "w": 798,
+      "h": 1200,
+      "alt": "Перекус для пацієнтів CenterUP після аналізів"
+    }
+  ]
+}

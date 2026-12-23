@@ -152,6 +152,10 @@ const nextConfig: NextConfig = {
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
     '/ukr/top-clinic-denis': ['./content/clinics/*'],
+    '/ukr/lviv-medical-center': ['./content/clinics/*'],
+    '/ukr/1simeinyi': ['./content/clinics/*'],
+    '/ukr/medicalcenterup': ['./content/clinics/*'],
+    '/ukr/experthospital': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
     // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) і Харкова (…/kharkov) – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
