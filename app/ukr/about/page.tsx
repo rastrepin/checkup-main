@@ -133,7 +133,7 @@ const Patients = (
         <div className={s.row}>Не призначаю обстежень і не лікую.</div>
         <div className={s.row}>Не поширюю міфів про здоров'я.</div>
         <div className={s.row}>Не зберігаю результатів обстежень. Зберігаю лише вашу заявку.</div>
-        <div className={s.row}>Вашу заявку бачу я і клініка, яку ви обрали. Більше нікому її не передаю.</div>
+        <div className={s.row}>Вашу заявку отримую я і клініка, яку ви обрали. Як ми працюємо з даними – у <a href="/ukr/policy" className="text-link underline underline-offset-[3px]">Політиці конфіденційності</a>.</div>
       </div>
     </div>
 
