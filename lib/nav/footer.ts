@@ -36,14 +36,15 @@ const CONTACTS: FooterColumn = {
   links: [{ label: 'info@check-up.in.ua', href: 'mailto:info@check-up.in.ua' }],
 };
 
-// RU-варіант (Ігор 19.12): ті самі колонки російською; адреси – російські сторінки Tilda (/about, /policy).
+// RU-варіант (Ігор 19.12): ті самі колонки російською; адреси – російська сторінка Tilda (/about);
+// політика – українська /ukr/policy: російської версії немає, /policy веде туди 301 (23.12).
 // «Сотрудничество с клиниками» – українська сторінка /ukr/about#partneram: російської вкладки на Tilda немає.
 const ABOUT_RU: FooterColumn = {
   title: 'О сервисе',
   links: [
     { label: 'О сервисе', href: '/about' },
     { label: 'Сотрудничество с клиниками', href: '/ukr/about#partneram' },
-    { label: 'Политика конфиденциальности', href: '/policy' },
+    { label: 'Политика конфиденциальности', href: '/ukr/policy' },
   ],
 };
 
@@ -51,17 +52,15 @@ const CONTACTS_RU: FooterColumn = { ...CONTACTS, title: 'Контакты' };
 
 const PROGRAMS_TITLE_RU = 'Программы check-up';
 
-/** Місцевий відмінок міста російською з прийменником – лише для міст з RU-сторінками на Next.js. */
-const RU_IN_CITY: Record<string, string> = { kiev: 'в Киеве' };
-
 function cityProgramsRu(city: CheckupCity): FooterColumn {
-  const inCity = RU_IN_CITY[city.slug] ?? '';
+  const inCity = city.ru?.inCity ?? '';
+  const slug = city.ruSlug ?? city.slug;
   return {
     title: PROGRAMS_TITLE_RU,
     links: [
-      { label: `Check-up ${inCity}`, href: `/${city.slug}` },
-      { label: `Check-up для женщин ${inCity}`, href: `/female-checkup/${city.slug}` },
-      { label: `Check-up для мужчин ${inCity}`, href: `/male-checkup/${city.slug}` },
+      { label: `Check-up ${inCity}`, href: `/${slug}` },
+      { label: `Check-up для женщин ${inCity}`, href: `/female-checkup/${slug}` },
+      { label: `Check-up для мужчин ${inCity}`, href: `/male-checkup/${slug}` },
     ],
   };
 }
@@ -102,7 +101,7 @@ export interface FooterNav {
 
 /** city – слаг міста або null (варіант без міста: скринінги, хаб пролапсу).
  *  lang 'ru': місто з HEADER_NAV_RU – колонка програм російськими адресами; без міста – колонки програм немає
- *  (російських хабів міст на Next.js, крім Києва, немає). */
+ *  (російських хабів міст на Next.js, крім Києва і Харкова, немає). */
 export function footerNav(city: string | null, lang: SiteLang = 'uk'): FooterNav {
   const c = city ? CHECKUP_CITIES[city] : undefined;
   if (lang === 'ru') {

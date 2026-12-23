@@ -12,21 +12,23 @@ import type { CheckupCity } from '@/lib/cities/checkup-cities';
 import { planTexts } from '@/lib/content/age-page-texts';
 import type { AgeSegment, PlanGender } from '@/lib/plan/age-groups';
 import { fetchMyPlan } from '@/lib/plan/data';
-import { PLAN_T } from '@/lib/plan/texts';
+import type { HubLang } from '@/lib/i18n/hub-ui';
+import { planT } from '@/lib/plan/texts';
 import MyPlanClient from './MyPlanClient';
 
-export default async function MyPlan({ gender, seg, city }: { gender: PlanGender; seg: AgeSegment; city: CheckupCity }) {
-  const data = await fetchMyPlan(gender, seg, city);
+export default async function MyPlan({ gender, seg, city, lang = 'uk' }: { gender: PlanGender; seg: AgeSegment; city: CheckupCity; lang?: HubLang }) {
+  const data = await fetchMyPlan(gender, seg, city, lang);
   if (!data) return null;
   // Тексти – ключ 4p_plan у .md (age-page-zones v0.9.2 §12.2, my-plan v0.8.1 §1): ключа немає – тексту немає.
-  const t = planTexts(city, gender, seg);
+  const t = planTexts(city, gender, seg, lang);
   return (
-    <section id="plan" aria-labelledby={t.h2 ? 'plan-h2' : undefined} aria-label={t.h2 ? undefined : PLAN_T.title} className="border-t border-section-border bg-bg-muted scroll-mt-16">
+    <section id="plan" aria-labelledby={t.h2 ? 'plan-h2' : undefined} aria-label={t.h2 ? undefined : planT(lang).title} className="border-t border-section-border bg-bg-muted scroll-mt-16">
       <div className="max-w-[1200px] lg:max-w-[1176px] mx-auto px-5 sm:px-6 lg:px-7 py-[var(--space-section)]">
         {t.eyebrow && <Eyebrow className="mb-[var(--space-eyebrow)]">{t.eyebrow}</Eyebrow>}
         <div id="plan-zone">
           <MyPlanClient
             data={data}
+            lang={lang}
             texts={{ saveNote: t.saveNote, disclaimer: t.disclaimer }}
             header={
               <div className="max-w-[720px]">
