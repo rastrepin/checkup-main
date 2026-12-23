@@ -5,7 +5,7 @@
 // Рядок – акордеон <details> (6.10: згорнутий вміст лишається в HTML). Усередині – фото 64px, ПІБ, стрілка переходу.
 // Ціна: однакова в усіх – один раз над списком; різна – у рядку лікаря; немає ціни – рядок без ціни.
 // Лікар без сторінки (url: null, Ігор 23.12: усі лікарі з сайту клініки) – рядок без посилання: замість фото – ініціали,
-// під ціною – «Записатися» (форма DoctorBookingFlow має бути на сторінці).
+// під ціною – «Записатися» (на сторінці має бути форма DoctorBookingFlow або вікно ClinicPhoneModal).
 // Виняток (ui-kit v1.25 §6.12а, 12.12): лікар лише з «Лікар УЗД» – група «Лікар УЗД».
 
 import ClinicDoctorBook from '@/components/clinic/ClinicDoctorBook';
@@ -50,7 +50,7 @@ export function ClinicDoctorRow({ doctor: d, note, price }: { doctor: ClinicDoct
         {note && <span className="block text-[14px] text-text-secondary leading-snug">{note}</span>}
         {price && d.price != null && (
           <span className="block text-[14px] text-text-secondary leading-snug">
-            Консультація {d.price_from && 'від '}
+            {d.price_label ?? 'Консультація'} {d.price_from && 'від '}
             <span className="font-semibold text-ink">{price(d.price)}</span>
           </span>
         )}
