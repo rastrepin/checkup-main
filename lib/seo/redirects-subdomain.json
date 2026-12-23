@@ -288,5 +288,15 @@
     "uid": "718239902302",
     "destination": "https://bondaruk.com.ua/",
     "note": "КМЦРПМ, лікар Бондарук Володимир Петрович → власний сайт лікаря, 22.12.2026"
+  },
+  {
+    "source": "/ukr/symbiotyka",
+    "destination": "https://symbiotyka.check-up.in.ua/",
+    "note": "Сторінка клініки Tilda → піддомен клініки (правило «є піддомен», Ігор 23.12 «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/symbiotyka/cardiology",
+    "destination": "https://symbiotyka.check-up.in.ua/",
+    "note": "Сторінка клініки Tilda → піддомен клініки (правило «є піддомен», Ігор 23.12 «так на групи клінік»)"
   }
 ]
