@@ -488,22 +488,6 @@
     "note": "Картка лікаря Томич Микола Васильович (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
   },
   {
-    "source": "/ukr/online/doctors/tproduct/564327524-859864999381-vankv-yarina-tarasvna",
-    "destination": "/ukr/doctors/ivankiv-yaryna",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
-    "source": "/ukr/lviv-medical-center/tproduct/519253126-859864999381-vankv-yarina-tarasvna",
-    "destination": "/ukr/doctors/ivankiv-yaryna",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
     "source": "/ukr/doctors/lviv/tproduct/848740769-690992559651-povh-markyan-yuriovich",
     "destination": "/ukr/doctors/povkh-markiian",
     "class": "tproduct-doctor",
@@ -534,14 +518,6 @@
     "city": "lviv",
     "match": "tproduct-id",
     "note": "Картка лікаря Кудриль Юлія Петрівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
-    "source": "/ukr/1simeinyi/tproduct/682684170-360886327441-shmigelska-marya-tarasvna",
-    "destination": "/ukr/doctors/shmyhelska-mariia",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Шмигельска Марія Тарасівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
   },
   {
     "source": "/ukr/1simeinyi/tproduct/682684170-103961178921-melnik-zoryana-stepanvna",
@@ -584,38 +560,6 @@
     "note": "Картка лікаря Михаськів Ярослава Іванівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
   },
   {
-    "source": "/ukr/1simeinyi/tproduct/682684170-416078714211-denisyuk-yanna-sergvna",
-    "destination": "/ukr/doctors/denysiuk-yanina",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Денисюк Яніна Сергіївна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
-    "source": "/ukr/1simeinyi/tproduct/682684170-807657371801-chikerechko-mihailo-andriovich",
-    "destination": "/ukr/doctors/chykerechko-mykhailo",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Чикеречко Михайло Андрійович (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
-    "source": "/ukr/medicalcenterup/tproduct/840796176-548490811052-habak-llya-andrvna",
-    "destination": "/ukr/doctors/khabak-liliia",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Хабак Лілія Андріївна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
-    "source": "/ukr/medicalcenterup/tproduct/840796176-166628119352-yuhimenko-olena-mihailvna",
-    "destination": "/ukr/doctors/yukhymenko-olena",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Юхименко Олена Михайлівна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
     "source": "/ukr/medicalcenterup/tproduct/840796176-876697860922-blinska-ldya-mihailvna",
     "destination": "/ukr/doctors/bilynska-lidiia",
     "class": "tproduct-doctor",
@@ -632,14 +576,6 @@
     "note": "Картка лікаря Печеник Сергій Олегович (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
   },
   {
-    "source": "/ukr/medicalcenterup/tproduct/840796176-773707923342-kapustinska-oksana-stepanvna",
-    "destination": "/ukr/doctors/kapustynska-oksana",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Капустинська Оксана Степанівна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
     "source": "/ukr/medicalcenterup/tproduct/840796176-558720281352-gnatishin-natalya-mihailvna",
     "destination": "/ukr/doctors/hnatyshyn-nataliia",
     "class": "tproduct-doctor",
@@ -648,19 +584,99 @@
     "note": "Картка лікаря Гнатишин Наталія Михайлівна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
   },
   {
-    "source": "/ukr/medicalcenterup/tproduct/840796176-814376414072-ri-bogdan-grigorovich",
-    "destination": "/ukr/doctors/rii-bohdan",
-    "class": "tproduct-doctor",
-    "city": "lviv",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Рій Богдан Григорович (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
-  },
-  {
     "source": "/ukr/medicalcenterup/tproduct/840796176-551774536342-bokotei-vanna-andrvna",
     "destination": "/ukr/doctors/bokotei-ivanna",
     "class": "tproduct-doctor",
     "city": "lviv",
     "match": "tproduct-id",
     "note": "Картка лікаря Бокотей Іванна Андріївна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-578611005161-zhovnrchak-svtlana-pavlvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жовнірчак Світлана Павлівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-859864999381-vankv-yarina-tarasvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-859864999381-vankv-yarina-tarasvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-974248422651-feita-yulya-ruslanvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Фейта Юлія Русланівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-360886327441-shmigelska-marya-tarasvna",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Шмигельска Марія Тарасівна (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-416078714211-denisyuk-yanna-sergvna",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Денисюк Яніна Сергіївна (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-807657371801-chikerechko-mihailo-andriovich",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чикеречко Михайло Андрійович (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-548490811052-habak-llya-andrvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Хабак Лілія Андріївна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-166628119352-yuhimenko-olena-mihailvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Юхименко Олена Михайлівна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-773707923342-kapustinska-oksana-stepanvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Капустинська Оксана Степанівна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-814376414072-ri-bogdan-grigorovich",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Рій Богдан Григорович (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
   }
 ]

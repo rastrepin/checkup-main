@@ -21,8 +21,8 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { CheckupProgram } from '@/lib/types';
 
 // Сторінка клініки на основному домені: Лікарня Експерт, Львів (SEO-INTENT-MAP §4б). Лайт (Ігор 23.12): без лікарів,
-// короткий зміст. Крок 1: тексти Tilda дослівно – content/clinics/experthospital.md; програми – 9 карток Tilda (у базі
-// їх немає), як Файна до бази. Клініки в базі ще немає: CLINIC_ID порожній (форма без філій, заявка з clinic_slug
+// короткий зміст. Крок 1: тексти Tilda дослівно – content/clinics/experthospital.md; програми – 4 пакети з сайту клініки
+// (рішення Ігоря 23.12, звірка Дуета), у базі їх немає – як Файна до бази. Філії і графік – сайт клініки. Клініки в базі ще немає: CLINIC_ID порожній (форма без філій, заявка з clinic_slug
 // likarnia-ekspert → контрольний чат) до запису після «так» Ігоря. Перемикання = адреса в approved-routes.json.
 
 export const revalidate = 3600;
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Програми з Tilda: для форми запису – мінімальні записи (як Файна), slug «ekspert-<recid Tilda>».
+// Програми з data.json: для форми запису – мінімальні записи (як Файна), slug «ekspert-<uid>».
 const programSlug = (uid: string | number) => `ekspert-${uid}`;
 const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
   id: String(p.uid),
@@ -108,7 +108,7 @@ export default async function Page() {
         description: c.front.description,
         image: `${SITE_URL}${OG_IMAGE}`,
         address: { '@type': 'PostalAddress', streetAddress: 'вул. Шолом-Алейхема, 11', addressLocality: 'Львів', addressCountry: 'UA' },
-        openingHours: ['Mo-Su 08:00-20:00'],
+        openingHours: ['Mo-Sa 08:00-20:00', 'Su 09:00-19:00'],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: S.programs.title,
@@ -173,7 +173,7 @@ export default async function Page() {
             items={data.programs.map((p) => ({
               slug: programSlug(p.uid),
               title: p.title,
-              intro: [countsLine(p), ...p.blocks.flatMap((b) => ('text' in b ? b.text : []))].filter(Boolean).join(' · ') || undefined,
+              intro: countsLine(p),
               points: points(p),
               price: p.price,
               priceOld: p.price_old != null && p.price_old !== p.price ? p.price_old : null,

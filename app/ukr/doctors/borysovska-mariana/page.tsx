@@ -11,7 +11,7 @@ const PHOTO = { src: `/assets/doctors/pages/${SLUG}.webp`, width: 400, height: 4
 const UPDATED_LABEL = '23.12.2026';
 // Напрями для Physician.knowsAbout – з «Пріоритетних напрямків» картки.
 const KNOWS_ABOUT = ["гінекологічна патологія: ендометрій, міома, ендометріоз, аномалії статевих органів, пролапс тазових органів", "УЗД гінекологічне, щитоподібної залози, органів черевної порожнини", "УЗД вагітних", "лікування станів, пов'язаних з менопаузою"];
-const MEDICAL_SPECIALTY = 'Obstetric';
+const MEDICAL_SPECIALTY = 'Radiography';
 
 const doc = readDoctor(SLUG);
 const URL = `${SITE_URL}/ukr/doctors/${SLUG}`;
