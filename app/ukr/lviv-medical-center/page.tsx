@@ -24,7 +24,8 @@ import type { CheckupProgram } from '@/lib/types';
 
 // Сторінка клініки на основному домені: Lviv Medical Center, Львів (SEO-INTENT-MAP §4б; типова сторінка – Ігор 23.12,
 // зразок R+ і Дубровського). Крок 1: тексти Tilda дослівно – content/clinics/lviv-medical-center.md; лікарі – знімок
-// каталогу Tilda (store 485290358891); програми – 7 карток Tilda (у checkup_programs LMC їх немає), як Файна до бази.
+// каталогу Tilda (store 485290358891), склад і ціни – сайт клініки (звірка Дуета 23.12); програми – 7 карток Tilda
+// з цінами сайту (у checkup_programs LMC їх немає), як Файна до бази.
 // Запис – BookingFlow; каналу в клініки немає → контрольний чат. Перемикання = адреса в approved-routes.json.
 
 export const revalidate = 3600;
@@ -110,7 +111,7 @@ export default async function Page() {
         description: c.front.description,
         image: `${SITE_URL}${OG_IMAGE}`,
         address: { '@type': 'PostalAddress', streetAddress: 'вул. Довга, 56', addressLocality: 'Львів', addressCountry: 'UA' },
-        openingHours: ['Mo-Fr 09:00-19:00', 'Sa 09:00-14:00'],
+        openingHours: ['Mo-Fr 08:00-20:00', 'Sa 09:00-18:00'],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: S.programs.title,

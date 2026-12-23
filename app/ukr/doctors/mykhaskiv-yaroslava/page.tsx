@@ -11,7 +11,7 @@ const PHOTO = { src: `/assets/doctors/pages/${SLUG}.webp`, width: 400, height: 4
 const UPDATED_LABEL = '23.12.2026';
 // Напрями для Physician.knowsAbout – з «Пріоритетних напрямків» картки.
 const KNOWS_ABOUT = ["цереброваскулярні захворювання (інсульти)", "головний біль, мігрень", "невропатії та радикулопатії", "післяковідні ускладнення COVІD-19", "профілактика та реабілітація неврологічних захворювань"];
-const MEDICAL_SPECIALTY = 'Neurologic';
+
 
 const doc = readDoctor(SLUG);
 const URL = `${SITE_URL}/ukr/doctors/${SLUG}`;
@@ -32,5 +32,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} knowsAbout={KNOWS_ABOUT} medicalSpecialty={MEDICAL_SPECIALTY} leadsClinicSlug="pershyi-simeinyi" />;
+  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} knowsAbout={KNOWS_ABOUT} leadsClinicSlug="pershyi-simeinyi" />;
 }

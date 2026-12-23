@@ -11,7 +11,7 @@ const PHOTO = { src: `/assets/doctors/pages/${SLUG}.webp`, width: 400, height: 4
 const UPDATED_LABEL = '23.12.2026';
 // Напрями для Physician.knowsAbout – з «Пріоритетних напрямків» картки.
 const KNOWS_ABOUT = ["ультразвукова діагностика органів ендокринної системи", "ультразвукове обстеження органів черевної порожнини", "діагностика органів малого тазу", "ультразвукове дослідження молочних залоз та м'яких тканин"];
-const MEDICAL_SPECIALTY = 'Radiography';
+
 
 const doc = readDoctor(SLUG);
 const URL = `${SITE_URL}/ukr/doctors/${SLUG}`;
@@ -32,5 +32,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} knowsAbout={KNOWS_ABOUT} medicalSpecialty={MEDICAL_SPECIALTY} leadsClinicSlug="center-up" />;
+  return <DoctorConsultantPage doc={doc} photo={PHOTO} updatedLabel={UPDATED_LABEL} knowsAbout={KNOWS_ABOUT} leadsClinicSlug="center-up" />;
 }
