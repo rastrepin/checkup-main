@@ -654,5 +654,13 @@
     "city": "sumy",
     "match": "tproduct-id",
     "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/doctorpro-kiev",
+    "destination": "/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Докторпро Київ – прибрати (Ігор 23.12)"
   }
 ]
