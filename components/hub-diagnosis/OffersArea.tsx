@@ -1,5 +1,6 @@
 'use client';
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import OfferDoctorCard from '@/components/hub-diagnosis/OfferDoctorCard';
@@ -8,6 +9,7 @@ import {
   CITY_ORDER,
   type HubOffer,
 } from '@/lib/hub/prolaps-content';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 // Область пропозицій хабу діагнозу: лікарі за містом, запис із картки.
 // Усі картки є в статичному HTML; фільтри лише ховають зайві. Новий компонент (не спільний):
@@ -43,7 +45,8 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
 
   const digits = phone.replace(/\D/g, '');
   const phoneOk = (digits.length === 12 && digits.startsWith('380')) || (digits.length === 10 && digits.startsWith('0'));
-  const valid = name.trim().length >= 2 && phoneOk && consent;
+  const fullNameRequired = requiresFullName(offer.clinicSlug);
+  const valid = isNameValid(name, offer.clinicSlug) && phoneOk && consent;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -117,8 +120,9 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
 
       <div className="mt-5 space-y-3">
         <label className="block">
-          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">Прізвище та ім&apos;я</span>
-          <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required className={input} />
+          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">{fullNameRequired ? FULL_NAME_LABEL : <>Прізвище та ім&apos;я</>}</span>
+          <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={input} />
+          {fullNameRequired && <span className="mt-1 block text-xs text-gray-500">{FULL_NAME_HINT}</span>}
         </label>
         <label className="block">
           <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">Телефон</span>
@@ -142,7 +146,10 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
           className="accent-[#005485] w-5 h-5 mt-0.5 shrink-0"
         />
         <span className="text-[13px] text-gray-600 leading-relaxed">
-          Я даю згоду на обробку персональних даних відповідно до законодавства України.
+          {CONSENT.uk.before}{' '}
+          <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
+            {CONSENT.uk.link}
+          </a>
         </span>
       </label>
 
