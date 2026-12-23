@@ -3,6 +3,7 @@
 // Тексти після заявки – про запис у клініку (не медтуризм, як у docs/turkey/ui-ru.json).
 // leadAdditional не перекладається: це коментар заявки для клініки, не текст на екрані.
 
+import { CONSENT } from '@/lib/i18n/consent';
 import type { BookingFlowLabels } from '@/components/city/BookingFlow';
 
 export const BOOKING_FLOW_LABELS_RU: Partial<BookingFlowLabels> = {
@@ -29,9 +30,8 @@ export const BOOKING_FLOW_LABELS_RU: Partial<BookingFlowLabels> = {
   phoneLabel: 'Телефон',
   contactLabel: 'Способ связи',
   contactCall: 'Звонок',
-  consentBefore: 'Соглашаюсь на',
-  consentLink: 'обработку персональных данных',
-  consentAfter: 'для записи на обследование',
+  consentBefore: CONSENT.ru.before,
+  consentLink: CONSENT.ru.link,
   error: 'Не удалось отправить. Попробуйте ещё раз.',
   submit: 'Оставить заявку',
   submitting: 'Отправляем…',

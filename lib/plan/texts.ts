@@ -2,6 +2,7 @@
 // Склад плану, назви, умови, обґрунтування, тексти шкоди і фактори ризику – лише з бази (DATABASE.md 2.1 §6.2).
 // Написи, яких у специфікації немає дослівно, позначено «немає в spec» – їх перелік у описі PR.
 
+import { CONSENT } from '@/lib/i18n/consent';
 import type { SiteLang } from '@/lib/nav/header';
 
 /** Відмінювання: 1 обстеження / 2–4 обстеження / 5+ обстежень (11–14 – як 5+). */
@@ -161,9 +162,8 @@ const PLAN_BOOKING_T = {
   phone: 'Телефон',
   contact: "Спосіб зв'язку",
   call: 'Дзвінок',
-  consentBefore: 'Погоджуюся на',
-  consentLink: 'обробку персональних даних',
-  consentAfter: 'для запису на обстеження',
+  consentBefore: CONSENT.uk.before,
+  consentLink: CONSENT.uk.link,
   error: 'Не вдалося надіслати. Спробуйте ще раз.',
   submit: 'Залишити заявку',
   submitting: 'Надсилаємо…',
@@ -185,9 +185,8 @@ const PLAN_BOOKING_T_RU: typeof PLAN_BOOKING_T = {
   phone: 'Телефон',
   contact: 'Способ связи',
   call: 'Звонок',
-  consentBefore: 'Соглашаюсь на',
-  consentLink: 'обработку персональных данных',
-  consentAfter: 'для записи на обследование',
+  consentBefore: CONSENT.ru.before,
+  consentLink: CONSENT.ru.link,
   error: 'Не удалось отправить. Попробуйте ещё раз.',
   submit: 'Оставить заявку',
   submitting: 'Отправляем…',

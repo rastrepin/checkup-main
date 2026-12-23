@@ -7,6 +7,7 @@
 // з правила суми), price (сума), variant = 2, entry_point, філія, бажаний день. Назви плану, прибраних рядків і
 // факторів ризику в заявці немає (PLATFORM-LINE 7.1).
 
+import { POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
@@ -237,10 +238,9 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-text-secondary">
                     {T.consentBefore}{' '}
-                    <a href="/ukr/policy" target="_blank" rel="noopener" className="text-link underline">
+                    <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
                       {T.consentLink}
-                    </a>{' '}
-                    {T.consentAfter}
+                    </a>
                   </span>
                 </label>
                 {error && (
