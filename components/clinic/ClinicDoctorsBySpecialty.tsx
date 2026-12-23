@@ -4,8 +4,11 @@
 // Кількість лікарів у рядку – лише коли їх 2 і більше (Ігор 21.12).
 // Рядок – акордеон <details> (6.10: згорнутий вміст лишається в HTML). Усередині – фото 64px, ПІБ, стрілка переходу.
 // Ціна: однакова в усіх – один раз над списком; різна – у рядку лікаря; немає ціни – рядок без ціни.
+// Лікар без сторінки (url: null, Ігор 23.12: усі лікарі з сайту клініки) – рядок без посилання: замість фото – ініціали,
+// під ціною – «Записатися» (форма DoctorBookingFlow має бути на сторінці).
 // Виняток (ui-kit v1.25 §6.12а, 12.12): лікар лише з «Лікар УЗД» – група «Лікар УЗД».
 
+import ClinicDoctorBook from '@/components/clinic/ClinicDoctorBook';
 import type { ClinicDoctor } from '@/lib/clinics/content';
 
 const NOT_SPECIALTY = /англійськ|стаж|^лікар узд$|^узд-спеціаліст$/i;
@@ -26,6 +29,45 @@ function doctorsWord(n: number) {
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const initials = (name: string) => name.split(' ').slice(0, 2).map((w) => w.charAt(0)).join('');
+
+/** Рядок лікаря: фото 64px (коли є), ПІБ, примітка, ціна; з url – посилання зі стрілкою. */
+export function ClinicDoctorRow({ doctor: d, note, price }: { doctor: ClinicDoctor; note?: string; price?: (n: number) => string }) {
+  const body = (
+    <>
+      {d.photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={d.photo} alt={d.name} loading="lazy" width={64} height={64} className="w-16 h-16 shrink-0 rounded-[var(--radius-xl)] object-cover object-top bg-bg-muted" />
+      )}
+      {!d.photo && !d.url && (
+        <span aria-hidden="true" className="w-16 h-16 shrink-0 rounded-[var(--radius-xl)] bg-brand-primary-soft text-link text-[18px] font-bold flex items-center justify-center">
+          {initials(d.name)}
+        </span>
+      )}
+      <span className="flex-1 min-w-0">
+        <span className="block text-[16px] font-semibold text-ink leading-snug">{d.name}</span>
+        {note && <span className="block text-[14px] text-text-secondary leading-snug">{note}</span>}
+        {price && d.price != null && (
+          <span className="block text-[14px] text-text-secondary leading-snug">
+            Консультація {d.price_from && 'від '}
+            <span className="font-semibold text-ink">{price(d.price)}</span>
+          </span>
+        )}
+        {!d.url && <ClinicDoctorBook name={d.name} />}
+      </span>
+    </>
+  );
+  if (!d.url) return <div className="flex items-center gap-3 p-2 -mx-2">{body}</div>;
+  return (
+    <a href={d.url} className="flex items-center gap-3 p-2 -mx-2 rounded-[var(--radius-lg)] hover:bg-bg-subtle">
+      {body}
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-link">
+        <path d="M9 6l6 6-6 6" />
+      </svg>
+    </a>
+  );
+}
 
 export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: ClinicDoctor[]; price: (n: number) => string }) {
   const groups = new Map<string, ClinicDoctor[]>();
@@ -66,31 +108,11 @@ export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: 
                 </svg>
               </summary>
               <ul className="pb-4 space-y-2">
-                {docs.map((d) => {
-                  const other = specialtiesOf(d).slice(1);
-                  return (
-                    <li key={d.uid}>
-                      <a href={d.url} className="flex items-center gap-3 p-2 -mx-2 rounded-[var(--radius-lg)] hover:bg-bg-subtle">
-                        {d.photo && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={d.photo} alt={d.name} loading="lazy" width={64} height={64} className="w-16 h-16 shrink-0 rounded-[var(--radius-xl)] object-cover object-top bg-bg-muted" />
-                        )}
-                        <span className="flex-1 min-w-0">
-                          <span className="block text-[16px] font-semibold text-ink leading-snug">{d.name}</span>
-                          {other.length > 0 && <span className="block text-[14px] text-text-secondary leading-snug">{other.join(' · ')}</span>}
-                          {samePrice == null && d.price != null && (
-                            <span className="block text-[14px] text-text-secondary leading-snug">
-                              Консультація <span className="font-semibold text-ink">{price(d.price)}</span>
-                            </span>
-                          )}
-                        </span>
-                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-link">
-                          <path d="M9 6l6 6-6 6" />
-                        </svg>
-                      </a>
-                    </li>
-                  );
-                })}
+                {docs.map((d) => (
+                  <li key={d.uid}>
+                    <ClinicDoctorRow doctor={d} note={specialtiesOf(d).slice(1).join(' · ')} price={samePrice == null ? price : undefined} />
+                  </li>
+                ))}
               </ul>
             </details>
           );
