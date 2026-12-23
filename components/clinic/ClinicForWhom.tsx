@@ -39,7 +39,8 @@ export default function ClinicForWhom({
 
   const show = (w: string, p: string) => {
     setPanel(p);
-    track('clinic_for_whom', { clinic, who: w, segment: p });
+    // Vercel Analytics приймає до 2 властивостей події.
+    track('clinic_for_whom', { clinic, segment: `${w}/${p}` });
   };
   const pickWho = (g: ForWhomGroup) => {
     if (g.key === who) return;
