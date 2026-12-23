@@ -1,5 +1,6 @@
 'use client';
 // v2
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useState, type FormEvent } from 'react';
 import { supabase } from '@/lib/supabase';
 
@@ -176,9 +177,9 @@ export default function LeadForm({
           )}
         </div>
         <span className="text-[12px] text-gray-500 leading-relaxed">
-          Даю згоду на обробку персональних даних відповідно до{' '}
-          <a href="/ukr/policy" className="text-[#005485] underline" target="_blank" rel="noopener">
-            Політики конфіденційності
+          {CONSENT.uk.before}{' '}
+          <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
+            {CONSENT.uk.link}
           </a>
         </span>
       </label>

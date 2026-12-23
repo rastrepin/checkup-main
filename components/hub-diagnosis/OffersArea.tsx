@@ -1,5 +1,6 @@
 'use client';
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import OfferDoctorCard from '@/components/hub-diagnosis/OfferDoctorCard';
@@ -145,7 +146,10 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
           className="accent-[#005485] w-5 h-5 mt-0.5 shrink-0"
         />
         <span className="text-[13px] text-gray-600 leading-relaxed">
-          Я даю згоду на обробку персональних даних відповідно до законодавства України.
+          {CONSENT.uk.before}{' '}
+          <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
+            {CONSENT.uk.link}
+          </a>
         </span>
       </label>
 
