@@ -4,6 +4,7 @@
 // Окремо від BookingFlow: там – програма клініки з ціною і філії однієї клініки, тут – без програми й ціни,
 // а людина обирає місто, потім клініку й адресу в ньому. Маршрут заявки той самий – POST /api/leads.
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
 import { getSessionId } from '@/components/city/BookingFlow';
@@ -265,9 +266,10 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             <label className="flex items-start gap-3 mb-5 py-1 cursor-pointer">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0" />
               <span className="text-[14px] text-text-secondary">
-                Погоджуюся на{' '}
-                <a href="/ukr/policy" target="_blank" rel="noopener" className="text-link underline">обробку персональних даних</a>{' '}
-                для запису на обстеження
+                {CONSENT.uk.before}{' '}
+                <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
+                  {CONSENT.uk.link}
+                </a>
               </span>
             </label>
 
