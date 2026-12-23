@@ -1,0 +1,31 @@
+{
+  "source": "Tilda, знімок 23.12.2026",
+  "programs": [],
+  "doctors": [],
+  "branch_photos": {
+    "Медичний центр ADONIS на Раїси Окіпної, 8-Б": {
+      "src": "/assets/clinics/adonis/okipnoi.jpg",
+      "w": 1000,
+      "h": 667,
+      "alt": "Медичний центр ADONIS, вул. Раїси Окіпної, 8-Б, Київ"
+    },
+    "Центр здоров'я сім'ї ADONIS FAMILY на Осокорках": {
+      "src": "/assets/clinics/adonis/osokorky.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "ADONIS FAMILY, Дніпровська набережна, 26К"
+    },
+    "Лікувально-діагностичний центр ADONIS на Жилянській": {
+      "src": "/assets/clinics/adonis/zhylianska.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "ADONIS, вул. Жилянська, 72"
+    },
+    "Хірургічно-діагностичний центр на Подолі": {
+      "src": "/assets/clinics/adonis/podil.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "ADONIS, вул. Спаська, 39"
+    }
+  }
+}
