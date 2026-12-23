@@ -104,116 +104,260 @@
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/online/doctors"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-799167864601-semenova-tetyana-volodimirvna",
-    "destination": "/ukr/doctors/semenova-tetiana",
+    "source": "/ukr/impulsemedical/tproduct/845848456-282418028462-petrvska-ganna-sergvna",
+    "destination": "/ukr/doctors/petrivska-hanna",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Семенова Тетяна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Петрівська Ганна Сергіївна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-215179259201-zheltonozka-yulya-borisvna",
-    "destination": "/ukr/doctors/zheltonozka-yuliia",
+    "source": "/ukr/impulsemedical/tproduct/845848456-201898994364-cherednchenko-marina-vasilvna",
+    "destination": "/ukr/doctors/cherednichenko-maryna",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Желтонозька Юлія Борисівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Чередніченко Марина Василівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-874496302141-ogorodnik-katerina-mihailvna",
-    "destination": "/ukr/doctors/ohorodnyk-kateryna",
+    "source": "/ukr/impulsemedical/tproduct/845848456-941514003102-kornnko-lyudmila-romanvna",
+    "destination": "/ukr/doctors/korniienko-liudmyla",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Огородник Катерина Михайлівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Корнієнко Людмила Романівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-232868928801-alatorskih-anastasya-vgenvna",
-    "destination": "/ukr/doctors/alatorskykh-anastasiia",
+    "source": "/ukr/impulsemedical/tproduct/845848456-725105931362-bormot-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/bormot-tetiana",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Алаторських Анастасія Євгеніївна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Бормот Тетяна Володимирівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-177876398891-baranov-oleksandr-vasilovich",
-    "destination": "/ukr/doctors/baranov-oleksandr",
+    "source": "/ukr/impulsemedical/tproduct/845848456-175976354382-romanenko-rina-mihailvna",
+    "destination": "/ukr/doctors/romanenko-iryna",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Баранов Олександр Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Романенко Ірина Михайлівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-361806163382-gapv-oleksandr-vanovich",
-    "destination": "/ukr/doctors/hapieiev-oleksandr",
+    "source": "/ukr/impulsemedical/tproduct/845848456-307443054072-zenzura-sergi-dmitrovich",
+    "destination": "/ukr/doctors/zenzura-serhii",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Гапєєв Олександр Іванович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Зензура Сергій Дмитрович, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-222602440152-dudnk-mihailo-volodimirovich",
-    "destination": "/ukr/doctors/dudnik-mykhailo",
+    "source": "/ukr/impulsemedical/tproduct/845848456-601823932912-yakimchuk-sergi-petrovich",
+    "destination": "/ukr/doctors/yakymchuk-serhii",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Дуднік Михайло Володимирович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Якимчук Сергій Петрович, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-253350124472-savchuk-leond-vasilovich",
-    "destination": "/ukr/doctors/savchuk-leonid",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-749526261882-shturba-olena-dmitrvna",
+    "destination": "/ukr/doctors/shturba-olena",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Савчук Леонід Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Штурба Олена Дмитрівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-211087305662-kchdzhi-natalya-oleksandrvna",
-    "destination": "/ukr/doctors/kichidzhy-nataliia",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-862713611472-sirotkna-olena-borisvna",
+    "destination": "/ukr/doctors/syrotkina-olena",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Кічіджи Наталія Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Сироткіна Олена Борисівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-601213388622-shpilova-olena-oleksandrvna",
-    "destination": "/ukr/doctors/shpylova-olena",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-559384159342-lebedinets-oksana-volodimirvna",
+    "destination": "/ukr/doctors/lebedynets-oksana",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Шпильова Олена Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Лебединець Оксана Володимирівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-147823745582-bugaitsov-sergi-georgiovich",
-    "destination": "/ukr/doctors/buhaitsov-serhii",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-339690249122-tssarzh-olena-oleksandrvna",
+    "destination": "/ukr/doctors/tsisarzh-olena",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Бугайцов Сергій Георгійович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Цісарж Олена Олександрівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-972692837612-tereschenko-nna-valentinvna",
-    "destination": "/ukr/doctors/tereshchenko-inna",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-694822556322-varchenko-lesya-mihailvna",
+    "destination": "/ukr/doctors/varchenko-lesia",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Терещенко Інна Валентинівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Варченко Леся Михайлівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-275136529522-kisla-nna-volodimirvna",
-    "destination": "/ukr/doctors/kysla-inna",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-948277072412-ansmova-ksenya-fedorvna",
+    "destination": "/ukr/doctors/anisimova-kseniia",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Кисла Інна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Анісімова Ксенія Федорівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
   },
   {
-    "source": "/ukr/doctors/kyiv/tproduct/799027467-421092200441-tashova-svtlana-petrvna",
-    "destination": "/ukr/doctors/tashova-svitlana",
+    "source": "/ukr/healthyandhappy/tproduct/750423432-268428800992-fomchenko-svtlana-pavlvna",
+    "destination": "/ukr/doctors/fomchenko-svitlana",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Ташова Світлана Петрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Фомченко Світлана Павлівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-404576937382-kubrak-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/kubrak-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кубрак Тетяна Володимирівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-192050154912-panasevich-llya-anatolvna",
+    "destination": "/ukr/doctors/panasevych-liliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Панасевич Лілія Анатоліївна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-109702869692-vataga-gor-oleksiovich",
+    "destination": "/ukr/doctors/vataha-ihor",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ватага Ігор Олексійович, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-693975764891-timofva-natalya-olegvna",
+    "destination": "/ukr/doctors/tymofieieva-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Тимофєєва Наталія Олегівна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-321012004981-chernova-olena-vtalvna",
+    "destination": "/ukr/doctors/chernova-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чернова Олена Віталіївна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/klinika-dobrogo-doktora/tproduct/519382150-595840708771-sarzhina-olesya-vktorvna",
+    "destination": "/ukr/doctors/sarzhyna-olesia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Саржина Олеся Вікторівна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-423567836591-gorzov-anton-antonovich",
+    "destination": "/ukr/doctors/horzov-anton",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Горзов Антон Антонович, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-136889956631-zdolnk-nna-oleksandrvna",
+    "destination": "/ukr/doctors/zdolnik-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Здольнік Інна Олександрівна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-211227240311-scherbak-marya-oleksandrvna",
+    "destination": "/ukr/doctors/shcherbak-mariia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Щербак Марія Олександрівна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-898117297991-nikonets-anna-vtavna",
+    "destination": "/ukr/doctors/nykonets-anna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Никонець Анна Віталіївна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-340491418841-kovalchuk-yulya-andrvna",
+    "destination": "/ukr/doctors/kovalchuk-yuliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ковальчук Юлія Андріївна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-457449123241-savchenko-rina-stanslavvna",
+    "destination": "/ukr/doctors/savchenko-iryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Савченко Ірина Станіславівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-149211332701-deineko-tetyana-sergvna",
+    "destination": "/ukr/doctors/deineko-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дейнеко Тетяна Сергіївна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/likar-vladykina-nataliya-volodymyrivna",
+    "destination": "/ukr/doctors/vladykina-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Владикіна Наталія Володимірівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-104266605201-petruk-svtlana-valentinvna",
+    "destination": "/ukr/doctors/petruk-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Петрук Світлана Валентинівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/adonis",
+    "destination": "/ukr/adonis",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
+  },
+  {
+    "source": "/lancet-clinic",
+    "destination": "/ukr/lancet-clinic",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
+  },
+  {
+    "source": "/viva-clinic",
+    "destination": "/ukr/viva-clinic",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
   },
   {
     "source": "/ukr/doctors/kharkiv/tproduct/1573357831-755610071681-volyanskii-andri-yuriovich",
@@ -582,5 +726,117 @@
     "city": "volyn",
     "match": "path-and-children",
     "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-799167864601-semenova-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/semenova-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Семенова Тетяна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-215179259201-zheltonozka-yulya-borisvna",
+    "destination": "/ukr/doctors/zheltonozka-yuliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Желтонозька Юлія Борисівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-874496302141-ogorodnik-katerina-mihailvna",
+    "destination": "/ukr/doctors/ohorodnyk-kateryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Огородник Катерина Михайлівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-232868928801-alatorskih-anastasya-vgenvna",
+    "destination": "/ukr/doctors/alatorskykh-anastasiia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Алаторських Анастасія Євгеніївна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-177876398891-baranov-oleksandr-vasilovich",
+    "destination": "/ukr/doctors/baranov-oleksandr",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Баранов Олександр Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-361806163382-gapv-oleksandr-vanovich",
+    "destination": "/ukr/doctors/hapieiev-oleksandr",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гапєєв Олександр Іванович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-222602440152-dudnk-mihailo-volodimirovich",
+    "destination": "/ukr/doctors/dudnik-mykhailo",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дуднік Михайло Володимирович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-253350124472-savchuk-leond-vasilovich",
+    "destination": "/ukr/doctors/savchuk-leonid",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Савчук Леонід Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-211087305662-kchdzhi-natalya-oleksandrvna",
+    "destination": "/ukr/doctors/kichidzhy-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кічіджи Наталія Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-601213388622-shpilova-olena-oleksandrvna",
+    "destination": "/ukr/doctors/shpylova-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Шпильова Олена Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-147823745582-bugaitsov-sergi-georgiovich",
+    "destination": "/ukr/doctors/buhaitsov-serhii",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бугайцов Сергій Георгійович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-972692837612-tereschenko-nna-valentinvna",
+    "destination": "/ukr/doctors/tereshchenko-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Терещенко Інна Валентинівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-275136529522-kisla-nna-volodimirvna",
+    "destination": "/ukr/doctors/kysla-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кисла Інна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-421092200441-tashova-svtlana-petrvna",
+    "destination": "/ukr/doctors/tashova-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ташова Світлана Петрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
   }
 ]
