@@ -18,6 +18,9 @@ import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
 import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
+import { ageTx, type Tx } from '@/lib/i18n/age-ru';
+import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
+import { agePageAlternates, agePagePath, branchWordFor, cityForLang, genderHubPath, HUB_UI, hubPath, reviewerForLang, ruSlugOf, type HubLang } from '@/lib/i18n/hub-ui';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Вікова сторінка міста – чернетка SPRINT-KHARKIV-v0, каркас 5.2 (12 блоків).
@@ -35,11 +38,10 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 // Рецензент вікових сторінок – спільний для всіх міст (lib/cities/hub-reviewers.ts, рішення Ігоря 28.11).
 const REVIEWER = AGE_PAGE_REVIEWERS.male;
 
-const PAGE_BASE = '/ukr/male-checkup/do-30-rokiv';
 const PLATFORM_PROGRAM = 'male-checkup-do-30';
 const SOURCE_CTA_BASE = 'age_page_male_do_30';
 // SEO-STANDARD р.4, Тип 5a. X (мінімальна ціна програм клініки для сторінки) – з Supabase у generateMetadata.
-const titleFor = (city: CheckupCity) => `Чекап для чоловіків до 30 років: які обстеження проходити, програми в ${city.loc} | check-up.in.ua`;
+const titleFor = (city: CheckupCity, tx: Tx) => tx`Чекап для чоловіків до 30 років: які обстеження проходити, програми в ${city.loc} | check-up.in.ua`;
 const DESCRIPTION_BASE = "Які обстеження потрібні чоловікам до 30 років. 3 цілі скринінгу.";
 const UPDATED_ISO = '2026-09-23';
 const UPDATED_LABEL = '23.09.2026';
@@ -49,27 +51,30 @@ const BG_GRAY = '#f8fafc';
 const BG_WHITE = '#ffffff';
 const P = 'text-gray-700 leading-relaxed mt-4';
 
-const getOffers = cache((clinicSlug: string) => fetchClinicOffers([PLATFORM_PROGRAM], clinicSlug));
+const getOffers = cache((clinicSlug: string, lang: HubLang) => fetchClinicOffers([PLATFORM_PROGRAM], clinicSlug, lang));
 
 /** Дані клінік вікової сторінки в порядку показу (city.ageClinicSlugs): лише клініки з програмами;
  *  програм немає ні в кого – дані першої клініки, як для однієї клініки. */
-async function clinicsOffers(city: CheckupCity) {
-  const all = await Promise.all(ageClinicSlugsFor(city).map((slug) => getOffers(slug)));
+async function clinicsOffers(city: CheckupCity, lang: HubLang) {
+  const all = await Promise.all(ageClinicSlugsFor(city).map((slug) => getOffers(slug, lang)));
   const shown = all.filter((d) => d.clinic && d.offers.length > 0);
   return shown.length > 0 ? shown : [all[0]];
 }
 
 /** Місто сторінки (lib/cities/checkup-cities.ts) і похідні від нього адреса, мітка CTA і title. */
-function pageCity(citySlug: string) {
-  const city = getCheckupCity(citySlug);
-  if (!city) notFound();
-  const PAGE_PATH = `${PAGE_BASE}/${city.slug}`;
+function pageCity(citySlug: string, lang: HubLang) {
+  const base = getCheckupCity(citySlug);
+  if (!base || (lang === 'ru' && !base.ruAgePages)) notFound();
+  const city = cityForLang(base, lang);
+  const tx = ageTx(lang);
+  const PAGE_PATH = agePagePath('male', 'do-30-rokiv', city, lang);
   return {
     city,
+    tx,
     PAGE_PATH,
     PAGE_URL: `https://check-up.in.ua${PAGE_PATH}`,
     SOURCE_CTA: `${SOURCE_CTA_BASE}_${city.slug}`,
-    TITLE: titleFor(city),
+    TITLE: titleFor(city, tx),
   };
 }
 
@@ -79,16 +84,16 @@ function minPrice(offers: ClinicOffer[]): number | null {
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
-export async function cityPageMetadata(citySlug: string): Promise<Metadata> {
-  const { city, PAGE_URL, TITLE } = pageCity(citySlug);
-  const offers = (await clinicsOffers(city)).flatMap((d) => d.offers);
+export async function cityPageMetadata(citySlug: string, lang: HubLang = 'uk'): Promise<Metadata> {
+  const { city, tx, PAGE_URL, TITLE } = pageCity(citySlug, lang);
+  const offers = (await clinicsOffers(city, lang)).flatMap((d) => d.offers);
   const x = minPrice(offers);
-  const description = x ? `${DESCRIPTION_BASE} Програми в ${city.loc} від ${fmt(x)} грн.` : DESCRIPTION_BASE;
+  const description = x ? `${tx(DESCRIPTION_BASE)} ${tx`Програми в ${city.loc} від ${fmt(x)} грн.`}` : tx(DESCRIPTION_BASE);
   return {
     title: { absolute: TITLE },
     description,
     robots: INDEX_ROBOTS,
-    alternates: { canonical: PAGE_URL },
+    alternates: agePageAlternates('male', 'do-30-rokiv', city, lang),
     openGraph: { title: TITLE, description, url: PAGE_URL, type: 'website' },
   };
 }
@@ -116,14 +121,6 @@ function fmt(n: number) {
 function fmtDate(iso: string) {
   const [y, m, d] = iso.slice(0, 10).split('-');
   return `${d}.${m}.${y}`;
-}
-
-function branchesWord(n: number) {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'філія';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'філії';
-  return 'філій';
 }
 
 function S({ n }: { n: number[] }) {
@@ -169,9 +166,11 @@ function Section({ bg, eyebrow, children }: { bg: string; eyebrow: string; child
   );
 }
 
-export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: string }) {
-  const { city, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug);
-  const clinicsData = await clinicsOffers(city);
+export default async function MaleAgeDo30CityPage({ citySlug, lang = 'uk' }: { citySlug: string; lang?: HubLang }) {
+  const { city, tx, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug, lang);
+  const reviewer = reviewerForLang(REVIEWER, lang);
+  const faq = FAQ.map((f) => ({ q: tx(f.q), a: tx(f.a) }));
+  const clinicsData = await clinicsOffers(city, lang);
   const { clinic, branches, offers } = clinicsData[0];
   const offer = offers[0] ?? null;
   // Похідні однієї програми клініки: перша клініка – як і раніше; інші клініки (city.ageClinicSlugs) – картки в зоні програм.
@@ -183,12 +182,12 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
 
     // «Що входить» (age-page-zones v0.6 §4.1): повний склад групами – консультації, аналізи, обстеження.
     const groups = [
-      { title: 'Консультації', names: items.filter((i) => i.serviceType === 'consultation').map((i) => i.name) },
-      { title: 'Аналізи', names: items.filter((i) => i.serviceType === 'lab').map((i) => i.name) },
-      { title: 'Обстеження', names: items.filter((i) => i.serviceType === 'instrumental').map((i) => i.name) },
+      { title: tx('Консультації'), names: items.filter((i) => i.serviceType === 'consultation').map((i) => i.name) },
+      { title: tx('Аналізи'), names: items.filter((i) => i.serviceType === 'lab').map((i) => i.name) },
+      { title: tx('Обстеження'), names: items.filter((i) => i.serviceType === 'instrumental').map((i) => i.name) },
     ].filter((g) => g.names.length > 0);
 
-    const notice = program?.price_date ? priceDateNotice(program.price_date) : undefined;
+    const notice = program?.price_date ? priceDateNotice(program.price_date, lang) : undefined;
     return { program, composition, items, hasComposition, groups, notice };
   };
   const { program, composition } = derive(offer);
@@ -213,8 +212,8 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
     c.program && c.clinic && c.composition
       ? [{
           key: c.key, program: c.program, clinic: c.clinic, branches: c.branches, composition: c.composition,
-          meta: visitsMeta(c.composition),
-          note: c.hasComposition ? null : 'Склад програми на сайті поки не опублікований. Чи входять у неї обстеження з переліку вище, уточніть у клініці під час запису.',
+          meta: visitsMeta(c.composition, [], HUB_UI[lang].program),
+          note: c.hasComposition ? null : tx('Склад програми на сайті поки не опублікований. Чи входять у неї обстеження з переліку вище, уточніть у клініці під час запису.'),
           notice: c.notice,
         }]
       : [],
@@ -224,45 +223,46 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
   const catalog = await fetchGenderCatalog(city, 'male');
   const catalogCount = countForAge(catalog, 'do-30-rokiv');
-  const zoneTexts = clinicZoneTexts(city, 'male', 'do-30-rokiv', catalogCount);
+  const zoneTexts = clinicZoneTexts(city, 'male', 'do-30-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
     catalog.programs.length > 0 && catalogLabel
-      ? { href: catalogHref('male', 'do-30-rokiv', city), label: catalogLabel, filterAge: 'do-30-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
+      ? { href: catalogHref('male', 'do-30-rokiv', city, lang), label: catalogLabel, filterAge: 'do-30-rokiv', programsCount: catalogCount, note: city.ageCardsUnlimited ? zoneTexts.catalogNote : null }
       : null;
   // Закріплена панель вікової сторінки – лише панель плану (MyPlanClient): відступ під футером, коли вона є на сторінці.
-  const planData = await fetchMyPlan('male', 'do-30-rokiv', city);
+  const planData = await fetchMyPlan('male', 'do-30-rokiv', city, lang);
   const planPanel = Boolean(planData && planData.clinics.length > 0);
 
   const jsonLd: object[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'MedicalWebPage',
-      name: `Чекап для чоловіків до 30 років – що перевіряти і де пройти в ${city.loc}`,
+      name: tx`Чекап для чоловіків до 30 років – що перевіряти і де пройти в ${city.loc}`,
       url: PAGE_URL,
       dateModified: UPDATED_ISO,
-      ...ageReviewerLd(REVIEWER),
+      ...(lang === 'ru' ? { inLanguage: 'ru' } : {}),
+      ...ageReviewerLd(reviewer),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'check-up.in.ua', item: 'https://check-up.in.ua' },
-        { '@type': 'ListItem', position: 2, name: city.name, item: `https://check-up.in.ua/ukr/${city.slug}` },
-        { '@type': 'ListItem', position: 3, name: 'Чоловікам', item: `https://check-up.in.ua/ukr/male-checkup/${city.slug}` },
-        { '@type': 'ListItem', position: 4, name: "До 30 років", item: PAGE_URL },
+        { '@type': 'ListItem', position: 2, name: city.name, item: `https://check-up.in.ua${hubPath(city, lang)}` },
+        { '@type': 'ListItem', position: 3, name: tx('Чоловікам'), item: `https://check-up.in.ua${genderHubPath('male', city, lang)}` },
+        { '@type': 'ListItem', position: 4, name: tx("До 30 років"), item: PAGE_URL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
   // Аудит Ужгорода S1 №3: Offer на рівні сторінки заборонено. Як на жіночих вікових – ItemList програм,
   // ціна з датою лише всередині елемента програми (SEO-STANDARD р.5, тип 5a).
   const programsLd = programsItemListLd({
-    listName: `Доступні програми в ${city.loc}`,
+    listName: tx`Доступні програми в ${city.loc}`,
     programsUrl: `${PAGE_URL}#programs`,
     city: city.name,
     clinic,
@@ -277,8 +277,8 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
   return (
     <>
       {/* Аудит Ужгорода S1 №1: шапка міста, активний пункт «Чоловікам». */}
-      <Header city={city.slug} section="male" />
-      <main className="text-[#0b1a24]">
+      <Header city={city.slug} section="male" lang={lang} />
+      <main className="text-[#0b1a24]" lang={lang === 'ru' ? 'ru' : undefined}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         {/* 1. Hero – без ціни */}
@@ -288,44 +288,44 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
               <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-8">
                 <Link href="/" className="hover:underline">check-up.in.ua</Link>
                 <span className="mx-1.5">/</span>
-                <Link href={`/ukr/${city.slug}`} className="hover:underline">{city.name}</Link>
+                <Link href={hubPath(city, lang)} className="hover:underline">{city.name}</Link>
                 <span className="mx-1.5">/</span>
-                <Link href={`/ukr/male-checkup/${city.slug}`} className="hover:underline">Чоловікам</Link>
+                <Link href={genderHubPath('male', city, lang)} className="hover:underline">{tx('Чоловікам')}</Link>
                 <span className="mx-1.5">/</span>
-                <span className="text-gray-700">До 30 років</span>
+                <span className="text-gray-700">{tx('До 30 років')}</span>
               </nav>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#005485] mb-6">Чоловічий чекап · {city.name}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#005485] mb-6">{tx('Чоловічий чекап · ')}{city.name}</p>
               <h1
                 className="font-bold leading-tight mb-6"
                 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: 'clamp(32px, 5.5vw, 56px)' }}
               >
-                Чекап для чоловіків до 30 років – що перевіряти і де пройти в {city.loc}
+                {tx('Чекап для чоловіків до 30 років – що перевіряти і де пройти в ')}{city.loc}
               </h1>
-              <p className="text-lg text-gray-700 leading-relaxed mt-2">Сторінка для чоловіків до 30 років без скарг, які хочуть зрозуміти, що варто перевірити зараз. Спочатку перелік за клінічними настановами, потім готова програма клініки в {city.loc}.</p>
+              <p className="text-lg text-gray-700 leading-relaxed mt-2">{tx('Сторінка для чоловіків до 30 років без скарг, які хочуть зрозуміти, що варто перевірити зараз. Спочатку перелік за клінічними настановами, потім готова програма клініки в ')}{city.loc}.</p>
               {/* Hero без якорів (age-page-zones v0.7.1 §2, ui-kit §5.6). */}
               {/* Аудит Ужгорода S1 №2: медичне застереження під лідом, ui-kit §5.3. */}
-              <p className="text-sm text-gray-600 leading-relaxed mt-4">{HERO_DISCLAIMER}</p>
+              <p className="text-sm text-gray-600 leading-relaxed mt-4">{tx(HERO_DISCLAIMER)}</p>
             </div>
           </div>
         </section>
 
         {/* 2. Що вам потрібно в цьому віці – не залежить від партнера */}
-        <Section bg={BG_WHITE} eyebrow="За клінічними настановами">
-          <H2 id="shcho-potribno">Що вам потрібно в цьому віці</H2>
-          <p className={P}>До 30 років на обстеження зазвичай приходять не через скарги, а щоб мати точку відліку: з нею порівнюють наступні результати.</p>
-          <p className={P}>Єдиного українського протоколу профілактичного обстеження для цього віку немає. Диспансеризацію скасовано 2018 року<S n={[1]} />. Тому перелік нижче складений за українськими порядками скринінгу окремих хвороб і за міжнародними рекомендаціями.</p>
-          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">Артеріальний тиск</h3>
-          <p className={P}>До 40 років тиск вимірюють раз на 3–5 років, а за наявності факторів ризику – щороку<S n={[2]} />. Це вимірювання на прийомі, окремого аналізу для нього не потрібно.</p>
-          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">Холестерин</h3>
-          <p className={P}>Перше вимірювання холестерину роблять у 20 років. Якщо показники в нормі, його повторюють раз на 4–6 років<S n={[2]} />.</p>
-          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">Простата: аналіз PSA</h3>
-          <p className={P}>Рутинно аналіз PSA в цьому віці не пропонують: USPSTF говорить про нього для чоловіків 55–69 років<S n={[3]} />, урологи Mayo Clinic – з 50 років<S n={[2]} />. І тоді це спільне рішення з лікарем, а не автоматичний аналіз.</p>
-          <p className="mt-3 text-sm"><Link href="/ukr/screening/psa" className="font-semibold text-[#005485] hover:underline">Докладніше про аналіз PSA →</Link></p>
+        <Section bg={BG_WHITE} eyebrow={tx("За клінічними настановами")}>
+          <H2 id="shcho-potribno">{tx('Що вам потрібно в цьому віці')}</H2>
+          <p className={P}>{tx('До 30 років на обстеження зазвичай приходять не через скарги, а щоб мати точку відліку: з нею порівнюють наступні результати.')}</p>
+          <p className={P}>{tx('Єдиного українського протоколу профілактичного обстеження для цього віку немає. Диспансеризацію скасовано 2018 року')}<S n={[1]} />{tx('. Тому перелік нижче складений за українськими порядками скринінгу окремих хвороб і за міжнародними рекомендаціями.')}</p>
+          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">{tx('Артеріальний тиск')}</h3>
+          <p className={P}>{tx('До 40 років тиск вимірюють раз на 3–5 років, а за наявності факторів ризику – щороку')}<S n={[2]} />{tx('. Це вимірювання на прийомі, окремого аналізу для нього не потрібно.')}</p>
+          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">{tx('Холестерин')}</h3>
+          <p className={P}>{tx('Перше вимірювання холестерину роблять у 20 років. Якщо показники в нормі, його повторюють раз на 4–6 років')}<S n={[2]} />.</p>
+          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">{tx('Простата: аналіз PSA')}</h3>
+          <p className={P}>{tx('Рутинно аналіз PSA в цьому віці не пропонують: USPSTF говорить про нього для чоловіків 55–69 років')}<S n={[3]} />{tx(', урологи Mayo Clinic – з 50 років')}<S n={[2]} />{tx('. І тоді це спільне рішення з лікарем, а не автоматичний аналіз.')}</p>
+          <p className="mt-3 text-sm"><Link href="/ukr/screening/psa" className="font-semibold text-[#005485] hover:underline">{tx('Докладніше про аналіз PSA →')}</Link></p>
         </Section>
 
 
         {/* «Мій план обстеження» – docs/ux/specs/2026-11-my-plan.md v0.7 §0: перед програмами клінік (age-page-zones v0.9.2 §2: «Які обстеження» → «Мій план» → програми); дані з бази, блоку немає без Базового плану. */}
-        <MyPlan gender="male" seg="do-30-rokiv" city={city} />
+        <MyPlan gender="male" seg="do-30-rokiv" city={city} lang={lang} />
 
         {/* Зона програм (age-page-zones v0.6 §2, рядок 6): блоки 4–8; #programs-zone – межа зони для закріпленої панелі (§6). */}
         <div id="programs-zone">
@@ -334,18 +334,18 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
         <section style={{ backgroundColor: BG_WHITE, borderTop: BORDER }}>
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-14">
             <div className="max-w-3xl">
-              <Eyebrow>{multiClinic ? 'Програми клінік' : 'Програма клініки'}</Eyebrow>
+              <Eyebrow>{multiClinic ? tx('Програми клінік') : tx('Програма клініки')}</Eyebrow>
               {zoneTexts.h2 ? <H2 id="programs">{zoneTexts.h2}</H2> : <div id="programs" className="scroll-mt-16" />}
               {zoneTexts.sub && <p className="mt-3 text-[17px] leading-relaxed text-gray-600">{zoneTexts.sub}</p>}
             </div>
             <div className="mt-6">
-              <AgeProgramsZone banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
+              <AgeProgramsZone lang={lang} banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
                 {zoneCards.length === 0 ? (
-                  <p className={P}>Дані про програму клініки зараз недоступні. Перелік вище можна пройти в будь-якій клініці.</p>
+                  <p className={P}>{tx('Дані про програму клініки зараз недоступні. Перелік вище можна пройти в будь-якій клініці.')}</p>
                 ) : (
                   <div className="mt-2 max-w-3xl text-[13px] text-gray-500 leading-relaxed space-y-2">
-                    <p>Перелік на цій сторінці – орієнтир, а не призначення. Повний перелік обстежень визначає лікар за результатами огляду і розмови з вами.</p>
-                    <p>Програма дає лікарю ширшу картину, ніж окремий аналіз: висновок він робить за сукупністю показників.</p>
+                    <p>{tx('Перелік на цій сторінці – орієнтир, а не призначення. Повний перелік обстежень визначає лікар за результатами огляду і розмови з вами.')}</p>
+                    <p>{tx('Програма дає лікарю ширшу картину, ніж окремий аналіз: висновок він робить за сукупністю показників.')}</p>
                   </div>
                 )}
               </AgeProgramsZone>
@@ -354,11 +354,11 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
         </section>
 
         {/* 6. Якщо готова не підходить */}
-        <Section bg={BG_GRAY} eyebrow="Інший шлях">
-          <H2 id="inshyi-shliakh">Якщо готова програма не підходить</H2>
+        <Section bg={BG_GRAY} eyebrow={tx("Інший шлях")}>
+          <H2 id="inshyi-shliakh">{tx('Якщо готова програма не підходить')}</H2>
           <div className="mt-6">
             <InfoFrame>
-              <p>Перелік з блоку «Що вам потрібно в цьому віці» можна пройти в будь-якій клініці. Він складений за клінічними настановами, а не за прайсом, тому придатний як основа: з його результатами лікар робить висновок і, якщо потрібно, призначає персональні обстеження.</p>
+              <p>{tx('Перелік з блоку «Що вам потрібно в цьому віці» можна пройти в будь-якій клініці. Він складений за клінічними настановами, а не за прайсом, тому придатний як основа: з його результатами лікар робить висновок і, якщо потрібно, призначає персональні обстеження.')}</p>
             </InfoFrame>
           </div>
         </Section>
@@ -366,20 +366,20 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
         </div>
 
         {/* 3. Що залежить від вашої історії – після зони клініки, перед FAQ (задача НОРМАТИВ 05.11, п. 1) */}
-        <Section bg={BG_GRAY} eyebrow="Ваша історія">
-          <H2 id="istoriia">Що залежить від вашої історії</H2>
-          <p className={P}>Перелік вище розрахований на чоловіка без скарг і без особливої історії. Він змінюється, якщо:</p>
-          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">Фактори серцево-судинного ризику</h3>
-          <p className={P}>Тиск вимірюють щороку, а не раз на 3–5 років<S n={[2]} />. Які фактори ризику є саме у вас, оцінює лікар.</p>
-          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">Надлишкова вага</h3>
-          <p className={P}>Якщо індекс маси тіла 25 або більше, з 35 років додають скринінг переддіабету і діабету 2 типу раз на 3 роки<S n={[4]} />.</p>
+        <Section bg={BG_GRAY} eyebrow={tx("Ваша історія")}>
+          <H2 id="istoriia">{tx('Що залежить від вашої історії')}</H2>
+          <p className={P}>{tx('Перелік вище розрахований на чоловіка без скарг і без особливої історії. Він змінюється, якщо:')}</p>
+          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">{tx('Фактори серцево-судинного ризику')}</h3>
+          <p className={P}>{tx('Тиск вимірюють щороку, а не раз на 3–5 років')}<S n={[2]} />{tx('. Які фактори ризику є саме у вас, оцінює лікар.')}</p>
+          <h3 className="text-lg font-semibold text-[#0b1a24] mt-8">{tx('Надлишкова вага')}</h3>
+          <p className={P}>{tx('Якщо індекс маси тіла 25 або більше, з 35 років додають скринінг переддіабету і діабету 2 типу раз на 3 роки')}<S n={[4]} />.</p>
         </Section>
 
         {/* 9. FAQ – нативний <details>, відповіді в DOM */}
-        <Section bg={BG_WHITE} eyebrow="Питання">
-          <H2 id="faq">Часті запитання</H2>
+        <Section bg={BG_WHITE} eyebrow={tx("Питання")}>
+          <H2 id="faq">{tx('Часті запитання')}</H2>
           <div className="mt-6 space-y-3">
-            {FAQ.map((f) => (
+            {faq.map((f) => (
               <div key={f.q} className="border border-[#e8edf3] rounded-[10px] px-5 py-3">
                 <AccordionSection summary={f.q}>
                   <p className="text-[14px] text-gray-700 leading-relaxed">{f.a}</p>
@@ -393,10 +393,10 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
         <section style={{ backgroundColor: BG_GRAY, borderTop: BORDER }}>
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-10">
             <div className="max-w-3xl">
-              <CrossAgeNav currentHref={PAGE_PATH} citySlug={city.slug} />
+              <CrossAgeNav currentHref={PAGE_PATH} citySlug={city.slug} ruSlug={lang === 'ru' ? ruSlugOf(city) : undefined} />
               <p className="text-sm mt-2">
-                <Link href={`/ukr/female-checkup/${city.slug}`} className="text-[#005485] hover:underline">
-                  Чекап для жінок у {city.loc} →
+                <Link href={genderHubPath('female', city, lang)} className="text-[#005485] hover:underline">
+                  {tx('Чекап для жінок у ')}{city.loc} →
                 </Link>
               </p>
             </div>
@@ -409,17 +409,17 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
             <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-10">
               <div className="max-w-3xl text-[14px] text-gray-600 leading-relaxed">
                 <p>
-                  Чекап для чоловіків до 30 років у {city.loc} можна пройти в {clinic.name}: {branches.length > 1 ? `${branches.length} ${branchesWord(branches.length)} – ` : ''}
+                  {tx('Чекап для чоловіків до 30 років у ')}{city.loc}{tx(' можна пройти в ')}{clinic.name}: {branches.length > 1 ? `${branches.length} ${branchWordFor(branches.length, lang)} – ` : ''}
                   {branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
-                  {program ? ` Програма клініки для цього віку – «${program.name_ua}».` : ''}
+                  {program ? tx` Програма клініки для цього віку – «${program.name_ua}».` : ''}
                 </p>
                 {cards
                   .filter((c, gi) => gi > 0 && c.firstOfClinic && c.branches.length > 0)
                   .map((g) => g.clinic && (
                   <p key={g.key} className="mt-3">
-                    Чекап для чоловіків до 30 років у {city.loc} можна пройти в {g.clinic.name}: {g.branches.length > 1 ? `${g.branches.length} ${branchesWord(g.branches.length)} – ` : ''}
+                    {tx('Чекап для чоловіків до 30 років у ')}{city.loc}{tx(' можна пройти в ')}{g.clinic.name}: {g.branches.length > 1 ? `${g.branches.length} ${branchWordFor(g.branches.length, lang)} – ` : ''}
                     {g.branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ')}.
-                    {g.program ? ` Програма клініки для цього віку – «${g.program.name_ua}».` : ''}
+                    {g.program ? tx` Програма клініки для цього віку – «${g.program.name_ua}».` : ''}
                   </p>
                   ))}
               </div>
@@ -432,31 +432,29 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-12">
             <div className="max-w-3xl text-xs text-gray-500 leading-relaxed space-y-2">
               <p>
-                Текст підготувала редакція check-up.in.ua; ми не лікарі. Ми знаємо, як складають чекапи зсередини: сервіси
-                для пацієнтів з 2014 року, чекапи з 2019 року.
+                {tx('Текст підготувала редакція check-up.in.ua; ми не лікарі. Ми знаємо, як складають чекапи зсередини: сервіси для пацієнтів з 2014 року, чекапи з 2019 року.')}
               </p>
               <p>
-                Розкриття: check-up.in.ua отримує комісію від клінік-партнерів за факт запису. Перелік обстежень на цій
-                сторінці складений за клінічними настановами, а не за складом програм партнерів.
+                {tx('Розкриття: check-up.in.ua отримує комісію від клінік-партнерів за факт запису. Перелік обстежень на цій сторінці складений за клінічними настановами, а не за складом програм партнерів.')}
               </p>
               <p>
-                <span className="font-semibold text-gray-600">Медичний рецензент:</span> {ageReviewerText(REVIEWER)}
+                <span className="font-semibold text-gray-600">{tx('Медичний рецензент:')}</span> {ageReviewerText(reviewer)}
               </p>
-              <p className="font-semibold text-gray-600 pt-2">Джерела</p>
+              <p className="font-semibold text-gray-600 pt-2">{tx('Джерела')}</p>
               <ol className="space-y-1.5 list-none">
                 {SOURCES.map((s, i) => (
                   <li key={i} id={`source-${i + 1}`} className="flex gap-2 scroll-mt-24">
                     <span className="font-semibold text-gray-700 shrink-0">{i + 1}.</span>
-                    <span>{s}</span>
+                    <span>{tx(s)}</span>
                   </li>
                 ))}
               </ol>
-              <p className="pt-2">Оновлено: {UPDATED_LABEL}</p>
+              <p className="pt-2">{tx('Оновлено: ')}{UPDATED_LABEL}</p>
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter city={city.slug} stickyPad={planPanel} />
+      <SiteFooter lang={lang} city={city.slug} stickyPad={planPanel} />
 
       {program && clinic && composition && (
         <BookingFlow
@@ -465,6 +463,7 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
           clinicId={clinic.id}
           clinicSlug={clinic.slug}
           city={city.slug}
+          labels={lang === 'ru' ? BOOKING_FLOW_LABELS_RU : undefined}
           programsComposition={
             city.ageAllClinicOffers
               ? Object.fromEntries(offers.map((o) => [o.program.slug, o.composition.counts]))
@@ -482,6 +481,7 @@ export default async function MaleAgeDo30CityPage({ citySlug }: { citySlug: stri
             clinicId={d.clinic.id}
             clinicSlug={d.clinic.slug}
             city={city.slug}
+            labels={lang === 'ru' ? BOOKING_FLOW_LABELS_RU : undefined}
             programsComposition={Object.fromEntries(d.offers.map((o) => [o.program.slug, o.composition.counts]))}
           />
         ) : null,

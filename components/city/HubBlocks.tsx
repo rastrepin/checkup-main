@@ -5,7 +5,7 @@ import Section from '@/components/frame/Section';
 import ClinicCard from '@/components/city/ClinicCard';
 import BankFilter from '@/components/city/BankFilter';
 import { hasBothBanks } from '@/lib/cities/banks';
-import { HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
+import { HUB_UI, ruSlugOf, type HubLang } from '@/lib/i18n/hub-ui';
 import CityMdBlocks, { MD_LINK, MD_P, MdInlines } from '@/components/city/CityMdBlocks';
 import {
   fillPlaceholders,
@@ -67,6 +67,11 @@ export function hubVars(
     In_city: city.inCity.charAt(0).toUpperCase() + city.inCity.slice(1),
     slug: city.slug,
     city_slug: city.slug,
+    // Слаг RU-сторінок міста (kharkov) – лише для посилань у .ru.md; українські вікові сторінки – {slug}.
+    ru_slug: ruSlugOf(city),
+    // Вікові сторінки в .ru.md: {age_base}/female-checkup/do-30-rokiv/{age_slug} – російські, якщо вони є в міста (ruAgePages), інакше українські.
+    age_base: city.ruAgePages ? '' : '/ukr',
+    age_slug: city.ruAgePages ? ruSlugOf(city) : city.slug,
   };
   if (minPrice !== null) vars.min_price = priceText(minPrice);
   if (clinics.length > 0) {
@@ -468,6 +473,7 @@ export function hubJsonLd(opts: {
   /** price + clinic – програма каталогу (Service з Offer, UAH); без них – посилання (ListItem з name і url). */
   itemList: { name: string; url: string; price?: number | null; clinic?: string }[];
   faq: CityFaqItem[];
+  lang?: HubLang;
 }): object[] {
   const { reviewer } = opts;
   const page: Record<string, unknown> = {
@@ -476,7 +482,7 @@ export function hubJsonLd(opts: {
     '@id': `${opts.pageUrl}#webpage`,
     name: opts.name,
     url: opts.pageUrl,
-    inLanguage: 'uk',
+    inLanguage: opts.lang ?? 'uk',
     ...(opts.description ? { description: opts.description } : {}),
     dateModified: opts.dateModified,
     author: { '@type': 'Person', name: HUB_AUTHOR.name },
