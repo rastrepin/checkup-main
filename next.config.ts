@@ -184,6 +184,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     const rules = [
       { source: '/', destination: '/ukr', permanent: true },
+      // Російськомовна політика Tilda → єдина політика на Next.js (23.12.2026).
+      { source: '/policy', destination: '/ukr/policy', statusCode: 301 as const },
 
       // Правила «тематичні RU-сторінки Харкова → /kharkov» (спорт, дитячий, beauty, корпоративний, клініки, COVID,
       // планування вагітності) прибрано 22.12: вони увімкнулися б разом із /kharkov, а ці сторінки лишаються на Tilda

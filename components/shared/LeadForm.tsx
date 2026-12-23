@@ -177,7 +177,7 @@ export default function LeadForm({
         </div>
         <span className="text-[12px] text-gray-500 leading-relaxed">
           Даю згоду на обробку персональних даних відповідно до{' '}
-          <a href="/privacy" className="text-[#005485] underline">
+          <a href="/ukr/policy" className="text-[#005485] underline" target="_blank" rel="noopener">
             Політики конфіденційності
           </a>
         </span>
