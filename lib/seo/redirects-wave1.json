@@ -512,20 +512,20 @@
     "note": "Картка лікаря Брояк Богдана Леонідівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
   },
   {
+    "source": "/ukr/profimed/tproduct/521819714-973211721761-senyuk-larisa-sergvna",
+    "destination": "/ukr/doctors/seniuk-larysa",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Сенюк Лариса Сергіївна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
+  },
+  {
     "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-214897085001-vasilenko-krisyuk-katerina-mikolavna",
     "destination": "/ukr/doctors/vasylenko-krysiuk-kateryna",
     "class": "tproduct-doctor",
     "city": "khmelnytskyi",
     "match": "tproduct-id",
     "note": "Картка лікаря Василенко-Крисюк Катерина Миколаївна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
-  },
-  {
-    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-346389807541-rizhak-anna-vladislavvna",
-    "destination": "/ukr/doctors/ryzhak-anna",
-    "class": "tproduct-doctor",
-    "city": "khmelnytskyi",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Рижак Анна Владиславівна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
   },
   {
     "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-839231003971-palagnyuk-boris-leondovich",
@@ -558,30 +558,6 @@
     "city": "khmelnytskyi",
     "match": "tproduct-id",
     "note": "Картка лікаря Дев’яткіна Маргарита Володимирівна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
-  },
-  {
-    "source": "/ukr/bomed/tproduct/727878494-365778739351-troparchuk-miroslava-olegvna",
-    "destination": "/ukr/doctors/troparchuk-myroslava",
-    "class": "tproduct-doctor",
-    "city": "khmelnytskyi",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Тропарчук Мирослава Олегівна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
-  },
-  {
-    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-456331882211-kopanva-natalya-vtalvna",
-    "destination": "/ukr/doctors/kopanieva-nataliia",
-    "class": "tproduct-doctor",
-    "city": "khmelnytskyi",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Копанєва Наталія Віталіївна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
-  },
-  {
-    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-358690719801-slyusar-valentina-anatolvna",
-    "destination": "/ukr/doctors/sliusar-valentyna",
-    "class": "tproduct-doctor",
-    "city": "khmelnytskyi",
-    "match": "tproduct-id",
-    "note": "Картка лікаря Слюсарь Валентина Анатоліївна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
   },
   {
     "source": "/ukr/biomed",

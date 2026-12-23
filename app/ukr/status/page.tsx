@@ -43,7 +43,7 @@ export default async function Page() {
       eyebrow="Клініка у Вінниці"
       heroPhoto={PHOTO}
       locations={[
-        { name: 'Медичний центр «Статус»', street: 'вул. Келецька, 121', hours: ['Mo-Fr 08:30-20:00', 'Sa-Su 09:00-18:00'] },
+        { name: 'Медичний центр «Статус»', street: 'вул. Келецька, 121', hours: ['Mo-Fr 08:30-20:00', 'Sa 09:00-15:00'] },
       ]}
       bookingBranches={[]}
       clinicId=""
