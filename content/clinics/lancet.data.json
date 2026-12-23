@@ -1,0 +1,84 @@
+{
+  "source": "Чекапи і ціни – https://lancet.clinic/checkup/, прочитано 23.12.2026",
+  "programs": [
+    {
+      "uid": "lancet-maksimum-zhenskiy",
+      "title": "Чекап «Максимум» для жінок",
+      "price": 35200,
+      "url": "https://lancet.clinic/checkup/maksimum-zhenskiy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-maksimum-muzhskoy",
+      "title": "Чекап «Максимум» для чоловіків",
+      "price": 33000,
+      "url": "https://lancet.clinic/checkup/maksimum-muzhskoy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-znayu-o-sebe-vse-zhenskiy",
+      "title": "Чекап «Знаю про себе все» для жінок",
+      "price": 14300,
+      "url": "https://lancet.clinic/checkup/znayu-o-sebe-vse-zhenskiy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-znayu-o-sebe-vse-muzhskoy",
+      "title": "Чекап «Знаю про себе все» для чоловіків",
+      "price": 11700,
+      "url": "https://lancet.clinic/checkup/znayu-o-sebe-vse-muzhskoy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-ginekologicheskiy",
+      "title": "Гінекологічний чекап",
+      "price": 4700,
+      "url": "https://lancet.clinic/checkup/ginekologicheskiy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-urologicheskiy",
+      "title": "Урологічний чекап «Здоров'я чоловіка»",
+      "price": 2200,
+      "url": "https://lancet.clinic/checkup/urologicheskiy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-kardio",
+      "title": "КАРДІОчекап",
+      "price": 3050,
+      "url": "https://lancet.clinic/checkup/kardio/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-endo",
+      "title": "ЕНДОчекап",
+      "price": 4800,
+      "url": "https://lancet.clinic/checkup/endo/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-endoskopicheskiy",
+      "title": "Ендоскопічний чекап",
+      "price": 7800,
+      "url": "https://lancet.clinic/checkup/endoskopicheskiy/",
+      "blocks": []
+    },
+    {
+      "uid": "lancet-vitaminnyy",
+      "title": "Чекап «Вітамінний»",
+      "price": 3400,
+      "url": "https://lancet.clinic/checkup/vitaminnyy/",
+      "blocks": []
+    }
+  ],
+  "doctors": [],
+  "branch_photos": {
+    "Клініка Lancet": {
+      "src": "/assets/clinics/lancet/fasad.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка Lancet, вул. Арсенальна, 9/11"
+    }
+  }
+}

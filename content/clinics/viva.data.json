@@ -1,0 +1,55 @@
+{
+  "source": "Tilda, знімок 23.12.2026",
+  "programs": [],
+  "doctors": [],
+  "branch_photos": {
+    "Клініка на Борщагівці": {
+      "src": "/assets/clinics/viva/borshchahivka.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Якуба Коласа, 2-д, Київ"
+    },
+    "Клініка на Троєщині, Бальзака": {
+      "src": "/assets/clinics/viva/balzaka.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Оноре де Бальзака, 85-а, Київ"
+    },
+    "Клініка на Дарниці": {
+      "src": "/assets/clinics/viva/darnytsia.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, Харківське шосе, 49-а, Київ"
+    },
+    "Клініка на Виноградарі": {
+      "src": "/assets/clinics/viva/vynohradar.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, пр. В. Порика, 9-а, Київ"
+    },
+    "Клініка на Подолі": {
+      "src": "/assets/clinics/viva/podil.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Щекавицька, 36, Київ"
+    },
+    "Клініка на Троєщині, Лаврухіна": {
+      "src": "/assets/clinics/viva/lavrukhina.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Лаврухіна, 6, Київ"
+    },
+    "Клініка на Либідській": {
+      "src": "/assets/clinics/viva/lybidska.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Антоновича (Горького), 155, Київ"
+    },
+    "Клініка на Шулявській": {
+      "src": "/assets/clinics/viva/shuliavska.jpg",
+      "w": 600,
+      "h": 400,
+      "alt": "Клініка VIVA, вул. Вадима Гетьмана, 1-в, Київ"
+    }
+  }
+}
