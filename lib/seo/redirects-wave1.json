@@ -470,5 +470,13 @@
     "city": "volyn",
     "match": "path-and-children",
     "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/doctorpro-kiev",
+    "destination": "/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Докторпро Київ – прибрати (Ігор 23.12)"
   }
 ]
