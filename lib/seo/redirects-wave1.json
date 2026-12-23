@@ -1,5 +1,53 @@
 [
   {
+    "source": "/ukr/online/doctors/tproduct/564327524-406616772742-dubrovskii-vgen-gorovich",
+    "destination": "/ukr/doctors/dubrovskyi-yevhen",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дубровський Євген Ігорович, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-129095319402-lasitsa-tetyana-stanslavvna",
+    "destination": "/ukr/doctors/lasytsia-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ласица Тетяна Станіславівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-457322222262-yavorovska-oksana-borisvna",
+    "destination": "/ukr/doctors/yavorovska-oksana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Яворовська Оксана Борисівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-453265436842-petropavlvska-vgenya-olegvna",
+    "destination": "/ukr/doctors/petropavlivska-yevheniia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Петропавлівська Євгенія Олегівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-513914152522-potapova-katerina-pavlvna",
+    "destination": "/ukr/doctors/potapova-kateryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Потапова Катерина Павлівна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/dubrovskyi/tproduct/851528689-646279676412-mtkalova-svtlana-mikolavna",
+    "destination": "/ukr/doctors/mitkalova-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Міткальова Світлана Миколаївна, Клініка Лікаря Дубровського – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
     "source": "/ukr/female-checkup/uzhgorod/tproduct/959951761-815403394172-check-up-zhnki-18-29-r-v-kredoklnk",
     "destination": "/ukr/female-checkup/do-30-rokiv/uzhgorod",
     "class": "tproduct-program",
@@ -366,5 +414,61 @@
     "city": "vinnytsia",
     "match": "tproduct-id",
     "note": "Картка лікаря Гуцал Олена Анатоліївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/biomed",
+    "destination": "/ukr/lviv",
+    "class": "tilda-clinic-removed",
+    "city": "lviv",
+    "match": "path-and-children",
+    "note": "Біомед (Львів) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/helyos",
+    "destination": "/ukr/dnipro",
+    "class": "tilda-clinic-removed",
+    "city": "dnipro",
+    "match": "path-and-children",
+    "note": "Геліос (Дніпро) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/ubi-clinic",
+    "destination": "/ukr/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "ЮБІАЙ (Глеваха, Київ) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/kmkl4",
+    "destination": "/ukr/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "КМКЛ №4 (Київ), адреса вже 404 – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), хаб – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/female-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для жінок – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/male-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
   }
 ]

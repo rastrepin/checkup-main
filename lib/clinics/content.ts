@@ -53,8 +53,9 @@ function parseBody(lines: string[], target: { paragraphs: string[]; list: string
   flush();
 }
 
-export function readClinic(slug: string): ClinicContent {
-  const raw = readFileSync(join(process.cwd(), 'content/clinics', `${slug}.md`), 'utf8');
+/** dir – інша папка з тим самим форматом .md (напр. content/screening). */
+export function readClinic(slug: string, dir = 'content/clinics'): ClinicContent {
+  const raw = readFileSync(join(process.cwd(), dir, `${slug}.md`), 'utf8');
   const fm = raw.match(/^---\n([\s\S]*?)\n---\n/);
   const front: Record<string, string> = {};
   for (const line of (fm?.[1] ?? '').split('\n')) {
