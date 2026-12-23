@@ -2,6 +2,9 @@
 // Склад плану, назви, умови, обґрунтування, тексти шкоди і фактори ризику – лише з бази (DATABASE.md 2.1 §6.2).
 // Написи, яких у специфікації немає дослівно, позначено «немає в spec» – їх перелік у описі PR.
 
+import { CONSENT } from '@/lib/i18n/consent';
+import type { SiteLang } from '@/lib/nav/header';
+
 /** Відмінювання: 1 обстеження / 2–4 обстеження / 5+ обстежень (11–14 – як 5+). */
 function plural(n: number, [one, few, many]: [string, string, string]): string {
   const m10 = n % 10;
@@ -11,7 +14,7 @@ function plural(n: number, [one, few, many]: [string, string, string]): string {
   return many;
 }
 
-export const PLAN_T = {
+const PLAN_T = {
   eyebrow: 'Від платформи',
   title: 'Мій план обстеження',
   /** немає в spec: лід під H2 (§1 називає блок, тексту не дає). Порожній рядок – лід не виводиться. */
@@ -76,7 +79,123 @@ export const PLAN_T = {
   addedBtn: 'Додано ✓',
   priceAfterPick: 'Ціна – після вибору клініки',
   notIn: (clinic: string) => `Немає в ${clinic}`,
-} as const;
+};
+
+/** Написи блоку мовою сторінки: RU – переклад PLAN_T (Харків, Ігор 22.12 «1а»). */
+export type PlanT = typeof PLAN_T;
+
+const PLAN_T_RU: PlanT = {
+  eyebrow: 'От платформы',
+  title: 'Мой план обследования',
+  lead: '',
+  always: 'Всегда',
+  inConsultation: 'На консультации',
+  drop: 'Не нужно',
+  dropped: 'Не нужно',
+  restore: 'Вернуть',
+  planCount: (n) => `В плане ${n} ${plural(n, ['обследование', 'обследования', 'обследований'])} · консультация входит`,
+  addedTitle: 'Добавлено вами',
+  addedExtra: 'Дополнительное исследование',
+  addedRisk: 'По фактору риска',
+  removeAdded: 'Убрать',
+  notInClinicShort: 'Нет в клинике',
+  notPerformed: 'Клиника не выполняет это исследование',
+  riskLink: 'Я в группе риска →',
+
+  clinicLegend: 'Чтобы увидеть стоимость, выберите клинику',
+  clinicPriceFrom: (date) => `Прайс от ${date}`,
+  clinicOrderNote: 'Порядок клиник – не рейтинг.',
+  totalIn: (clinic) => `Итого в ${clinic}`,
+  priceNote: (date) => `Цены из прайса клиники от ${date}, без скидок.`,
+  notInSum: (names) => `Не входит в сумму – нет в этой клинике: ${names}.`,
+  noPricesCity: (inCity) => `Цен клиник ${inCity} на эти исследования пока нет. Сохраните план и возьмите его на консультацию.`,
+  book: 'Записаться по этому плану',
+  save: 'Сохранить план',
+  copied: 'Ссылка скопирована',
+  panelPick: 'Выберите клинику, чтобы увидеть сумму',
+  panelPickBtn: 'Выбрать',
+  panelBook: 'Записаться',
+  disclaimer: 'Это ваш выбор до консультации, не назначение. Полный комплекс определяет врач.',
+
+  extraTitle: 'Добавить исследование',
+  extraLead: 'Исследования, доступные для вашего возраста. Добавленное появится в плане, сумма пересчитается.',
+  extraPricesIn: (clinic) => `Цены указаны для клиники ${clinic}.`,
+  extraNone: (cityLoc) => `Дополнительных исследований с ценами для вашего возраста в ${cityLoc} пока нет.`,
+  showMore: (n) => `Показать ещё ${n}`,
+
+  riskTitle: 'Если вы в группе риска',
+  riskLead:
+    'Выберите, что касается вас. Покажем исследования, которые руководства советуют в таком случае. Ваш выбор видите только вы: мы его не сохраняем.',
+  riskBack: '← Вернуться к плану',
+  riskNone: (group) =>
+    `Для ${group} отдельных исследований по факторам риска руководства не советуют. Обсудите свою историю с врачом на консультации.`,
+
+  badgeGuideline: (source) => (source ? `Руководство · ${source}` : 'Руководство'),
+  badgeNorm: 'Точка отсчёта',
+  badgeDoctor: 'Рекомендация врача',
+  flip: 'Что стоит знать ↻',
+  backEyebrow: 'Что стоит знать',
+  flipBack: '← К карточке',
+  add: 'Добавить',
+  addedBtn: 'Добавлено ✓',
+  priceAfterPick: 'Цена – после выбора клиники',
+  notIn: (clinic) => `Нет в ${clinic}`,
+};
+
+export function planT(lang: SiteLang): PlanT {
+  return lang === 'ru' ? PLAN_T_RU : PLAN_T;
+}
+
+/** Підписи форми «Записатися за цим планом» (PlanBooking). Українські – як були у формі. */
+const PLAN_BOOKING_T = {
+  close: 'Закрити',
+  successTitle: 'ЗАЯВКУ НАДІСЛАНО',
+  successText: "Менеджер зв'яжеться з вами найближчим часом і запише на зручний час.",
+  step: (n: number) => `Крок ${n} з 2`,
+  exams: ['дослідження', 'дослідження', 'досліджень'] as [string, string, string],
+  branch: 'Філія',
+  date: 'Бажаний день',
+  optional: '(опційно)',
+  datePlaceholder: 'Напр., субота вранці',
+  next: 'Далі →',
+  name: "Ім'я",
+  phone: 'Телефон',
+  contact: "Спосіб зв'язку",
+  call: 'Дзвінок',
+  consentBefore: CONSENT.uk.before,
+  consentLink: CONSENT.uk.link,
+  error: 'Не вдалося надіслати. Спробуйте ще раз.',
+  submit: 'Залишити заявку',
+  submitting: 'Надсилаємо…',
+  back: '← Назад',
+};
+
+const PLAN_BOOKING_T_RU: typeof PLAN_BOOKING_T = {
+  close: 'Закрыть',
+  successTitle: 'ЗАЯВКА ОТПРАВЛЕНА',
+  successText: 'Менеджер свяжется с вами в ближайшее время и запишет на удобное время.',
+  step: (n) => `Шаг ${n} из 2`,
+  exams: ['исследование', 'исследования', 'исследований'],
+  branch: 'Филиал',
+  date: 'Желаемый день',
+  optional: '(по желанию)',
+  datePlaceholder: 'Напр., суббота утром',
+  next: 'Далее →',
+  name: 'Имя',
+  phone: 'Телефон',
+  contact: 'Способ связи',
+  call: 'Звонок',
+  consentBefore: CONSENT.ru.before,
+  consentLink: CONSENT.ru.link,
+  error: 'Не удалось отправить. Попробуйте ещё раз.',
+  submit: 'Оставить заявку',
+  submitting: 'Отправляем…',
+  back: '← Назад',
+};
+
+export function planBookingT(lang: SiteLang): typeof PLAN_BOOKING_T {
+  return lang === 'ru' ? PLAN_BOOKING_T_RU : PLAN_BOOKING_T;
+}
 
 /** «жінок 30–40 років» – група в тексті ризик-флоу без факторів. */
 export function groupText(gender: 'female' | 'male', ageLabel: string): string {

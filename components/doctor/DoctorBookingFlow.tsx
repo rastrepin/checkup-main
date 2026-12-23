@@ -11,10 +11,13 @@
 // (рядок clinics.slug = 'doctors-consult', LEADS-TRANSPORT-STANDARD §5); program_name – «Консультація: {ПІБ}»;
 // формат – у city (slug) і branch_address (місто, клініка, адреса). entry_point = 'page'.
 
+import { POLICY_HREF } from '@/lib/i18n/consent';
+import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 export interface DoctorBookingFormat {
   /** Унікальний ключ варіанта у формі (два місця в одному місті мають однаковий value). */
@@ -46,7 +49,6 @@ export interface DoctorBookingLabels {
   commentOptional: string;
   consentBefore: string;
   consentLink: string;
-  consentAfter: string;
   submit: string;
   submitting: string;
   error: string;
@@ -70,7 +72,6 @@ export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
   commentOptional: BOOKING_FLOW_LABELS.dateOptional,
   consentBefore: BOOKING_FLOW_LABELS.consentBefore,
   consentLink: BOOKING_FLOW_LABELS.consentLink,
-  consentAfter: 'для запису на консультацію',
   submit: BOOKING_FLOW_LABELS.submit,
   submitting: BOOKING_FLOW_LABELS.submitting,
   error: BOOKING_FLOW_LABELS.error,
@@ -117,13 +118,6 @@ export function DoctorBookCta({
   );
 }
 
-function formatPhone(value: string): string {
-  const d = value.replace(/\D/g, '').slice(0, 12);
-  if (d.length === 0) return '';
-  const parts = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
-  return `+${parts.join(' ')}`;
-}
-
 function getSessionId(): string {
   try {
     const KEY = 'cu_session_id';
@@ -150,7 +144,7 @@ export default function DoctorBookingFlow({
   clinicSlug,
   formats,
   labels,
-  policyHref = '/ukr/policy',
+  policyHref = POLICY_HREF,
   contactOptions = ['telegram', 'viber'],
 }: {
   /** prefilledDoctor: ПІБ лікаря – у форму і в program_name. */
@@ -213,7 +207,8 @@ export default function DoctorBookingFlow({
   const shown = inPersonOnly ? formats.filter((f) => f.value !== 'online') : formats;
   const chosen = shown.find((f) => f.id === format) ?? (shown.length === 1 ? shown[0] : null);
   const phoneDigits = phone.replace(/\D/g, '');
-  const canSubmit = name.trim().length >= 2 && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
+  const fullNameRequired = requiresFullName(clinicSlug);
+  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
   const close = () => setOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -318,8 +313,9 @@ export default function DoctorBookingFlow({
             )}
 
             <div className="mt-5">
-              <label htmlFor="doctor-booking-name" className={LABEL}>{L.nameLabel}</label>
-              <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={FIELD} style={{ fontSize: 16 }} />
+              <label htmlFor="doctor-booking-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}</label>
+              <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} style={{ fontSize: 16 }} />
+              {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
 
             <div className="mt-4">
@@ -379,8 +375,7 @@ export default function DoctorBookingFlow({
                 {L.consentBefore}{' '}
                 <a href={policyHref} target="_blank" rel="noopener" className="text-link underline">
                   {L.consentLink}
-                </a>{' '}
-                {L.consentAfter}
+                </a>
               </span>
             </label>
 
