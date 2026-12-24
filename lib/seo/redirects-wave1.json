@@ -910,5 +910,157 @@
     "city": "sumy",
     "match": "tproduct-id",
     "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-721287250872-zhupan-yulya-vgenvna",
+    "destination": "/ukr/doctors/zhupan-yuliia",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жупан Ю.Є., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-427163107022-palok-natalya-valervna",
+    "destination": "/ukr/doctors/palok-nataliia",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Пальок Н.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-562213460432-mlyukov-oleksandr-valeriovich",
+    "destination": "/ukr/doctors/miliukov-oleksandr",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Мілюков О.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-749895379112-gnatko-olesya-vanvna",
+    "destination": "/ukr/doctors/ihnatko-olesia",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ігнатко О.І., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-901348429472-zmenko-marina-yurvna",
+    "destination": "/ukr/doctors/zimenko-maryna",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Зіменко М.Ю., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-885307733142-stoika-vtalna-vasilvna",
+    "destination": "/ukr/doctors/stoika-vitalina",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Стойка В.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-679174651332-zheka-andri-yuriovich",
+    "destination": "/ukr/doctors/zheka-andrii",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жека А.Ю., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-262768009642-todorova-olena-vgenvna",
+    "destination": "/ukr/doctors/todorova-olena",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Тодорова О.Є., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1583314261-146004345772-chernyak-andrana-andrvna",
+    "destination": "/ukr/doctors/cherniak-andriana",
+    "class": "tproduct-doctor",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Черняк А.А., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-526451835472-check-up-zhnki-50-rozshirenii-v-kredokln",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Жінки 50+ Розширений в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-703305917712-check-up-cholovki-50-rozshirenii-v-kredo",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Чоловіки 50+ Розширений в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-996728460312-check-up-cholovki-50-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Чоловіки 50+ в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-246762304012-check-up-cholovki-40-49-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Чоловіки 40-49 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-401036204442-check-up-cholovki-30-39-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Чоловіки 30-39 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-853438779062-check-up-zhnki-50-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Жінки 50+  в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-556127972422-check-up-cholovki-18-29-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Чоловіки 18-29 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-143836691832-check-up-zhnki-40-49-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Жінки 40-49 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-394624645512-check-up-zhnki-30-39-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Жінки 30-39 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/credoclinic/tproduct/1522318091-815403394172-check-up-zhnki-18-29-r-v-kredoklnk",
+    "destination": "/ukr/credoclinic",
+    "class": "tproduct-program",
+    "city": "uzhgorod",
+    "match": "tproduct-id",
+    "note": "Check-up Жінки 18-29 р. в Кредоклінік – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
   }
 ]
