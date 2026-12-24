@@ -97,12 +97,13 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           cta={<ButtonLink href={`#${OFFERS_ID}`} variant="structural" size="lg">Обрати місто</ButtonLink>}
-          reassurance={fill(`Видалення від {{removal_min}} · огляд від {{visit_min}} · {{cities}} міст`)}
+          reassurance={fill(front.reassurance)}
         />
 
         <InPageNav
           items={[
             { id: 'oznaky', label: 'Коли до лікаря' },
+            ...(front.check_nav ? [{ id: 'ohliad', label: front.check_nav }] : []),
             { id: 'sposoby', label: 'Способи' },
             { id: OFFERS_ID, label: front.offers_nav },
             { id: 'pytannia', label: 'Питання' },
@@ -125,7 +126,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <Section tone="muted" width="read" id="ohliad">
           <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
-          <ClinicParagraphs items={S.before.paragraphs} />
+          <ClinicParagraphs items={S.before.paragraphs.map(fill)} />
         </Section>
 
         <Section tone="white" id="sposoby">
@@ -153,8 +154,8 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={S.offers.paragraphs[0]} />
         <div className="bg-[var(--zone-program-bg)]">
           <div className="flow-root max-w-[1200px] mx-auto px-[var(--space-gutter)] pb-[var(--space-section)]">
-            <ServiceOffers offers={offers} service={front.service} cta={front.offers_cta} />
-            <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}.</p>
+            <ServiceOffers offers={offers} service={front.service} cta={front.offers_cta} checkLabel={offersFront.check_label} />
+            <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}. {offersFront.check_note}</p>
           </div>
         </div>
 

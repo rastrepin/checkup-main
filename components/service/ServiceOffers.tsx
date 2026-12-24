@@ -15,7 +15,15 @@ const COLLAPSED = 6;
 const CHIP =
   'min-h-11 px-4 rounded-[var(--radius-pill)] border-[1.5px] text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]';
 
-export default function ServiceOffers({ offers, service, cta }: { offers: ServiceOffer[]; service: string; cta: string }) {
+interface Props {
+  offers: ServiceOffer[];
+  service: string;
+  cta: string;
+  /** Назва рядка «перевірка без послуги» (offers.md, check_label); немає – рядка немає. */
+  checkLabel?: string;
+}
+
+export default function ServiceOffers({ offers, service, cta, checkLabel }: Props) {
   const [city, setCity] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
@@ -55,6 +63,9 @@ export default function ServiceOffers({ offers, service, cta }: { offers: Servic
               <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
               <dl className="mt-4 text-[15px]">
                 <OfferRow label="Видалення" value={o.price ?? 'після огляду'} strong={o.price !== null} />
+                {checkLabel && (o.check || !o.visitDermoscopy) && (
+                  <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
+                )}
                 {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
                 {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
               </dl>

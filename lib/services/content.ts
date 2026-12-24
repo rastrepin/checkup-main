@@ -31,6 +31,8 @@ export interface ServiceOffer {
   method: string;
   /** Ціна послуги, вже з «грн»; немає на сайті клініки – null. */
   price: string | null;
+  /** Перевірка без самої послуги (напр. дерматоскопія), ціна окремо від прийому. */
+  check: string | null;
   visit: string | null;
   visitDermoscopy: string | null;
   addresses: string[];
@@ -133,6 +135,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       clinicId: clinic.id,
       method: f['спосіб'],
       price: label(f['видалення'] ?? f['ціна']),
+      check: label(f['перевірка']),
       visit: label(f['огляд']),
       visitDermoscopy: label(f['з дерматоскопією']),
       addresses: clinic.branches.length ? clinic.branches.map((b) => b.address_ua) : (f['адреси'] ?? '').split('; ').filter(Boolean),
@@ -146,10 +149,12 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
 export function serviceFill(service: string): (text: string) => string {
   const { items } = serviceOffers(service);
   const removal = minPrice(items.map((i) => i.fields['видалення'] ?? i.fields['ціна']));
+  const check = minPrice(items.map((i) => i.fields['перевірка']));
   const visit = minPrice(items.flatMap((i) => [i.fields['огляд'], i.fields['з дерматоскопією']]));
   const vars: Record<string, string> = {
     cities: String(new Set(items.map((i) => i.fields['слаг'])).size),
     removal_min: removal === null ? '' : formatPrice(removal),
+    check_min: check === null ? '' : formatPrice(check),
     visit_min: visit === null ? '' : formatPrice(visit),
   };
   return (text) =>
