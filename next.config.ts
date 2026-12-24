@@ -162,6 +162,7 @@ const nextConfig: NextConfig = {
     '/ukr/lancet-clinic': ['./content/clinics/*'],
     '/ukr/viva-clinic': ['./content/clinics/*'],
     '/ukr/top-clinic-denis': ['./content/clinics/*'],
+    '/ukr/rplus': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
     // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) і Харкова (…/kharkov) – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
