@@ -150,6 +150,7 @@ const nextConfig: NextConfig = {
     '/ukr/*': ['./content/kharkiv/*.md', './content/city-template/*.md'],
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
+    '/ukr/median': ['./content/clinics/*'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
     '/ukr/dubrovskyi': ['./content/clinics/*'],
     '/ukr/impulsemedical': ['./content/clinics/*'],
