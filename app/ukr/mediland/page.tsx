@@ -169,7 +169,6 @@ export default async function Page() {
               <span aria-current="page">Mediland</span>
             </nav>
           }
-          eyebrow="Клініка в Києві"
           h1={hero.title}
           lead={hero.paragraphs[0]}
           cta={<ButtonLink href="#prohramy" variant="hero" size="lg" className="w-full lg:w-auto">Обрати програму</ButtonLink>}
