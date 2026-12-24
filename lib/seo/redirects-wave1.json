@@ -781,7 +781,7 @@
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Дуднік Михайло Володимирович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Дудник Михайло Володимирович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-253350124472-savchuk-leond-vasilovich",
@@ -797,7 +797,7 @@
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Кічіджи Наталія Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Кічиджи Наталія Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-601213388622-shpilova-olena-oleksandrvna",
@@ -817,11 +817,11 @@
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-972692837612-tereschenko-nna-valentinvna",
-    "destination": "/ukr/doctors/tereshchenko-inna",
+    "destination": "/ukr/mediland",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Терещенко Інна Валентинівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Терещенко Інна Валентинівна, Mediland – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 24.12)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-275136529522-kisla-nna-volodimirvna",

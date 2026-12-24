@@ -3,7 +3,7 @@ import DoctorConsultantPage from '@/components/doctor/DoctorConsultantPage';
 import { readDoctor } from '@/lib/doctors/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
-// Сторінка лікаря Mediland (Київ): Дуднік Михайло Володимирович. Крок 1 – картка Tilda без змін фактів (Ігор 21.12, «23б»), зразок – лікарі MED OK.
+// Сторінка лікаря Mediland (Київ): Дудник Михайло Володимирович. Крок 1 – картка Tilda без змін фактів (Ігор 21.12, «23б»), зразок – лікарі MED OK.
 // Дані – content/doctors/dudnik-mykhailo.md. Заявки – канал клініки mediland (каналу немає → контрольний чат), не doctors-consult.
 
 const SLUG = 'dudnik-mykhailo';
