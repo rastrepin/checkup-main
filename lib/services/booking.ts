@@ -4,7 +4,7 @@ import type { BookingFlowLabels } from '@/components/city/BookingFlow';
 export function serviceBookingLabels(service: string, clinic: string, cityName: string): Partial<BookingFlowLabels> {
   return {
     noProgramHint: `${service}. ${clinic}, ${cityName}.`,
-    successTextNoProgram: "Менеджер зв'яжеться з вами найближчим часом і запише на зручний час.",
+    successTextNoProgram: "Адміністратор клініки зв'яжеться з вами найближчим часом і запише на зручний час.",
     leadAdditional: 'Послуга: {list}',
   };
 }
