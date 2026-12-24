@@ -95,7 +95,6 @@ export default async function Page() {
               <span aria-current="page">Перший сімейний</span>
             </nav>
           }
-          eyebrow="Клініка у Львові"
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           cta={<ButtonLink href="#likari" variant="hero" size="lg" className="w-full lg:w-auto">Обрати лікаря</ButtonLink>}
