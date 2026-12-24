@@ -1,0 +1,826 @@
+{
+  "programs": [
+    {
+      "uid": "kardio",
+      "title": "Check-up «Кардіо»",
+      "price": 6000,
+      "price_old": 6650,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "ЗАК + ШОЕ, ЗАС, комплексне біохімічне обстеження (13 показників)",
+            "Ліпопротеїди фракційно, коагулограма з Д-димером, NT-proBNP",
+            "ЕКГ, ЕХО-кардіоскопія",
+            "Консультація кардіолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "endokontrol",
+      "title": "Check-up «ЕндоКонтроль»",
+      "price": 4300,
+      "price_old": 4730,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "ЗАК + ШОЕ, глюкоза, глікований гемоглобін (HbA1C), індекс НОМА",
+            "Тиреоїдна панель (ТТГ, Т4, Т3), вітамін D",
+            "УЗД щитоподібної залози",
+            "Консультація ендокринолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "dermaskan",
+      "title": "Check-up «ДермаСкан»",
+      "price": 3400,
+      "price_old": 3740,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Дерматоскопія всього тіла",
+            "Імуноглобулін Е",
+            "Консультація дерматолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "trykhoskan",
+      "title": "Check-up «ТрихоСкан»",
+      "price": 3950,
+      "price_old": 4450,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Консультація дерматолога + трихоскопія",
+            "ЗАК, сироваткове залізо, феритин",
+            "ТТГ та вільні Т3 + Т4",
+            "Загальний білок"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "trykhoskan-plus",
+      "title": "Check-up «ТрихоСкан +»",
+      "price": 7200,
+      "price_old": 7950,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Усе з програми «ТрихоСкан»",
+            "Тестостерон загальний і вільний, SHBG, DHEA-S",
+            "ЛГ, ФСГ, пролактин",
+            "Вітамін D, цинк"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "neiroskryn",
+      "title": "Check-up «НейроСкрин»",
+      "price": 3100,
+      "price_old": 3440,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "ЗАК + ШОЕ, ЗАС, вітамін B12, вітамін D, ТТГ, ЕКГ",
+            "Консультація невролога",
+            "Тести на когнітивні функції: пам'ять, увага, здатність до розв'язування проблем",
+            "Тести на мову і орієнтацію в часі та просторі"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "hastroprofil",
+      "title": "Check-up «ГастроПрофіль»",
+      "price": 3300,
+      "price_old": 3650,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "ЗАК + ШОЕ, ЗАС, комплексне біохімічне обстеження (13 показників)",
+            "Кальпротектин, аналіз калу на приховану кров",
+            "УЗД органів черевної порожнини",
+            "Консультація гастроентеролога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "metabolichne-zdorovia",
+      "title": "Check-up «Метаболічне здоров'я»",
+      "price": 6350,
+      "price_old": 7100,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "DEXA-сканування всього тіла: м'язова, жирова (+ вісцеральний жир), кісткова тканина",
+            "ЗАК + ШОЕ, ЗАС, біохімія (13 показників), глюкоза, глікований гемоглобін, індекс HOMA, ліпідограма, ТТГ, феритин, вітамін D",
+            "Комплексне УЗД черевної порожнини та заочеревинного простору",
+            "Консультація терапевта або ендокринолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "it",
+      "title": "Check-up «IT» (для офісних працівників)",
+      "price": 6150,
+      "price_old": 6870,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Консультації терапевта, невролога, офтальмолога",
+            "Комплексне УЗД черевної порожнини і заочеревинного простору",
+            "Рентген органів грудної клітки, ЕКГ",
+            "ЗАК + ШОЕ, ЗАС, біохімія (13 показників), ліпопротеїди фракційно"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "sportyvnyi",
+      "title": "Check-up «Спортивний»",
+      "price": 7100,
+      "price_old": 7920,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "ЕХО-кардіоскопія (УЗД серця), ЕКГ, рентген органів грудної клітки",
+            "DEXA-денситометрія (склад тіла), комплексне УЗД черевної порожнини",
+            "ЗАК + ШОЕ, ЗАС, біохімія (13 показників), ліпопротеїди фракційно",
+            "Консультація терапевта"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "sadok",
+      "title": "Check-up «Садок»",
+      "price": 1650,
+      "price_old": 1860,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Консультація педіатра",
+            "ЗАК з ШОЕ, ЗАС",
+            "Аналіз калу на наявність яєць глистів та найпростіших"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "shkola",
+      "title": "Check-up «Школа»",
+      "price": 2000,
+      "price_old": 2260,
+      "url": "",
+      "group": "t",
+      "blocks": [
+        {
+          "list": [
+            "Консультація педіатра",
+            "ЗАК з ШОЕ, ЗАС, глюкоза крові",
+            "Аналіз калу на наявність яєць глистів та найпростіших",
+            "ЕКГ"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-2-bazovyi",
+      "title": "І–ІІ триместр: «Базовий»",
+      "price": 7700,
+      "price_old": 8710,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "5 консультацій акушера-гінеколога",
+            "ЗАК (4 рази), ЗАС (4 рази), група крові + резус-фактор",
+            "Тест на ВІЛ, глюкоза, глюкозо-толерантний тест, бак. посів сечі",
+            "Мазки на мікрофлору та цитологію"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-2-bazovyi-uzd",
+      "title": "І–ІІ триместр: «Базовий + УЗД»",
+      "price": 9200,
+      "price_old": 10310,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "Усе з пакета «Базовий»",
+            "УЗД при вагітності (12–13 тижнів)",
+            "УЗД при вагітності (18–20 тижнів)"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-2-rozshyrenyi",
+      "title": "І–ІІ триместр: «Розширений»",
+      "price": 12000,
+      "price_old": 13660,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "5 консультацій акушера-гінеколога, лабораторна діагностика",
+            "TORCH-інфекції (IgM)",
+            "Пренатальний скринінг Prisca I та Prisca II",
+            "Консультації терапевта, офтальмолога, ендокринолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-2-rozshyrenyi-uzd",
+      "title": "І–ІІ триместр: «Розширений + УЗД»",
+      "price": 13500,
+      "price_old": 15260,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "Усе з пакета «Розширений»",
+            "УЗД при вагітності (12–13 тижнів)",
+            "УЗД при вагітності (18–20 тижнів)"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-3-bazovyi",
+      "title": "ІІІ триместр: «Базовий»",
+      "price": 5000,
+      "price_old": 5640,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "5 консультацій акушера-гінеколога",
+            "ЗАК (2 рази), ЗАС (4 рази)",
+            "Бак. посів сечі"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-3-bazovyi-uzd",
+      "title": "ІІІ триместр: «Базовий + УЗД»",
+      "price": 5800,
+      "price_old": 6490,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "Усе з пакета «Базовий»",
+            "УЗД при вагітності"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-3-optymalnyi",
+      "title": "І–ІІІ триместр: «Оптимальний»",
+      "price": 16000,
+      "price_old": 18690,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "10 консультацій акушера-гінеколога",
+            "ЗАК (6 разів), ЗАС (8 разів), група крові + резус-фактор",
+            "Мазки на мікрофлору та цитологію",
+            "Консультації терапевта, офтальмолога, ендокринолога"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-3-optymalnyi-uzd",
+      "title": "І–ІІІ триместр: «Оптимальний + УЗД»",
+      "price": 19000,
+      "price_old": 21140,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "Усе з пакета «Оптимальний»",
+            "3 УЗД при вагітності"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "vahitnist-1-3-bezturbotna",
+      "title": "І–ІІІ триместр: «Безтурботна вагітність»",
+      "price": 29900,
+      "price_old": null,
+      "url": "",
+      "group": "v",
+      "blocks": [
+        {
+          "list": [
+            "Консультації акушера-гінеколога без обмеження",
+            "УЗД при вагітності та КТГ без обмеження, за рекомендацією лікаря",
+            "Пренатальний скринінг Prisca I та Prisca II",
+            "Консультації терапевта, офтальмолога, ендокринолога"
+          ]
+        }
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "uid": "zhupan-yuliia",
+      "name": "Жупан Юлія Євгенівна",
+      "roles": [
+        "Невролог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/doctors/pages/zhupan-yuliia.webp",
+      "url": "/ukr/doctors/zhupan-yuliia"
+    },
+    {
+      "uid": "borak-vladyslava",
+      "name": "Борак Владислава Володимирівна",
+      "roles": [
+        "Невролог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/borak-vladyslava.webp",
+      "url": null
+    },
+    {
+      "uid": "palok-nataliia",
+      "name": "Пальок Наталія Валеріївна",
+      "roles": [
+        "Гастроентеролог",
+        "Сімейний лікар"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 700,
+      "price_from": true,
+      "photo": "/assets/doctors/pages/palok-nataliia.webp",
+      "url": "/ukr/doctors/palok-nataliia"
+    },
+    {
+      "uid": "miliukov-oleksandr",
+      "name": "Мілюков Олександр Валерійович",
+      "roles": [
+        "Уролог вищої категорії"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/doctors/pages/miliukov-oleksandr.webp",
+      "url": "/ukr/doctors/miliukov-oleksandr"
+    },
+    {
+      "uid": "ihnatko-olesia",
+      "name": "Ігнатко Олеся Іванівна",
+      "roles": [
+        "Терапевт",
+        "Алерголог",
+        "Пульмонолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 800,
+      "price_from": true,
+      "photo": "/assets/doctors/pages/ihnatko-olesia.webp",
+      "url": "/ukr/doctors/ihnatko-olesia"
+    },
+    {
+      "uid": "dankanych-oksana",
+      "name": "Данканич Оксана Василівна",
+      "roles": [
+        "Ендокринолог",
+        "Терапевт"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/dankanych-oksana.webp",
+      "url": null
+    },
+    {
+      "uid": "zimenko-maryna",
+      "name": "Зіменко Марина Юріївна",
+      "roles": [
+        "Дерматолог",
+        "Косметолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/doctors/pages/zimenko-maryna.webp",
+      "url": "/ukr/doctors/zimenko-maryna"
+    },
+    {
+      "uid": "rusnak-daniella",
+      "name": "Руснак Даніелла Іванівна",
+      "roles": [
+        "Дерматолог",
+        "Онкодерматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1200,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "stoika-vitalina",
+      "name": "Стойка Віталіна Василівна",
+      "roles": [
+        "Офтальмолог",
+        "Дитячий офтальмолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/doctors/pages/stoika-vitalina.webp",
+      "url": "/ukr/doctors/stoika-vitalina"
+    },
+    {
+      "uid": "zheka-andrii",
+      "name": "Жека Андрій Юрійович",
+      "roles": [
+        "Ревматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1000,
+      "photo": "/assets/doctors/pages/zheka-andrii.webp",
+      "url": "/ukr/doctors/zheka-andrii"
+    },
+    {
+      "uid": "rubish-nataliia",
+      "name": "Рубіш Наталія Вікторівна",
+      "roles": [
+        "Гематолог",
+        "Гемостазіолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1000,
+      "photo": "/assets/doctors/pages/rubish-nataliia.webp",
+      "url": "/ukr/doctors/rubish-nataliia"
+    },
+    {
+      "uid": "todorova-olena",
+      "name": "Тодорова Олена Євгенівна",
+      "roles": [
+        "Педіатр вищої категорії",
+        "Сімейний лікар"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 700,
+      "photo": "/assets/doctors/pages/todorova-olena.webp",
+      "url": "/ukr/doctors/todorova-olena"
+    },
+    {
+      "uid": "cherniak-andriana",
+      "name": "Черняк Андріана Андріївна",
+      "roles": [
+        "Акушер-гінеколог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/doctors/pages/cherniak-andriana.webp",
+      "url": "/ukr/doctors/cherniak-andriana"
+    },
+    {
+      "uid": "dumnych-tetiana",
+      "name": "Думнич Тетяна Василівна",
+      "roles": [
+        "Акушер-гінеколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/dumnych-tetiana.webp",
+      "url": null
+    },
+    {
+      "uid": "kushnirevych-yaroslav",
+      "name": "Кушніревич Ярослав Ярославович",
+      "roles": [
+        "Акушер-гінеколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/kushnirevych-yaroslav.webp",
+      "url": null
+    },
+    {
+      "uid": "manchenko-dina",
+      "name": "Манченко Діна Василівна",
+      "roles": [
+        "Мамолог",
+        "Онколог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 950,
+      "photo": "/assets/clinics/credoclinic/doctors/manchenko-dina.webp",
+      "url": null
+    },
+    {
+      "uid": "ihnatyshyn-nataliia",
+      "name": "Ігнатишин Наталія Іванівна",
+      "roles": [
+        "Кардіолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/ihnatyshyn-nataliia.webp",
+      "url": null
+    },
+    {
+      "uid": "ponzel-tetiana",
+      "name": "Понзель Тетяна Володимирівна",
+      "roles": [
+        "Кардіолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/ponzel-tetiana.webp",
+      "url": null
+    },
+    {
+      "uid": "rosul-mariana",
+      "name": "Росул Мар'яна Михайлівна",
+      "roles": [
+        "Кардіолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/rosul-mariana.webp",
+      "url": null
+    },
+    {
+      "uid": "dorohii-ivan",
+      "name": "Дорогій Іван Іванович",
+      "roles": [
+        "Ортопед-травматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "price_from": true,
+      "photo": "/assets/clinics/credoclinic/doctors/dorohii-ivan.webp",
+      "url": null
+    },
+    {
+      "uid": "kochmar-vitalii",
+      "name": "Кочмарь Віталій Михайлович",
+      "roles": [
+        "Ортопед-травматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "price_from": true,
+      "photo": "/assets/clinics/credoclinic/doctors/kochmar-vitalii.webp",
+      "url": null
+    },
+    {
+      "uid": "buchok-andrii",
+      "name": "Бучок Андрій Олександрович",
+      "roles": [
+        "Ортопед-травматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "price_from": true,
+      "photo": "/assets/clinics/credoclinic/doctors/buchok-andrii.webp",
+      "url": null
+    },
+    {
+      "uid": "paparyha-mykhailo",
+      "name": "Папарига Михайло Михайлович",
+      "roles": [
+        "Ортопед-травматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "price_from": true,
+      "photo": "/assets/clinics/credoclinic/doctors/paparyha-mykhailo.webp",
+      "url": null
+    },
+    {
+      "uid": "mashura-valerii",
+      "name": "Машура Валерій Володимирович",
+      "roles": [
+        "Хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/mashura-valerii.webp",
+      "url": null
+    },
+    {
+      "uid": "kochmar-oleksandr",
+      "name": "Кочмарь Олександр Михайлович",
+      "roles": [
+        "Судинний хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 950,
+      "photo": "/assets/clinics/credoclinic/doctors/kochmar-oleksandr.webp",
+      "url": null
+    },
+    {
+      "uid": "kovach-nataliia",
+      "name": "Ковач Наталія Володимирівна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/credoclinic/doctors/kovach-nataliia.webp",
+      "url": null
+    },
+    {
+      "uid": "bondar-yaroslava",
+      "name": "Бондарь Ярослава Володимирівна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/credoclinic/doctors/bondar-yaroslava.webp",
+      "url": null
+    },
+    {
+      "uid": "yuhas-oleksandra",
+      "name": "Югас Олександра Юріївна",
+      "roles": [
+        "Лікар функціональної діагностики"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/credoclinic/doctors/yuhas-oleksandra.webp",
+      "url": null
+    },
+    {
+      "uid": "fomenko-olena",
+      "name": "Фоменко Олена Вікторівна",
+      "roles": [
+        "Анестезіолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 950,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "rubets-dorokhova-olena",
+      "name": "Рубець-Дорохова Олена Михайлівна",
+      "roles": [
+        "Дитячий лікар УЗД та функціональної діагностики"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/credoclinic/doctors/rubets-dorokhova-olena.webp",
+      "url": null
+    },
+    {
+      "uid": "vinnikov-yevhen",
+      "name": "Вінніков Євген Іванович",
+      "roles": [
+        "Дитячий ортопед-травматолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 950,
+      "photo": "/assets/clinics/credoclinic/doctors/vinnikov-yevhen.webp",
+      "url": null
+    },
+    {
+      "uid": "tehza-oksana",
+      "name": "Тегза Оксана Іванівна",
+      "roles": [
+        "Дитячий хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/tehza-oksana.webp",
+      "url": null
+    },
+    {
+      "uid": "blanar-maryna",
+      "name": "Бланар Марина Іванівна",
+      "roles": [
+        "Дитячий невролог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 900,
+      "photo": "/assets/clinics/credoclinic/doctors/blanar-maryna.webp",
+      "url": null
+    },
+    {
+      "uid": "horvat-taisiia",
+      "name": "Горват Таїсія Миколаївна",
+      "roles": [
+        "Дитячий ендокринолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "leshko-subachus-andriana",
+      "name": "Лешко-Субачус Андріана Олександрівна",
+      "roles": [
+        "Дитячий нефролог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "chekanov-dmytro",
+      "name": "Чеканов Дмитро Юрійович",
+      "roles": [
+        "Дитячий уролог",
+        "Дитячий хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": null,
+      "url": null
+    }
+  ]
+}
