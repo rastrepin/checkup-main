@@ -910,5 +910,77 @@
     "city": "sumy",
     "match": "tproduct-id",
     "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-703881475162-paket-pkluyusya-pro-sebe-do-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Піклуюся про себе до 35» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-979992593002-paket-pkluyusya-pro-sebe-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Піклуюся про себе 35+» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-339219448962-paket-pkluyusya-pro-sebe-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Піклуюся про себе 35+» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-638875571532-paket-pkluyusya-pro-sebe-plyus",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Піклуюся про себе ПЛЮС» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-712814037162-paket-ekspert-mn-do-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Експерт міні до 35» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-929356280222-paket-ekspert-mn-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Експерт міні 35+» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-845203970352-paket-ekspert-maks-do-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Експерт максі до 35» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-942613583922-paket-ekspert-maks-35",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Пакет «Експерт максі 35+» – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/mammologycenter/tproduct/783300052-643714510782-kompleksnii-oglyad-gnekologa",
+    "destination": "/ukr/mammologycenter",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Комплексний огляд гінеколога – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
   }
 ]

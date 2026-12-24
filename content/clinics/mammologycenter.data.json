@@ -1,0 +1,680 @@
+{
+  "programs": [
+    {
+      "uid": "pikluiusia-do-35",
+      "title": "Пакет «Піклуюся про себе до 35»",
+      "price": 2300,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "УЗД молочних залоз"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "pikluiusia-35",
+      "title": "Пакет «Піклуюся про себе 35+»",
+      "price": 2950,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "Мамографія обох молочних залоз у двох стандартних проекціях"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "pikluiusia-plius",
+      "title": "Пакет «Піклуюся про себе ПЛЮС»",
+      "price": 4050,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "УЗД молочних залоз",
+            "Мамографія обох молочних залоз у двох стандартних проекціях"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "ekspert-mini-do-35",
+      "title": "Пакет «Експерт міні до 35»",
+      "price": 4900,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "УЗД молочних залоз",
+            "Пункційна біопсія молочної залози (ТАБ) з цитологічним дослідженням"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "ekspert-mini-35",
+      "title": "Пакет «Експерт міні 35+»",
+      "price": 5550,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "Мамографія обох молочних залоз у двох стандартних проекціях",
+            "Пункційна біопсія молочної залози (ТАБ) з цитологічним дослідженням"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "ekspert-maksi-do-35",
+      "title": "Пакет «Експерт максі до 35»",
+      "price": 7500,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "УЗД молочних залоз",
+            "Трепан-біопсія молочної залози з гістологічним дослідженням"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "ekspert-maksi-35",
+      "title": "Пакет «Експерт максі 35+»",
+      "price": 8150,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога",
+            "Мамографія обох молочних залоз у двох стандартних проекціях",
+            "Трепан-біопсія молочної залози з гістологічним дослідженням"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "kompleksnyi-ohliad-hinekoloha",
+      "title": "Комплексний огляд гінеколога",
+      "price": 3400,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація лікаря-гінеколога, кольпоскопія",
+            "УЗД органів малого тазу",
+            "Класичний ПАП-тест, мікроскопічний аналіз виділень (бактеріоскопія)"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "hinekoloh-mamoloh",
+      "title": "Check-up: гінеколог + мамолог",
+      "price": 5700,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога, УЗД молочних залоз",
+            "Консультація лікаря-гінеколога, кольпоскопія",
+            "УЗД органів малого тазу",
+            "Класичний ПАП-тест, мікроскопічний аналіз виділень (бактеріоскопія)"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "hinekoloh-mamoloh-35",
+      "title": "Check-up 35+: гінеколог + мамолог",
+      "price": 6350,
+      "price_old": null,
+      "url": "",
+      "blocks": [
+        {
+          "list": [
+            "Консультація мамолога, мамографія обох молочних залоз",
+            "Консультація лікаря-гінеколога, кольпоскопія",
+            "УЗД органів малого тазу",
+            "Класичний ПАП-тест, мікроскопічний аналіз виділень (бактеріоскопія)"
+          ]
+        }
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "uid": "bredikhin-serhii",
+      "name": "Бредіхін Сергій Вікторович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Пластичний хірург",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1600,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/bredikhin-serhii.webp",
+      "url": null
+    },
+    {
+      "uid": "zelenkevych-liliia",
+      "name": "Зеленкевич Лілія Олександрівна",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Пластичний хірург",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1600,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/zelenkevych-liliia.webp",
+      "url": null
+    },
+    {
+      "uid": "babenko-kostiantyn",
+      "name": "Бабенко Костянтин Петрович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1600,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/babenko-kostiantyn.webp",
+      "url": null
+    },
+    {
+      "uid": "pominchuk-denys",
+      "name": "Помінчук Денис Володимирович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Пластичний хірург",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 2200,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/pominchuk-denys.webp",
+      "url": null
+    },
+    {
+      "uid": "halishyna-hanna",
+      "name": "Галішина Ганна Олександрівна",
+      "roles": [
+        "Рентгенолог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1900,
+      "price_from": true,
+      "price_label": "Мамографія",
+      "photo": "/assets/clinics/mammologycenter/doctors/halishyna-hanna.webp",
+      "url": null
+    },
+    {
+      "uid": "antonova-hanna",
+      "name": "Антонова Ганна Дмитрівна",
+      "roles": [
+        "Мамолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/antonova-hanna.webp",
+      "url": null
+    },
+    {
+      "uid": "kurenkov-ivan",
+      "name": "Куренков Іван Миколайович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/kurenkov-ivan.webp",
+      "url": null
+    },
+    {
+      "uid": "chelysheva-viktoriia",
+      "name": "Челишева Вікторія Євгеніївна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "price_label": "УЗД молочних залоз",
+      "photo": "/assets/clinics/mammologycenter/doctors/chelysheva-viktoriia.webp",
+      "url": null
+    },
+    {
+      "uid": "nosovets-oleksii",
+      "name": "Носовець Олексій Михайлович",
+      "roles": [
+        "Мамолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/nosovets-oleksii.webp",
+      "url": null
+    },
+    {
+      "uid": "danylchuk-bohushevska-inna",
+      "name": "Данильчук-Богушевська Інна Миколаївна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1200,
+      "price_from": true,
+      "price_label": "УЗД молочних залоз",
+      "photo": "/assets/clinics/mammologycenter/doctors/danylchuk-bohushevska-inna.webp",
+      "url": null
+    },
+    {
+      "uid": "zabolotnii-vitalii",
+      "name": "Заболотній Віталій Вікторович",
+      "roles": [
+        "Рентгенолог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1200,
+      "price_from": true,
+      "price_label": "УЗД молочних залоз",
+      "photo": "/assets/clinics/mammologycenter/doctors/zabolotnii-vitalii.webp",
+      "url": null
+    },
+    {
+      "uid": "hryshchenko-nataliia",
+      "name": "Грищенко Наталія Юріївна",
+      "roles": [
+        "Ендокринолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1500,
+      "price_from": true,
+      "price_label": "Онлайн-консультація",
+      "photo": "/assets/clinics/mammologycenter/doctors/hryshchenko-nataliia.webp",
+      "url": null
+    },
+    {
+      "uid": "chopyk-vadym",
+      "name": "Чопик Вадим Васильович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/chopyk-vadym.webp",
+      "url": null
+    },
+    {
+      "uid": "yaroshenko-kseniia",
+      "name": "Ярошенко Ксенія Олексіївна",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/yaroshenko-kseniia.webp",
+      "url": null
+    },
+    {
+      "uid": "khmel-anna",
+      "name": "Хмель Анна Василівна",
+      "roles": [
+        "Клінічний онколог",
+        "Хіміотерапевт"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 2000,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/khmel-anna.webp",
+      "url": null
+    },
+    {
+      "uid": "ben-ivan",
+      "name": "Бень Іван Анатолійович",
+      "roles": [
+        "Рентгенолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1800,
+      "price_from": true,
+      "price_label": "Мамографія",
+      "photo": "/assets/clinics/mammologycenter/doctors/ben-ivan.webp",
+      "url": null
+    },
+    {
+      "uid": "shevchuk-tetiana",
+      "name": "Шевчук Тетяна Сергіївна",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1900,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/shevchuk-tetiana.webp",
+      "url": null
+    },
+    {
+      "uid": "abdalla-karim",
+      "name": "Абдалла Карім Махмудович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Пластичний хірург",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/abdalla-karim.webp",
+      "url": null
+    },
+    {
+      "uid": "miakynkov-viktor",
+      "name": "Мякиньков Віктор Борисович",
+      "roles": [
+        "Рентгенолог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "price_label": "УЗД молочних залоз",
+      "photo": "/assets/clinics/mammologycenter/doctors/miakynkov-viktor.webp",
+      "url": null
+    },
+    {
+      "uid": "shafaruk-iryna",
+      "name": "Шафарук Ірина Григорівна",
+      "roles": [
+        "Косметолог",
+        "Трихолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/mammologycenter/doctors/shafaruk-iryna.webp",
+      "url": null
+    },
+    {
+      "uid": "hrihin-anton",
+      "name": "Грігін Антон В'ячеславович",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1200,
+      "price_from": true,
+      "price_label": "УЗД молочних залоз",
+      "photo": "/assets/clinics/mammologycenter/doctors/hrihin-anton.webp",
+      "url": null
+    },
+    {
+      "uid": "liubota-roman",
+      "name": "Любота Роман Вікторович",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог",
+        "Дерматолог-хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1600,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/liubota-roman.webp",
+      "url": null
+    },
+    {
+      "uid": "liubota-iryna",
+      "name": "Любота Ірина Ігорівна",
+      "roles": [
+        "Мамолог",
+        "Клінічний онколог",
+        "Хіміотерапевт"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/liubota-iryna.webp",
+      "url": null
+    },
+    {
+      "uid": "honcharuk-iryna",
+      "name": "Гончарук Ірина Вікторівна",
+      "roles": [
+        "Акушер-гінеколог",
+        "Онкогінеколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1900,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/honcharuk-iryna.webp",
+      "url": null
+    },
+    {
+      "uid": "hurando-andrii",
+      "name": "Гурандо Андрій В'ячеславович",
+      "roles": [
+        "Рентгенолог",
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1900,
+      "price_from": true,
+      "price_label": "Мамографія",
+      "photo": "/assets/clinics/mammologycenter/doctors/hurando-andrii.webp",
+      "url": null
+    },
+    {
+      "uid": "soliaryk-volodymyr",
+      "name": "Солярик Володимир Валерійович",
+      "roles": [
+        "Дерматовенеролог",
+        "Дерматоонколог",
+        "Дерматолог-хірург"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1500,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/soliaryk-volodymyr.webp",
+      "url": null
+    },
+    {
+      "uid": "bolokadze-levan",
+      "name": "Болокадзе Леван Фрідонович",
+      "roles": [
+        "Акушер-гінеколог",
+        "Гінеколог-онколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1300,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/bolokadze-levan.webp",
+      "url": null
+    },
+    {
+      "uid": "nizhelska-olha",
+      "name": "Ніжельська Ольга Миколаївна",
+      "roles": [
+        "Психоонколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": null,
+      "photo": "/assets/clinics/mammologycenter/doctors/nizhelska-olha.webp",
+      "url": null
+    },
+    {
+      "uid": "savenko-iryna",
+      "name": "Савенко Ірина Миколаївна",
+      "roles": [
+        "Мамолог",
+        "Хірург-онколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1400,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/savenko-iryna.webp",
+      "url": null
+    },
+    {
+      "uid": "silaieva-olha",
+      "name": "Сілаєва Ольга Святославівна",
+      "roles": [
+        "Променевий терапевт"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1800,
+      "price_from": true,
+      "price_label": "Онлайн-консультація",
+      "photo": "/assets/clinics/mammologycenter/doctors/silaieva-olha.webp",
+      "url": null
+    },
+    {
+      "uid": "mytryniuk-nataliia",
+      "name": "Митринюк Наталія Федорівна",
+      "roles": [
+        "Акушер-гінеколог",
+        "Гінеколог-ендокринолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1300,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/mytryniuk-nataliia.webp",
+      "url": null
+    },
+    {
+      "uid": "slobodnyk-inha",
+      "name": "Слободник Інга Анатоліївна",
+      "roles": [
+        "Лікар УЗД"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1200,
+      "price_from": true,
+      "price_label": "УЗД органів малого таза",
+      "photo": "/assets/clinics/mammologycenter/doctors/slobodnyk-inha.webp",
+      "url": null
+    },
+    {
+      "uid": "roshchuk-yuliia",
+      "name": "Рощук Юлія Богданівна",
+      "roles": [
+        "Клінічний онколог",
+        "Хіміотерапевт"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1500,
+      "price_from": true,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "honcharuk-yuliia",
+      "name": "Гончарук Юлія Василівна",
+      "roles": [
+        "Акушер-гінеколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1300,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/honcharuk-yuliia.webp",
+      "url": null
+    },
+    {
+      "uid": "huz-kateryna",
+      "name": "Гуз Катерина Миколаївна",
+      "roles": [
+        "Ендокринолог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1500,
+      "price_from": true,
+      "photo": null,
+      "url": null
+    },
+    {
+      "uid": "shundel-olha",
+      "name": "Шундель Ольга Володимирівна",
+      "roles": [
+        "Акушер-гінеколог"
+      ],
+      "experience": null,
+      "focus": [],
+      "price": 1300,
+      "price_from": true,
+      "photo": "/assets/clinics/mammologycenter/doctors/shundel-olha.webp",
+      "url": null
+    }
+  ]
+}
