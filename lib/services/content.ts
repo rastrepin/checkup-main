@@ -28,7 +28,8 @@ export interface ServiceOffer {
   clinic: string;
   clinicSlug: string;
   clinicId: string;
-  method: string;
+  /** Рядок під цінами (offers.md, method_label): спосіб послуги або за що ціна. */
+  method: string | null;
   /** Ціна послуги, вже з «грн»; немає на сайті клініки – null. */
   price: string | null;
   /** Перевірка без самої послуги (напр. дерматоскопія), ціна окремо від прийому. */
@@ -117,7 +118,26 @@ function linkablePage(item: ClinicItem, hubPath: string): string | null {
 
 export function serviceOffers(service: string): { front: Record<string, string>; items: ClinicItem[] } {
   const { front, sections } = readService(service, 'offers');
-  return { front, items: sections.offers.items };
+  const own = sections.offers.items;
+  if (!front.checks_of) return { front, items: own };
+  return { front, items: [...checksOf(front.checks_of), ...own] };
+}
+
+/**
+ * Хаб перевірки (offers.md, checks_of: <послуга>): ціни перевірки беруться з offers.md самої послуги,
+ * тому число лежить в одному файлі. У власному offers.md – лише клініки, які роблять тільки перевірку.
+ */
+function checksOf(service: string): ClinicItem[] {
+  return readService(service, 'offers')
+    .sections.offers.items.filter((i) => i.fields['перевірка'] || i.fields['з дерматоскопією'])
+    .map((i) => {
+      const f = i.fields;
+      const fields: Record<string, string> = {};
+      for (const k of ['слаг', 'клініка', 'канал', 'огляд', 'з дерматоскопією', 'адреси']) if (f[k]) fields[k] = f[k];
+      if (f['перевірка']) fields['ціна'] = f['перевірка'];
+      if (f['перевірка за']) fields['спосіб'] = f['перевірка за'];
+      return { ...i, fields };
+    });
 }
 
 export async function loadServiceOffers(service: string): Promise<ServiceOffer[]> {
@@ -133,7 +153,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       clinic: f['клініка'],
       clinicSlug: f['канал'],
       clinicId: clinic.id,
-      method: f['спосіб'],
+      method: f['спосіб'] ?? null,
       price: label(f['видалення'] ?? f['ціна']),
       check: label(f['перевірка']),
       visit: label(f['огляд']),
@@ -145,6 +165,15 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
   });
 }
 
+/** Посилання на пов'язану сторінку (hub.md, related: «адреса | текст»). Чернетку показує лише інша чернетка. */
+export function relatedLink(raw: string | undefined, hubPath: string): { href: string; label: string } | null {
+  if (!raw) return null;
+  const i = raw.indexOf(' | ');
+  const href = raw.slice(0, i);
+  if (isApprovedRoute(hubPath) && !isApprovedRoute(href)) return null;
+  return { href, label: raw.slice(i + 3) };
+}
+
 /** Підстановки в тексти хабу: числа рахуються з offers.md, тому не розходяться з картками. */
 export function serviceFill(service: string): (text: string) => string {
   const { items } = serviceOffers(service);
@@ -153,6 +182,7 @@ export function serviceFill(service: string): (text: string) => string {
   const visit = minPrice(items.flatMap((i) => [i.fields['огляд'], i.fields['з дерматоскопією']]));
   const vars: Record<string, string> = {
     cities: String(new Set(items.map((i) => i.fields['слаг'])).size),
+    price_min: removal === null ? '' : formatPrice(removal),
     removal_min: removal === null ? '' : formatPrice(removal),
     check_min: check === null ? '' : formatPrice(check),
     visit_min: visit === null ? '' : formatPrice(visit),
