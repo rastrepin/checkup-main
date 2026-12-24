@@ -1,16 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import BookingFlow from '@/components/city/BookingFlow';
 import { serviceBookingLabels } from '@/lib/services/booking';
 import type { ServiceOffer } from '@/lib/services/content';
 
-// Ціни і клініки хабу послуги. Усі картки є в HTML, вибір міста лише ховає зайві (як OffersArea хабів діагнозів).
-// До вибору міста видно перші COLLAPSED карток, решту відкриває кнопка.
+// Ціни і клініки хабу послуги. До вибору міста карток не видно, після – лише клініки цього міста
+// (рішення Ігоря 24.12.2026). Усі картки є в HTML, вибір міста лише показує потрібні.
 // Форма – спільний BookingFlow, одна на сторінку: клініку бере з натиснутої картки, маршрут заявок не змінено.
-
-const COLLAPSED = 6;
 
 const CHIP =
   'min-h-11 px-4 rounded-[var(--radius-pill)] border-[1.5px] text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]';
@@ -25,9 +23,14 @@ interface Props {
 
 export default function ServiceOffers({ offers, service, cta, checkLabel }: Props) {
   const [city, setCity] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
   const cities = offers.filter((o, i) => offers.findIndex((x) => x.city === o.city) === i);
+
+  // На телефоні перелік міст займає екран: підводимо картку в видиму частину.
+  useEffect(() => {
+    if (city) list.current?.querySelector('li:not([hidden])')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [city]);
 
   // BookingFlow слухає подію після монтування; ефекти дочірнього компонента виконуються раніше за цей.
   useEffect(() => {
@@ -47,7 +50,7 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
             key={c.city}
             type="button"
             aria-pressed={city === c.city}
-            onClick={() => setCity(city === c.city ? null : c.city)}
+            onClick={() => setCity(c.city)}
             className={`${CHIP} ${city === c.city ? 'border-link bg-[var(--brand-primary-soft)] text-link font-semibold' : 'border-[var(--border)] bg-white text-ink'}`}
           >
             {c.cityName}
@@ -55,9 +58,9 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
         ))}
       </div>
 
-      <ul className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
-        {offers.map((o, i) => (
-          <li key={`${o.city}-${o.clinicSlug}`} hidden={city !== null ? city !== o.city : !all && i >= COLLAPSED}>
+      <ul ref={list} className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
+        {offers.map((o) => (
+          <li key={`${o.city}-${o.clinicSlug}`} hidden={city !== o.city} className="scroll-mt-6 scroll-mb-28">
             <article className="h-full flex flex-col bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
               <h3 className="text-[19px] font-bold text-ink leading-snug">{o.cityName}</h3>
               <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
@@ -92,16 +95,6 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
           </li>
         ))}
       </ul>
-
-      {city === null && !all && offers.length > COLLAPSED && (
-        <button
-          type="button"
-          className={`mt-6 w-full sm:w-auto ${buttonClass({ variant: 'secondary', size: 'lg' })}`}
-          onClick={() => setAll(true)}
-        >
-          Показати всі клініки ({offers.length})
-        </button>
-      )}
 
       {booking && (
         <BookingFlow
