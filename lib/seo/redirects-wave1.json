@@ -369,11 +369,11 @@
   },
   {
     "source": "/ukr/online/doctors/tproduct/564327524-419768279241-kvashenko-valentina-pavlvna",
-    "destination": "/ukr/doctors/kvashenko-valentyna",
+    "destination": "/ukr/rplus",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Квашенко Валентина Павлівна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Квашенко Валентина Павлівна, R+ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 24.12)"
   },
   {
     "source": "/ukr/online/doctors/tproduct/564327524-912380653831-sapozhak-nna-mikolavna",
@@ -385,11 +385,11 @@
   },
   {
     "source": "/ukr/online/doctors/tproduct/564327524-244795667751-dobrogorska-lesya-danilvna",
-    "destination": "/ukr/doctors/dobrohorska-lesia",
+    "destination": "/ukr/rplus",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Доброгорська Леся Данилівна, R+ – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+    "note": "Картка лікаря Доброгорська Леся Данилівна, R+ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 24.12)"
   },
   {
     "source": "/proverka-zreniya/kiev/tproduct/759889294-655540926072-lavrik-natalya-sergvna",
