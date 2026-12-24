@@ -39,7 +39,6 @@ export interface ClinicTypicalPageProps {
     /** false – меню міста в шапці ще немає (хаб на Tilda): шапка і підвал без міста. */
     hasNav: boolean;
   };
-  eyebrow: string;
   heroPhoto: { src: string; w: number; h: number; alt: string };
   /** Адреси для розмітки: одна філія – сама клініка, кілька – department. */
   locations: { name: string; street: string; hours: string[] }[];
@@ -60,7 +59,7 @@ function Heading({ s }: { s: ClinicSection }) {
   );
 }
 
-export default function ClinicTypicalPage({ content, data, name, city, eyebrow, heroPhoto, locations, programs = [], bookingBranches, clinicId, clinicSlug }: ClinicTypicalPageProps) {
+export default function ClinicTypicalPage({ content, data, name, city, heroPhoto, locations, programs = [], bookingBranches, clinicId, clinicSlug }: ClinicTypicalPageProps) {
   const S = content.sections;
   const url = `${SITE_URL}/ukr/${content.front.slug}`;
   const nav = city.hasNav ? city.slug : null;
@@ -190,7 +189,6 @@ export default function ClinicTypicalPage({ content, data, name, city, eyebrow, 
               <span aria-current="page">{name}</span>
             </nav>
           }
-          eyebrow={eyebrow}
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           cta={

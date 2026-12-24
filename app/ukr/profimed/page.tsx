@@ -44,7 +44,6 @@ export default async function Page() {
       data={data}
       name="ПрофіМед"
       city={{ slug: 'khmelnytskyi', name: 'Хмельницький', hubLabel: 'Check-up у Хмельницькому', hubHref: '/ukr/khmelnytskyi', hasNav: false }}
-      eyebrow="Клініка у Хмельницькому"
       heroPhoto={PHOTO}
       locations={[
         { name: 'Приватна поліклініка «ПрофіМед»', street: 'вул. Володимирська, 66', hours: ['Mo-Fr 08:00-20:00', 'Sa 09:00-15:00', 'Su 09:00-12:00'] },

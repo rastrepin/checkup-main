@@ -44,7 +44,6 @@ export default async function Page() {
       data={data}
       name="БоМед"
       city={{ slug: 'khmelnytskyi', name: 'Хмельницький', hubLabel: 'Check-up у Хмельницькому', hubHref: '/ukr/khmelnytskyi', hasNav: false }}
-      eyebrow="Клініка у Хмельницькому"
       heroPhoto={PHOTO}
       locations={[
         { name: 'Медичний центр БоМед', street: 'вул. Зарічанська, 11Е', hours: ['Mo-Fr 09:00-19:00', 'Sa 09:00-14:00'] },
