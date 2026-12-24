@@ -44,7 +44,6 @@ export default async function Page() {
       data={data}
       name="Медичний центр «Статус»"
       city={{ slug: 'vinnytsia', name: 'Вінниця', hubLabel: 'Check-up у Вінниці', hubHref: '/ukr/vinnytsia', hasNav: true }}
-      eyebrow="Клініка у Вінниці"
       heroPhoto={PHOTO}
       locations={[
         { name: 'Медичний центр «Статус»', street: 'вул. Келецька, 121', hours: ['Mo-Fr 08:30-20:00', 'Sa 09:00-15:00'] },

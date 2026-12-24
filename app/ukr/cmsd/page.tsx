@@ -105,7 +105,6 @@ export default async function Page() {
       data={data}
       name="ЦМСД"
       city={{ slug: 'poltava', name: 'Полтава', hubLabel: 'Check-up у Полтаві', hubHref: '/ukr/poltava', hasNav: true }}
-      eyebrow="Клініка в Полтаві"
       heroPhoto={PHOTO}
       locations={[
         { name: 'ЦМСД', street: 'вул. Симона Петлюри, 3', hours: ['Mo-Fr 08:00-20:00', 'Sa-Su 09:00-16:00'] },
