@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
 import ClinicTypicalPage from '@/components/clinic/ClinicTypicalPage';
 import { readClinic, readClinicData } from '@/lib/clinics/content';
+import { loadCheckupBranches } from '@/lib/clinics/checkup-branches';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Сторінка клініки на основному домені: МЦ «Статус», Вінниця (правило Ігоря 23.12.2026: «лайт» – без лікарів).
 // Тексти – content/clinics/status.md, дані – content/clinics/status.data.json; збірка – ClinicTypicalPage.
-// Клініки ще немає в базі: заявка йде в контрольний чат.
+// Програм у базі немає. Заявки – канал клініки status-vinnytsia (пошта, рішення Ігоря 24.12).
 // Перемикання = адреса в approved-routes.json; до того – чернетка (?drafts=1 на прев'ю).
 
 export const revalidate = 3600;
 
 const SLUG = 'status';
 const URL = `${SITE_URL}/ukr/${SLUG}`;
+const CLINIC_ID = 'e9c92a2d-c6f3-48f0-b21a-a03504cf1ff6';
 const PHOTO = { src: '/assets/clinics/status/klinika.jpg', w: 740, h: 568, alt: 'Медичний центр Статус, ТЦ Plaza Park, вул. Келецька, 121, Вінниця' };
 
 const content = readClinic(SLUG);
@@ -34,6 +36,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
+  const bookingBranches = await loadCheckupBranches(CLINIC_ID);
+
   return (
     <ClinicTypicalPage
       content={content}
@@ -45,9 +49,9 @@ export default async function Page() {
       locations={[
         { name: 'Медичний центр «Статус»', street: 'вул. Келецька, 121', hours: ['Mo-Fr 08:30-20:00', 'Sa 09:00-15:00'] },
       ]}
-      bookingBranches={[]}
-      clinicId=""
-      clinicSlug=""
+      bookingBranches={bookingBranches}
+      clinicId={CLINIC_ID}
+      clinicSlug={content.front.clinic_slug}
     />
   );
 }
