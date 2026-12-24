@@ -560,6 +560,78 @@
     "note": "Картка лікаря Дев’яткіна Маргарита Володимирівна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка)"
   },
   {
+    "source": "/ukr/cmsd/tproduct/866568142-703415899782-chirva-lyudmila-anatolvna",
+    "destination": "/ukr/cmsd",
+    "class": "tproduct-doctor",
+    "city": "poltava",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чирва Людмила Анатоліївна, ЦМСД – лікаря немає на сайті клініки (cmsd.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/cmsd/tproduct/866568142-792259936902-semenkova-yulya-vanvna",
+    "destination": "/ukr/cmsd",
+    "class": "tproduct-doctor",
+    "city": "poltava",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Семенкова Юлія Іванівна, ЦМСД – лікаря немає на сайті клініки (cmsd.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-467416672791-yatsyuk-oleksandr-mikolaiovich",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Яцюк Олександр Миколайович, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-540988600681-zhadan-mikola-mikolaiovich",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жадан Микола Миколайович, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-893336812791-dyak-alna-vyacheslavvna",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дяк Аліна Вячеславівна, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-346389807541-rizhak-anna-vladislavvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Рижак Анна Владиславівна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-365778739351-troparchuk-miroslava-olegvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Тропарчук Мирослава Олегівна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-456331882211-kopanva-natalya-vtalvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Копанєва Наталія Віталіївна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-358690719801-slyusar-valentina-anatolvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Слюсарь Валентина Анатоліївна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
     "source": "/ukr/biomed",
     "destination": "/ukr/lviv",
     "class": "tilda-clinic-removed",
