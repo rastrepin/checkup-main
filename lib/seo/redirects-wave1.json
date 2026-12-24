@@ -233,11 +233,11 @@
   },
   {
     "source": "/ukr/healthyandhappy/tproduct/750423432-109702869692-vataga-gor-oleksiovich",
-    "destination": "/ukr/doctors/vataha-ihor",
+    "destination": "/ukr/healthyandhappy",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Ватага Ігор Олексійович, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Ватага Ігор Олексійович, Healthy & Happy – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-693975764891-timofva-natalya-olegvna",
@@ -257,19 +257,19 @@
   },
   {
     "source": "/ukr/klinika-dobrogo-doktora/tproduct/519382150-595840708771-sarzhina-olesya-vktorvna",
-    "destination": "/ukr/doctors/sarzhyna-olesia",
+    "destination": "/ukr/klinika-dobrogo-doktora",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Саржина Олеся Вікторівна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Саржина Олеся Вікторівна, Клініка Доброго Доктора – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-423567836591-gorzov-anton-antonovich",
-    "destination": "/ukr/doctors/horzov-anton",
+    "destination": "/ukr/outre-clinic",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Горзов Антон Антонович, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Горзов Антон Антонович, OUTRÉ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-136889956631-zdolnk-nna-oleksandrvna",
@@ -281,11 +281,11 @@
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-211227240311-scherbak-marya-oleksandrvna",
-    "destination": "/ukr/doctors/shcherbak-mariia",
+    "destination": "/ukr/outre-clinic",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Щербак Марія Олександрівна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Щербак Марія Олександрівна, OUTRÉ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/ukr/doctors/kyiv/tproduct/799027467-898117297991-nikonets-anna-vtavna",
@@ -313,11 +313,11 @@
   },
   {
     "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-149211332701-deineko-tetyana-sergvna",
-    "destination": "/ukr/doctors/deineko-tetiana",
+    "destination": "/ukr/reproduktyvna-klinika-lita",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Дейнеко Тетяна Сергіївна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Дейнеко Тетяна Сергіївна, LITA – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/ukr/likar-vladykina-nataliya-volodymyrivna",
@@ -329,11 +329,11 @@
   },
   {
     "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-104266605201-petruk-svtlana-valentinvna",
-    "destination": "/ukr/doctors/petruk-svitlana",
+    "destination": "/ukr/reproduktyvna-klinika-lita",
     "class": "tproduct-doctor",
     "city": "kiev",
     "match": "tproduct-id",
-    "note": "Картка лікаря Петрук Світлана Валентинівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+    "note": "Картка лікаря Петрук Світлана Валентинівна, LITA – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
   },
   {
     "source": "/adonis",

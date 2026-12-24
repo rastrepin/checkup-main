@@ -120,6 +120,36 @@
     "note": "ОН Клінік Харків, сторінка клініки, 22.12.2026"
   },
   {
+    "source": "/onclinic-odessa",
+    "destination": "https://onclinic.check-up.in.ua/ru/odesa",
+    "note": "ОН Клінік Одеса, російська сторінка клініки, 23.12.2026"
+  },
+  {
+    "source": "/onclinic-dnepr",
+    "destination": "https://onclinic.check-up.in.ua/ru/dnipro",
+    "note": "ОН Клінік Дніпро, російська сторінка клініки, 23.12.2026"
+  },
+  {
+    "source": "/onclinic-nikolaev",
+    "destination": "https://onclinic.check-up.in.ua/ru/mykolaiv",
+    "note": "ОН Клінік Миколаїв, російська сторінка клініки, 23.12.2026"
+  },
+  {
+    "source": "/onclinic-poltava",
+    "destination": "https://onclinic.check-up.in.ua/ru/poltava",
+    "note": "ОН Клінік Полтава, російська сторінка клініки, 23.12.2026"
+  },
+  {
+    "source": "/onclinic-cherkassy",
+    "destination": "https://onclinic.check-up.in.ua/ru/cherkasy",
+    "note": "ОН Клінік Черкаси, російська сторінка клініки, 23.12.2026"
+  },
+  {
+    "source": "/onclinic-kropivnickij",
+    "destination": "https://onclinic.check-up.in.ua/ru/kropyvnytskyi",
+    "note": "ОН Клінік Кропивницький, російська сторінка клініки, 23.12.2026"
+  },
+  {
     "source": "/onclinic/kharkov",
     "destination": "https://onclinic.check-up.in.ua/kharkiv",
     "note": "ОН Клінік Харків, сторінка клініки (ru), 22.12.2026"
