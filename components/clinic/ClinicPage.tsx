@@ -280,7 +280,6 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
               <span aria-current="page">{cfg.name}</span>
             </nav>
           }
-          eyebrow="Клініка в Києві"
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           cta={
