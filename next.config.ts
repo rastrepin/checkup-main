@@ -151,6 +151,15 @@ const nextConfig: NextConfig = {
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
+    '/ukr/impulsemedical': ['./content/clinics/*'],
+    '/ukr/healthyandhappy': ['./content/clinics/*'],
+    '/ukr/klinika-dobrogo-doktora': ['./content/clinics/*'],
+    '/ukr/outre-clinic': ['./content/clinics/*'],
+    '/ukr/reproduktyvna-klinika-lita': ['./content/clinics/*'],
+    '/ukr/avz-clinic': ['./content/clinics/*'],
+    '/ukr/adonis': ['./content/clinics/*'],
+    '/ukr/lancet-clinic': ['./content/clinics/*'],
+    '/ukr/viva-clinic': ['./content/clinics/*'],
     '/ukr/top-clinic-denis': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
     // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) і Харкова (…/kharkov) – content/city-template/*.ru.md.
@@ -158,6 +167,9 @@ const nextConfig: NextConfig = {
     '/kharkov': ['./content/city-template/*.md'],
     '/female-checkup/*': ['./content/city-template/*.md'],
     '/male-checkup/*': ['./content/city-template/*.md'],
+    // RU вікові сторінки Харкова (/{female,male}-checkup/{вік}/kharkov) – ключі 4p_plan і 6c_clinic_zone.
+    '/female-checkup/*/kharkov': ['./content/kharkiv/*.md', './content/city-template/*.md'],
+    '/male-checkup/*/kharkov': ['./content/kharkiv/*.md', './content/city-template/*.md'],
   },
   // Проксі на Tilda під час міграції живе в middleware.ts (allow-list
   // lib/seo/approved-routes.json, рішення Р42). Fallback rewrites тут свідомо
@@ -181,6 +193,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     const rules = [
       { source: '/', destination: '/ukr', permanent: true },
+      // Російськомовна політика Tilda → єдина політика на Next.js (23.12.2026).
+      { source: '/policy', destination: '/ukr/policy', statusCode: 301 as const },
 
       // Правила «тематичні RU-сторінки Харкова → /kharkov» (спорт, дитячий, beauty, корпоративний, клініки, COVID,
       // планування вагітності) прибрано 22.12: вони увімкнулися б разом із /kharkov, а ці сторінки лишаються на Tilda

@@ -14,7 +14,10 @@ export const APPROVED_ROUTES: readonly string[] = approved as string[];
 
 // Погоджені сторінки, яких поки немає в /sitemap-next.xml: сторінка вже на домені,
 // але закрита noindex до перевірки на проді. Знімати запис разом із noindex.
-export const SITEMAP_EXCLUDED_ROUTES: readonly string[] = [];
+export const SITEMAP_EXCLUDED_ROUTES: readonly string[] = [
+  // Політика закрита в robots.txt (tilda-robots-disallow.ts), як і була на Tilda.
+  '/ukr/policy',
+];
 
 // Службові адреси, які завжди обслуговує Next.js незалежно від переліку.
 export const SYSTEM_ROUTES: readonly string[] = [

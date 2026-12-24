@@ -1,5 +1,6 @@
 'use client';
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { buttonClass } from '@/components/frame/Button';
 import { programEvents } from '@/lib/ga4';
@@ -53,7 +54,6 @@ export interface BookingFlowLabels {
   contactCall: string;
   consentBefore: string;
   consentLink: string;
-  consentAfter: string;
   error: string;
   submit: string;
   submitting: string;
@@ -87,9 +87,8 @@ export const BOOKING_FLOW_LABELS: BookingFlowLabels = {
   phonePlaceholder: '+38 0__ ___ __ __',
   contactLabel: "Спосіб зв'язку",
   contactCall: 'Дзвінок',
-  consentBefore: 'Погоджуюся на',
-  consentLink: 'обробку персональних даних',
-  consentAfter: 'для запису на обстеження',
+  consentBefore: CONSENT.uk.before,
+  consentLink: CONSENT.uk.link,
   error: 'Не вдалося надіслати. Спробуйте ще раз.',
   submit: 'Залишити заявку',
   submitting: 'Надсилаємо…',
@@ -113,7 +112,7 @@ interface BookingFlowProps {
   labels?: Partial<BookingFlowLabels>;
   /** Валюта цін у формі, дефолт 'UAH'. */
   currency?: Currency;
-  /** Посилання «обробку персональних даних», дефолт '/ukr/policy'. */
+  /** Посилання «Політики конфіденційності» у згоді, дефолт '/ukr/policy'. */
   policyHref?: string;
   /** Готові назви програм для показу: slug → назва. Немає – program.name_ua (ui-kit v1.16.1 §6.14 п. 2). */
   programNames?: Record<string, string>;
@@ -209,7 +208,7 @@ export default function BookingFlow({
   programsComposition,
   labels,
   currency = 'UAH',
-  policyHref = '/ukr/policy',
+  policyHref = POLICY_HREF,
   programNames,
 }: BookingFlowProps) {
   const L = mergeLabels(BOOKING_FLOW_LABELS, labels);
@@ -572,8 +571,7 @@ export default function BookingFlow({
                     {L.consentBefore}{' '}
                     <a href={policyHref} target="_blank" rel="noopener" className="text-[#005485] underline">
                       {L.consentLink}
-                    </a>{' '}
-                    {L.consentAfter}
+                    </a>
                   </span>
                 </label>
 

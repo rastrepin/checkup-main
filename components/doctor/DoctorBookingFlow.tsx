@@ -11,6 +11,7 @@
 // (рядок clinics.slug = 'doctors-consult', LEADS-TRANSPORT-STANDARD §5); program_name – «Консультація: {ПІБ}»;
 // формат – у city (slug) і branch_address (місто, клініка, адреса). entry_point = 'page'.
 
+import { POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
@@ -48,7 +49,6 @@ export interface DoctorBookingLabels {
   commentOptional: string;
   consentBefore: string;
   consentLink: string;
-  consentAfter: string;
   submit: string;
   submitting: string;
   error: string;
@@ -72,7 +72,6 @@ export const DOCTOR_BOOKING_LABELS: DoctorBookingLabels = {
   commentOptional: BOOKING_FLOW_LABELS.dateOptional,
   consentBefore: BOOKING_FLOW_LABELS.consentBefore,
   consentLink: BOOKING_FLOW_LABELS.consentLink,
-  consentAfter: 'для запису на консультацію',
   submit: BOOKING_FLOW_LABELS.submit,
   submitting: BOOKING_FLOW_LABELS.submitting,
   error: BOOKING_FLOW_LABELS.error,
@@ -145,7 +144,7 @@ export default function DoctorBookingFlow({
   clinicSlug,
   formats,
   labels,
-  policyHref = '/ukr/policy',
+  policyHref = POLICY_HREF,
   contactOptions = ['telegram', 'viber'],
 }: {
   /** prefilledDoctor: ПІБ лікаря – у форму і в program_name. */
@@ -376,8 +375,7 @@ export default function DoctorBookingFlow({
                 {L.consentBefore}{' '}
                 <a href={policyHref} target="_blank" rel="noopener" className="text-link underline">
                   {L.consentLink}
-                </a>{' '}
-                {L.consentAfter}
+                </a>
               </span>
             </label>
 

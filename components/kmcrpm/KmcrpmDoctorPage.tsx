@@ -108,7 +108,6 @@ export default function KmcrpmDoctorPage({ doc }: { doc: KmcrpmDoctor }) {
       <main lang="uk" className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        {/* Перелік лікарів ще на Tilda, тому посилання – звичайні <a> з повним завантаженням. */}
         <DoctorHero
           breadcrumbs={
             <nav aria-label="Breadcrumb">
