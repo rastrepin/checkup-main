@@ -1,6 +1,6 @@
 ---
 slug: common
-source: Спільний текст сторінок міст і хабу. Основа – content/onclinic/moles/text.md у checkup-platform (PR #375). Чернетка, Ігор не затвердив.
+source: Спільний текст сторінок міст і хабу. Основа – content/onclinic/moles/text.md у checkup-platform (PR #375). Хаб, Житомир і Вінницю відкрито для Google 24.12.2026 (Ігор: «Відкривай індекс для Гугл»).
 ---
 
 ## fits: Коли звертатися до дерматолога

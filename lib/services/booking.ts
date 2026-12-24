@@ -5,7 +5,6 @@ export function serviceBookingLabels(service: string, clinic: string, cityName: 
   return {
     noProgramHint: `${service}. ${clinic}, ${cityName}.`,
     successTextNoProgram: "Менеджер зв'яжеться з вами найближчим часом і запише на зручний час.",
-    consentAfter: 'для запису до лікаря',
     leadAdditional: 'Послуга: {list}',
   };
 }
