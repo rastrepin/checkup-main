@@ -25,7 +25,8 @@ function doctorsWord(n: number) {
   return 'лікарів';
 }
 
-const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+// Абревіатуру («ЛОР-онколог») лишаємо великими літерами.
+const lower = (s: string) => (/^\p{Lu}{2}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 export default function ClinicDoctorsBySpecialty({ doctors, price }: { doctors: ClinicDoctor[]; price: (n: number) => string }) {
   const groups = new Map<string, ClinicDoctor[]>();

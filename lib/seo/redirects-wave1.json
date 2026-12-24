@@ -726,5 +726,117 @@
     "city": "volyn",
     "match": "path-and-children",
     "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-799167864601-semenova-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/semenova-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Семенова Тетяна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-215179259201-zheltonozka-yulya-borisvna",
+    "destination": "/ukr/doctors/zheltonozka-yuliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Желтонозька Юлія Борисівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-874496302141-ogorodnik-katerina-mihailvna",
+    "destination": "/ukr/doctors/ohorodnyk-kateryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Огородник Катерина Михайлівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-232868928801-alatorskih-anastasya-vgenvna",
+    "destination": "/ukr/doctors/alatorskykh-anastasiia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Алаторських Анастасія Євгеніївна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-177876398891-baranov-oleksandr-vasilovich",
+    "destination": "/ukr/doctors/baranov-oleksandr",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Баранов Олександр Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-361806163382-gapv-oleksandr-vanovich",
+    "destination": "/ukr/doctors/hapieiev-oleksandr",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гапєєв Олександр Іванович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-222602440152-dudnk-mihailo-volodimirovich",
+    "destination": "/ukr/doctors/dudnik-mykhailo",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дудник Михайло Володимирович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-253350124472-savchuk-leond-vasilovich",
+    "destination": "/ukr/doctors/savchuk-leonid",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Савчук Леонід Васильович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-211087305662-kchdzhi-natalya-oleksandrvna",
+    "destination": "/ukr/doctors/kichidzhy-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кічиджи Наталія Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-601213388622-shpilova-olena-oleksandrvna",
+    "destination": "/ukr/doctors/shpylova-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Шпильова Олена Олександрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-147823745582-bugaitsov-sergi-georgiovich",
+    "destination": "/ukr/doctors/buhaitsov-serhii",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бугайцов Сергій Георгійович, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-972692837612-tereschenko-nna-valentinvna",
+    "destination": "/ukr/mediland",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Терещенко Інна Валентинівна, Mediland – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 24.12)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-275136529522-kisla-nna-volodimirvna",
+    "destination": "/ukr/doctors/kysla-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кисла Інна Володимирівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-421092200441-tashova-svtlana-petrvna",
+    "destination": "/ukr/doctors/tashova-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ташова Світлана Петрівна, Mediland – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
   }
 ]
