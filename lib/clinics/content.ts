@@ -7,7 +7,8 @@ import { join } from 'node:path';
 // цитата – «> текст» і наступний рядок «— Автор»; рядок «Далі:» – решта тексту йде під «Показати більше» (more).
 
 export interface ClinicQuote { text: string; author: string }
-export interface ClinicMore { paragraphs: string[]; list: string[] }
+/** Прихований текст: абзаци і переліки в порядку файлу. */
+export type ClinicMore = (string | string[])[];
 export interface ClinicItem { more?: ClinicMore; title: string; paragraphs: string[]; list: string[]; fields: Record<string, string> }
 export interface ClinicSection { more?: ClinicMore; key: string; title: string; paragraphs: string[]; list: string[]; quote?: ClinicQuote; items: ClinicItem[] }
 export interface ClinicContent { front: Record<string, string>; sections: Record<string, ClinicSection> }
@@ -23,7 +24,7 @@ export interface ClinicData {
   founder?: { photo: string; w: number; h: number };
 }
 
-function parseBody(lines: string[], target: ClinicMore & { fields?: Record<string, string>; more?: ClinicMore }, onQuote?: (q: ClinicQuote) => void) {
+function parseBody(lines: string[], target: { paragraphs: string[]; list: string[]; fields?: Record<string, string>; more?: ClinicMore }, onQuote?: (q: ClinicQuote) => void) {
   let para: string[] = [];
   const flush = () => {
     if (para.length) target.paragraphs.push(para.join(' '));
@@ -34,8 +35,7 @@ function parseBody(lines: string[], target: ClinicMore & { fields?: Record<strin
     if (!l) { flush(); continue; }
     if (l === 'Далі:') {
       flush();
-      target.more = { paragraphs: [], list: [] };
-      parseBody(lines.slice(i + 1), target.more);
+      target.more = parseMore(lines.slice(i + 1));
       return;
     }
     if (l.startsWith('> ')) {
@@ -58,6 +58,17 @@ function parseBody(lines: string[], target: ClinicMore & { fields?: Record<strin
     para.push(l);
   }
   flush();
+}
+
+function parseMore(lines: string[]): ClinicMore {
+  const more: ClinicMore = [];
+  for (const line of lines.map((l) => l.trim()).filter(Boolean)) {
+    const last = more[more.length - 1];
+    if (!line.startsWith('- ')) more.push(line);
+    else if (Array.isArray(last)) last.push(line.slice(2));
+    else more.push([line.slice(2)]);
+  }
+  return more;
 }
 
 /** dir – інша папка з тим самим форматом .md (напр. content/screening). */

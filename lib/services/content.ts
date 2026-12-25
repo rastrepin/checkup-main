@@ -1,4 +1,4 @@
-import { readClinic, type ClinicContent, type ClinicItem } from '@/lib/clinics/content';
+import { readClinic, type ClinicContent, type ClinicItem, type ClinicMore } from '@/lib/clinics/content';
 import { formatPrice } from '@/lib/format/price';
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -48,10 +48,13 @@ const NO_CLINIC: ServiceClinic = { id: '', branches: [] };
 
 /** Позначка в тексті «це ще підтверджує лікар або клініка». На сторінку не потрапляє. */
 const UNCONFIRMED = '[УТОЧНИТИ';
-const UNCONFIRMED_SENTENCE = /[^.!?]*[.!?]?\s*\[УТОЧНИТИ[^\]]*\]/g;
+const UNCONFIRMED_SENTENCE = /[^.!?]*[.!?]?\s*\[УТОЧНИТИ[^\]]*\](?:\.(?=\s|$))?/g;
 
 const confirmed = (texts: string[]) =>
   texts.map((t) => (t.includes(UNCONFIRMED) ? t.replace(UNCONFIRMED_SENTENCE, '').trim() : t)).filter(Boolean);
+
+const confirmedMore = (more: ClinicMore): ClinicMore =>
+  more.flatMap((b): ClinicMore => (Array.isArray(b) ? [confirmed(b)] : confirmed([b]))).filter((b) => b.length > 0);
 
 /**
  * Речення з позначкою [УТОЧНИТИ] прибираємо з тексту. Питання FAQ ховаємо повністю: без одного речення
@@ -67,11 +70,11 @@ export function readService(service: string, file: string): ClinicContent {
     if (s.key === 'faq') s.items = s.items.filter((i) => !i.paragraphs.some((p) => p.includes(UNCONFIRMED)));
     s.paragraphs = confirmed(s.paragraphs);
     s.list = confirmed(s.list);
-    if (s.more) s.more = { paragraphs: confirmed(s.more.paragraphs), list: confirmed(s.more.list) };
+    if (s.more) s.more = confirmedMore(s.more);
     for (const i of s.items) {
       i.paragraphs = confirmed(i.paragraphs);
       i.list = confirmed(i.list);
-      if (i.more) i.more = { paragraphs: confirmed(i.more.paragraphs), list: confirmed(i.more.list) };
+      if (i.more) i.more = confirmedMore(i.more);
     }
   }
   return content;

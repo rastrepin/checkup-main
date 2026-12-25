@@ -17,6 +17,7 @@ import { citeWith, type Cite } from '@/components/service/SourceMarkers';
 import ServiceQuiz from '@/components/service/ServiceQuiz';
 import { ServiceDangerBlock, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
+import { parseQuiz } from '@/lib/services/quiz';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
@@ -53,8 +54,10 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const urgent = S.signs.items.find((i) => i.title.startsWith('urgent:'));
   const ask = S.price.items.find((i) => i.title.startsWith('ask:'));
   const urgentAfter = S.after.items.find((i) => i.title.startsWith('urgent:'));
-  const plain = (key: string) => S[key].items.filter((i) => !/^(urgent|ask|note):/.test(i.title));
+  const plain = (key: string) => S[key].items.filter((i) => !/^(urgent|ask|note|factors):/.test(i.title));
   const note = (key: string) => S[key].items.find((i) => i.title === 'note:')?.paragraphs ?? [];
+  const noteMore = (key: string) => S[key].items.find((i) => i.title === 'note:')?.more;
+  const factors = S.methods.items.find((i) => i.title.startsWith('factors:'));
   const methods = plain('methods');
   const reviewer = serviceReviewer(front);
   const reviewedText = reviewer && `Медично перевірено: ${reviewer.name}, ${reviewer.role} · ${reviewer.date}`;
@@ -63,7 +66,9 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
-  const faq = S.faq.items.map((q) => ({ q: q.title, a: [...q.paragraphs, ...(q.more?.paragraphs ?? [])].map(fill) }));
+  // Відповідь FAQ уже згорнута, друге розкриття всередині не показуємо.
+  if (S.faq.items.some((q) => q.more)) throw new Error(`${service}: «Далі:» у FAQ не підтримується`);
+  const faq = S.faq.items.map((q) => ({ q: q.title, a: q.paragraphs.map(fill) }));
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -194,25 +199,14 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               </InfoCard>
             ))}
           </div>
+          {factors && <ServiceSubsection cite={cite} item={{ ...factors, title: itemTitle(factors.title) }} />}
           {S.quiz && (
-            <ServiceQuiz
-              title={S.quiz.title}
-              intro={S.quiz.paragraphs}
-              questions={plain('quiz').map((q) => ({
-                title: q.title,
-                options: q.list.map((l) => {
-                  const [label, matters = '', askFor = ''] = l.split('|').map((v) => v.trim());
-                  return { label, matters, ask: askFor };
-                }),
-              }))}
-              note={note('quiz')}
-              offersHref={`#${OFFERS_ID}`}
-            />
+            <ServiceQuiz quiz={parseQuiz(S.quiz)} offersHref={`#${OFFERS_ID}`} />
           )}
           {note('methods').length > 0 && <div className="max-w-[720px]"><ServiceParagraphs cite={cite} items={note('methods')} /></div>}
         </Section>
 
-        <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={S.offers.paragraphs[0]} />
+        <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={S.offers.paragraphs} />
         <div className="bg-[var(--zone-program-bg)]">
           <div className="flow-root max-w-[1200px] mx-auto px-[var(--space-gutter)] pb-[var(--space-section)]">
             <ServiceOffers
@@ -276,6 +270,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ServiceMore cite={cite} more={S.results.more} />
             <ServiceTable cite={cite} rows={S.results.list} label={S.results.title} />
             <ServiceParagraphs cite={cite} items={note('results')} />
+            <ServiceMore cite={cite} more={noteMore('results')} />
           </Section>
         )}
 
@@ -302,6 +297,8 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ServiceParagraphs cite={cite} items={S.alternatives.paragraphs} />
             <ServiceMore cite={cite} more={S.alternatives.more} />
             <ServiceTable cite={cite} rows={S.alternatives.list} label={S.alternatives.title} />
+            <ServiceParagraphs cite={cite} items={note('alternatives')} />
+            <ServiceMore cite={cite} more={noteMore('alternatives')} />
             {plain('alternatives').map((i) => <ServiceSubsection cite={cite} key={i.title} item={i} />)}
           </Section>
         )}

@@ -118,6 +118,12 @@ export function ServiceParagraphs({ items, cite }: { items: string[]; cite: Cite
   );
 }
 
+/** «*Початок.* решта» – початок абзацу жирним. */
+function lead(text: string, cite: Cite) {
+  const m = text.match(/^\*([^*]+)\*\s*(.*)$/);
+  return m ? <><strong className="font-semibold text-ink">{m[1]}</strong> {cite(m[2])}</> : cite(text);
+}
+
 /** Текст після «Далі:» у .md (§6.17 п.18). Закритий <details>: вміст завжди в HTML. */
 export function ServiceMore({ more, cite }: { more?: ClinicMore; cite: Cite }) {
   if (!more) return null;
@@ -127,7 +133,15 @@ export function ServiceMore({ more, cite }: { more?: ClinicMore; cite: Cite }) {
         <span className="group-open:hidden">Показати більше</span>
         <span className="hidden group-open:inline">Згорнути</span>
       </summary>
-      <ItemBody item={{ title: '', fields: {}, ...more }} cite={cite} className="mt-3 text-text-secondary leading-relaxed" />
+      {more.map((block) => {
+        if (typeof block === 'string') return <p key={block} className="mt-3 text-text-secondary leading-relaxed">{lead(block, cite)}</p>;
+        if (block[0].includes(' | ')) return <ServiceTable key={block[0]} rows={block} label={block[0].split(' | ')[0]} cite={cite} />;
+        return (
+          <ul key={block[0]} className="mt-3 list-disc pl-5 space-y-1.5 text-text-secondary leading-relaxed">
+            {block.map((l) => <li key={l}>{cite(l)}</li>)}
+          </ul>
+        );
+      })}
     </details>
   );
 }
