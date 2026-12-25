@@ -1,7 +1,8 @@
-import { readClinic, type ClinicContent, type ClinicItem } from '@/lib/clinics/content';
+import { readClinic, type ClinicContent, type ClinicItem, type ClinicMore } from '@/lib/clinics/content';
 import { formatPrice } from '@/lib/format/price';
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
+import { parseOfferPlan, type OfferPlan } from '@/lib/services/plan';
 import { db } from '@/lib/supabase';
 import type { BranchLite } from '@/components/city/BookingFlow';
 import type { Metadata } from 'next';
@@ -30,6 +31,10 @@ export interface ServiceOffer {
   clinicId: string;
   /** Рядок під цінами (offers.md, method_label): спосіб послуги або за що ціна. */
   method: string | null;
+  /** Умова клініки, яка впливає на вибір (offers.md, «умова»): чого тут не роблять або за що платять окремо. */
+  limit: string | null;
+  /** Ціна послуги з анестезією (offers.md, «з анестезією»), вже з «грн». */
+  anesthesia: string | null;
   /** Ціна послуги, вже з «грн»; немає на сайті клініки – null. */
   price: string | null;
   /** Перевірка без самої послуги (напр. дерматоскопія), ціна окремо від прийому. */
@@ -40,12 +45,44 @@ export interface ServiceOffer {
   /** Філія для заявки – лише коли вона в місті одна. */
   branches: BranchLite[];
   page: string | null;
+  /** Склад і бюджет за сценаріями (lib/services/plan.ts); рядків складу в offers.md немає – null. */
+  plan: OfferPlan | null;
 }
 
 const NO_CLINIC: ServiceClinic = { id: '', branches: [] };
 
+/** Позначка в тексті «це ще підтверджує лікар або клініка». На сторінку не потрапляє. */
+const UNCONFIRMED = '[УТОЧНИТИ';
+const UNCONFIRMED_SENTENCE = /[^.!?]*[.!?]?\s*\[УТОЧНИТИ[^\]]*\](?:\.(?=\s|$))?/g;
+
+const confirmed = (texts: string[]) =>
+  texts.map((t) => (t.includes(UNCONFIRMED) ? t.replace(UNCONFIRMED_SENTENCE, '').trim() : t)).filter(Boolean);
+
+const confirmedMore = (more: ClinicMore): ClinicMore =>
+  more.flatMap((b): ClinicMore => (Array.isArray(b) ? [confirmed(b)] : confirmed([b]))).filter((b) => b.length > 0);
+
+/**
+ * Речення з позначкою [УТОЧНИТИ] прибираємо з тексту. Питання FAQ ховаємо повністю: без одного речення
+ * відповідь втрачає зміст. Погоджена адреса з такою позначкою зупиняє білд.
+ */
 export function readService(service: string, file: string): ClinicContent {
-  return readClinic(file, `content/services/${service}`);
+  const content = readClinic(file, `content/services/${service}`);
+  if (!JSON.stringify(content.sections).includes(UNCONFIRMED)) return content;
+  if (isApprovedRoute(servicePath(service))) {
+    throw new Error(`content/services/${service}/${file}.md: є позначки [УТОЧНИТИ], сторінку відкривати не можна`);
+  }
+  for (const s of Object.values(content.sections)) {
+    if (s.key === 'faq') s.items = s.items.filter((i) => !i.paragraphs.some((p) => p.includes(UNCONFIRMED)));
+    s.paragraphs = confirmed(s.paragraphs);
+    s.list = confirmed(s.list);
+    if (s.more) s.more = confirmedMore(s.more);
+    for (const i of s.items) {
+      i.paragraphs = confirmed(i.paragraphs);
+      i.list = confirmed(i.list);
+      if (i.more) i.more = confirmedMore(i.more);
+    }
+  }
+  return content;
 }
 
 export const servicePath = (service: string, city?: string) => `/ukr/${service}${city ? `/${city}` : ''}`;
@@ -106,6 +143,12 @@ export async function loadServiceClinics(slugs: string[]): Promise<Record<string
   }
 }
 
+/** Рядок рецензента – лише зі згодою лікаря у front matter hub.md (reviewer_consent: так). */
+export function serviceReviewer(front: Record<string, string>): { name: string; role: string; date: string } | null {
+  if (front.reviewer_consent !== 'так' || !front.reviewer || !front.reviewer_role || !front.reviewed) return null;
+  return { name: front.reviewer, role: front.reviewer_role, date: front.reviewed };
+}
+
 export const clinicOf = (clinics: Record<string, ServiceClinic>, slug: string) => clinics[slug] ?? NO_CLINIC;
 
 /** Сторінка міста, на яку можна посилатися: відкрита, або чернетка з чернетки хабу (для перегляду на прев'ю). */
@@ -141,12 +184,15 @@ function checksOf(service: string): ClinicItem[] {
 }
 
 export async function loadServiceOffers(service: string): Promise<ServiceOffer[]> {
-  const { items } = serviceOffers(service);
+  const { front, items } = serviceOffers(service);
   const clinics = await loadServiceClinics(items.map((i) => i.fields['канал']));
   const label = (v?: string) => (v ? priceLabel(v) : null);
   return items.map((i) => {
     const f = i.fields;
     const clinic = clinicOf(clinics, f['канал']);
+    const own = (f['адреси'] ?? '').split('; ').filter(Boolean);
+    // «адреси точні: так» – послугу роблять лише в цих філіях клініки.
+    const branches = f['адреси точні'] === 'так' ? clinic.branches.filter((b) => own.includes(b.address_ua)) : clinic.branches;
     return {
       city: f['слаг'],
       cityName: i.title,
@@ -154,13 +200,16 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       clinicSlug: f['канал'],
       clinicId: clinic.id,
       method: f['спосіб'] ?? null,
+      limit: f['умова'] ?? null,
       price: label(f['видалення'] ?? f['ціна']),
+      anesthesia: label(f['з анестезією']),
       check: label(f['перевірка']),
       visit: label(f['огляд']),
       visitDermoscopy: label(f['з дерматоскопією']),
-      addresses: clinic.branches.length ? clinic.branches.map((b) => b.address_ua) : (f['адреси'] ?? '').split('; ').filter(Boolean),
-      branches: clinic.branches.length === 1 ? clinic.branches : [],
+      addresses: branches.length ? branches.map((b) => b.address_ua) : own,
+      branches: branches.length === 1 ? branches : [],
       page: linkablePage(i, servicePath(service)),
+      plan: parseOfferPlan(i, front),
     };
   });
 }
