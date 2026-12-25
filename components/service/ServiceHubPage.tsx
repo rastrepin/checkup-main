@@ -41,6 +41,14 @@ export function serviceHubMetadata(service: string): Metadata {
   };
 }
 
+function RelatedLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-link hover:underline">
+      {label}
+    </a>
+  );
+}
+
 export default async function ServiceHubPage({ service }: { service: string }) {
   const { front, sections: S } = readService(service, 'hub');
   const sources = readService(service, 'common').sections.sources;
@@ -51,6 +59,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const offers = await loadServiceOffers(service);
   const url = `${SITE_URL}${servicePath(service)}`;
   const related = relatedLink(front.related, servicePath(service));
+  const beforeRelated = relatedLink(front.before_related, servicePath(service));
   const urgent = S.signs.items.find((i) => i.title.startsWith('urgent:'));
   const ask = S.price.items.find((i) => i.title.startsWith('ask:'));
   const urgentAfter = S.after.items.find((i) => i.title.startsWith('urgent:'));
@@ -172,6 +181,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
             <ServiceParagraphs cite={cite} items={S.before.paragraphs.map(fill)} />
             <ServiceMore cite={cite} more={S.before.more} />
+            {beforeRelated && <RelatedLink {...beforeRelated} />}
           </Section>
         )}
 
@@ -308,11 +318,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <ServiceParagraphs cite={cite} items={S.after.paragraphs} />
           <ServiceMore cite={cite} more={S.after.more} />
           {urgentAfter && <ServiceDangerBlock cite={cite} title={itemTitle(urgentAfter.title)} item={urgentAfter} />}
-          {related && (
-            <a href={related.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-link hover:underline">
-              {related.label}
-            </a>
-          )}
+          {related && <RelatedLink {...related} />}
         </Section>
 
         <Section tone={tone(extras.length + 1)} width="read" id="pytannia">
