@@ -103,7 +103,9 @@ export function parseOfferPlan(item: ClinicItem, front: Record<string, string>):
       value: amount === null ? front[status] : formatPrice(amount),
       strong: amount !== null || value === 'входить',
     };
-    return { row, amount };
+    // Ціни ще немає, а оплата можлива: такий рядок іде в «Разом відомо N + …».
+    const open = amount === null && (value === 'окремо' || value === 'не підтверджено');
+    return { row, amount, open };
   });
   const unavailable = keys(item.fields['недоступно']);
   const unclear = keys(item.fields['під питанням']);
@@ -115,7 +117,7 @@ export function parseOfferPlan(item: ClinicItem, front: Record<string, string>):
     const priced = known.filter(({ amount }) => amount !== null);
     if (priced.length === 0) return null;
     const total = formatPrice(priced.reduce((s, { amount }) => s + (amount ?? 0), 0));
-    const open = known.filter(({ row }) => !row.strong).map(({ row }) => lowerFirst(row.name));
+    const open = known.filter((r) => r.open).map(({ row }) => lowerFirst(row.name));
     return { full: open.length === 0, value: open.length ? `${total} + ${open.join(', ')}` : total };
   };
   return {
