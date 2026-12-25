@@ -23,6 +23,8 @@ interface Props {
   priceLabel?: string;
   priceNone?: string;
   methodLabel?: string;
+  /** Назва рядка другої ціни (offers.md, anesthesia_label); немає – рядка немає. */
+  anesthesiaLabel?: string;
 }
 
 export default function ServiceOffers({
@@ -33,6 +35,7 @@ export default function ServiceOffers({
   priceLabel = 'Видалення',
   priceNone = 'після огляду',
   methodLabel = 'Спосіб',
+  anesthesiaLabel,
 }: Props) {
   const [city, setCity] = useState<string | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -78,6 +81,9 @@ export default function ServiceOffers({
               <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
               <dl className="mt-4 text-[15px]">
                 <OfferRow label={priceLabel} value={o.price ?? priceNone} strong={o.price !== null} />
+                {anesthesiaLabel && (
+                  <OfferRow label={anesthesiaLabel} value={o.anesthesia ?? 'уточнюйте'} strong={o.anesthesia !== null} />
+                )}
                 {checkLabel && (o.check || !o.visitDermoscopy) && (
                   <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
                 )}

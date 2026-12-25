@@ -910,5 +910,10 @@
     "city": "sumy",
     "match": "tproduct-id",
     "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/screening/kolonoskopiya",
+    "destination": "/ukr/kolonoskopiya",
+    "match": "path"
   }
 ]

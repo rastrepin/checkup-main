@@ -1,0 +1,108 @@
+import type { ClinicItem } from '@/lib/clinics/content';
+
+// Блоки необов'язкових розділів хабу послуги (ui-kit v1.33 §6.17). Тексти – content/services/<послуга>/hub.md.
+
+/** Підрозділ з переліком: абзац із двокрапкою в кінці – вступ до переліку, решта абзаців – після нього. */
+function ItemBody({ item, className }: { item: ClinicItem; className: string }) {
+  const before = !item.list.length ? item.paragraphs.length : item.paragraphs[0]?.endsWith(':') ? 1 : 0;
+  const intro = item.paragraphs.slice(0, before);
+  const rest = item.paragraphs.slice(before);
+  return (
+    <>
+      {intro.map((p) => <p key={p} className={className}>{p}</p>)}
+      {item.list.length > 0 && (
+        <ul className="mt-3 list-disc pl-5 space-y-1.5 text-text-secondary leading-relaxed">
+          {item.list.map((l) => <li key={l}>{l}</li>)}
+        </ul>
+      )}
+      {rest.map((p) => <p key={p} className={className}>{p}</p>)}
+    </>
+  );
+}
+
+/** Підрозділ «### Назва» у колонці читання. */
+export function ServiceSubsection({ item }: { item: ClinicItem }) {
+  return (
+    <div className="mt-[var(--space-block)] max-w-[720px]">
+      <h3 className="text-[19px] font-bold text-ink leading-snug">{item.title}</h3>
+      <ItemBody item={item} className="mt-3 text-text-secondary leading-relaxed" />
+    </div>
+  );
+}
+
+/** «Коли звернутися терміново», «Телефонуйте 103»: один вигляд на всій сторінці. */
+export function ServiceDangerBlock({ title, item }: { title: string; item: ClinicItem }) {
+  return (
+    <div className="mt-[var(--space-block)] max-w-[720px] bg-[var(--danger-bg)] border-[1.5px] border-[var(--danger)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+      <h3 className="text-[18px] font-bold text-[var(--danger-text)] leading-snug">{title}</h3>
+      <ItemBody item={item} className="mt-2 text-text-secondary leading-relaxed" />
+    </div>
+  );
+}
+
+/** Етапи підготовки: лінія зліва, без згортання – підготовку читають повністю. */
+export function ServiceStages({ items }: { items: ClinicItem[] }) {
+  return (
+    <div className="mt-[var(--space-block)] space-y-6">
+      {items.map((i) => (
+        <div key={i.title} className="border-l-2 border-[var(--border)] pl-5">
+          <h3 className="text-[16px] font-bold text-ink leading-snug">{i.title}</h3>
+          <ItemBody item={i} className="mt-2 text-text-secondary leading-relaxed" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ServiceSteps({ items }: { items: string[] }) {
+  return (
+    <ol className="mt-6 space-y-4">
+      {items.map((text, i) => (
+        <li key={text} className="flex items-start gap-3.5">
+          <span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-[var(--brand-primary-soft)] text-link text-[15px] font-bold flex items-center justify-center">
+            {i + 1}
+          </span>
+          <span className="pt-1 text-text-secondary leading-relaxed">{text}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * Таблиця з рядків .md «комірка | комірка», перший рядок – заголовки. Одна розмітка для всіх ширин:
+ * до 768 px рядок стає карткою, комірка має підпис колонки (data-label).
+ */
+export function ServiceTable({ rows, label }: { rows: string[]; label: string }) {
+  const [head, ...body] = rows.map((r) => r.split(' | '));
+  return (
+    <table aria-label={label} className="mt-6 w-full text-left text-[15px] leading-relaxed max-md:block">
+      <thead className="max-md:sr-only">
+        <tr>
+          {head.map((h) => (
+            <th key={h} scope="col" className="py-2 pr-5 align-bottom text-[13px] font-semibold text-text-secondary">{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="max-md:block max-md:space-y-3">
+        {body.map(([first, ...cells]) => (
+          <tr
+            key={first}
+            className="md:border-t md:border-[var(--border)] max-md:block max-md:bg-white max-md:border max-md:border-[var(--border)] max-md:rounded-[var(--radius-lg)] max-md:p-[var(--space-card)]"
+          >
+            <th scope="row" className="align-top font-bold text-ink md:py-3 md:pr-5 max-md:block">{first}</th>
+            {cells.map((c, i) => (
+              <td
+                key={head[i + 1]}
+                data-label={head[i + 1]}
+                className="align-top text-text-secondary md:py-3 md:pr-5 max-md:block max-md:mt-3 max-md:before:block max-md:before:text-[13px] max-md:before:font-bold max-md:before:content-[attr(data-label)]"
+              >
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
