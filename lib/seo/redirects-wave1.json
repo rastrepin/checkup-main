@@ -914,6 +914,9 @@
   {
     "source": "/ukr/screening/kolonoskopiya",
     "destination": "/ukr/kolonoskopiya",
-    "match": "path"
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Старий гайд колоноскопії → хаб послуги (рішення Ігоря 25.12.2026, 1А). Запрацює, коли хаб буде в approved-routes.json"
   }
 ]
