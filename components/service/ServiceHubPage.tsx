@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Header from '@/components/frame/Header';
 import Hero from '@/components/frame/Hero';
@@ -146,7 +147,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <Section tone="white" id="oznaky">
           <ClinicSectionHeading>{S.signs.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.signs.paragraphs} />
-          {S.signs.list.length > 0 && <CheckList items={S.signs.list} />}
+          {S.signs.list.length > 0 && <CheckList items={S.signs.list.map((l, i) => <Fragment key={i}>{cite(l)}</Fragment>)} />}
           {plain('signs').map((i) => <ServiceSubsection cite={cite} key={i.title} item={i} />)}
           {urgent && <ServiceDangerBlock cite={cite} title={itemTitle(urgent.title)} item={urgent} />}
         </Section>
