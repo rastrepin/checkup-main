@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import BookingFlow from '@/components/city/BookingFlow';
-import { PlanBudget, PlanOutside, ScenarioPicker } from '@/components/service/ServicePlan';
+import { PlanBudget, PlanParts, ScenarioPicker } from '@/components/service/ServicePlan';
 import { serviceBookingLabels } from '@/lib/services/booking';
 import { DEFAULT_SCENARIO, SCENARIO_EVENT, lowerFirst, type ScenarioKey, type ServicePlanTexts } from '@/lib/services/plan';
 import type { ServiceOffer } from '@/lib/services/content';
@@ -50,7 +50,7 @@ export default function ServiceOffers({
   const list = useRef<HTMLDivElement>(null);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
   const scenarioName = (key: ScenarioKey) => lowerFirst(plan?.scenarios.find((s) => s.key === key)?.name ?? '');
-  // Сценарій іде в заявку разом із назвою послуги: «Колоноскопія – з анестезією».
+  // Сценарій іде в заявку разом із назвою послуги: «Колоноскопія – огляд з анестезією».
   const requested = plan ? `${service} – ${scenarioName(scenario)}` : service;
   const closed = (o: ServiceOffer) => o.plan?.unavailable.includes(scenario) ?? false;
   const cities = offers.filter((o, i) => offers.findIndex((x) => x.city === o.city) === i);
@@ -149,7 +149,7 @@ export default function ServiceOffers({
         />
       )}
 
-      {plan && city && <ScenarioPicker scenarios={plan.scenarios} value={scenario} onChange={setScenario} />}
+      {plan && <div hidden={!city}><ScenarioPicker texts={plan} value={scenario} onChange={setScenario} /></div>}
 
       <div ref={list}>
         <ul className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
@@ -177,7 +177,7 @@ export default function ServiceOffers({
                         onClick={() => setScenario(s.key)}
                         className="mt-3 min-h-11 text-left text-[15px] font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]"
                       >
-                        Показати бюджет {lowerFirst(s.name)}
+                        Показати бюджет: {lowerFirst(s.name)}
                       </button>
                     ))}
                   </article>
@@ -188,7 +188,7 @@ export default function ServiceOffers({
         )}
       </div>
 
-      {plan?.outside && city && <PlanOutside outside={plan.outside} />}
+      {plan && plan.parts.length > 0 && <div hidden={!city}><PlanParts parts={plan.parts} /></div>}
 
       {booking && (
         <BookingFlow

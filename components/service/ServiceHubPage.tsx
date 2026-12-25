@@ -221,7 +221,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           {note('methods').length > 0 && <div className="max-w-[720px]"><ServiceParagraphs cite={cite} items={note('methods')} /></div>}
         </Section>
 
-        <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={plan?.intro.length ? plan.intro : S.offers.paragraphs} />
+        <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={S.offers.paragraphs} />
         <div className="bg-[var(--zone-program-bg)]">
           <div className="flow-root max-w-[1200px] mx-auto px-[var(--space-gutter)] pb-[var(--space-section)]">
             <ServiceOffers

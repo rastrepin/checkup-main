@@ -6,15 +6,19 @@ import type { Cite } from '@/components/service/SourceMarkers';
 
 /** Підрозділ з переліком: абзац із двокрапкою в кінці – вступ до переліку, решта абзаців – після нього. */
 function ItemBody({ item, className, cite }: { item: ClinicItem; className: string; cite: Cite }) {
-  const before = !item.list.length ? item.paragraphs.length : item.paragraphs[0]?.endsWith(':') ? 1 : 0;
+  // «- день процедури: …» парсер вважає полем «ключ: значення»; тут це звичайний пункт переліку.
+  const fields = Object.entries(item.fields).map(([k, v]) => `${k}: ${v}`);
+  if (fields.length && item.list.length) throw new Error(`«${item.title}»: перелік змішує поля й пункти, порядок загубиться`);
+  const list = fields.length ? fields : item.list;
+  const before = !list.length ? item.paragraphs.length : item.paragraphs[0]?.endsWith(':') ? 1 : 0;
   const intro = item.paragraphs.slice(0, before);
   const rest = item.paragraphs.slice(before);
   return (
     <>
       {intro.map((p) => <p key={p} className={className}>{cite(p)}</p>)}
-      {item.list.length > 0 && (
+      {list.length > 0 && (
         <ul className="mt-3 list-disc pl-5 space-y-1.5 text-text-secondary leading-relaxed">
-          {item.list.map((l) => <li key={l}>{cite(l)}</li>)}
+          {list.map((l) => <li key={l}>{cite(l)}</li>)}
         </ul>
       )}
       {rest.map((p) => <p key={p} className={className}>{cite(p)}</p>)}

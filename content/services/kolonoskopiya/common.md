@@ -20,3 +20,6 @@ source: Джерела хабу, 25.12.2026. Номери відповідают
 - [14] GOV.UK. Bowel cancer screening: having a colonoscopy | https://www.gov.uk/government/publications/bowel-cancer-screening-colonoscopy/bowel-cancer-screening-having-a-colonoscopy-fit
 - [15] Mayo Clinic. Rectal bleeding: when to see a doctor, 2023 | https://mayoclinic.org/symptoms/rectal-bleeding/basics/when-to-see-doctor/sym-20050740
 - [16] American Society of Anesthesiologists. Herbal and dietary supplements and anesthesia, 2020 | https://madeforthismoment.asahq.org/wp-content/uploads/2020/10/ASA_Supplements-Anesthesia_Updated-1.pdf
+- [17] Gloucestershire Hospitals NHS. Having a colonoscopy and polyp removal as an outpatient, 2026 | https://www.gloshospitals.nhs.uk/documents/26612/Having_a_colonoscopy_and_polyp_removal_as_an_outpatient_GHPI1586_04_26.pdf
+- [18] University College London Hospitals NHS. Bowel preparation: morning colonoscopy | https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/bowel-preparation-morning-colonoscopy-klean-prep
+- [19] Royal Free London NHS. Having a colonoscopy: examination of your large bowel | https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/having-colonoscopy-examination-your-large-bowel

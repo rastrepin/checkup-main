@@ -132,7 +132,7 @@ export default function ServiceQuiz({
               <div className="flex w-full flex-col gap-3 sm:flex-row">
                 {scenarios.map((s) => (
                   <ScenarioLink key={s.key} scenario={s.key} href={offersHref} className={buttonClass({ variant: 'secondary', size: 'md' })}>
-                    Бюджет {lowerFirst(s.name)}
+                    Бюджет: {lowerFirst(s.name)}
                   </ScenarioLink>
                 ))}
               </div>

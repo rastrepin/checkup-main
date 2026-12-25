@@ -4,7 +4,8 @@ import type { ClinicItem, ClinicSection } from '@/lib/clinics/content';
 // Хаб-план послуги (ui-kit §6.17 п.20): людина обирає сценарій, картка клініки показує його склад і бюджет.
 // Вмикає розділ «## scenarios:» у hub.md:
 //   абзаци – вступ; «- назва | кому підходить | що входить» – сценарії в порядку SCENARIOS (дві останні частини необов'язкові);
-//   «### known:», «### reserve:», «### reserve_polyp:» – назви груп; «### outside:» і перелік – витрати поза клінікою.
+//   «### known:», «### reserve:», «### outside:» і абзаци – назви груп і пояснення під картками;
+//   «### reserve_polyp:» – коротша назва групи для відомого поліпа.
 // Склад – рядки клініки в offers.md: «- сценарії | група | назва | значення | примітка»:
 //   сценарії – «усі» або «анестезія», «без», «поліп» через кому; група – «відомо» чи «може»;
 //   значення – ціна цифрами, «ціна» чи «з анестезією» (число з однойменного поля клініки)
@@ -27,7 +28,8 @@ export interface ServicePlanTexts {
   known: string;
   reserve: string;
   reservePolyp: string;
-  outside: { title: string; paragraphs: string[]; list: string[] } | null;
+  /** Пояснення частин бюджету під картками: відомо, може додатися, поза клінікою. */
+  parts: { title: string; paragraphs: string[] }[];
   /** Звідки ціни і склад (offers.md, plan_source). Без нього суми не показуємо. */
   source: string;
 }
@@ -71,7 +73,6 @@ export function parsePlanTexts(section: ClinicSection, offersFront: Record<strin
   };
   if (section.list.length !== SCENARIOS.length) throw new Error(`План: потрібно ${SCENARIOS.length} сценарії`);
   if (!offersFront.plan_source) throw new Error('План: немає plan_source в offers.md');
-  const outside = item('outside');
   return {
     title: section.title,
     intro: section.paragraphs,
@@ -82,7 +83,10 @@ export function parsePlanTexts(section: ClinicSection, offersFront: Record<strin
     known: title('known'),
     reserve: title('reserve'),
     reservePolyp: item('reserve_polyp') ? title('reserve_polyp') : title('reserve'),
-    outside: outside ? { title: title('outside'), paragraphs: outside.paragraphs, list: outside.list } : null,
+    parts: ['known', 'reserve', 'outside'].flatMap((key) => {
+      const paragraphs = item(key)?.paragraphs ?? [];
+      return paragraphs.length ? [{ title: title(key), paragraphs }] : [];
+    }),
     source: offersFront.plan_source.replace('{{price_date}}', offersFront.price_date),
   };
 }
