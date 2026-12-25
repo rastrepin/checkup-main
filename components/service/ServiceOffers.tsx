@@ -107,6 +107,7 @@ export default function ServiceOffers({
               {o.method && (
                 <p className="mt-3 text-[15px] text-text-secondary leading-snug">{methodLabel}: {o.method}</p>
               )}
+              {o.limit && <p className="mt-3 text-[15px] text-ink leading-snug">{o.limit}</p>}
               {o.addresses.length > 0 && (
                 <p className="mt-2 text-[14px] text-text-secondary leading-snug">{o.addresses.join('; ')}</p>
               )}
@@ -191,7 +192,10 @@ function OffersOverview({
                   {o.cityName}
                 </button>
               </th>
-              <td className="text-text-secondary md:py-3 md:pr-5 max-md:inline">{o.clinic}</td>
+              <td className="text-text-secondary md:py-3 md:pr-5 max-md:inline">
+                {o.clinic}
+                {o.limit && <span className="block text-[14px] text-ink leading-snug max-md:mb-1">{o.limit}</span>}
+              </td>
               <td className={cell}>
                 <span className={prefix}>{priceLabel}</span>
                 {price(o.price, priceNone)}

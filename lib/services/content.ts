@@ -30,6 +30,8 @@ export interface ServiceOffer {
   clinicId: string;
   /** Рядок під цінами (offers.md, method_label): спосіб послуги або за що ціна. */
   method: string | null;
+  /** Умова клініки, яка впливає на вибір (offers.md, «умова»): чого тут не роблять або за що платять окремо. */
+  limit: string | null;
   /** Ціна послуги з анестезією (offers.md, «з анестезією»), вже з «грн». */
   anesthesia: string | null;
   /** Ціна послуги, вже з «грн»; немає на сайті клініки – null. */
@@ -195,6 +197,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       clinicSlug: f['канал'],
       clinicId: clinic.id,
       method: f['спосіб'] ?? null,
+      limit: f['умова'] ?? null,
       price: label(f['видалення'] ?? f['ціна']),
       anesthesia: label(f['з анестезією']),
       check: label(f['перевірка']),
