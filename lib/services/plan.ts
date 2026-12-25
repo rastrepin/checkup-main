@@ -3,9 +3,9 @@ import type { ClinicItem, ClinicSection } from '@/lib/clinics/content';
 
 // Хаб-план послуги (ui-kit §6.17 п.20): людина обирає сценарій, картка клініки показує його склад і бюджет.
 // Вмикає розділ «## scenarios:» у hub.md:
-//   абзаци – вступ; «- назва | кому підходить | що входить» – сценарії в порядку SCENARIOS (дві останні частини необов'язкові);
-//   «### known:», «### reserve:», «### outside:» і абзаци – назви груп і пояснення під картками;
-//   «### reserve_polyp:» – коротша назва групи для відомого поліпа.
+//   абзаци і перелік – вступ і таблиця варіантів під картками: перший рядок – заголовки колонок, далі «- назва | …» у порядку SCENARIOS;
+//   «### parts:» – заголовок пояснень бюджету;
+//   «### known:», «### reserve:», «### outside:» і абзаци – назви груп у картці і пояснення під картками.
 // Склад – рядки клініки в offers.md: «- сценарії | група | назва | значення | примітка»:
 //   сценарії – «усі» або «анестезія», «без», «поліп» через кому; група – «відомо» чи «може»;
 //   значення – ціна цифрами, «ціна» чи «з анестезією» (число з однойменного поля клініки)
@@ -20,14 +20,14 @@ export const DEFAULT_SCENARIO: ScenarioKey = 'anesthesia';
 /** Подія «обрати сценарій»: її шлють квіз і розвилки, слухає ServiceOffers. */
 export const SCENARIO_EVENT = 'service-scenario';
 
-export interface Scenario { key: ScenarioKey; name: string; fits: string; includes: string }
+export interface Scenario { key: ScenarioKey; name: string }
 export interface ServicePlanTexts {
   title: string;
   intro: string[];
   scenarios: Scenario[];
   known: string;
   reserve: string;
-  reservePolyp: string;
+  partsTitle: string;
   /** Пояснення частин бюджету під картками: відомо, може додатися, поза клінікою. */
   parts: { title: string; paragraphs: string[] }[];
   /** Звідки ціни і склад (offers.md, plan_source). Без нього суми не показуємо. */
@@ -71,18 +71,15 @@ export function parsePlanTexts(section: ClinicSection, offersFront: Record<strin
     if (!found) throw new Error(`План: немає «### ${key}:»`);
     return found.title.slice(key.length + 1).trim();
   };
-  if (section.list.length !== SCENARIOS.length) throw new Error(`План: потрібно ${SCENARIOS.length} сценарії`);
+  if (section.list.length !== SCENARIOS.length + 1) throw new Error(`План: потрібні заголовки колонок і ${SCENARIOS.length} сценарії`);
   if (!offersFront.plan_source) throw new Error('План: немає plan_source в offers.md');
   return {
     title: section.title,
     intro: section.paragraphs,
-    scenarios: section.list.map((line, i) => {
-      const [name, fits = '', includes = ''] = line.split('|').map((v) => v.trim());
-      return { key: SCENARIOS[i], name, fits, includes };
-    }),
+    scenarios: SCENARIOS.map((key, i) => ({ key, name: section.list[i + 1].split(' | ')[0] })),
     known: title('known'),
     reserve: title('reserve'),
-    reservePolyp: item('reserve_polyp') ? title('reserve_polyp') : title('reserve'),
+    partsTitle: title('parts'),
     parts: ['known', 'reserve', 'outside'].flatMap((key) => {
       const paragraphs = item(key)?.paragraphs ?? [];
       return paragraphs.length ? [{ title: title(key), paragraphs }] : [];

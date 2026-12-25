@@ -1,4 +1,4 @@
-import { lowerFirst, type OfferPlan, type PlanRow, type ScenarioKey, type ServicePlanTexts } from '@/lib/services/plan';
+import type { OfferPlan, PlanRow, ScenarioKey, ServicePlanTexts } from '@/lib/services/plan';
 
 // Склад і бюджет сценарію в картці клініки (ui-kit §6.17 п.20). Рядки всіх сценаріїв є в HTML, зайві приховано.
 // Тексти – hub.md («## scenarios:») і offers.md; формат – lib/services/plan.ts.
@@ -18,9 +18,8 @@ export function ScenarioPicker({
 }) {
   return (
     <div className="mt-6">
-      <h3 id="scenario-label" className="text-[19px] font-bold text-ink leading-snug">{texts.title}</h3>
-      {texts.intro.map((p) => <p key={p} className="mt-2 max-w-[720px] text-[15px] text-text-secondary leading-relaxed">{p}</p>)}
-      <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-labelledby="scenario-label">
+      <p id="scenario-label" className={LABEL}>Варіант</p>
+      <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-labelledby="scenario-label">
         {texts.scenarios.map((s) => (
           <label
             key={s.key}
@@ -31,20 +30,6 @@ export function ScenarioPicker({
           </label>
         ))}
       </div>
-      {texts.scenarios.map((s) => (
-        <dl key={s.key} hidden={s.key !== value} className="mt-4 max-w-[720px] space-y-1.5 text-[15px] text-text-secondary leading-relaxed">
-          {s.fits && <ScenarioFact label="Кому підходить" text={s.fits} />}
-          {s.includes && <ScenarioFact label="Що входить" text={s.includes} />}
-        </dl>
-      ))}
-    </div>
-  );
-}
-
-function ScenarioFact({ label, text }: { label: string; text: string }) {
-  return (
-    <div>
-      <dt className="inline font-semibold text-ink">{label}:</dt> <dd className="inline">{lowerFirst(text)}</dd>
     </div>
   );
 }
@@ -69,7 +54,7 @@ export function PlanBudget({ plan, texts, scenario }: { plan: OfferPlan; texts: 
         );
       })}
       <PlanGroup
-        title={scenario === 'polyp' ? texts.reservePolyp : texts.reserve}
+        title={texts.reserve}
         rows={plan.rows.filter((r) => r.group === 'reserve')}
         scenario={scenario}
         hidden={!has('reserve')}
@@ -102,16 +87,19 @@ function PlanGroup({ title, rows, scenario, hidden }: { title: string; rows: Pla
   );
 }
 
-/** З чого складається бюджет: пояснення груп і витрати поза клінікою, без цін. */
-export function PlanParts({ parts }: { parts: ServicePlanTexts['parts'] }) {
+/** «З чого складеться сума»: пояснення груп і витрати поза клінікою, без цін. */
+export function PlanParts({ title: heading, parts }: { title: string; parts: ServicePlanTexts['parts'] }) {
   return (
-    <div className="mt-8 grid gap-x-[var(--space-grid)] gap-y-5 border-t border-[var(--border)] pt-6 md:grid-cols-3">
-      {parts.map(({ title, paragraphs }) => (
-        <div key={title}>
-          <h3 className="text-[17px] font-bold text-ink leading-snug">{title}</h3>
-          {paragraphs.map((p) => <p key={p} className="mt-2 text-[15px] text-text-secondary leading-relaxed">{p}</p>)}
-        </div>
-      ))}
-    </div>
+    <>
+      <h3 className="mt-[var(--space-block)] text-[19px] font-bold text-ink leading-snug">{heading}</h3>
+      <div className="mt-4 grid gap-x-[var(--space-grid)] gap-y-5 md:grid-cols-3">
+        {parts.map(({ title, paragraphs }) => (
+          <div key={title}>
+            <h4 className="text-[17px] font-bold text-ink leading-snug">{title}</h4>
+            {paragraphs.map((p) => <p key={p} className="mt-2 text-[15px] text-text-secondary leading-relaxed">{p}</p>)}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

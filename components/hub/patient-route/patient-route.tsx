@@ -10,7 +10,7 @@ import './patient-route.css'
  * Серверний компонент: увесь текст іде в HTML, розкриття – <details>. Острів (position-picker.tsx) –
  * вибір «Де ви зараз?», вкладки desktop, «Поділитися», події. Фон, відступи і якір дає Section сторінки.
  */
-export function PatientRoute({ route, kind, h2, lead, stages, shareUrl }: PatientRouteProps) {
+export function PatientRoute({ route, kind, h2, lead, stages, shareUrl, cite = (text) => text }: PatientRouteProps) {
   const { order, positions } = ROUTE_KINDS[kind]
   const list = stages.filter((s) => s.summary.trim()).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
   if (list.length === 0) return null
@@ -23,7 +23,7 @@ export function PatientRoute({ route, kind, h2, lead, stages, shareUrl }: Patien
       title={h2}
       order={order}
       positions={positions}
-      stages={list.map(({ id, title, summary }) => ({ id, title, summary }))}
+      stages={list.map(({ id, title, summary }) => ({ id, title, summary: summary.replace(/\s?\[\d+\]/g, '') }))}
       shareUrl={shareUrl}
       intro={
         <>
@@ -34,7 +34,7 @@ export function PatientRoute({ route, kind, h2, lead, stages, shareUrl }: Patien
     >
       <ol className="pr-list" style={{ ['--pr-span' as string]: 60 / list.length }}>
         {list.map((s, i) => (
-          <StageItem key={s.id} stage={s} baseId={base} first={i === 0} last={i === list.length - 1} />
+          <StageItem key={s.id} stage={s} cite={cite} baseId={base} first={i === 0} last={i === list.length - 1} />
         ))}
         {/* Місце для картки «Що далі» на desktop: заповнює острів. */}
         <li className="pr-aside-slot" data-pr-aside />
@@ -52,8 +52,16 @@ function Badges({ place }: { place: 'tab' | 'body' }) {
   )
 }
 
-function StageItem({ stage, baseId, first, last }: { stage: RouteStage; baseId: string; first: boolean; last: boolean }) {
-  const { details = [], links = [] } = stage
+interface StageItemProps {
+  stage: RouteStage
+  cite: NonNullable<PatientRouteProps['cite']>
+  baseId: string
+  first: boolean
+  last: boolean
+}
+
+function StageItem({ stage, cite, baseId, first, last }: StageItemProps) {
+  const { details = [], links = [], urgent, choice } = stage
   const linkList = links.length > 0 && (
     <ul className="pr-links">
       {links.map((l) => (
@@ -83,8 +91,15 @@ function StageItem({ stage, baseId, first, last }: { stage: RouteStage; baseId: 
         <Badges place="body" />
         {stage.timeLabel && <p className="pr-time">{stage.timeLabel}</p>}
         <h3 className="pr-title">{stage.title}</h3>
-        <p className="pr-summary">{stage.summary}</p>
+        <p className="pr-summary">{cite(stage.summary)}</p>
         {stage.budget && <p className="pr-budget">Бюджет кроку: {stage.budget}</p>}
+        {urgent && (
+          <div className="pr-urgent">
+            <h4 className="pr-urgent__title">{cite(urgent.title)}</h4>
+            <ul className="pr-urgent__list">{urgent.list.map((l) => <li key={l}>{cite(l)}</li>)}</ul>
+          </div>
+        )}
+        {choice && <StageChoice choice={choice} cite={cite} name={`${baseId}-${stage.id}-choice`} />}
         {details.length > 0 ? (
           <details className="pr-details">
             <summary className="pr-toggle">
@@ -92,12 +107,30 @@ function StageItem({ stage, baseId, first, last }: { stage: RouteStage; baseId: 
               <RouteIcon name="chevron" width={16} height={16} strokeWidth={2} className="pr-toggle__chevron" />
             </summary>
             <div className="pr-details__inner">
-              {details.map((p) => <p key={p} className="pr-text">{p}</p>)}
+              {details.map((p) => <p key={p} className="pr-text">{cite(p)}</p>)}
               {linkList}
             </div>
           </details>
         ) : linkList}
       </div>
     </li>
+  )
+}
+
+/** Вибір усередині етапу працює на CSS (:has), без JS. Браузер без :has показує всі відповіді одразу. */
+function StageChoice({ choice, cite, name }: { choice: NonNullable<RouteStage['choice']>; cite: StageItemProps['cite']; name: string }) {
+  return (
+    <fieldset className="pr-choice">
+      <legend className="pr-picker__legend">{choice.title}</legend>
+      {choice.options.map(({ label, text }) => (
+        <div key={label} className="pr-choice__option">
+          <label className="pr-pill">
+            <input type="radio" name={name} value={label} className="pr-pill__input" />
+            <span className="pr-pill__text">{label}</span>
+          </label>
+          <p className="pr-choice__text pr-text">{cite(text)}</p>
+        </div>
+      ))}
+    </fieldset>
   )
 }

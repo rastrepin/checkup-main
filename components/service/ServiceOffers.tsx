@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import BookingFlow from '@/components/city/BookingFlow';
-import { PlanBudget, PlanParts, ScenarioPicker } from '@/components/service/ServicePlan';
+import { PlanBudget, ScenarioPicker } from '@/components/service/ServicePlan';
 import { serviceBookingLabels } from '@/lib/services/booking';
 import { DEFAULT_SCENARIO, SCENARIO_EVENT, lowerFirst, type ScenarioKey, type ServicePlanTexts } from '@/lib/services/plan';
 import type { ServiceOffer } from '@/lib/services/content';
@@ -162,7 +162,7 @@ export default function ServiceOffers({
 
         {plan && offers.some((o) => o.city === city && closed(o)) && (
           <>
-            <h3 className="mt-8 text-[17px] font-bold text-ink leading-snug">Цей сценарій тут недоступний</h3>
+            <h3 className="mt-8 text-[17px] font-bold text-ink leading-snug">Цей варіант тут недоступний</h3>
             <ul className="mt-4 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
               {offers.filter((o) => o.city === city && closed(o)).map((o) => (
                 <li key={`${o.city}-${o.clinicSlug}`} className="scroll-mt-6 scroll-mb-28">
@@ -187,8 +187,6 @@ export default function ServiceOffers({
           </>
         )}
       </div>
-
-      {plan && plan.parts.length > 0 && <div hidden={!city}><PlanParts parts={plan.parts} /></div>}
 
       {booking && (
         <BookingFlow

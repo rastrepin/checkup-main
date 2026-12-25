@@ -3,6 +3,8 @@
  * без «Підходу лікаря» і даних відділення (вони лише на сайті лікаря), з набором етапів (kind).
  */
 
+import type { ReactNode } from 'react'
+
 /** surgery – операція (міома, опущення), procedure – процедура без стаціонару (колоноскопія). */
 export type RouteKind = 'surgery' | 'procedure'
 
@@ -26,6 +28,10 @@ export interface RouteStage {
   summary: string
   /** Абзаци під «Детальніше». Немає – розкриття немає, посилання видно одразу. */
   details?: string[]
+  /** «Телефонуйте 103»: видно завжди – не під «Детальніше», а на desktop і тоді, коли відкрито інший етап. */
+  urgent?: { title: string; list: string[] }
+  /** Вибір усередині етапу: одна відповідь відкриває свій текст. Не зберігається і в аналітику не йде: це дані про здоров'я. */
+  choice?: { title: string; options: { label: string; text: string }[] }
   /** Мітка часу над заголовком. */
   timeLabel?: string
   /** Строк під колом етапу на desktop (лише з даних). */
@@ -42,6 +48,8 @@ export interface PatientRouteProps {
   h2: string
   lead?: string
   stages: RouteStage[]
+  /** Маркери джерел [n] у тексті етапів; немає – звичайний текст. */
+  cite?: (text: string) => ReactNode
   /** Адреса сторінки + '#marshrut' (без стану вибору). */
   shareUrl: string
 }
