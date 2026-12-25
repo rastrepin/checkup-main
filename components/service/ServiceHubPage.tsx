@@ -112,7 +112,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           }
           eyebrow={front.eyebrow}
           h1={S.hero.title}
-          lead={S.hero.paragraphs[0]}
+          lead={S.hero.paragraphs.length > 1 ? S.hero.paragraphs.map((p, i) => <p key={p} className={i ? 'mt-3' : ''}>{p}</p>) : S.hero.paragraphs[0]}
           cta={<ButtonLink href={`#${OFFERS_ID}`} variant="structural" size="lg">Обрати місто</ButtonLink>}
           reassurance={
             reviewer ? (
