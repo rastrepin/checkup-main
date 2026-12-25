@@ -15,14 +15,15 @@ import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
 import { citeWith, type Cite } from '@/components/service/SourceMarkers';
 import ServiceQuiz from '@/components/service/ServiceQuiz';
-import { ServiceDangerBlock, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
+import { ServiceDangerBlock, ServiceForks, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
+import { parsePlanTexts } from '@/lib/services/plan';
 import { parseQuiz } from '@/lib/services/quiz';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
 // Тексти – content/services/<послуга>/hub.md, ціни і клініки – offers.md, джерела – common.md.
-// Необов'язкові розділи (ui-kit §6.17): prep, process, results, risks, alternatives – є в hub.md, тоді є й на сторінці.
+// Необов'язкові розділи (ui-kit §6.17): prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
 
 const OFFERS_ID = 'kliniky';
 
@@ -70,7 +71,11 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const methods = plain('methods');
   const reviewer = serviceReviewer(front);
   const reviewedText = reviewer && `Медично перевірено: ${reviewer.name}, ${reviewer.role} · ${reviewer.date}`;
-  const extras = ['prep', 'process', 'results', 'risks', 'alternatives'].filter((k) => S[k]);
+  const plan = S.scenarios ? parsePlanTexts(S.scenarios, offersFront) : undefined;
+  if (plan && offers.some((o) => !o.plan)) throw new Error(`${service}: у хабі-плані кожна клініка має рядки складу`);
+  // Розвилки: «### forks: Заголовок» у «## route:», окремий розділ після «Як проходить».
+  const forks = S.route?.items.find((i) => i.title.startsWith('forks:'));
+  const extras = ['prep', 'process', 'forks', 'results', 'risks', 'alternatives'].filter((k) => (k === 'forks' ? forks : S[k]));
   // Фон секцій після ціни чергується незалежно від того, скільки необов'язкових розділів є.
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
@@ -160,7 +165,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           ]}
         />
 
-        {S.route && (
+        {S.route && S.route.list.length > 0 && (
           <Section tone="muted" id="marshrut">
             <ClinicSectionHeading>{S.route.title}</ClinicSectionHeading>
             <ServiceRoute rows={S.route.list} />
@@ -211,7 +216,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           </div>
           {factors && <ServiceSubsection cite={cite} item={{ ...factors, title: itemTitle(factors.title) }} />}
           {S.quiz && (
-            <ServiceQuiz quiz={parseQuiz(S.quiz)} offersHref={`#${OFFERS_ID}`} />
+            <ServiceQuiz quiz={parseQuiz(S.quiz)} offersHref={`#${OFFERS_ID}`} scenarios={plan?.scenarios.filter((s) => s.key !== 'polyp')} />
           )}
           {note('methods').length > 0 && <div className="max-w-[720px]"><ServiceParagraphs cite={cite} items={note('methods')} /></div>}
         </Section>
@@ -229,6 +234,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               methodLabel={offersFront.method_label}
               anesthesiaLabel={offersFront.anesthesia_label}
               overviewTitle={offersFront.overview_title}
+              plan={plan}
             />
             <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}. {offersFront.check_note}</p>
           </div>
@@ -270,6 +276,14 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ServiceSteps cite={cite} items={S.process.list} />
             <ServiceParagraphs cite={cite} items={S.process.paragraphs} />
             <ServiceMore cite={cite} more={S.process.more} />
+          </Section>
+        )}
+
+        {forks && (
+          <Section tone={extraTone('forks')} width="read" id="rozvylky">
+            <ClinicSectionHeading>{itemTitle(forks.title)}</ClinicSectionHeading>
+            <ServiceParagraphs cite={cite} items={forks.paragraphs} />
+            <ServiceForks cite={cite} rows={forks.list} offersHref={`#${OFFERS_ID}`} />
           </Section>
         )}
 
