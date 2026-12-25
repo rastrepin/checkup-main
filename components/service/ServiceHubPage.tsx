@@ -216,7 +216,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <Section tone="muted" width="read" id="dzherela">
           <div className="space-y-3 text-[14px] text-text-secondary leading-relaxed">
             <p>Оновлено: {front.updated}</p>
-            <p>check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік і лікарів-партнерів. Це не впливає на медичний зміст сторінки.</p>
+            <p>check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік-партнерів. Це не впливає на медичний зміст сторінки.</p>
             <p>Сторінка є інформаційним матеріалом і не замінює консультацію лікаря. Спосіб лікування визначають після огляду.</p>
           </div>
           <div className="mt-6">
