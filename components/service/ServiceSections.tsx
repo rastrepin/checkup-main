@@ -160,28 +160,6 @@ export function ServiceMore({ more, cite }: { more?: ClinicMore; cite: Cite }) {
   );
 }
 
-/** Короткий маршрут процедури (§6.17 п.19): рядок .md «крок | пояснення | #якір». */
-export function ServiceRoute({ rows }: { rows: string[] }) {
-  return (
-    <ol className="mt-6 max-w-[720px]">
-      {rows.map((row, i) => {
-        const [step, text, href] = row.split(' | ');
-        if (!href?.startsWith('#')) throw new Error(`Маршрут: немає якоря в рядку «${row}»`);
-        return (
-          <li key={step} className="border-t border-section-border first:border-t-0">
-            <a href={href} className="group flex min-h-11 items-start gap-3.5 py-3">
-              <StepMarker n={i + 1} />
-              <span className="pt-1 leading-snug text-text-secondary">
-                <span className="font-semibold text-link group-hover:underline">{step}</span> – {text}
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 /**
  * Розвилки маршруту під час процедури (§6.17 п.21): рядок .md «що сталося | що далі | що з бюджетом».
  * Четверта частина – текст посилання, яке вмикає сценарій «Відомий поліп»; така картка має темну рамку.

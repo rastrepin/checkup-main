@@ -14,11 +14,13 @@ import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
 import { citeWith, type Cite } from '@/components/service/SourceMarkers';
+import { PatientRoute } from '@/components/hub/patient-route';
 import ServiceQuiz from '@/components/service/ServiceQuiz';
-import { ServiceDangerBlock, ServiceForks, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
+import { ServiceDangerBlock, ServiceForks, ServiceMore, ServiceParagraphs, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
 import { parsePlanTexts } from '@/lib/services/plan';
 import { parseQuiz } from '@/lib/services/quiz';
+import { parseRoute } from '@/lib/services/route';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
@@ -80,6 +82,17 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
+  // Якорі, на які веде маршрут, і назви цих розділів: посилання кроку – назва розділу.
+  const anchors: Record<string, string | undefined> = {
+    oznaky: S.signs.title,
+    [OFFERS_ID]: S.offers.title,
+    pidhotovka: S.prep?.title,
+    'yak-prokhodyt': S.process?.title,
+    rozvylky: forks && itemTitle(forks.title),
+    rezultaty: S.results?.title,
+    pislia: S.after.title,
+  };
+  const route = S.route?.list.length ? parseRoute(S.route, front.route_kind, (id) => anchors[id]) : undefined;
   // Відповідь FAQ уже згорнута, друге розкриття всередині не показуємо.
   if (S.faq.items.some((q) => q.more)) throw new Error(`${service}: «Далі:» у FAQ не підтримується`);
   const faq = S.faq.items.map((q) => ({ q: q.title, a: q.paragraphs.map(fill) }));
@@ -154,21 +167,22 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         />
 
         <InPageNav
+          // Не більше 6 пунктів (§6.17 п.3): з маршрутом «Результати» випадають, туди веде його останній крок.
           items={[
+            ...(route ? [{ id: 'marshrut', label: 'Маршрут' }] : []),
             { id: 'oznaky', label: front.signs_nav ?? 'Коли до лікаря' },
             ...(front.check_nav ? [{ id: 'ohliad', label: front.check_nav }] : []),
             { id: 'sposoby', label: front.methods_nav ?? 'Способи' },
             { id: OFFERS_ID, label: front.offers_nav },
             ...(S.prep ? [{ id: 'pidhotovka', label: front.prep_nav }] : []),
-            ...(S.results ? [{ id: 'rezultaty', label: front.results_nav }] : []),
+            ...(S.results && !route ? [{ id: 'rezultaty', label: front.results_nav }] : []),
             { id: 'pytannia', label: 'Питання' },
           ]}
         />
 
-        {S.route && S.route.list.length > 0 && (
+        {route && (
           <Section tone="muted" id="marshrut">
-            <ClinicSectionHeading>{S.route.title}</ClinicSectionHeading>
-            <ServiceRoute rows={S.route.list} />
+            <PatientRoute route={`hub-${service}`} h2={S.route.title} lead={S.route.paragraphs[0]} shareUrl={`${url}#marshrut`} {...route} />
           </Section>
         )}
 
