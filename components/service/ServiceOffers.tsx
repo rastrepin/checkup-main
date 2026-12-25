@@ -19,9 +19,27 @@ interface Props {
   cta: string;
   /** Назва рядка «перевірка без послуги» (offers.md, check_label); немає – рядка немає. */
   checkLabel?: string;
+  /** Підписи з offers.md: price_label, price_none, method_label. */
+  priceLabel?: string;
+  priceNone?: string;
+  methodLabel?: string;
+  /** Назва рядка другої ціни (offers.md, anesthesia_label); немає – рядка немає. */
+  anesthesiaLabel?: string;
+  /** Заголовок огляду цін до вибору міста (offers.md, overview_title); немає – огляду немає. */
+  overviewTitle?: string;
 }
 
-export default function ServiceOffers({ offers, service, cta, checkLabel }: Props) {
+export default function ServiceOffers({
+  offers,
+  service,
+  cta,
+  checkLabel,
+  priceLabel = 'Видалення',
+  priceNone = 'після огляду',
+  methodLabel = 'Спосіб',
+  anesthesiaLabel,
+  overviewTitle,
+}: Props) {
   const [city, setCity] = useState<string | null>(null);
   const list = useRef<HTMLUListElement>(null);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
@@ -58,6 +76,17 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
         ))}
       </div>
 
+      {overviewTitle && !city && (
+        <OffersOverview
+          offers={offers}
+          title={overviewTitle}
+          priceLabel={priceLabel}
+          priceNone={priceNone}
+          anesthesiaLabel={anesthesiaLabel}
+          onSelect={setCity}
+        />
+      )}
+
       <ul ref={list} className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
         {offers.map((o) => (
           <li key={`${o.city}-${o.clinicSlug}`} hidden={city !== o.city} className="scroll-mt-6 scroll-mb-28">
@@ -65,14 +94,19 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
               <h3 className="text-[19px] font-bold text-ink leading-snug">{o.cityName}</h3>
               <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
               <dl className="mt-4 text-[15px]">
-                <OfferRow label="Видалення" value={o.price ?? 'після огляду'} strong={o.price !== null} />
+                <OfferRow label={priceLabel} value={o.price ?? priceNone} strong={o.price !== null} />
+                {anesthesiaLabel && (
+                  <OfferRow label={anesthesiaLabel} value={o.anesthesia ?? 'уточнюйте'} strong={o.anesthesia !== null} />
+                )}
                 {checkLabel && (o.check || !o.visitDermoscopy) && (
                   <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
                 )}
                 {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
                 {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
               </dl>
-              <p className="mt-3 text-[15px] text-text-secondary leading-snug">Спосіб: {o.method}</p>
+              {o.method && (
+                <p className="mt-3 text-[15px] text-text-secondary leading-snug">{methodLabel}: {o.method}</p>
+              )}
               {o.addresses.length > 0 && (
                 <p className="mt-2 text-[14px] text-text-secondary leading-snug">{o.addresses.join('; ')}</p>
               )}
@@ -107,6 +141,74 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
           labels={serviceBookingLabels(service, booking.offer.clinic, booking.offer.cityName)}
         />
       )}
+    </div>
+  );
+}
+
+/** Огляд цін до вибору міста: рядок на клініку. Назва міста відкриває картки цього міста. */
+function OffersOverview({
+  offers,
+  title,
+  priceLabel,
+  priceNone,
+  anesthesiaLabel,
+  onSelect,
+}: {
+  offers: ServiceOffer[];
+  title: string;
+  priceLabel: string;
+  priceNone: string;
+  anesthesiaLabel?: string;
+  onSelect: (city: string) => void;
+}) {
+  const cell = 'md:py-3 md:pr-5 md:text-right whitespace-nowrap max-md:flex max-md:justify-between max-md:gap-3';
+  const prefix = 'md:hidden font-normal text-text-secondary whitespace-normal';
+  const price = (value: string | null, none: string) => (
+    <span className={value ? 'font-semibold text-ink' : 'text-text-secondary'}>{value ?? none}</span>
+  );
+  return (
+    <div className="mt-8 max-w-[860px] bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+      <h3 className="text-[19px] font-bold text-ink leading-snug">{title}</h3>
+      <table aria-label={title} className="mt-3 w-full text-left text-[15px] max-md:block">
+        <thead className="max-md:sr-only">
+          <tr className="text-[13px] text-text-secondary">
+            <th scope="col" className="py-2 pr-5 font-semibold">Місто</th>
+            <th scope="col" className="py-2 pr-5 font-semibold">Клініка</th>
+            <th scope="col" className="py-2 pr-5 font-semibold text-right">{priceLabel}</th>
+            {anesthesiaLabel && <th scope="col" className="py-2 pr-5 font-semibold text-right">{anesthesiaLabel}</th>}
+          </tr>
+        </thead>
+        <tbody className="max-md:block">
+          {offers.map((o) => (
+            <tr key={`${o.city}-${o.clinicSlug}`} className="border-t border-section-border max-md:block max-md:pt-1 max-md:pb-3">
+              <th scope="row" className="font-normal md:pr-5 max-md:inline-block max-md:mr-2">
+                <button
+                  type="button"
+                  aria-label={`${o.cityName}: показати клініки`}
+                  onClick={() => onSelect(o.city)}
+                  className="min-h-11 font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]"
+                >
+                  {o.cityName}
+                </button>
+              </th>
+              <td className="text-text-secondary md:py-3 md:pr-5 max-md:inline">{o.clinic}</td>
+              <td className={cell}>
+                <span className={prefix}>{priceLabel}</span>
+                {price(o.price, priceNone)}
+              </td>
+              {anesthesiaLabel && (
+                <td className={o.anesthesia ? cell : `${cell} max-md:hidden!`}>
+                  <span className={prefix}>{anesthesiaLabel}</span>
+                  {price(o.anesthesia, 'уточнюйте')}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <a href="#tsina" className="mt-3 inline-flex min-h-11 items-center text-[15px] font-semibold text-link hover:underline">
+        Від чого залежить ціна
+      </a>
     </div>
   );
 }
