@@ -12,7 +12,7 @@ import InPageNav from '@/components/shared/InPageNav';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
-import { loadServiceOffers, readService, serviceFill, serviceOffers, servicePath, serviceRobots } from '@/lib/services/content';
+import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceRobots } from '@/lib/services/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
@@ -35,6 +35,14 @@ export function serviceHubMetadata(service: string): Metadata {
   };
 }
 
+function RelatedLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-link hover:underline">
+      {label}
+    </a>
+  );
+}
+
 export default async function ServiceHubPage({ service }: { service: string }) {
   const { front, sections: S } = readService(service, 'hub');
   const sources = readService(service, 'common').sections.sources;
@@ -42,6 +50,8 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const fill = serviceFill(service);
   const offers = await loadServiceOffers(service);
   const url = `${SITE_URL}${servicePath(service)}`;
+  const related = relatedLink(front.related, servicePath(service));
+  const beforeRelated = relatedLink(front.before_related, servicePath(service));
   const urgent = S.signs.items.find((i) => i.title.startsWith('urgent:'));
   const ask = S.price.items.find((i) => i.title.startsWith('ask:'));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
@@ -102,9 +112,9 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <InPageNav
           items={[
-            { id: 'oznaky', label: 'Коли до лікаря' },
+            { id: 'oznaky', label: front.signs_nav ?? 'Коли до лікаря' },
             ...(front.check_nav ? [{ id: 'ohliad', label: front.check_nav }] : []),
-            { id: 'sposoby', label: 'Способи' },
+            { id: 'sposoby', label: front.methods_nav ?? 'Способи' },
             { id: OFFERS_ID, label: front.offers_nav },
             { id: 'pytannia', label: 'Питання' },
           ]}
@@ -127,6 +137,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <Section tone="muted" width="read" id="ohliad">
           <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
           <ClinicParagraphs items={S.before.paragraphs.map(fill)} />
+          {beforeRelated && <RelatedLink {...beforeRelated} />}
         </Section>
 
         <Section tone="white" id="sposoby">
@@ -154,7 +165,15 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <ZoneHeader id={OFFERS_ID} eyebrow="Клініки" title={S.offers.title} sub={S.offers.paragraphs[0]} />
         <div className="bg-[var(--zone-program-bg)]">
           <div className="flow-root max-w-[1200px] mx-auto px-[var(--space-gutter)] pb-[var(--space-section)]">
-            <ServiceOffers offers={offers} service={front.service} cta={front.offers_cta} checkLabel={offersFront.check_label} />
+            <ServiceOffers
+              offers={offers}
+              service={front.service}
+              cta={front.offers_cta}
+              checkLabel={offersFront.check_label}
+              priceLabel={offersFront.price_label}
+              priceNone={offersFront.price_none}
+              methodLabel={offersFront.method_label}
+            />
             <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}. {offersFront.check_note}</p>
           </div>
         </div>
@@ -180,6 +199,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <Section tone="muted" width="read" id="pislia">
           <ClinicSectionHeading>{S.after.title}</ClinicSectionHeading>
           <ClinicParagraphs items={S.after.paragraphs} />
+          {related && <RelatedLink {...related} />}
         </Section>
 
         <Section tone="white" width="read" id="pytannia">

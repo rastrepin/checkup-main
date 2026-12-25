@@ -19,9 +19,21 @@ interface Props {
   cta: string;
   /** Назва рядка «перевірка без послуги» (offers.md, check_label); немає – рядка немає. */
   checkLabel?: string;
+  /** Підписи з offers.md: price_label, price_none, method_label. */
+  priceLabel?: string;
+  priceNone?: string;
+  methodLabel?: string;
 }
 
-export default function ServiceOffers({ offers, service, cta, checkLabel }: Props) {
+export default function ServiceOffers({
+  offers,
+  service,
+  cta,
+  checkLabel,
+  priceLabel = 'Видалення',
+  priceNone = 'після огляду',
+  methodLabel = 'Спосіб',
+}: Props) {
   const [city, setCity] = useState<string | null>(null);
   const list = useRef<HTMLUListElement>(null);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
@@ -65,14 +77,16 @@ export default function ServiceOffers({ offers, service, cta, checkLabel }: Prop
               <h3 className="text-[19px] font-bold text-ink leading-snug">{o.cityName}</h3>
               <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
               <dl className="mt-4 text-[15px]">
-                <OfferRow label="Видалення" value={o.price ?? 'після огляду'} strong={o.price !== null} />
+                <OfferRow label={priceLabel} value={o.price ?? priceNone} strong={o.price !== null} />
                 {checkLabel && (o.check || !o.visitDermoscopy) && (
                   <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
                 )}
                 {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
                 {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
               </dl>
-              <p className="mt-3 text-[15px] text-text-secondary leading-snug">Спосіб: {o.method}</p>
+              {o.method && (
+                <p className="mt-3 text-[15px] text-text-secondary leading-snug">{methodLabel}: {o.method}</p>
+              )}
               {o.addresses.length > 0 && (
                 <p className="mt-2 text-[14px] text-text-secondary leading-snug">{o.addresses.join('; ')}</p>
               )}
