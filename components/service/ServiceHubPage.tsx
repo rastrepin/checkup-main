@@ -14,7 +14,8 @@ import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
 import { citeWith, type Cite } from '@/components/service/SourceMarkers';
-import { ServiceDangerBlock, ServiceParagraphs, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
+import ServiceQuiz from '@/components/service/ServiceQuiz';
+import { ServiceDangerBlock, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
@@ -62,7 +63,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
-  const faq = S.faq.items.map((q) => ({ q: q.title, a: q.paragraphs.map(fill) }));
+  const faq = S.faq.items.map((q) => ({ q: q.title, a: [...q.paragraphs, ...(q.more?.paragraphs ?? [])].map(fill) }));
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -145,9 +146,17 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           ]}
         />
 
+        {S.route && (
+          <Section tone="muted" id="marshrut">
+            <ClinicSectionHeading>{S.route.title}</ClinicSectionHeading>
+            <ServiceRoute rows={S.route.list} />
+          </Section>
+        )}
+
         <Section tone="white" id="oznaky">
           <ClinicSectionHeading>{S.signs.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.signs.paragraphs} />
+          <ServiceMore cite={cite} more={S.signs.more} />
           {S.signs.list.length > 0 && <CheckList items={S.signs.list.map((l, i) => <Fragment key={i}>{cite(l)}</Fragment>)} />}
           {plain('signs').map((i) => <ServiceSubsection cite={cite} key={i.title} item={i} />)}
           {urgent && <ServiceDangerBlock cite={cite} title={itemTitle(urgent.title)} item={urgent} />}
@@ -157,18 +166,21 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <Section tone="muted" width="read" id="ohliad">
             <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
             <ServiceParagraphs cite={cite} items={S.before.paragraphs.map(fill)} />
+            <ServiceMore cite={cite} more={S.before.more} />
           </Section>
         )}
 
         <Section tone={S.before ? 'white' : 'muted'} id="sposoby">
           <ClinicSectionHeading>{S.methods.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.methods.paragraphs} />
+          <ServiceMore cite={cite} more={S.methods.more} />
           <div className={`mt-[var(--space-block)] grid gap-[var(--space-grid)] ${methods.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
             {methods.map((m) => (
               <InfoCard key={m.title} title={m.title}>
                 {m.paragraphs.map((p, i) => (
                   <p key={p} className={`${i ? 'mt-3 ' : ''}text-text-secondary leading-relaxed`}>{cite(p)}</p>
                 ))}
+                <ServiceMore cite={cite} more={m.more} />
                 {Object.keys(m.fields).length > 0 && (
                   <dl className="mt-4 space-y-3 text-[15px]">
                     {Object.entries(m.fields).map(([k, v]) => (
@@ -182,6 +194,21 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               </InfoCard>
             ))}
           </div>
+          {S.quiz && (
+            <ServiceQuiz
+              title={S.quiz.title}
+              intro={S.quiz.paragraphs}
+              questions={plain('quiz').map((q) => ({
+                title: q.title,
+                options: q.list.map((l) => {
+                  const [label, matters = '', askFor = ''] = l.split('|').map((v) => v.trim());
+                  return { label, matters, ask: askFor };
+                }),
+              }))}
+              note={note('quiz')}
+              offersHref={`#${OFFERS_ID}`}
+            />
+          )}
           {note('methods').length > 0 && <div className="max-w-[720px]"><ServiceParagraphs cite={cite} items={note('methods')} /></div>}
         </Section>
 
@@ -211,6 +238,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               <ul className="mt-4 list-disc pl-5 space-y-2 text-text-secondary leading-relaxed">
                 {S.price.list.map((l) => <li key={l}>{cite(l)}</li>)}
               </ul>
+              <ServiceMore cite={cite} more={S.price.more} />
               <ServiceParagraphs cite={cite} items={note('price')} />
             </div>
             {ask && (
@@ -227,6 +255,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <Section tone={extraTone('prep')} width="read" id="pidhotovka">
             <ClinicSectionHeading>{S.prep.title}</ClinicSectionHeading>
             <ServiceParagraphs cite={cite} items={S.prep.paragraphs} />
+            <ServiceMore cite={cite} more={S.prep.more} />
             <ServiceStages cite={cite} items={plain('prep')} />
           </Section>
         )}
@@ -236,6 +265,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ClinicSectionHeading>{S.process.title}</ClinicSectionHeading>
             <ServiceSteps cite={cite} items={S.process.list} />
             <ServiceParagraphs cite={cite} items={S.process.paragraphs} />
+            <ServiceMore cite={cite} more={S.process.more} />
           </Section>
         )}
 
@@ -243,6 +273,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <Section tone={extraTone('results')} width="read" id="rezultaty">
             <ClinicSectionHeading>{S.results.title}</ClinicSectionHeading>
             <ServiceParagraphs cite={cite} items={S.results.paragraphs} />
+            <ServiceMore cite={cite} more={S.results.more} />
             <ServiceTable cite={cite} rows={S.results.list} label={S.results.title} />
             <ServiceParagraphs cite={cite} items={note('results')} />
           </Section>
@@ -261,6 +292,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
                 </p>
               );
             })}
+            <ServiceMore cite={cite} more={S.risks.more} />
           </Section>
         )}
 
@@ -268,6 +300,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <Section tone={extraTone('alternatives')} width="read" id="alternatyvy">
             <ClinicSectionHeading>{S.alternatives.title}</ClinicSectionHeading>
             <ServiceParagraphs cite={cite} items={S.alternatives.paragraphs} />
+            <ServiceMore cite={cite} more={S.alternatives.more} />
             <ServiceTable cite={cite} rows={S.alternatives.list} label={S.alternatives.title} />
             {plain('alternatives').map((i) => <ServiceSubsection cite={cite} key={i.title} item={i} />)}
           </Section>
@@ -276,6 +309,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         <Section tone={tone(extras.length)} width="read" id="pislia">
           <ClinicSectionHeading>{S.after.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.after.paragraphs} />
+          <ServiceMore cite={cite} more={S.after.more} />
           {urgentAfter && <ServiceDangerBlock cite={cite} title={itemTitle(urgentAfter.title)} item={urgentAfter} />}
           {related && (
             <a href={related.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-link hover:underline">

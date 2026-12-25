@@ -4,11 +4,12 @@ import { join } from 'node:path';
 // Сторінка клініки на основному домені (SEO-INTENT-MAP v4.8 §4б): тексти – content/clinics/<slug>.md,
 // дані карток програм і лікарів – content/clinics/<slug>.data.json (знімок каталогів Tilda, крок 1).
 // Формат .md: front matter; розділи «## key: Заголовок»; підрозділи «### Назва»; рядки «- ключ: значення» або «- пункт»;
-// цитата – «> текст» і наступний рядок «— Автор».
+// цитата – «> текст» і наступний рядок «— Автор»; рядок «Далі:» – решта тексту йде під «Показати більше» (more).
 
 export interface ClinicQuote { text: string; author: string }
-export interface ClinicItem { title: string; paragraphs: string[]; list: string[]; fields: Record<string, string> }
-export interface ClinicSection { key: string; title: string; paragraphs: string[]; list: string[]; quote?: ClinicQuote; items: ClinicItem[] }
+export interface ClinicMore { paragraphs: string[]; list: string[] }
+export interface ClinicItem { more?: ClinicMore; title: string; paragraphs: string[]; list: string[]; fields: Record<string, string> }
+export interface ClinicSection { more?: ClinicMore; key: string; title: string; paragraphs: string[]; list: string[]; quote?: ClinicQuote; items: ClinicItem[] }
 export interface ClinicContent { front: Record<string, string>; sections: Record<string, ClinicSection> }
 
 export interface ClinicProgram { uid: string; title: string; price: number; price_old?: number | null; url: string; blocks: ({ text: string[] } | { list: string[] })[] }
@@ -22,7 +23,7 @@ export interface ClinicData {
   founder?: { photo: string; w: number; h: number };
 }
 
-function parseBody(lines: string[], target: { paragraphs: string[]; list: string[]; fields?: Record<string, string> }, onQuote?: (q: ClinicQuote) => void) {
+function parseBody(lines: string[], target: ClinicMore & { fields?: Record<string, string>; more?: ClinicMore }, onQuote?: (q: ClinicQuote) => void) {
   let para: string[] = [];
   const flush = () => {
     if (para.length) target.paragraphs.push(para.join(' '));
@@ -31,6 +32,12 @@ function parseBody(lines: string[], target: { paragraphs: string[]; list: string
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].trim();
     if (!l) { flush(); continue; }
+    if (l === 'Далі:') {
+      flush();
+      target.more = { paragraphs: [], list: [] };
+      parseBody(lines.slice(i + 1), target.more);
+      return;
+    }
     if (l.startsWith('> ')) {
       flush();
       const next = (lines[i + 1] ?? '').trim();

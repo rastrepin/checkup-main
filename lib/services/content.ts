@@ -67,9 +67,11 @@ export function readService(service: string, file: string): ClinicContent {
     if (s.key === 'faq') s.items = s.items.filter((i) => !i.paragraphs.some((p) => p.includes(UNCONFIRMED)));
     s.paragraphs = confirmed(s.paragraphs);
     s.list = confirmed(s.list);
+    if (s.more) s.more = { paragraphs: confirmed(s.more.paragraphs), list: confirmed(s.more.list) };
     for (const i of s.items) {
       i.paragraphs = confirmed(i.paragraphs);
       i.list = confirmed(i.list);
+      if (i.more) i.more = { paragraphs: confirmed(i.more.paragraphs), list: confirmed(i.more.list) };
     }
   }
   return content;

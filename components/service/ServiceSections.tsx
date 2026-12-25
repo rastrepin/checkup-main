@@ -1,4 +1,4 @@
-import type { ClinicItem } from '@/lib/clinics/content';
+import type { ClinicItem, ClinicMore } from '@/lib/clinics/content';
 import type { Cite } from '@/components/service/SourceMarkers';
 
 // Блоки необов'язкових розділів хабу послуги (ui-kit v1.33 §6.17). Тексти – content/services/<послуга>/hub.md.
@@ -17,6 +17,7 @@ function ItemBody({ item, className, cite }: { item: ClinicItem; className: stri
         </ul>
       )}
       {rest.map((p) => <p key={p} className={className}>{cite(p)}</p>)}
+      <ServiceMore more={item.more} cite={cite} />
     </>
   );
 }
@@ -114,5 +115,43 @@ export function ServiceParagraphs({ items, cite }: { items: string[]; cite: Cite
     <>
       {items.map((p) => <p key={p} className="mt-4 text-text-secondary leading-relaxed">{cite(p)}</p>)}
     </>
+  );
+}
+
+/** Текст після «Далі:» у .md (§6.17 п.18). Закритий <details>: вміст завжди в HTML. */
+export function ServiceMore({ more, cite }: { more?: ClinicMore; cite: Cite }) {
+  if (!more) return null;
+  return (
+    <details className="group mt-2">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-[15px] font-bold text-link list-none [&::-webkit-details-marker]:hidden hover:underline">
+        <span className="group-open:hidden">Показати більше</span>
+        <span className="hidden group-open:inline">Згорнути</span>
+      </summary>
+      <ItemBody item={{ title: '', fields: {}, ...more }} cite={cite} className="mt-3 text-text-secondary leading-relaxed" />
+    </details>
+  );
+}
+
+/** Короткий маршрут процедури (§6.17 п.19): рядок .md «крок | пояснення | #якір». */
+export function ServiceRoute({ rows }: { rows: string[] }) {
+  return (
+    <ol className="mt-6 max-w-[720px]">
+      {rows.map((row, i) => {
+        const [step, text, href] = row.split(' | ');
+        if (!href?.startsWith('#')) throw new Error(`Маршрут: немає якоря в рядку «${row}»`);
+        return (
+          <li key={step} className="border-t border-section-border first:border-t-0">
+            <a href={href} className="group flex min-h-11 items-start gap-3.5 py-3">
+              <span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-[var(--brand-primary-soft)] text-link text-[15px] font-bold flex items-center justify-center">
+                {i + 1}
+              </span>
+              <span className="pt-1 leading-snug text-text-secondary">
+                <span className="font-semibold text-link group-hover:underline">{step}</span> – {text}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
