@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import Button, { ButtonLink } from '@/components/frame/Button';
+import ScenarioLink from '@/components/service/ScenarioLink';
+import { buttonClass } from '@/components/frame/Button';
+import { lowerFirst, type Scenario } from '@/lib/services/plan';
 import type { QuizOption, ServiceQuizContent } from '@/lib/services/quiz';
 
 // Квіз у розділі способів (ui-kit §6.17 п.17). Не радить спосіб: результат – що важливо людині і що спитати.
@@ -14,7 +17,16 @@ const OPTION =
   'flex w-full min-h-12 items-center gap-3 px-4 py-2.5 text-left text-[16px] text-ink border-[1.5px] rounded-[var(--radius-lg)] hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]';
 const H = 'text-[19px] font-bold text-ink leading-snug outline-none';
 
-export default function ServiceQuiz({ quiz, offersHref }: { quiz: ServiceQuizContent; offersHref: string }) {
+export default function ServiceQuiz({
+  quiz,
+  offersHref,
+  scenarios,
+}: {
+  quiz: ServiceQuizContent;
+  offersHref: string;
+  /** Хаб-план: результат веде до бюджету обох способів. Кнопки однакові, порядок сталий – квіз не радить (п.24). */
+  scenarios?: Scenario[];
+}) {
   const { title, intro, questions, result, doctorTitle, ownTitle } = quiz;
   // null – старт; answers.length – номер поточного питання; відповіді на всі питання є – результат.
   const [answers, setAnswers] = useState<QuizOption[][] | null>(null);
@@ -116,7 +128,17 @@ export default function ServiceQuiz({ quiz, offersHref }: { quiz: ServiceQuizCon
           <ResultBlock title={ownTitle} rows={rows('own')} />
           <Paragraphs items={result.paragraphs} />
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <ButtonLink href={offersHref} variant="structural" size="md">Обрати місто</ButtonLink>
+            {scenarios ? (
+              <div className="flex w-full flex-col gap-3 sm:flex-row">
+                {scenarios.map((s) => (
+                  <ScenarioLink key={s.key} scenario={s.key} href={offersHref} className={buttonClass({ variant: 'secondary', size: 'md' })}>
+                    Бюджет {lowerFirst(s.name)}
+                  </ScenarioLink>
+                ))}
+              </div>
+            ) : (
+              <ButtonLink href={offersHref} variant="structural" size="md">Обрати місто</ButtonLink>
+            )}
             <button type="button" className={LINK} onClick={() => go([])}>Пройти ще раз</button>
           </div>
         </>

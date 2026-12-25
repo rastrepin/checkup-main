@@ -2,6 +2,7 @@ import { readClinic, type ClinicContent, type ClinicItem, type ClinicMore } from
 import { formatPrice } from '@/lib/format/price';
 import { isApprovedRoute } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
+import { parseOfferPlan, type OfferPlan } from '@/lib/services/plan';
 import { db } from '@/lib/supabase';
 import type { BranchLite } from '@/components/city/BookingFlow';
 import type { Metadata } from 'next';
@@ -44,6 +45,8 @@ export interface ServiceOffer {
   /** Філія для заявки – лише коли вона в місті одна. */
   branches: BranchLite[];
   page: string | null;
+  /** Склад і бюджет за сценаріями (lib/services/plan.ts); рядків складу в offers.md немає – null. */
+  plan: OfferPlan | null;
 }
 
 const NO_CLINIC: ServiceClinic = { id: '', branches: [] };
@@ -181,7 +184,7 @@ function checksOf(service: string): ClinicItem[] {
 }
 
 export async function loadServiceOffers(service: string): Promise<ServiceOffer[]> {
-  const { items } = serviceOffers(service);
+  const { front, items } = serviceOffers(service);
   const clinics = await loadServiceClinics(items.map((i) => i.fields['канал']));
   const label = (v?: string) => (v ? priceLabel(v) : null);
   return items.map((i) => {
@@ -206,6 +209,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       addresses: branches.length ? branches.map((b) => b.address_ua) : own,
       branches: branches.length === 1 ? branches : [],
       page: linkablePage(i, servicePath(service)),
+      plan: parseOfferPlan(i, front),
     };
   });
 }

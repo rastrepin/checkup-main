@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import BookingFlow from '@/components/city/BookingFlow';
+import { PlanBudget, PlanOutside, ScenarioPicker } from '@/components/service/ServicePlan';
 import { serviceBookingLabels } from '@/lib/services/booking';
+import { DEFAULT_SCENARIO, SCENARIO_EVENT, lowerFirst, type ScenarioKey, type ServicePlanTexts } from '@/lib/services/plan';
 import type { ServiceOffer } from '@/lib/services/content';
 
 // Ціни і клініки хабу послуги. До вибору міста карток не видно, після – лише клініки цього міста
@@ -27,6 +29,8 @@ interface Props {
   anesthesiaLabel?: string;
   /** Заголовок огляду цін до вибору міста (offers.md, overview_title); немає – огляду немає. */
   overviewTitle?: string;
+  /** Хаб-план (hub.md, «## scenarios:»): сценарії і бюджет замість цін. Тоді склад має бути в кожної клініки. */
+  plan?: ServicePlanTexts;
 }
 
 export default function ServiceOffers({
@@ -39,30 +43,88 @@ export default function ServiceOffers({
   methodLabel = 'Спосіб',
   anesthesiaLabel,
   overviewTitle,
+  plan,
 }: Props) {
   const [city, setCity] = useState<string | null>(null);
-  const list = useRef<HTMLUListElement>(null);
+  const [scenario, setScenario] = useState<ScenarioKey>(DEFAULT_SCENARIO);
+  const list = useRef<HTMLDivElement>(null);
   const [booking, setBooking] = useState<{ offer: ServiceOffer; click: number } | null>(null);
+  const scenarioName = (key: ScenarioKey) => lowerFirst(plan?.scenarios.find((s) => s.key === key)?.name ?? '');
+  // Сценарій іде в заявку разом із назвою послуги: «Колоноскопія – з анестезією».
+  const requested = plan ? `${service} – ${scenarioName(scenario)}` : service;
+  const closed = (o: ServiceOffer) => o.plan?.unavailable.includes(scenario) ?? false;
   const cities = offers.filter((o, i) => offers.findIndex((x) => x.city === o.city) === i);
 
-  // На телефоні перелік міст займає екран: підводимо картку в видиму частину.
+  // На телефоні перелік міст займає екран: підводимо картку в видиму частину. У хабі-плані після міста йде вибір сценарію, він уже поруч.
   useEffect(() => {
-    if (city) list.current?.querySelector('li:not([hidden])')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [city]);
+    if (city && !plan) list.current?.querySelector('li:not([hidden])')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [city, plan]);
+
+  // Квіз і розвилки вмикають сценарій подією: вони в інших розділах сторінки.
+  useEffect(() => {
+    const onScenario = (e: Event) => setScenario((e as CustomEvent<ScenarioKey>).detail);
+    window.addEventListener(SCENARIO_EVENT, onScenario);
+    return () => window.removeEventListener(SCENARIO_EVENT, onScenario);
+  }, []);
 
   // BookingFlow слухає подію після монтування; ефекти дочірнього компонента виконуються раніше за цей.
   useEffect(() => {
     if (!booking) return;
     window.dispatchEvent(
       new CustomEvent('open-booking-flow', {
-        detail: { programSlug: null, sourceCta: 'service_hub_card', selectedAdditionalServices: [service] },
+        detail: { programSlug: null, sourceCta: 'service_hub_card', selectedAdditionalServices: [requested] },
       }),
     );
-  }, [booking, service]);
+    // Лише натиск на кнопку відкриває форму: зміна сценарію після нього – ні.
+  }, [booking]);
+
+  const card = (o: ServiceOffer) => (
+    <article className="h-full flex flex-col bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+      <h3 className="text-[19px] font-bold text-ink leading-snug">{plan ? o.clinic : o.cityName}</h3>
+      {!plan && <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>}
+      {plan && <OfferAddresses offer={o} />}
+      {plan && o.limit && <PlanLimit>{o.limit}</PlanLimit>}
+      {plan && o.plan && <PlanBudget plan={o.plan} texts={plan} scenario={scenario} />}
+      {!plan && (
+        <dl className="mt-4 text-[15px]">
+          <OfferRow label={priceLabel} value={o.price ?? priceNone} strong={o.price !== null} />
+          {anesthesiaLabel && (
+            <OfferRow label={anesthesiaLabel} value={o.anesthesia ?? 'уточнюйте'} strong={o.anesthesia !== null} />
+          )}
+          {checkLabel && (o.check || !o.visitDermoscopy) && (
+            <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
+          )}
+          {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
+          {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
+        </dl>
+      )}
+      {o.method && (
+        <p className="mt-3 text-[15px] text-text-secondary leading-snug">{methodLabel}: {o.method}</p>
+      )}
+      {!plan && o.limit && <p className="mt-3 text-[15px] text-ink leading-snug">{o.limit}</p>}
+      {!plan && <OfferAddresses offer={o} />}
+      <div className="mt-auto pt-5">
+        {o.page && (
+          <a href={o.page} className="mb-3 inline-flex min-h-11 items-center text-[15px] font-semibold text-link hover:underline">
+            Усі ціни: {o.cityName}
+          </a>
+        )}
+        <button
+          type="button"
+          aria-label={`${cta}: ${o.clinic}, ${o.cityName}`}
+          className={buttonClass({ variant: 'booking', size: 'md', fullWidth: true })}
+          onClick={() => setBooking((b) => ({ offer: o, click: (b?.click ?? 0) + 1 }))}
+        >
+          {cta}
+        </button>
+      </div>
+    </article>
+  );
 
   return (
     <div>
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Місто">
+      {plan && <p className="mt-6 text-[14px] font-semibold text-ink">Місто</p>}
+      <div className={`${plan ? 'mt-2' : 'mt-6'} flex flex-wrap gap-2`} role="group" aria-label="Місто">
         {cities.map((c) => (
           <button
             key={c.city}
@@ -87,49 +149,46 @@ export default function ServiceOffers({
         />
       )}
 
-      <ul ref={list} className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
-        {offers.map((o) => (
-          <li key={`${o.city}-${o.clinicSlug}`} hidden={city !== o.city} className="scroll-mt-6 scroll-mb-28">
-            <article className="h-full flex flex-col bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
-              <h3 className="text-[19px] font-bold text-ink leading-snug">{o.cityName}</h3>
-              <p className="mt-1 text-[15px] text-text-secondary">{o.clinic}</p>
-              <dl className="mt-4 text-[15px]">
-                <OfferRow label={priceLabel} value={o.price ?? priceNone} strong={o.price !== null} />
-                {anesthesiaLabel && (
-                  <OfferRow label={anesthesiaLabel} value={o.anesthesia ?? 'уточнюйте'} strong={o.anesthesia !== null} />
-                )}
-                {checkLabel && (o.check || !o.visitDermoscopy) && (
-                  <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
-                )}
-                {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
-                {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
-              </dl>
-              {o.method && (
-                <p className="mt-3 text-[15px] text-text-secondary leading-snug">{methodLabel}: {o.method}</p>
-              )}
-              {o.limit && <p className="mt-3 text-[15px] text-ink leading-snug">{o.limit}</p>}
-              {o.addresses.length > 0 && (
-                <p className="mt-2 text-[14px] text-text-secondary leading-snug">{o.addresses.join('; ')}</p>
-              )}
-              <div className="mt-auto pt-5">
-                {o.page && (
-                  <a href={o.page} className="mb-3 inline-flex min-h-11 items-center text-[15px] font-semibold text-link hover:underline">
-                    Усі ціни: {o.cityName}
-                  </a>
-                )}
-                <button
-                  type="button"
-                  aria-label={`${cta}: ${o.clinic}, ${o.cityName}`}
-                  className={buttonClass({ variant: 'booking', size: 'md', fullWidth: true })}
-                  onClick={() => setBooking((b) => ({ offer: o, click: (b?.click ?? 0) + 1 }))}
-                >
-                  {cta}
-                </button>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+      {plan && city && <ScenarioPicker scenarios={plan.scenarios} value={scenario} onChange={setScenario} />}
+
+      <div ref={list}>
+        <ul className="mt-8 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
+          {offers.filter((o) => !closed(o)).map((o) => (
+            <li key={`${o.city}-${o.clinicSlug}`} hidden={city !== o.city} className="scroll-mt-6 scroll-mb-28">
+              {card(o)}
+            </li>
+          ))}
+        </ul>
+
+        {plan && offers.some((o) => o.city === city && closed(o)) && (
+          <>
+            <h3 className="mt-8 text-[17px] font-bold text-ink leading-snug">Цей сценарій тут недоступний</h3>
+            <ul className="mt-4 grid gap-[var(--space-grid)] md:grid-cols-2 lg:grid-cols-3">
+              {offers.filter((o) => o.city === city && closed(o)).map((o) => (
+                <li key={`${o.city}-${o.clinicSlug}`} className="scroll-mt-6 scroll-mb-28">
+                  <article className="h-full bg-[var(--bg-muted)] border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+                    <h4 className="text-[19px] font-bold text-ink leading-snug">{o.clinic}</h4>
+                    <OfferAddresses offer={o} />
+                    <PlanLimit>{o.limit}</PlanLimit>
+                    {plan.scenarios.filter((s) => !o.plan?.unavailable.includes(s.key)).slice(0, 1).map((s) => (
+                      <button
+                        key={s.key}
+                        type="button"
+                        onClick={() => setScenario(s.key)}
+                        className="mt-3 min-h-11 text-left text-[15px] font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]"
+                      >
+                        Показати бюджет {lowerFirst(s.name)}
+                      </button>
+                    ))}
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
+      {plan?.outside && city && <PlanOutside outside={plan.outside} />}
 
       {booking && (
         <BookingFlow
@@ -139,7 +198,7 @@ export default function ServiceOffers({
           clinicId={booking.offer.clinicId}
           clinicSlug={booking.offer.clinicSlug}
           city={booking.offer.city}
-          labels={serviceBookingLabels(service, booking.offer.clinic, booking.offer.cityName)}
+          labels={serviceBookingLabels(requested, booking.offer.clinic, booking.offer.cityName)}
         />
       )}
     </div>
@@ -224,4 +283,14 @@ function OfferRow({ label, value, strong }: { label: string; value: string; stro
       <dd className={`shrink-0 whitespace-nowrap ${strong ? 'font-semibold text-ink' : 'text-text-secondary'}`}>{value}</dd>
     </div>
   );
+}
+
+function OfferAddresses({ offer }: { offer: ServiceOffer }) {
+  if (offer.addresses.length === 0) return null;
+  return <p className="mt-2 text-[14px] text-text-secondary leading-snug">{offer.addresses.join('; ')}</p>;
+}
+
+/** Умова клініки в хабі-плані: вона впливає на вибір, тому стоїть до складу. */
+function PlanLimit({ children }: { children: ReactNode }) {
+  return <p className="mt-3 border-l-[3px] border-ink pl-3 text-[15px] font-semibold text-ink leading-snug">{children}</p>;
 }
