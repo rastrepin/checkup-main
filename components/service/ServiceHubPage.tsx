@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Header from '@/components/frame/Header';
 import Hero from '@/components/frame/Hero';
@@ -7,11 +8,12 @@ import SiteFooter from '@/components/frame/SiteFooter';
 import ZoneHeader from '@/components/frame/ZoneHeader';
 import { ButtonLink } from '@/components/frame/Button';
 import { CheckList, InfoCard } from '@/components/frame/TextBlocks';
-import { ClinicParagraphs, ClinicSectionHeading } from '@/components/clinic/ClinicText';
+import { ClinicSectionHeading } from '@/components/clinic/ClinicText';
 import InPageNav from '@/components/shared/InPageNav';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
+import { citeWith, type Cite } from '@/components/service/SourceMarkers';
 import { loadServiceOffers, readService, serviceFill, serviceOffers, servicePath, serviceRobots } from '@/lib/services/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
@@ -38,6 +40,8 @@ export function serviceHubMetadata(service: string): Metadata {
 export default async function ServiceHubPage({ service }: { service: string }) {
   const { front, sections: S } = readService(service, 'hub');
   const sources = readService(service, 'common').sections.sources;
+  // source_links у hub.md: маркери [n] – посилання на джерела. Без поля – звичайний текст.
+  const cite: Cite = front.source_links === 'так' ? citeWith(sources.list) : (text) => text;
   const { front: offersFront } = serviceOffers(service);
   const fill = serviceFill(service);
   const offers = await loadServiceOffers(service);
@@ -112,13 +116,13 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <Section tone="white" id="oznaky">
           <ClinicSectionHeading>{S.signs.title}</ClinicSectionHeading>
-          <ClinicParagraphs items={S.signs.paragraphs} />
-          <CheckList items={S.signs.list} />
+          <ServiceParagraphs cite={cite} items={S.signs.paragraphs} />
+          <CheckList items={S.signs.list.map((l, i) => <Fragment key={i}>{cite(l)}</Fragment>)} />
           {urgent && (
             <div className="mt-[var(--space-block)] max-w-[720px] bg-[var(--danger-bg)] border-[1.5px] border-[var(--danger)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
               <h3 className="text-[18px] font-bold text-[var(--danger-text)] leading-snug">{itemTitle(urgent.title)}</h3>
               {urgent.paragraphs.map((p) => (
-                <p key={p} className="mt-2 text-text-secondary leading-relaxed">{p}</p>
+                <p key={p} className="mt-2 text-text-secondary leading-relaxed">{cite(p)}</p>
               ))}
             </div>
           )}
@@ -126,17 +130,17 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <Section tone="muted" width="read" id="ohliad">
           <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
-          <ClinicParagraphs items={S.before.paragraphs.map(fill)} />
+          <ServiceParagraphs cite={cite} items={S.before.paragraphs.map(fill)} />
         </Section>
 
         <Section tone="white" id="sposoby">
           <ClinicSectionHeading>{S.methods.title}</ClinicSectionHeading>
-          <ClinicParagraphs items={S.methods.paragraphs} />
+          <ServiceParagraphs cite={cite} items={S.methods.paragraphs} />
           <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-3">
             {S.methods.items.map((m) => (
               <InfoCard key={m.title} title={m.title}>
                 {m.paragraphs.map((p) => (
-                  <p key={p} className="text-text-secondary leading-relaxed">{p}</p>
+                  <p key={p} className="text-text-secondary leading-relaxed">{cite(p)}</p>
                 ))}
                 <dl className="mt-4 space-y-3 text-[15px]">
                   {Object.entries(m.fields).map(([k, v]) => (
@@ -164,13 +168,13 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <div>
               <ClinicSectionHeading>{S.price.title}</ClinicSectionHeading>
               <ul className="mt-4 list-disc pl-5 space-y-2 text-text-secondary leading-relaxed">
-                {S.price.list.map((l) => <li key={l}>{l}</li>)}
+                {S.price.list.map((l) => <li key={l}>{cite(l)}</li>)}
               </ul>
             </div>
             {ask && (
               <InfoCard title={itemTitle(ask.title)}>
                 <ul className="list-disc pl-5 space-y-2 text-text-secondary leading-relaxed">
-                  {ask.list.map((l) => <li key={l}>{l}</li>)}
+                  {ask.list.map((l) => <li key={l}>{cite(l)}</li>)}
                 </ul>
               </InfoCard>
             )}
@@ -179,7 +183,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <Section tone="muted" width="read" id="pislia">
           <ClinicSectionHeading>{S.after.title}</ClinicSectionHeading>
-          <ClinicParagraphs items={S.after.paragraphs} />
+          <ServiceParagraphs cite={cite} items={S.after.paragraphs} />
         </Section>
 
         <Section tone="white" width="read" id="pytannia">
@@ -187,7 +191,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <div className="mt-6">
             {faq.map((f) => (
               <Accordion key={f.q} as="h3" summary={f.q}>
-                {f.a.map((p) => <p key={p}>{p}</p>)}
+                {f.a.map((p) => <p key={p}>{cite(p)}</p>)}
               </Accordion>
             ))}
           </div>
@@ -207,5 +211,14 @@ export default async function ServiceHubPage({ service }: { service: string }) {
       <SiteFooter city={null} stickyPad />
       <StickyMobileCta browseOnly revealAfterId="hero" zoneId={OFFERS_ID} labels={{ browse: 'Обрати місто' }} />
     </div>
+  );
+}
+
+/** Абзаци розділу: вигляд ClinicParagraphs, маркери [n] – посилання на джерела. */
+function ServiceParagraphs({ items, cite }: { items: string[]; cite: Cite }) {
+  return (
+    <>
+      {items.map((p) => <p key={p} className="mt-4 text-text-secondary leading-relaxed">{cite(p)}</p>)}
+    </>
   );
 }
