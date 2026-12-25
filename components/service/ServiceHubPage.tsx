@@ -11,18 +11,22 @@ import { CheckList, InfoCard } from '@/components/frame/TextBlocks';
 import { ClinicSectionHeading } from '@/components/clinic/ClinicText';
 import InPageNav from '@/components/shared/InPageNav';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
+import { PlanParts } from '@/components/service/ServicePlan';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
 import { citeWith, type Cite } from '@/components/service/SourceMarkers';
+import { PatientRoute } from '@/components/hub/patient-route';
 import ServiceQuiz from '@/components/service/ServiceQuiz';
-import { ServiceDangerBlock, ServiceMore, ServiceParagraphs, ServiceRoute, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
+import { ServiceDangerBlock, ServiceForks, ServiceMore, ServiceParagraphs, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
+import { parsePlanTexts } from '@/lib/services/plan';
 import { parseQuiz } from '@/lib/services/quiz';
+import { parseRoute } from '@/lib/services/route';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
 // Тексти – content/services/<послуга>/hub.md, ціни і клініки – offers.md, джерела – common.md.
-// Необов'язкові розділи (ui-kit §6.17): prep, process, results, risks, alternatives – є в hub.md, тоді є й на сторінці.
+// Необов'язкові розділи (ui-kit §6.17): prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
 
 const OFFERS_ID = 'kliniky';
 
@@ -70,11 +74,16 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const methods = plain('methods');
   const reviewer = serviceReviewer(front);
   const reviewedText = reviewer && `Медично перевірено: ${reviewer.name}, ${reviewer.role} · ${reviewer.date}`;
-  const extras = ['prep', 'process', 'results', 'risks', 'alternatives'].filter((k) => S[k]);
+  const plan = S.scenarios ? parsePlanTexts(S.scenarios, offersFront) : undefined;
+  if (plan && offers.some((o) => !o.plan)) throw new Error(`${service}: у хабі-плані кожна клініка має рядки складу`);
+  // Розвилки: «### forks: Заголовок» у «## route:», окремий розділ після «Як проходить».
+  const forks = S.route?.items.find((i) => i.title.startsWith('forks:'));
+  const extras = ['prep', 'process', 'forks', 'results', 'risks', 'alternatives'].filter((k) => (k === 'forks' ? forks : S[k]));
   // Фон секцій після ціни чергується незалежно від того, скільки необов'язкових розділів є.
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
+  const route = S.route ? parseRoute(S.route, front.route_kind) : undefined;
   // Відповідь FAQ уже згорнута, друге розкриття всередині не показуємо.
   if (S.faq.items.some((q) => q.more)) throw new Error(`${service}: «Далі:» у FAQ не підтримується`);
   const faq = S.faq.items.map((q) => ({ q: q.title, a: q.paragraphs.map(fill) }));
@@ -149,23 +158,18 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         />
 
         <InPageNav
+          // Не більше 6 пунктів (§6.17 п.3): з маршрутом «Результати» випадають: про них його останній етап.
           items={[
             { id: 'oznaky', label: front.signs_nav ?? 'Коли до лікаря' },
+            ...(route ? [{ id: 'marshrut', label: 'Маршрут' }] : []),
             ...(front.check_nav ? [{ id: 'ohliad', label: front.check_nav }] : []),
             { id: 'sposoby', label: front.methods_nav ?? 'Способи' },
             { id: OFFERS_ID, label: front.offers_nav },
             ...(S.prep ? [{ id: 'pidhotovka', label: front.prep_nav }] : []),
-            ...(S.results ? [{ id: 'rezultaty', label: front.results_nav }] : []),
+            ...(S.results && !route ? [{ id: 'rezultaty', label: front.results_nav }] : []),
             { id: 'pytannia', label: 'Питання' },
           ]}
         />
-
-        {S.route && (
-          <Section tone="muted" id="marshrut">
-            <ClinicSectionHeading>{S.route.title}</ClinicSectionHeading>
-            <ServiceRoute rows={S.route.list} />
-          </Section>
-        )}
 
         <Section tone="white" id="oznaky">
           <ClinicSectionHeading>{S.signs.title}</ClinicSectionHeading>
@@ -176,6 +180,12 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           {urgent && <ServiceDangerBlock cite={cite} title={itemTitle(urgent.title)} item={urgent} />}
         </Section>
 
+        {route && (
+          <Section tone="muted" id="marshrut">
+            <PatientRoute route={`hub-${service}`} h2={S.route.title} lead={S.route.paragraphs[0]} cite={cite} shareUrl={`${url}#marshrut`} {...route} />
+          </Section>
+        )}
+
         {S.before && (
           <Section tone="muted" width="read" id="ohliad">
             <ClinicSectionHeading>{S.before.title}</ClinicSectionHeading>
@@ -185,7 +195,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           </Section>
         )}
 
-        <Section tone={S.before ? 'white' : 'muted'} id="sposoby">
+        <Section tone={S.before || route ? 'white' : 'muted'} id="sposoby">
           <ClinicSectionHeading>{S.methods.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.methods.paragraphs} />
           <ServiceMore cite={cite} more={S.methods.more} />
@@ -211,7 +221,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           </div>
           {factors && <ServiceSubsection cite={cite} item={{ ...factors, title: itemTitle(factors.title) }} />}
           {S.quiz && (
-            <ServiceQuiz quiz={parseQuiz(S.quiz)} offersHref={`#${OFFERS_ID}`} />
+            <ServiceQuiz quiz={parseQuiz(S.quiz)} offersHref={`#${OFFERS_ID}`} scenarios={plan?.scenarios.filter((s) => s.key !== 'polyp')} />
           )}
           {note('methods').length > 0 && <div className="max-w-[720px]"><ServiceParagraphs cite={cite} items={note('methods')} /></div>}
         </Section>
@@ -229,8 +239,17 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               methodLabel={offersFront.method_label}
               anesthesiaLabel={offersFront.anesthesia_label}
               overviewTitle={offersFront.overview_title}
+              plan={plan}
             />
             <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}. {offersFront.check_note}</p>
+            {plan && (
+              <div className="max-w-[860px]">
+                <h3 className="mt-[var(--space-block)] text-[19px] font-bold text-ink leading-snug">{plan.title}</h3>
+                <ServiceParagraphs cite={cite} items={plan.intro} />
+                <ServiceTable cite={cite} rows={S.scenarios.list} label={plan.title} />
+              </div>
+            )}
+            {plan && <PlanParts title={plan.partsTitle} parts={plan.parts} />}
           </div>
         </div>
 
@@ -270,6 +289,14 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             <ServiceSteps cite={cite} items={S.process.list} />
             <ServiceParagraphs cite={cite} items={S.process.paragraphs} />
             <ServiceMore cite={cite} more={S.process.more} />
+          </Section>
+        )}
+
+        {forks && (
+          <Section tone={extraTone('forks')} width="read" id="rozvylky">
+            <ClinicSectionHeading>{itemTitle(forks.title)}</ClinicSectionHeading>
+            <ServiceParagraphs cite={cite} items={forks.paragraphs} />
+            <ServiceForks cite={cite} rows={forks.list} offersHref={`#${OFFERS_ID}`} />
           </Section>
         )}
 
@@ -339,7 +366,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             )}
             <p>Оновлено: {front.updated}</p>
             {reviewer && <p>{reviewedText}</p>}
-            <p>check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік і лікарів-партнерів. Це не впливає на медичний зміст сторінки.</p>
+            <p>check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік-партнерів. Це не впливає на медичний зміст сторінки.</p>
             <p>Сторінка є інформаційним матеріалом і не замінює консультацію лікаря. Спосіб лікування визначають після огляду.</p>
           </div>
           <div className="mt-6">
