@@ -196,6 +196,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               priceNone={offersFront.price_none}
               methodLabel={offersFront.method_label}
               anesthesiaLabel={offersFront.anesthesia_label}
+              overviewTitle={offersFront.overview_title}
             />
             <p className="mt-6 text-[14px] text-text-secondary">Ціни з сайтів клінік від {offersFront.price_date}. {offersFront.check_note}</p>
           </div>
