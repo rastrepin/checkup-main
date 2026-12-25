@@ -11,6 +11,7 @@ offers_cta: Записатися до дерматолога
 offers_nav: Ціни і клініки
 check_nav: Огляд
 before_related: /ukr/perevirka-rodymok | Перевірка родимок: ціни і клініки
+source_links: так
 updated: 25.12.2026
 source: Текст v0.2 за задачею Ігоря 24.12.2026. Медичні твердження звірено з джерелами common.md 24.12.2026, цитати – у SOURCES-hub-vydalennia-rodymok.md. Рецензента-дерматолога немає.
 ---
