@@ -75,6 +75,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         description: fill(front.description),
         inLanguage: 'uk',
         about: { '@type': 'MedicalProcedure', name: front.procedure },
+        ...(front.author && { author: { '@type': 'Person', name: front.author, jobTitle: front.author_role } }),
         ...(reviewer && {
           reviewedBy: { '@type': 'Person', name: reviewer.name, jobTitle: reviewer.role },
           lastReviewed: reviewer.date.split('.').reverse().join('-'),
@@ -296,6 +297,9 @@ export default async function ServiceHubPage({ service }: { service: string }) {
 
         <Section tone={tone(extras.length)} width="read" id="dzherela">
           <div className="space-y-3 text-[14px] text-text-secondary leading-relaxed">
+            {front.author && (
+              <p><span className="font-semibold text-ink">Автор:</span> {front.author}, {front.author_role}</p>
+            )}
             <p>Оновлено: {front.updated}</p>
             {reviewer && <p>{reviewedText}</p>}
             <p>check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік і лікарів-партнерів. Це не впливає на медичний зміст сторінки.</p>
