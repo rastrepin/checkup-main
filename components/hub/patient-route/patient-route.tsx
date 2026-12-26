@@ -2,7 +2,7 @@ import { ClinicSectionHeading } from '@/components/clinic/ClinicText'
 import { RouteIcon } from './icons'
 import { ROUTE_KINDS } from './kinds'
 import { PositionPicker } from './position-picker'
-import type { PatientRouteProps, RouteStage } from './types'
+import type { PatientRouteProps, RouteStage, RouteText } from './types'
 import './patient-route.css'
 
 /**
@@ -61,7 +61,8 @@ interface StageItemProps {
 }
 
 function StageItem({ stage, cite, baseId, first, last }: StageItemProps) {
-  const { details = [], links = [], urgent, choice } = stage
+  const { details = [], detailsLabel, links = [], urgent, choice } = stage
+  const choiceBlock = choice && <StageChoice choice={choice} cite={cite} name={`${baseId}-${stage.id}-choice`} />
   const linkList = links.length > 0 && (
     <ul className="pr-links">
       {links.map((l) => (
@@ -99,22 +100,29 @@ function StageItem({ stage, cite, baseId, first, last }: StageItemProps) {
             <ul className="pr-urgent__list">{urgent.list.map((l) => <li key={l}>{cite(l)}</li>)}</ul>
           </div>
         )}
-        {choice && <StageChoice choice={choice} cite={cite} name={`${baseId}-${stage.id}-choice`} />}
+        {!detailsLabel && choiceBlock}
         {details.length > 0 ? (
-          <details className="pr-details">
+          <details className={`pr-details${detailsLabel ? ' pr-details--titled' : ''}`}>
             <summary className="pr-toggle">
-              Детальніше
+              {detailsLabel ?? 'Детальніше'}
               <RouteIcon name="chevron" width={16} height={16} strokeWidth={2} className="pr-toggle__chevron" />
             </summary>
             <div className="pr-details__inner">
-              {details.map((p) => <p key={p} className="pr-text">{cite(p)}</p>)}
+              <RouteTexts items={details} cite={cite} />
               {linkList}
             </div>
           </details>
         ) : linkList}
+        {detailsLabel && choiceBlock}
       </div>
     </li>
   )
+}
+
+function RouteTexts({ items, cite }: { items: RouteText[]; cite: StageItemProps['cite'] }) {
+  return items.map((t, i) => typeof t === 'string'
+    ? <p key={i} className="pr-text">{cite(t)}</p>
+    : <ul key={i} className="pr-text pr-text--list">{t.list.map((l) => <li key={l}>{cite(l)}</li>)}</ul>)
 }
 
 /** Вибір усередині етапу працює на CSS (:has), без JS. Браузер без :has показує всі відповіді одразу. */
@@ -128,7 +136,11 @@ function StageChoice({ choice, cite, name }: { choice: NonNullable<RouteStage['c
             <input type="radio" name={name} value={label} className="pr-pill__input" />
             <span className="pr-pill__text">{label}</span>
           </label>
-          <p className="pr-choice__text pr-text">{cite(text)}</p>
+          {typeof text === 'string' ? (
+            <p className="pr-choice__text pr-text">{cite(text)}</p>
+          ) : (
+            <div className="pr-choice__text pr-choice__text--blocks"><RouteTexts items={text} cite={cite} /></div>
+          )}
         </div>
       ))}
     </fieldset>
