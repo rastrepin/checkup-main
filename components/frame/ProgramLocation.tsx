@@ -21,6 +21,22 @@ function branchesWord(n: number, [one, few, many]: [string, string, string] = ['
   return many;
 }
 
+/** Пігулки станцій метро (значок «М» + станція). Одна філія – стоїть у рядку з адресою (ui-kit v1.36 §6.8). */
+export function MetroChips({ stations, label = 'Станції метро', className }: { stations: string[]; label?: string; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-2${className ? ` ${className}` : ''}`} aria-label={label}>
+      {stations.map((m) => (
+        <li key={m} className="inline-flex items-center gap-1.5 text-[14px] text-ink bg-[var(--zone-program-bg)] rounded-[var(--radius-pill)] pl-1.5 pr-3 py-1.5">
+          <span aria-hidden="true" className="w-[18px] h-[18px] rounded-full bg-[var(--brand-primary)] text-[var(--brand-primary-text)] text-[11px] font-bold leading-[18px] text-center">
+            М
+          </span>
+          {m}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ProgramLocation({
   kicker,
   name,
@@ -47,18 +63,7 @@ export default function ProgramLocation({
   const metro = branches.map((b) => b.metro?.replace(/^м\.\s*/, '')).filter((m): m is string => Boolean(m));
   // Одна філія (Ігор 26.12): без «1 філія в …» і без розкриття «Адреси філій» – адреса одразу під назвою, метро поруч.
   const single = branches.length === 1 ? branches[0] : null;
-  const metroChips = metro.length > 0 && (
-    <ul className={single ? 'flex flex-wrap gap-2' : 'mt-3.5 mb-3 flex flex-wrap gap-2'} aria-label={metroLabel}>
-      {metro.map((m) => (
-        <li key={m} className="inline-flex items-center gap-1.5 text-[14px] text-ink bg-[var(--zone-program-bg)] rounded-[var(--radius-pill)] pl-1.5 pr-3 py-1.5">
-          <span aria-hidden="true" className="w-[18px] h-[18px] rounded-full bg-[var(--brand-primary)] text-[var(--brand-primary-text)] text-[11px] font-bold leading-[18px] text-center">
-            М
-          </span>
-          {m}
-        </li>
-      ))}
-    </ul>
-  );
+  const metroChips = metro.length > 0 && <MetroChips stations={metro} label={metroLabel} className={single ? undefined : 'mt-3.5 mb-3'} />;
   if (single) {
     return (
       <section aria-label={name} className="bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
