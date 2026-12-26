@@ -124,7 +124,7 @@ const UK: DoctorUi = {
     messengerLabel: "Як з вами зв'язатися",
     successText: "Асистент лікаря зв'яжеться з вами зручним способом.",
   },
-  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Онлайн: 'online' },
+  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Львів: 'lviv', Онлайн: 'online' },
 };
 
 const RU: DoctorUi = {
@@ -203,7 +203,7 @@ const RU: DoctorUi = {
     messengerLabel: 'Как с вами связаться',
     successText: 'Ассистент врача свяжется с вами удобным способом.',
   },
-  citySlug: { Киев: 'kyiv', Харьков: 'kharkiv', Онлайн: 'online' },
+  citySlug: { Киев: 'kyiv', Харьков: 'kharkiv', Львов: 'lviv', Онлайн: 'online' },
 };
 
 export const DOCTOR_UI: Record<DoctorLang, DoctorUi> = { uk: UK, ru: RU };
