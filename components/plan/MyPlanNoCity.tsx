@@ -266,8 +266,6 @@ export default function MyPlanNoCity({
 
       <div id="plan-risk" ref={riskRef} hidden={!riskOpen} className="mt-12 lg:col-start-1 lg:row-start-4 scroll-mt-20">
         <RiskFlow
-          gender={gender}
-          seg={seg}
           exams={exams}
           risk={risk}
           factors={state.factors}

@@ -942,5 +942,37 @@
     "city": "lviv",
     "match": "tproduct-id",
     "note": "Картка лікаря Рій Богдан Григорович (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/female-checkup/first-checkup-over-50",
+    "destination": "/ukr/female-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/female-checkup/regular-checkup-over-50",
+    "destination": "/ukr/female-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/male-checkup/first-checkup-over-50",
+    "destination": "/ukr/male-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/male-checkup/regular-checkup-over-50",
+    "destination": "/ukr/male-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
   }
 ]
