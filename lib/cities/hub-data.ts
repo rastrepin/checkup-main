@@ -78,7 +78,10 @@ export async function fetchCityClinics(city: CheckupCity): Promise<HubClinic[]> 
   const rows = await Promise.all(
     city.clinics.map(async (c: CityClinic) => {
       const row = await fetchHubClinic(c.slug, c.tildaPath);
-      return row ? { ...row, shortName: c.shortName, showPageLink: Boolean(c.pageLink) } : null;
+      if (!row) return null;
+      return c.pagePath
+        ? { ...row, shortName: c.shortName, url: `${SITE}${c.pagePath}`, showPageLink: true }
+        : { ...row, shortName: c.shortName, showPageLink: Boolean(c.pageLink) };
     }),
   );
   return rows.filter((c): c is HubClinic => c !== null);
