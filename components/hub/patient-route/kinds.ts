@@ -20,4 +20,11 @@ export const ROUTE_KINDS: Record<RouteKind, { order: RouteStageId[]; positions: 
       { id: 'after', label: 'Після процедури', stage: 'result' },
     ],
   },
+  checkup: {
+    order: ['preparation', 'exam', 'results'],
+    positions: [
+      { id: 'considering', label: 'Планую чекап', stage: 'preparation' },
+      { id: 'after', label: 'Уже маю результати', stage: 'results' },
+    ],
+  },
 }
