@@ -23,6 +23,9 @@ export interface CityClinic {
   /** Показати в картці клініки «Сторінка клініки →» (clinics.website). Лише коли сторінка клініки закриває чекапи
    *  (РОКЛ: одна сторінка для чекапів і хірургії на піддомені, Ігор 13.12). Інакше посилання немає (рішення Ігоря 13.11). */
   pageLink?: boolean;
+  /** Сторінка клініки на основному домені (Next.js, напр. /ukr/lviv-medical-center): картка веде на неї
+   *  «Сторінка клініки →» замість clinics.website. Сторінка закриває чекапи клініки (Львів, 26.12). */
+  pagePath?: string;
   /** Коротка назва російською для RU-сторінок міста (city.ru); немає – shortName. */
   shortNameRu?: string;
 }
@@ -274,6 +277,9 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinics: [
       { slug: 'symbiotyka', tildaPath: '/ukr/symbiotyka', shortName: 'Symbiotyka' },
       { slug: 'oxfordmed', tildaPath: '/ukr/lviv', shortName: 'Оксфорд Медікал' },
+      // 26.12: клініки з власною сторінкою і чекапами (/ukr/lviv-medical-center, /ukr/experthospital).
+      { slug: 'lviv-medical-center', tildaPath: '/ukr/lviv-medical-center', shortName: 'Lviv Medical Center', pagePath: '/ukr/lviv-medical-center' },
+      { slug: 'likarnia-ekspert', tildaPath: '/ukr/experthospital', shortName: 'Лікарня Експерт', pagePath: '/ukr/experthospital' },
     ],
     otherServices: {},
     contentDir: 'city-template',
