@@ -13,6 +13,8 @@ import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, mergeLabels, type PluralForms } from '@/lib/format/labels';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
 import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
+import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
 export interface BranchLite {
   id: string;
@@ -213,6 +215,7 @@ export default function BookingFlow({
 }: BookingFlowProps) {
   const L = mergeLabels(BOOKING_FLOW_LABELS, labels);
   const paymentNote = clinicPaymentNote(clinicSlug);
+  const emailClinic = emailLeadClinic(clinicSlug);
   const programName = (p: CheckupProgram) => programNames?.[p.slug] ?? p.name_ua;
   const branchAddress = (b: BranchLite) => b.address ?? b.address_ua;
   const branchMetro = (b: BranchLite) => (b.metro !== undefined ? b.metro : b.metro_ua);
@@ -356,7 +359,11 @@ export default function BookingFlow({
           <div className="text-center py-8">
             <div className="text-2xl mb-3">✓</div>
             <h3 className="text-lg font-bold text-[#0b1a24] mb-2">{L.successTitle}</h3>
-            <p className="text-sm text-gray-600">{program ? L.successTextProgram : L.successTextNoProgram}</p>
+            {emailClinic ? (
+              <EmailLeadSuccess clinic={emailClinic} clinicSlug={clinicSlug} />
+            ) : (
+              <p className="text-sm text-gray-600">{program ? L.successTextProgram : L.successTextNoProgram}</p>
+            )}
             <button
               type="button"
               onClick={close}
@@ -568,7 +575,7 @@ export default function BookingFlow({
                 <label className="flex items-start gap-3 mb-5 cursor-pointer">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-gray-500">
-                    {L.consentBefore}{' '}
+                    {emailClinic ? emailLeadConsent(emailClinic) : L.consentBefore}{' '}
                     <a href={policyHref} target="_blank" rel="noopener" className="text-[#005485] underline">
                       {L.consentLink}
                     </a>

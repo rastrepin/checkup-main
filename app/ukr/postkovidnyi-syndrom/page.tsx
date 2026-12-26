@@ -521,7 +521,7 @@ export default function PostcovidHubPage() {
               </p>
               <p className="text-[13px] text-text-secondary">Оновлено: {UPDATED_LABEL}</p>
               <p className="text-sm text-text-secondary">
-                check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік і лікарів-партнерів. Це не впливає
+                check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік-партнерів. Це не впливає
                 на медичний зміст сторінки.
               </p>
               <p className="text-sm text-text-secondary">

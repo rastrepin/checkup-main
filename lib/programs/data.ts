@@ -1236,7 +1236,7 @@ export const maleFullFiftyPlus: ProgramData = {
     { title: 'Регулярне обстеження від 50', href: '/ukr/male-checkup/regular-checkup-over-50' },
     { title: 'Повне обстеження 40–50', href: '/ukr/male-checkup/first-checkup-40-50' },
     { title: 'Комплексний кардіологічний чекап', href: '/ukr/special-checkup/complex-cardio' },
-    { title: 'Колоноскопія', href: '/ukr/screening/kolonoskopiya' },
+    { title: 'Колоноскопія', href: '/ukr/kolonoskopiya' },
   ],
   faq: [
     {
