@@ -18,6 +18,8 @@ import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
 import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
+import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
 export interface DoctorBookingFormat {
   /** Унікальний ключ варіанта у формі (два місця в одному місті мають однаковий value). */
@@ -172,6 +174,7 @@ export default function DoctorBookingFlow({
   const [website, setWebsite] = useState(''); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const emailClinic = emailLeadClinic(clinicSlug);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -275,7 +278,11 @@ export default function DoctorBookingFlow({
           <div className="text-center py-8">
             <div className="text-2xl mb-3 text-link" aria-hidden="true">✓</div>
             <h2 id="doctor-booking-title" className="text-lg font-bold text-ink mb-2">{L.successTitle}</h2>
-            <p className="text-[15px] text-text-secondary">{L.successText}</p>
+            {emailClinic ? (
+              <EmailLeadSuccess clinic={emailClinic} clinicSlug={clinicSlug} />
+            ) : (
+              <p className="text-[15px] text-text-secondary">{L.successText}</p>
+            )}
             <button type="button" onClick={close} className={`mt-6 ${buttonClass({ variant: 'secondary', size: 'md' })}`}>
               {L.close}
             </button>
@@ -372,7 +379,7 @@ export default function DoctorBookingFlow({
             <label className="mt-5 flex items-start gap-3 cursor-pointer">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
               <span className="text-[13px] text-text-secondary">
-                {L.consentBefore}{' '}
+                {emailClinic ? emailLeadConsent(emailClinic) : L.consentBefore}{' '}
                 <a href={policyHref} target="_blank" rel="noopener" className="text-link underline">
                   {L.consentLink}
                 </a>
