@@ -8,6 +8,7 @@
 import type { ReactNode } from 'react';
 import Accordion from '@/components/frame/Accordion';
 import { countText } from '@/components/frame/ProgramCard';
+import { MetroChips } from '@/components/frame/ProgramLocation';
 import { BookCta } from '@/components/city/BookingFlow';
 import type { OfferBranch, OfferClinic, OfferProgram } from '@/lib/programs/clinic-offer';
 import type { ProgramComposition } from '@/lib/programs/composition';
@@ -54,11 +55,6 @@ export const AGE_PROGRAMS_ZONE_LABELS_RU: AgeProgramsZoneLabels = {
   orderNote: 'Порядок – не рейтинг.',
 };
 
-/** Адреса і метро філії для показу: готові рядки сторінки, інакше address_ua / metro_ua. */
-function branchText(b: OfferBranch): string {
-  const metro = b.metro !== undefined ? b.metro : b.metro_ua;
-  return `${b.address ?? b.address_ua}${metro ? `, ${metro}` : ''}`;
-}
 
 function fmtDate(iso: string) {
   const [y, m, d] = iso.slice(0, 10).split('-');
@@ -90,9 +86,16 @@ function ClinicRow({ clinic, branches, cityLoc, labels }: { clinic: OfferClinic;
   return (
     <div className="mt-3 border-l-2 border-[var(--border)] pl-3">
       <p className="text-[15px] font-semibold text-ink leading-snug">{clinic.name}</p>
-      {one && (
-        <p className="mt-0.5 text-[14px] text-text-secondary leading-snug">{branchText(one)}</p>
-      )}
+      {one && (() => {
+        // Одна філія (ui-kit v1.36 §6.8): адреса під назвою, метро – пігулкою в тому самому рядку, без повтору в тексті.
+        const metro = (one.metro !== undefined ? one.metro : one.metro_ua)?.replace(/^м\.\s*/, '');
+        return (
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-[14px] text-text-secondary leading-snug">{one.address ?? one.address_ua}</p>
+            {metro && <MetroChips stations={[metro]} />}
+          </div>
+        );
+      })()}
       {branches.length > 1 && (
         <p className="mt-0.5 text-[14px] text-text-secondary leading-snug">
           {fillLabel(labels.branchesLine, { count: countText(branches.length, labels.branchesCount), cityLoc })}
