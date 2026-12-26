@@ -1,16 +1,12 @@
 // Ризик-флоу «Мого плану» (my-plan §7): заголовок, фактори, картки досліджень. Спільний для сторінки міста і сторінки без міста (§13.1).
 
-import type { AgeSegment, PlanGender } from '@/lib/plan/age-groups';
-import { AGE_GROUPS, groupGenRu } from '@/lib/plan/age-groups';
 import type { PlanExam, PlanRiskFactor } from '@/lib/plan/data';
 import type { AddSource } from '@/lib/plan/state';
 import type { SiteLang } from '@/lib/nav/header';
-import { groupText, planT } from '@/lib/plan/texts';
+import { planT } from '@/lib/plan/texts';
 import ExamCard from './ExamCard';
 
 export default function RiskFlow({
-  gender,
-  seg,
   exams,
   risk,
   factors,
@@ -22,8 +18,6 @@ export default function RiskFlow({
   onFlip,
   lang = 'uk',
 }: {
-  gender: PlanGender;
-  seg: AgeSegment;
   exams: Record<string, PlanExam>;
   risk: PlanRiskFactor[];
   factors: string[];
@@ -44,7 +38,7 @@ export default function RiskFlow({
       <h3 className="text-[22px] font-bold text-ink">{T.riskTitle}</h3>
       {risk.length === 0 ? (
         <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">
-          {T.riskNone(lang === 'ru' ? groupGenRu(gender, seg) : groupText(gender, AGE_GROUPS[seg].label))}
+          {T.riskNone}
         </p>
       ) : (
         <>

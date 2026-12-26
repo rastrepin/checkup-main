@@ -449,8 +449,6 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
       {/* 8. Ризик-флоу */}
       <div id="plan-risk" ref={riskRef} hidden={!riskOpen} className="mt-12 lg:col-start-1 lg:row-start-4 scroll-mt-20">
         <RiskFlow
-          gender={data.gender}
-          seg={data.seg}
           exams={exams}
           risk={risk}
           factors={state.factors}

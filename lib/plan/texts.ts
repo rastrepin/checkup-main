@@ -65,8 +65,8 @@ const PLAN_T = {
   riskLead:
     'Оберіть, що стосується вас. Покажемо дослідження, які настанови радять у такому разі. Ваш вибір бачите лише ви: ми його не зберігаємо.',
   riskBack: '← Повернутися до плану',
-  riskNone: (group: string) =>
-    `Для ${group} окремих досліджень за факторами ризику настанови не радять. Обговоріть свою історію з лікарем на консультації.`,
+  // Ігор 26.12 «1А»: без «настанови не радять» – це суперечило б щорічному аналізу калу за сімейної історії.
+  riskNone: 'Обговоріть свою історію з лікарем на консультації.',
 
   // Картка дослідження (§4)
   badgeGuideline: (source: string | null) => (source ? `Настанова · ${source}` : 'Настанова'),
@@ -127,8 +127,7 @@ const PLAN_T_RU: PlanT = {
   riskLead:
     'Выберите, что касается вас. Покажем исследования, которые руководства советуют в таком случае. Ваш выбор видите только вы: мы его не сохраняем.',
   riskBack: '← Вернуться к плану',
-  riskNone: (group) =>
-    `Для ${group} отдельных исследований по факторам риска руководства не советуют. Обсудите свою историю с врачом на консультации.`,
+  riskNone: 'Обсудите свою историю с врачом на консультации.',
 
   badgeGuideline: (source) => (source ? `Руководство · ${source}` : 'Руководство'),
   badgeNorm: 'Точка отсчёта',
@@ -195,11 +194,6 @@ const PLAN_BOOKING_T_RU: typeof PLAN_BOOKING_T = {
 
 export function planBookingT(lang: SiteLang): typeof PLAN_BOOKING_T {
   return lang === 'ru' ? PLAN_BOOKING_T_RU : PLAN_BOOKING_T;
-}
-
-/** «жінок 30–40 років» – група в тексті ризик-флоу без факторів. */
-export function groupText(gender: 'female' | 'male', ageLabel: string): string {
-  return `${gender === 'female' ? 'жінок' : 'чоловіків'} ${ageLabel}`;
 }
 
 export function fmtUah(n: number): string {
