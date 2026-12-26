@@ -22,8 +22,8 @@ import type { CheckupProgram } from '@/lib/types';
 
 // Сторінка клініки на основному домені: Лікарня Експерт, Львів (SEO-INTENT-MAP §4б). Лайт (Ігор 23.12): без лікарів,
 // короткий зміст. Крок 1: тексти Tilda дослівно – content/clinics/experthospital.md; програми – 4 пакети з сайту клініки
-// (рішення Ігоря 23.12, звірка Дуета), у базі їх немає – як Файна до бази. Філії і графік – сайт клініки. Клініки в базі ще немає: CLINIC_ID порожній (форма без філій, заявка з clinic_slug
-// likarnia-ekspert → контрольний чат) до запису після «так» Ігоря. Перемикання = адреса в approved-routes.json.
+// (рішення Ігоря 23.12, звірка Дуета), у базі їх немає – як Файна до бази. Філії і графік – сайт клініки. CLINIC_ID – clinics.likarnia-ekspert
+// (записано 26.12 після «36а» Ігоря), форма з вибором 5 філій. Перемикання = адреса в approved-routes.json.
 
 export const revalidate = 3600;
 
@@ -36,7 +36,7 @@ const c = readClinic(SLUG);
 const data = readClinicData(SLUG);
 const S = c.sections;
 const CLINIC_SLUG = c.front.clinic_slug;
-const CLINIC_ID = '';
+const CLINIC_ID = '9e5f3a5a-7c00-45d0-b192-dc35c3eb7451';
 const OG_IMAGE = '/assets/clinics/experthospital/sholom-aleikhema.webp';
 
 export const metadata: Metadata = {
