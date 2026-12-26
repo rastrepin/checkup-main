@@ -22,7 +22,7 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 // Сторінка клініки на основному домені: медичний центр CenterUP, Львів (SEO-INTENT-MAP §4б; типова сторінка – Ігор 23.12,
 // зразок R+ і Дубровського). Крок 1: тексти Tilda дослівно – content/clinics/medicalcenterup.md; лікарі – знімок каталогу
 // Tilda (store 547216048652); каталог програм на Tilda порожній – розділу програм немає. Клініки в базі ще немає:
-// CLINIC_ID порожній (форма без філій, заявка з clinic_slug center-up → контрольний чат) до запису після «так» Ігоря.
+// CLINIC_ID – clinics.center-up (записано 26.12 після «36а» Ігоря), форма з вибором філії.
 // Перемикання = адреса в approved-routes.json.
 
 export const revalidate = 3600;
@@ -36,7 +36,7 @@ const c = readClinic(SLUG);
 const data = readClinicData(SLUG);
 const S = c.sections;
 const CLINIC_SLUG = c.front.clinic_slug;
-const CLINIC_ID = '';
+const CLINIC_ID = 'b722ea6d-b22a-4692-8fa4-ca32769134bc';
 const OG_IMAGE = '/assets/clinics/medicalcenterup/fasad.webp';
 
 export const metadata: Metadata = {
