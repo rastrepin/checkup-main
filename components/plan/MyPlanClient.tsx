@@ -11,14 +11,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import ExamCard from './ExamCard';
+import PlanMark from './PlanMark';
+import RiskFlow from './RiskFlow';
 import PlanBooking, { type PlanBookingRequest } from './PlanBooking';
 import { planEvents } from '@/lib/ga4';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import type { MyPlanData, PlanClinic } from '@/lib/plan/data';
 import { decodePlanState, EMPTY_STATE, encodePlanState, PLAN_HASH, type AddSource, type PlanUserState } from '@/lib/plan/state';
-import { fmtDate, fmtUah, groupText, planT } from '@/lib/plan/texts';
+import { fmtDate, fmtUah, planT } from '@/lib/plan/texts';
 import type { SiteLang } from '@/lib/nav/header';
-import { AGE_GROUPS, groupGenRu } from '@/lib/plan/age-groups';
 
 const EV = { variant: MY_PLAN_CONFIG.leadVariant, entry_point: MY_PLAN_CONFIG.entryPoint };
 
@@ -243,7 +244,6 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
   // не входить ні в лічильник, ні в суму, ні в заявку. Поки клініку не обрано (кілька клінік) – рядок звичайний.
   const unavailable = (r: (typeof base)[number]) => !r.locked && !exams[r.slug]?.includedIn && notPerformed(active, r.slug);
   const planCount = base.filter((r) => !state.dropped.includes(r.slug) && !unavailable(r)).length + addedSlugs.length;
-  const riskSlugs = [...new Set(risk.filter((f) => state.factors.includes(f.code)).flatMap((f) => f.slugs))].filter((s) => exams[s]);
   const textBtn =
     'shrink-0 inline-flex items-center min-h-11 px-1 text-[14px] font-semibold text-link underline decoration-1 underline-offset-[3px] hover:decoration-2 rounded-[var(--radius-sm)]';
 
@@ -270,7 +270,7 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
               if (na) {
                 return (
                   <li key={r.slug} data-unavailable="" aria-disabled="true" className="flex items-start gap-3 py-3.5 border-b border-section-border">
-                    <Mark on={false} disabled />
+                    <PlanMark on={false} disabled />
                     <div className="flex-1 min-w-0">
                       <p className="text-[16px] font-semibold leading-snug text-text-secondary">{e.name}</p>
                       {r.condition && <p className="mt-0.5 text-[13px] text-text-secondary">{r.condition}</p>}
@@ -281,7 +281,7 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
               }
               return (
                 <li key={r.slug} className="flex items-start gap-3 py-3.5 border-b border-section-border">
-                  <Mark on={!out} />
+                  <PlanMark on={!out} />
                   <div className="flex-1 min-w-0">
                     <p className={`text-[16px] font-semibold leading-snug ${out ? 'text-text-secondary line-through' : 'text-ink'}`}>{e.name}</p>
                     {r.condition && <p className="mt-0.5 text-[13px] text-text-secondary">{r.condition}</p>}
@@ -315,7 +315,7 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
                   const p = priced(active, s);
                   return (
                     <li key={s} className="flex items-start gap-3 py-3.5 border-b border-section-border">
-                      <Mark on />
+                      <PlanMark on />
                       <div className="flex-1 min-w-0">
                         <p className="text-[16px] font-semibold leading-snug text-ink">{exams[s].name}</p>
                         <p className="mt-0.5 text-[13px] text-text-secondary">{state.added[s] === 'risk' ? T.addedRisk : T.addedExtra}</p>
@@ -448,51 +448,18 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
 
       {/* 8. Ризик-флоу */}
       <div id="plan-risk" ref={riskRef} hidden={!riskOpen} className="mt-12 lg:col-start-1 lg:row-start-4 scroll-mt-20">
-        <h3 className="text-[22px] font-bold text-ink">{T.riskTitle}</h3>
-        {risk.length === 0 ? (
-          <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">
-            {T.riskNone(lang === 'ru' ? groupGenRu(data.gender, data.seg) : groupText(data.gender, AGE_GROUPS[data.seg].label))}
-          </p>
-        ) : (
-          <>
-            <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-text-secondary">{T.riskLead}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {risk.map((f) => {
-                const on = state.factors.includes(f.code);
-                return (
-                  <button
-                    key={f.code}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggleFactor(f.code)}
-                    className={`inline-flex items-center justify-start text-left min-h-11 px-[14px] py-[10px] rounded-[var(--radius-md)] border-[1.5px] text-[14px] leading-snug ${
-                      on ? 'border-link bg-brand-primary-soft text-link font-semibold' : 'border-[var(--border)] bg-white text-ink'
-                    }`}
-                  >
-                    {f.name}
-                  </button>
-                );
-              })}
-            </div>
-            {riskSlugs.length > 0 && (
-              <div className="mt-5 grid gap-3 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
-                {riskSlugs.map((s) => (
-                  <ExamCard
-                    key={s}
-                    exam={exams[s]}
-                lang={lang}
-                    idPrefix="risk"
-                    price={cardPrice(s)}
-                    added={Boolean(state.added[s])}
-                    onToggle={() => toggleAdd(s, 'risk')}
-                    flipped={flipped === `risk:${s}`}
-                    onFlip={(o) => flip(`risk:${s}`, s, o)}
-                  />
-                ))}
-              </div>
-            )}
-          </>
-        )}
+        <RiskFlow
+          exams={exams}
+          risk={risk}
+          factors={state.factors}
+          added={state.added}
+          price={cardPrice}
+          flipped={flipped}
+          onFactor={toggleFactor}
+          onToggle={(s) => toggleAdd(s, 'risk')}
+          onFlip={flip}
+          lang={lang}
+        />
         <p className="mt-5">
           <button type="button" onClick={closeRisk} className={textBtn}>
             {T.riskBack}
@@ -547,23 +514,5 @@ export default function MyPlanClient({ data, header, texts, lang = 'uk' }: { dat
         />
       )}
     </>
-  );
-}
-
-/** Позначка рядка: у плані – заливка --brand-primary з галочкою; прибрано – порожній квадрат; клініка не виконує – неактивний сірий квадрат. */
-function Mark({ on, disabled = false }: { on: boolean; disabled?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`mt-0.5 w-[22px] h-[22px] shrink-0 rounded-[var(--radius-sm)] flex items-center justify-center ${
-        on ? 'bg-brand-primary' : disabled ? 'bg-bg-subtle border-2 border-[var(--border)]' : 'bg-white border-2 border-border-strong'
-      }`}
-    >
-      {on && (
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-primary-text">
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
-      )}
-    </span>
   );
 }
