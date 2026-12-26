@@ -19,7 +19,6 @@ import CtaBanner from '@/components/frame/CtaBanner';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { StageScale } from '@/components/frame/TextBlocks';
 import { ButtonLink } from '@/components/frame/Button';
-import { countText } from '@/components/frame/ProgramCard';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
@@ -29,9 +28,8 @@ import ClinicProgramList, { type ClinicProgramListItem } from '@/components/clin
 import { ClinicSectionHeading, ClinicParagraphs, ClinicQuote, ClinicInfoGrid } from '@/components/clinic/ClinicText';
 import { readClinic, readClinicData, type ClinicPhoto, type ClinicProgram } from '@/lib/clinics/content';
 import { loadCheckupBranches } from '@/lib/clinics/checkup-branches';
-import { fetchProgramComposition, type ProgramComposition } from '@/lib/programs/composition';
+import { loadDbPrograms } from '@/lib/clinics/db-programs';
 import { formatPrice } from '@/lib/format/price';
-import { db } from '@/lib/supabase';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { CheckupProgram } from '@/lib/types';
@@ -78,49 +76,6 @@ export function clinicMetadata(cfg: ClinicPageConfig): Metadata {
   };
 }
 
-/** «2 консультації · 4 обстеження · 9 аналізів» – лічильники складу з бази, як у каталогах міст. */
-function countsLine(c: ProgramComposition): string | undefined {
-  const parts = [
-    ...(c.counts.consultations > 0 ? [countText(c.counts.consultations, ['консультація', 'консультації', 'консультацій'])] : []),
-    ...(c.counts.diagnostics > 0 ? [countText(c.counts.diagnostics, ['обстеження', 'обстеження', 'обстежень'])] : []),
-    ...(c.counts.analyses > 0 ? [countText(c.counts.analyses, ['аналіз', 'аналізи', 'аналізів'])] : []),
-  ];
-  return parts.length ? parts.join(' · ') : undefined;
-}
-
-const payable = (p: CheckupProgram) => p.price_discount ?? p.price_regular ?? null;
-
-async function programsFromDb(cfg: ClinicPageConfig): Promise<Item[]> {
-  try {
-    const sb = db() as any;
-    const { data: rows } = await sb
-      .from('checkup_programs')
-      .select('*')
-      .eq('clinic_id', cfg.id)
-      .eq('program_type', 'clinic')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true });
-    return await Promise.all(
-      ((rows ?? []) as CheckupProgram[]).map(async (p) => {
-        const c = await fetchProgramComposition(p.id, { programName: p.name_ua, clinicName: cfg.name }, p.composition);
-        return {
-          booking: p,
-          item: {
-            slug: p.slug,
-            title: p.name_ua,
-            intro: countsLine(c),
-            points: [c.consultationsSummary, c.instrumentalSummary, c.labSummary].filter(Boolean) as string[],
-            price: payable(p),
-            priceOld: p.price_discount != null && p.price_regular !== p.price_discount ? p.price_regular : null,
-          },
-        };
-      }),
-    );
-  } catch {
-    return [];
-  }
-}
-
 /** Програм клініки в базі немає: мінімальний запис для форми з data.json (як на сторінці Файної). */
 function programsFromData(cfg: ClinicPageConfig, list: ClinicProgram[]): Item[] {
   return list.map((p, i) => ({
@@ -157,7 +112,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
   const data = readClinicData(cfg.file);
   const url = `${SITE_URL}/ukr/${cfg.slug}`;
   const bookingBranches = cfg.id ? await loadCheckupBranches(cfg.id) : [];
-  const programs = cfg.dbPrograms ? await programsFromDb(cfg) : programsFromData(cfg, data.programs);
+  const programs = cfg.dbPrograms ? await loadDbPrograms(cfg.id, cfg.name) : programsFromData(cfg, data.programs);
   const prices = programs.map((p) => p.item.price).filter((n): n is number => n != null);
   const branches = S.branches.items;
   const addresses = branches.map((b) => b.fields['адреса']).filter(Boolean);
