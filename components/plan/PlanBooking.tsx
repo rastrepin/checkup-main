@@ -17,6 +17,8 @@ import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import type { SiteLang } from '@/lib/nav/header';
 import { fmtUah, planBookingT } from '@/lib/plan/texts';
 import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
+import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
 type Contact = 'call' | 'telegram' | 'viber';
 
@@ -56,6 +58,8 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  // Російська сторінка (Харків) лишається зі своїм текстом: клінік цього режиму там немає.
+  const emailClinic = lang === 'uk' ? emailLeadClinic(request.clinicSlug) : null;
   const [error, setError] = useState<string | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
 
@@ -132,7 +136,11 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
             <h3 id="plan-booking-title" ref={title} tabIndex={-1} className="text-lg font-bold text-ink mb-2 outline-none">
               {T.successTitle}
             </h3>
-            <p className="text-sm text-text-secondary">{T.successText}</p>
+            {emailClinic ? (
+              <EmailLeadSuccess clinic={emailClinic} clinicSlug={request.clinicSlug} />
+            ) : (
+              <p className="text-sm text-text-secondary">{T.successText}</p>
+            )}
             <button type="button" onClick={onClose} className={`${buttonClass({ variant: 'secondary', size: 'md' })} mt-6`}>
               {T.close}
             </button>
@@ -237,7 +245,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                 <label className="flex items-start gap-3 mb-5 cursor-pointer">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-text-secondary">
-                    {T.consentBefore}{' '}
+                    {emailClinic ? emailLeadConsent(emailClinic) : T.consentBefore}{' '}
                     <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
                       {T.consentLink}
                     </a>
