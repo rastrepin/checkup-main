@@ -120,17 +120,29 @@ const SPECIALTY_NOMINATIVE: Record<string, string> = {
   'проктолога': 'проктолог',
   'акушера-гінеколога': 'акушер-гінеколог',
   'офтальмолога': 'офтальмолог',
+  'сімейного лікаря': 'сімейний лікар',
+  'лор-лікаря': 'ЛОР-лікар',
+  'лікаря загальної практики': 'лікар загальної практики',
 };
+
+/** Позиції, які не є окремою консультацією чи аналізом: забір крові й інтерпретація результатів входять у програму,
+ *  але не додаються до лічильників і не стоять окремо в переліку (Ігор 26.12 «4а», склад CenterUP). */
+const NOT_COUNTED = /^(відбір біоматеріалу|забір (крові|біоматеріалу)|інтерпретація (аналізів|результатів))/i;
 
 function extractSpecialty(name: string): string {
   const cleaned = name
     .replace(/^Прийом лікаря[-\s]/i, '')
     .replace(/^Консультація\s+/i, '')
+    .replace(/^лікаря[-\s]+(?=[^\s,]+а(?:[\s,]|$))/i, '')
     .replace(/\s+з діагностикою$/i, '')
     .replace(/\s*\([^)]*\)/g, '')
     .replace(/\s+без\s+\S+$/i, '')
     .trim();
-  return SPECIALTY_NOMINATIVE[cleaned.toLowerCase()] ?? cleaned;
+  const known = SPECIALTY_NOMINATIVE[cleaned.toLowerCase()];
+  if (known) return known;
+  // «кардіолога», «ендокринолога», «акушера-гінеколога» → називний; інше – як є, з малої літери (крім абревіатур).
+  if (/^[а-яіїєґ'-]+(ога|олога)$/i.test(cleaned)) return cleaned.toLowerCase().replace(/а$/, '');
+  return /^[А-ЯІЇЄҐ][а-яіїєґ]/.test(cleaned) ? cleaned.charAt(0).toLowerCase() + cleaned.slice(1) : cleaned;
 }
 
 function buildConsultationsSummary(items: CompositionServiceItem[]): string {
@@ -408,7 +420,9 @@ function namesAsIs(names: string[]): string {
 /** Склад із checkup_programs.composition. Позиції без кодів клініки: аналізи й обстеження показуються
  *  своїми назвами (без категорій за кодами -OH). Візит кожної позиції в записі не вказано, тому всі
  *  позиції – перший візит; кількість візитів – з поля visits. */
-function compositionFromStored(stored: StoredComposition): ProgramComposition {
+function compositionFromStored(raw: StoredComposition): ProgramComposition {
+  const counted = (list: StoredItem[]) => list.filter((it) => !NOT_COUNTED.test(it.name.trim()));
+  const stored = { ...raw, consultations: counted(raw.consultations), analyses: counted(raw.analyses) };
   const toItem = (it: StoredItem, serviceType: CompositionServiceType): CompositionServiceItem => ({
     code: null,
     name: it.name,
