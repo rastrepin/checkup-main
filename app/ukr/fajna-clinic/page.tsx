@@ -125,7 +125,6 @@ export default async function Page() {
               <span aria-current="page">{hero.title}</span>
             </nav>
           }
-          eyebrow="Клініка в Києві"
           h1={hero.title}
           h1Tail={hero.paragraphs[0]}
           lead={hero.paragraphs[1]}
