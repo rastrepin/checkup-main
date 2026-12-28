@@ -27,6 +27,7 @@ import { cityForLang, clinicNameFor, genderHubPath, HUB_UI, hubPath, programName
 import ProgramCatalogBlock from '@/components/city/ProgramCatalogBlock';
 import { catalogTexts } from '@/lib/content/age-page-texts';
 import { fetchGenderCatalog } from '@/lib/programs/catalog';
+import { otherClinicFaqForCount } from '@/lib/programs/age-page-shared';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -132,7 +133,9 @@ export default async function GenderHubPage({ gender, citySlug, lang = 'uk' }: {
   const cards = linkItems(s.age_cards);
   const ageLead = ageCardsLead(s.age_cards);
   const cross = firstLink(s.cross);
-  const faq = faqItems(s.faq);
+  // Ігор 28.12: 2+ клініки на сторінці (каталог або GEO) – інше формулювання питання «не в цій клініці».
+  const clinicCount = new Set([...catalog.programs.map((p) => p.clinic.slug), ...clinics.map((c) => c.slug)]).size;
+  const faq = otherClinicFaqForCount(faqItems(s.faq), clinicCount, lang);
   const reviewer = reviewerForLang(HUB_REVIEWERS[gender], lang);
   const showCatalog = catalog.programs.length > 0;
   const showGeo = geoHasContent(city, clinics);
