@@ -133,12 +133,13 @@ export default async function GenderHubPage({ gender, citySlug, lang = 'uk' }: {
   const cards = linkItems(s.age_cards);
   const ageLead = ageCardsLead(s.age_cards);
   const cross = firstLink(s.cross);
-  // Ігор 28.12: 2+ клініки на сторінці (каталог або GEO) – інше формулювання питання «не в цій клініці».
-  const clinicCount = new Set([...catalog.programs.map((p) => p.clinic.slug), ...clinics.map((c) => c.slug)]).size;
-  const faq = otherClinicFaqForCount(faqItems(s.faq), clinicCount, lang);
+  const faqBase = faqItems(s.faq);
   const reviewer = reviewerForLang(HUB_REVIEWERS[gender], lang);
   const showCatalog = catalog.programs.length > 0;
   const showGeo = geoHasContent(city, clinics);
+  // Ігор 28.12: 2+ клініки, які людина бачить на сторінці (каталог; GEO – лише показані клініки з філіями) – інше формулювання питання «не в цій клініці».
+  const shownClinics = new Set([...catalog.programs.map((p) => p.clinic.slug), ...(showGeo ? clinics.filter((c) => c.branches.length > 0).map((c) => c.slug) : [])]);
+  const faq = otherClinicFaqForCount(faqBase, shownClinics.size, lang);
   const texts = catalogTexts(doc.raw.catalog ?? null, vars, catalog.minPrice);
 
   // Блок «план за віком» після каталогу (Ігор 15.12 «1а»): хто долистав довгий каталог, бачить вхід на вікові сторінки ще раз.
