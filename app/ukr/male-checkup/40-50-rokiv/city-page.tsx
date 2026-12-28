@@ -16,7 +16,7 @@ import MyPlan from '@/components/plan/MyPlan';
 import SiteFooter from '@/components/frame/SiteFooter';
 import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/components/city/AgeProgramsZone';
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
-import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
+import { countForAge, fetchGenderCatalog, noProgramsForAge } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
 import { ageTx, type Tx } from '@/lib/i18n/age-ru';
 import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
@@ -223,8 +223,8 @@ export default async function MaleAge4050CityPage({ citySlug, lang = 'uk' }: { c
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
   const catalog = await fetchGenderCatalog(city, 'male');
   const catalogCount = countForAge(catalog, '40-50-rokiv');
-  // Каталог міста є, але програм для цього віку немає (рішення «3А» 23.12): без заголовка програм і «зараз недоступні».
-  const noAgePrograms = catalog.programs.length > 0 && catalogCount === 0 && zoneCards.length === 0;
+  // Каталог міста є, але програм саме для цього віку немає (рішення «3А» 23.12): без заголовка програм і «зараз недоступні».
+  const noAgePrograms = zoneCards.length === 0 && noProgramsForAge(catalog, '40-50-rokiv');
   const zoneTexts = clinicZoneTexts(city, 'male', '40-50-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =

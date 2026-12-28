@@ -156,5 +156,10 @@ export function countForAge(catalog: GenderCatalog, seg: AgeSegment): number {
   return catalog.programs.filter((p) => programMatchesAge(p.ageGroup, seg)).length;
 }
 
+/** Каталог є, але жодна програма не прив'язана саме до цього віку (лише програми для будь-якого віку). */
+export function noProgramsForAge(catalog: GenderCatalog, seg: AgeSegment): boolean {
+  return catalog.programs.length > 0 && !catalog.programs.some((p) => p.ageGroup && programMatchesAge(p.ageGroup, seg));
+}
+
 export { CATALOG_AGES };
 export type { AgeSegment };
