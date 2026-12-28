@@ -98,6 +98,21 @@ export function preparationItems(items: { name: string }[]): string[] {
   return out;
 }
 
+const OTHER_CLINIC_Q = 'Чи можна пройти перелік не в цій клініці?';
+
+/** Ігор 28.12: на сторінці з 2+ клініками питання «не в цій клініці» змінюємо (FAQ на сторінці і FAQPage – з одного масиву).
+ *  Одна клініка або російська версія – текст без змін. */
+export function otherClinicFaqForCount<T extends { q: string; a: string }>(items: T[], clinicCount: number, lang: string = 'uk'): T[] {
+  if (clinicCount < 2 || lang !== 'uk') return items;
+  const q = 'Чи можна пройти перелік в іншій клініці, якої немає на сторінці?';
+  const a = 'Так. Рекомендації складені за клінічними настановами, а не за прайсом клініки, тому пройти їх можна в будь-якому закладі. Якщо вам підходить одна з клінік на цій сторінці, ми допоможемо записатися.';
+  return items.map((f) => {
+    if (f.q.trim() !== OTHER_CLINIC_Q) return f;
+    // FAQ хабу статі (CityFaqItem) показує абзаци з `answer` – міняємо і їх, щоб сторінка й FAQPage збігались.
+    return 'answer' in f ? { ...f, q, a, answer: [[{ type: 'text' as const, text: a }]] } : { ...f, q, a };
+  });
+}
+
 /** Спільні FAQ: «перелік не в цій клініці» і «чого немає в програмі». */
 export function faqOtherClinic(): { q: string; a: string } {
   return {
