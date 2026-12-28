@@ -282,6 +282,8 @@ export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: 
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
   const catalog = await fetchGenderCatalog(city, 'female');
   const catalogCount = countForAge(catalog, 'vid-50-rokiv');
+  // Каталог міста є, але програм для цього віку немає (рішення «3А» 23.12): без заголовка програм і «зараз недоступні».
+  const noAgePrograms = catalog.programs.length > 0 && catalogCount === 0 && zoneCards.length === 0;
   const zoneTexts = clinicZoneTexts(city, 'female', 'vid-50-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
@@ -295,7 +297,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: 
   const navItems: InPageNavItem[] = [
     { id: ID.list, label: tx('Що перевірити') },
     { id: 'plan', label: tx('Мій план') },
-    { id: ID.programs, label: tx('Програми клінік') },
+    ...(noAgePrograms ? [] : [{ id: ID.programs, label: tx('Програми клінік') }]),
     { id: ID.faq, label: tx('Питання') },
   ];
 
@@ -431,7 +433,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: 
         {/* Зона програм (age-page-zones v0.6 §2, рядок 6): H2 «Програми клінік в {місті}», одна клініка – «Програма {клініка}».
             #programs-zone – межа зони для закріпленої панелі (§6). */}
         <div id="programs-zone">
-        {program && clinic && (zoneTexts.h2 ? (
+        {!noAgePrograms && program && clinic && (zoneTexts.h2 ? (
           <ZoneHeader
             id={ID.programs}
             eyebrow={multiClinic ? tx('Програми клінік') : tx('Програма клініки')}
@@ -444,7 +446,7 @@ export default async function FemaleAgeVid50CityPage({ citySlug, lang = 'uk' }: 
         <div className="bg-[var(--zone-program-bg)]">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-14 pt-8 lg:pt-12 pb-[var(--space-section)]">
             <AgeProgramsZone lang={lang} banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
-              {zoneCards.length === 0 && (
+              {zoneCards.length === 0 && !noAgePrograms && (
                 <p className={TEXT}>{tx('Дані про програму клініки зараз недоступні. Перелік обстежень із цієї сторінки можна пройти в будь-якій клініці.')}</p>
               )}
               <div className="max-w-3xl mt-4 bg-[var(--teal-soft)] rounded-[var(--radius-lg)] p-4" role="note">
