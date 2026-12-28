@@ -279,7 +279,7 @@ export default async function FemaleAge3040CityPage({ citySlug, lang = 'uk' }: {
   const catalog = await fetchGenderCatalog(city, 'female');
   const catalogCount = countForAge(catalog, 'do-40-rokiv');
   // Каталог міста є, але програм саме для цього віку немає (рішення «3А» 23.12): без заголовка програм і «зараз недоступні».
-  const noAgePrograms = zoneCards.length === 0 && noProgramsForAge(catalog, 'do-40-rokiv');
+  const noAgePrograms = zoneCards.length === 0 && (await noProgramsForAge(city, 'female', 'do-40-rokiv'));
   const zoneTexts = clinicZoneTexts(city, 'female', 'do-40-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
