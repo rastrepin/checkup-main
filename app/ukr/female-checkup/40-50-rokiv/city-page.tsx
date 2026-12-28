@@ -24,6 +24,7 @@ import {
   FIRST_VISIT_TEXT,
   SECOND_VISIT_TEXT_V2,
   faqOtherClinic,
+  otherClinicFaqForCount,
   geoText,
   hoursDash,
   preparationItems,
@@ -240,7 +241,7 @@ export default async function FemaleAge4050CityPage({ citySlug, lang = 'uk' }: {
     const instrumentalAll = tests.filter((i) => i.serviceType === 'instrumental').map((i) => i.name);
     const labAll = tests.filter((i) => i.serviceType === 'lab').map((i) => i.name);
     const ageShort = programAgeShort(program?.name_ua, PAGE_MIN_AGE, undefined, lang);
-    const FAQ = buildFaq(program?.name_ua ?? null, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
+    const FAQ = otherClinicFaqForCount(buildFaq(program?.name_ua ?? null, lang), clinicsData.length, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
     const preparation = preparationItems(items);
     const visitCount = composition?.visitCount ?? 0;
     const showVisits = Boolean(program && composition && visitCount > 0);

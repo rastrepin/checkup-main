@@ -10,7 +10,7 @@ import CrossAgeNav from '@/components/shared/CrossAgeNav';
 import { ageClinicSlugsFor, getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import Header from '@/components/frame/Header';
-import { HERO_DISCLAIMER, programsItemListLd } from '@/lib/programs/age-page-shared';
+import { otherClinicFaqForCount, HERO_DISCLAIMER, programsItemListLd } from '@/lib/programs/age-page-shared';
 import { AGE_PAGE_REVIEWERS, ageReviewerLd, ageReviewerText } from '@/lib/cities/hub-reviewers';
 import MyPlan from '@/components/plan/MyPlan';
 import SiteFooter from '@/components/frame/SiteFooter';
@@ -169,8 +169,8 @@ function Section({ bg, eyebrow, children }: { bg: string; eyebrow: string; child
 export default async function MaleAge4050CityPage({ citySlug, lang = 'uk' }: { citySlug: string; lang?: HubLang }) {
   const { city, tx, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug, lang);
   const reviewer = reviewerForLang(REVIEWER, lang);
-  const faq = FAQ.map((f) => ({ q: tx(f.q), a: tx(f.a) }));
   const clinicsData = await clinicsOffers(city, lang);
+  const faq = otherClinicFaqForCount(FAQ, clinicsData.length, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
   const { clinic, branches, offers } = clinicsData[0];
   const offer = offers[0] ?? null;
   // Похідні однієї програми клініки: перша клініка – як і раніше; інші клініки (city.ageClinicSlugs) – картки в зоні програм.
