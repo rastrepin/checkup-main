@@ -240,7 +240,7 @@ export default async function FemaleAge3040CityPage({ citySlug, lang = 'uk' }: {
     const instrumentalAll = tests.filter((i) => i.serviceType === 'instrumental').map((i) => i.name);
     const labAll = tests.filter((i) => i.serviceType === 'lab').map((i) => i.name);
     const ageShort = programAgeShort(program?.name_ua, PAGE_MIN_AGE, undefined, lang);
-    const FAQ = otherClinicFaqForCount(buildFaq(program?.name_ua ?? null, lang), clinicsData.length, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
+    const FAQ = buildFaq(program?.name_ua ?? null, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
     const preparation = preparationItems(items);
     const visitCount = composition?.visitCount ?? 0;
     const showVisits = Boolean(program && composition && visitCount > 0);
@@ -252,7 +252,7 @@ export default async function FemaleAge3040CityPage({ citySlug, lang = 'uk' }: {
     const showComposition = Boolean(program && clinic && composition);
     return { program, composition, items, tests, instrumentalAll, labAll, ageShort, FAQ, preparation, visitCount, showVisits, cardMeta, notice, showComposition };
   };
-  const { program, composition, items, tests, FAQ } = derive(clinic, offer);
+  const { program, composition, items, tests, FAQ: FAQ_BASE } = derive(clinic, offer);
   // Картки зони програм: перша клініка – її перша програма, або всі її програми, коли city.ageAllClinicOffers
   // (Ігор 15.12, Львів); інші клініки (city.ageClinicSlugs) – усі їхні програми. Разом – до MAX_AGE_CARDS.
   const cards = clinicsData.flatMap((d, di) =>
@@ -274,6 +274,8 @@ export default async function FemaleAge3040CityPage({ citySlug, lang = 'uk' }: {
       ? [{ key: c.key, program: c.program, clinic: c.clinic, branches: c.branches, composition: c.composition, meta: c.cardMeta, notice: c.notice }]
       : [],
   );
+  // Ігор 28.12: 2+ клініки серед показаних карток – інше формулювання питання «не в цій клініці».
+  const FAQ = otherClinicFaqForCount(FAQ_BASE, new Set(zoneCards.map((c) => c.clinic.slug)).size, lang);
   // Тексти зони програм – ключ 6c_clinic_zone у .md; ключа немає – тексту немає (lib/content/age-page-texts.ts).
   // Каталог програм клінік хабу статі (gender-hub v0.1; НОРМАТИВ 26.11): посилання «Усі програми для … →» з фільтром за віком
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
