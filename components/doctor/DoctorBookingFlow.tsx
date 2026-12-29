@@ -28,6 +28,8 @@ export interface DoctorBookingFormat {
   label: string;
   /** У leads.branch_address і в повідомлення: «Харків – Медичний центр «Your Family», вул. Кооперативна 28а». */
   address: string;
+  /** Те саме українською – у заявку, коли сторінка іншою мовою; немає – іде address. */
+  leadAddress?: string;
   /** Ціна формату числом (з .md) – у leads.price; немає – null. */
   price: number | null;
   /** Підказка під підписом: «1 500 грн · 30 хв». */
@@ -146,9 +148,15 @@ export default function DoctorBookingFlow({
   labels,
   policyHref = POLICY_HREF,
   contactOptions = ['telegram', 'viber'],
+  leadDoctorName = doctorName,
+  leadServices,
 }: {
   /** prefilledDoctor: ПІБ лікаря – у форму і в program_name. */
   doctorName: string;
+  /** ПІБ українською для program_name: клініка отримує заявку українською з будь-якої мови сторінки. */
+  leadDoctorName?: string;
+  /** Назва послуги з плитки → українська назва для program_name; немає пари – іде назва з плитки. */
+  leadServices?: Record<string, string>;
   /** Канал заявок: clinics.slug ('doctors-consult'). */
   clinicSlug: string;
   /** Місця прийому з блоку «Коли і де приймає». Одне – поля «Формат» немає. */
@@ -231,10 +239,12 @@ export default function DoctorBookingFlow({
           clinic_slug: clinicSlug,
           selected_program_slug: null,
           // Послуга з плитки – у назві заявки (аналітика попиту), маршрут заявок не змінюється.
-          program_name: service ? `Консультація: ${doctorName} · ${service}` : `Консультація: ${doctorName}`,
+          program_name: service
+            ? `Консультація: ${leadDoctorName} · ${leadServices?.[service] ?? service}`
+            : `Консультація: ${leadDoctorName}`,
           price: chosen.price,
           selected_branch_id: null,
-          branch_address: chosen.address,
+          branch_address: chosen.leadAddress ?? chosen.address,
           selected_date_label: null,
           source_page: window.location.pathname,
           source_cta: sourceCta,
