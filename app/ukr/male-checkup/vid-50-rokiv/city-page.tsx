@@ -10,13 +10,13 @@ import CrossAgeNav from '@/components/shared/CrossAgeNav';
 import { ageClinicSlugsFor, getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
 import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
 import Header from '@/components/frame/Header';
-import { HERO_DISCLAIMER, programsItemListLd } from '@/lib/programs/age-page-shared';
+import { otherClinicFaqForCount, HERO_DISCLAIMER, programsItemListLd } from '@/lib/programs/age-page-shared';
 import { AGE_PAGE_REVIEWERS, ageReviewerLd, ageReviewerText } from '@/lib/cities/hub-reviewers';
 import MyPlan from '@/components/plan/MyPlan';
 import SiteFooter from '@/components/frame/SiteFooter';
 import AgeProgramsZone, { MAX_AGE_CARDS, visitsMeta, type AgeZoneCard } from '@/components/city/AgeProgramsZone';
 import { catalogHref, clinicZoneTexts } from '@/lib/content/age-page-texts';
-import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
+import { countForAge, fetchGenderCatalog, noProgramsForAge } from '@/lib/programs/catalog';
 import { fetchMyPlan } from '@/lib/plan/data';
 import { ageTx, type Tx } from '@/lib/i18n/age-ru';
 import { BOOKING_FLOW_LABELS_RU } from '@/lib/i18n/booking-ru';
@@ -169,8 +169,8 @@ function Section({ bg, eyebrow, children }: { bg: string; eyebrow: string; child
 export default async function MaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { citySlug: string; lang?: HubLang }) {
   const { city, tx, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug, lang);
   const reviewer = reviewerForLang(REVIEWER, lang);
-  const faq = FAQ.map((f) => ({ q: tx(f.q), a: tx(f.a) }));
   const clinicsData = await clinicsOffers(city, lang);
+  const faq = otherClinicFaqForCount(FAQ, clinicsData.length, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
   const { clinic, branches, offers } = clinicsData[0];
   const offer = offers[0] ?? null;
   // Похідні однієї програми клініки: перша клініка – як і раніше; інші клініки (city.ageClinicSlugs) – картки в зоні програм.
@@ -223,6 +223,8 @@ export default async function MaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { 
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
   const catalog = await fetchGenderCatalog(city, 'male');
   const catalogCount = countForAge(catalog, 'vid-50-rokiv');
+  // Каталог міста є, але програм саме для цього віку немає (рішення «3А» 23.12): без заголовка програм і «зараз недоступні».
+  const noAgePrograms = zoneCards.length === 0 && (await noProgramsForAge(city, 'male', 'vid-50-rokiv'));
   const zoneTexts = clinicZoneTexts(city, 'male', 'vid-50-rokiv', catalogCount, lang);
   const catalogLabel = city.ageCardsUnlimited || catalogCount > 3 ? zoneTexts.catalogMore : zoneTexts.catalogAll;
   const catalogLink =
@@ -337,19 +339,21 @@ export default async function MaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { 
             «Контакти» і «Як це проходить» – адреси, графік, візити і підготовка в картці. H2 – як був. */}
         <section style={{ backgroundColor: BG_WHITE, borderTop: BORDER }}>
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14 py-14">
+            {!noAgePrograms && (
             <div className="max-w-3xl">
               <Eyebrow>{multiClinic ? tx('Програми клінік') : tx('Програма клініки')}</Eyebrow>
               {zoneTexts.h2 ? <H2 id="programs">{zoneTexts.h2}</H2> : <div id="programs" className="scroll-mt-16" />}
               {zoneTexts.sub && <p className="mt-3 text-[17px] leading-relaxed text-gray-600">{zoneTexts.sub}</p>}
             </div>
+            )}
             <div className="mt-6">
               <AgeProgramsZone lang={lang} banks={city.clinicBanks} maxCards={city.ageCardsUnlimited ? null : MAX_AGE_CARDS} cards={zoneCards} cityLoc={city.loc} sourceCta={SOURCE_CTA} nature={zoneTexts.nature} catalogLink={catalogLink}>
-                {zoneCards.length === 0 ? (
+                {zoneCards.length === 0 && !noAgePrograms ? (
                   <p className={P}>{tx('Дані про програму клініки зараз недоступні. Перелік вище можна пройти в будь-якій клініці.')}</p>
                 ) : (
                   <div className="mt-2 max-w-3xl text-[13px] text-gray-500 leading-relaxed space-y-2">
                     <p>{tx('Перелік на цій сторінці – орієнтир, а не призначення. Повний перелік обстежень визначає лікар за результатами огляду і розмови з вами.')}</p>
-                    <p>{tx('Програма дає лікарю ширшу картину, ніж окремий аналіз: висновок він робить за сукупністю показників.')}</p>
+                    {!noAgePrograms && <p>{tx('Програма дає лікарю ширшу картину, ніж окремий аналіз: висновок він робить за сукупністю показників.')}</p>}
                   </div>
                 )}
               </AgeProgramsZone>
@@ -358,6 +362,7 @@ export default async function MaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { 
         </section>
 
         {/* 6. Якщо готова не підходить */}
+        {!noAgePrograms && (
         <Section bg={BG_GRAY} eyebrow={tx("Інший шлях")}>
           <H2 id="inshyi-shliakh">{tx('Якщо готова програма не підходить')}</H2>
           <div className="mt-6">
@@ -366,6 +371,7 @@ export default async function MaleAgeVid50CityPage({ citySlug, lang = 'uk' }: { 
             </InfoFrame>
           </div>
         </Section>
+        )}
 
         </div>
 

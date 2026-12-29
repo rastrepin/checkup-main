@@ -23,6 +23,9 @@ export interface CityClinic {
   /** Показати в картці клініки «Сторінка клініки →» (clinics.website). Лише коли сторінка клініки закриває чекапи
    *  (РОКЛ: одна сторінка для чекапів і хірургії на піддомені, Ігор 13.12). Інакше посилання немає (рішення Ігоря 13.11). */
   pageLink?: boolean;
+  /** Сторінка клініки на основному домені (Next.js, напр. /ukr/lviv-medical-center): картка веде на неї
+   *  «Сторінка клініки →» замість clinics.website. Львів, 26.12. */
+  pagePath?: string;
   /** Коротка назва російською для RU-сторінок міста (city.ru); немає – shortName. */
   shortNameRu?: string;
 }
@@ -199,6 +202,52 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
   },
+  // Кропивницький, Біла Церква, Чернігів, Суми (21.12.2026, хвиля 1): ОН Клінік міста, варіант А, як Миколаїв.
+  // Слаги – як на Tilda (chernigiv, не chernihiv) і в clinics.slug.
+  kropyvnytskyi: {
+    slug: 'kropyvnytskyi',
+    name: 'Кропивницький',
+    loc: 'Кропивницькому',
+    inCity: 'у Кропивницькому',
+    clinicSlug: 'onclinic-kropyvnytskyi',
+    clinics: [{ slug: 'onclinic-kropyvnytskyi', tildaPath: '/ukr/onclinic-kropyvnytskyi', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  'bila-tserkva': {
+    slug: 'bila-tserkva',
+    name: 'Біла Церква',
+    loc: 'Білій Церкві',
+    inCity: 'у Білій Церкві',
+    clinicSlug: 'onclinic-bila-tserkva',
+    clinics: [{ slug: 'onclinic-bila-tserkva', tildaPath: '/ukr/onclinic-bila-tserkva', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  chernigiv: {
+    slug: 'chernigiv',
+    name: 'Чернігів',
+    loc: 'Чернігові',
+    inCity: 'у Чернігові',
+    clinicSlug: 'onclinic-chernigiv',
+    clinics: [{ slug: 'onclinic-chernigiv', tildaPath: '/ukr/onclinic-chernigiv', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'chernigov',
+  },
+  sumy: {
+    slug: 'sumy',
+    name: 'Суми',
+    loc: 'Сумах',
+    inCity: 'у Сумах',
+    clinicSlug: 'onclinic-sumy',
+    clinics: [{ slug: 'onclinic-sumy', tildaPath: '/ukr/onclinic-sumy', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
   // Вінниця (21.12.2026): MED OK (clinics.slug medok), варіант А. 5 програм з сайту medok.vn.ua (ціни 20.12),
   // записав Дует 21.12. МЦ «Статус» з Tilda поки не мігруємо (Ігор 20.12). На вікових – до 3 карток клініки:
   // у 40–50 перетинаються дві програми («до 45» і «45+»), тому ageAllClinicOffers, як Львів.
@@ -228,6 +277,11 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     clinics: [
       { slug: 'symbiotyka', tildaPath: '/ukr/symbiotyka', shortName: 'Symbiotyka' },
       { slug: 'oxfordmed', tildaPath: '/ukr/lviv', shortName: 'Оксфорд Медікал' },
+      // 26.12 (Ігор «Б»): усі 4 клініки з власною сторінкою на основному домені; картка веде на неї.
+      { slug: 'lviv-medical-center', tildaPath: '/ukr/lviv-medical-center', shortName: 'Lviv Medical Center', pagePath: '/ukr/lviv-medical-center' },
+      { slug: 'likarnia-ekspert', tildaPath: '/ukr/experthospital', shortName: 'Лікарня Експерт', pagePath: '/ukr/experthospital' },
+      { slug: 'pershyi-simeinyi', tildaPath: '/ukr/1simeinyi', shortName: 'Перший сімейний', pagePath: '/ukr/1simeinyi' },
+      { slug: 'center-up', tildaPath: '/ukr/medicalcenterup', shortName: 'CenterUP', pagePath: '/ukr/medicalcenterup' },
     ],
     otherServices: {},
     contentDir: 'city-template',
