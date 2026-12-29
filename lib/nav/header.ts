@@ -202,6 +202,30 @@ export const HEADER_NAV_RU: Record<string, HeaderNav> = {
       ABOUT_RU,
     ],
   },
+  cherkasy: {
+    logoHref: '/cherkassy',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/cherkassy', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/cherkassy', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  kropyvnytskyi: {
+    logoHref: '/kropivnickij',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/kropivnickij', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/kropivnickij', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  chernigiv: {
+    logoHref: '/chernigov',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/chernigov', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/chernigov', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
   kiev: {
     logoHref: '/kiev',
     items: [

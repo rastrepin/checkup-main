@@ -167,9 +167,12 @@ const nextConfig: NextConfig = {
     '/ukr/medicalcenterup': ['./content/clinics/*'],
     '/ukr/experthospital': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
-    // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev) і Харкова (…/kharkov) – content/city-template/*.ru.md.
+    // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev), Харкова (…/kharkov), Черкас, Кропивницького, Чернігова – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
     '/kharkov': ['./content/city-template/*.md'],
+    '/cherkassy': ['./content/city-template/*.md'],
+    '/kropivnickij': ['./content/city-template/*.md'],
+    '/chernigov': ['./content/city-template/*.md'],
     '/female-checkup/*': ['./content/city-template/*.md'],
     '/male-checkup/*': ['./content/city-template/*.md'],
     // RU вікові сторінки Харкова (/{female,male}-checkup/{вік}/kharkov) – ключі 4p_plan і 6c_clinic_zone.
