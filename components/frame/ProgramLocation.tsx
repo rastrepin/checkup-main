@@ -33,7 +33,7 @@ export default function ProgramLocation({
 }: {
   kicker: string;
   name: string;
-  /** «в Харкові» – після кількості філій. */
+  /** «в Харкові» – після кількості філій (рядок є лише від двох філій). */
   city: string;
   branches: LocationBranch[];
   moreLabel: string;
@@ -49,7 +49,8 @@ export default function ProgramLocation({
     <section aria-label={name} className="bg-white border-[1.5px] border-[var(--border)] rounded-[var(--radius-lg)] px-[var(--space-card)] pt-[var(--space-card)] pb-1">
       <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-text-secondary">{kicker}</p>
       <p className="mt-1 text-[20px] font-bold text-ink leading-snug">{name}</p>
-      {branches.length > 0 && (
+      {/* Кількість філій – лише від двох (правило Ігоря 20–21.12). */}
+      {branches.length > 1 && (
         <p className="mt-0.5 text-[15px] text-text-secondary">
           {branches.length} {branchesWord(branches.length, branchWords)} {city}
         </p>
