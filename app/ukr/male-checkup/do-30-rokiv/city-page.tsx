@@ -170,7 +170,7 @@ export default async function MaleAgeDo30CityPage({ citySlug, lang = 'uk' }: { c
   const { city, tx, PAGE_PATH, PAGE_URL, SOURCE_CTA } = pageCity(citySlug, lang);
   const reviewer = reviewerForLang(REVIEWER, lang);
   const clinicsData = await clinicsOffers(city, lang);
-  const faq = otherClinicFaqForCount(FAQ, clinicsData.length, lang).map((f) => ({ q: tx(f.q), a: tx(f.a) }));
+  const faqBase = FAQ.map((f) => ({ q: tx(f.q), a: tx(f.a) }));
   const { clinic, branches, offers } = clinicsData[0];
   const offer = offers[0] ?? null;
   // Похідні однієї програми клініки: перша клініка – як і раніше; інші клініки (city.ageClinicSlugs) – картки в зоні програм.
@@ -218,6 +218,8 @@ export default async function MaleAgeDo30CityPage({ citySlug, lang = 'uk' }: { c
         }]
       : [],
   );
+  // Ігор 28.12: 2+ клініки серед показаних карток – інше формулювання питання «не в цій клініці».
+  const faq = otherClinicFaqForCount(faqBase, new Set(zoneCards.map((c) => c.clinic.slug)).size, lang);
   // Тексти зони програм – ключ 6c_clinic_zone у .md; ключа немає – тексту немає (lib/content/age-page-texts.ts).
   // Каталог програм клінік хабу статі (gender-hub v0.1; НОРМАТИВ 26.11): посилання «Усі програми для … →» з фільтром за віком
   // (#age=…) – лише для пар «стать + місто», де каталог є. {n} – програми каталогу для цього віку (catalog_more – понад 3, інакше catalog_all).
