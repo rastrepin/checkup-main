@@ -1,0 +1,220 @@
+import type { Metadata } from 'next';
+import Header from '@/components/frame/Header';
+import Hero from '@/components/frame/Hero';
+import Section from '@/components/frame/Section';
+import GeoBlock from '@/components/frame/GeoBlock';
+import CtaBanner from '@/components/frame/CtaBanner';
+import SiteFooter from '@/components/frame/SiteFooter';
+import { ButtonLink } from '@/components/frame/Button';
+import { Lead, StageScale } from '@/components/frame/TextBlocks';
+import BookingFlow, { BookCta } from '@/components/city/BookingFlow';
+import StickyMobileCta from '@/components/program-page/StickyMobileCta';
+import ClinicBranchCard from '@/components/clinic/ClinicBranchCard';
+import ClinicFounder from '@/components/clinic/ClinicFounder';
+import { ClinicSectionHeading, ClinicParagraphs, ClinicInfoGrid } from '@/components/clinic/ClinicText';
+import ClinicProgramCard from '@/components/clinic/ClinicProgramCard';
+import ClinicDoctorsBySpecialty from '@/components/clinic/ClinicDoctorsBySpecialty';
+import { readClinic, readClinicData } from '@/lib/clinics/content';
+import { SITE_URL } from '@/lib/seo/approved-routes';
+import { INDEX_ROBOTS } from '@/lib/seo/robots';
+import type { CheckupProgram } from '@/lib/types';
+
+// Сторінка клініки на основному домені: РОКЛ ім. Ю. Семенюка, Рівне (за зразком Файної клініки, app/ukr/fajna-clinic).
+// Крок 1 (правило двох кроків, Ігор 06.12): тексти Tilda дослівно – content/clinics/rokl.md;
+// картки 4 програм і 13 лікарів – знімок каталогів Tilda 12.12 (content/clinics/rokl.data.json).
+// Сторінки програм і лікарів лишаються на Tilda за своїми адресами /ukr/rokl/tproduct/…, картки ведуть туди.
+// Запис – BookingFlow без програми: заявка з clinic_slug rokl → платформа (Telegram немає; пошта – checkup-platform PR #320).
+// Перемикання = адреса /ukr/rokl в approved-routes.json; до того – чернетка (?drafts=1 на прев'ю).
+
+const SLUG = 'rokl';
+const URL = `${SITE_URL}/ukr/${SLUG}`;
+const CITY = 'rivne';
+const BOOK = 'Записатися';
+
+const c = readClinic(SLUG);
+const data = readClinicData(SLUG);
+const S = c.sections;
+const CLINIC_SLUG = c.front.clinic_slug;
+const CLINIC_ID = '33ea09e3-14b3-433a-b95d-5cc1ecfef10e';
+
+export const metadata: Metadata = {
+  title: { absolute: c.front.title },
+  description: c.front.description,
+  robots: INDEX_ROBOTS,
+  alternates: { canonical: URL },
+  openGraph: { title: c.front.title, description: c.front.description, url: URL, locale: 'uk_UA', type: 'website' },
+};
+
+// Запис на програму (ui-kit v1.25 §6.12а, як checkup-main PR #218): програми клініки поки з Tilda (data.json),
+// для форми будуємо мінімальні записи; selected_program_slug у заявці – «rokl-<uid Tilda>».
+const programSlug = (uid: string | number) => `rokl-${uid}`;
+const bookingPrograms: CheckupProgram[] = data.programs.map((p, i) => ({
+  id: String(p.uid),
+  clinic_id: CLINIC_ID,
+  slug: programSlug(p.uid),
+  name_ua: p.title,
+  name_ru: p.title,
+  gender: null,
+  age_group: null,
+  price_regular: p.price_old ?? p.price,
+  price_discount: p.price,
+  consultations_count: null,
+  analyses_count: null,
+  diagnostics_count: null,
+  composition: {},
+  is_specialized: false,
+  is_active: true,
+  sort_order: i,
+}));
+const price = (n: number) => `${n.toLocaleString('uk-UA').replace(/ /g, ' ')} грн`;
+
+export default function Page() {
+  const hero = S.hero;
+  const branch = S.branches.items[0];
+  const mission = S.mission;
+  const [directorName, ...directorRole] = (mission.quote?.author ?? '').split(', ');
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Hospital',
+        '@id': `${URL}#clinic`,
+        name: branch.title,
+        url: URL,
+        description: c.front.description,
+        address: { '@type': 'PostalAddress', streetAddress: 'вул. Київська, 78-г', addressLocality: 'Рівне', addressCountry: 'UA' },
+        openingHours: 'Mo-Fr 08:00-18:00',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Check-up в Рівному', item: `${SITE_URL}/ukr/rivne` },
+          { '@type': 'ListItem', position: 2, name: hero.title, item: URL },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <div>
+      <Header city={null} tone="dark" />
+      <main className="text-ink">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Hero
+          id="hero"
+          tone="dark"
+          breadcrumbs={
+            <nav aria-label="Breadcrumb">
+              <a href="/ukr/rivne">Check-up в Рівному</a>
+              <span className="mx-1.5">/</span>
+              <span aria-current="page">{hero.title}</span>
+            </nav>
+          }
+          eyebrow="Клініка в Рівному"
+          h1={hero.title}
+          h1Tail={hero.paragraphs[0]}
+          lead={hero.paragraphs[1]}
+          cta={<ButtonLink href="#prohramy" variant="hero" size="lg" className="w-full lg:w-auto">Обрати програму</ButtonLink>}
+        />
+
+        <Section tone="white" width="read" id="pro-likarniu">
+          <ClinicSectionHeading>{S.about.title}</ClinicSectionHeading>
+          <Lead>{S.about.paragraphs[0]}</Lead>
+          <ClinicParagraphs items={S.about.paragraphs.slice(1, -1)} />
+          <p className="mt-4 text-[14px] text-text-secondary">{S.about.paragraphs[S.about.paragraphs.length - 1]}</p>
+        </Section>
+
+        <Section tone="muted" id="prohramy">
+          <ClinicSectionHeading>{S.programs.title}</ClinicSectionHeading>
+          <div className="max-w-[720px]">
+            <ClinicParagraphs items={S.programs.paragraphs} />
+          </div>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
+            {data.programs.map((p) => (
+              <ClinicProgramCard
+                key={p.uid}
+                title={p.title}
+                intro={p.blocks.find((b): b is { text: string[] } => 'text' in b)?.text[0]}
+                points={p.blocks.find((b): b is { list: string[] } => 'list' in b)?.list ?? []}
+                price={p.price}
+                priceOld={p.price_old}
+                programSlug={programSlug(p.uid)}
+                url={p.url}
+              />
+            ))}
+          </div>
+        </Section>
+
+        <Section tone="white" id="lokatsiia">
+          <ClinicSectionHeading>{S.branches.title}</ClinicSectionHeading>
+          <div className="mt-[var(--space-block)] grid gap-[var(--space-grid)] md:grid-cols-2">
+            <ClinicBranchCard title={branch.title} address={branch.fields['адреса']} hours={branch.fields['графік']} details={[]} />
+          </div>
+        </Section>
+
+        <Section tone="muted" width="read" id="dyrektor">
+          <ClinicSectionHeading>{mission.title}</ClinicSectionHeading>
+          <ClinicFounder name={directorName} role={directorRole.join(', ')} paragraphs={mission.paragraphs} />
+        </Section>
+
+        <Section tone="white" id="likari">
+          <ClinicSectionHeading>{S.doctors.title}</ClinicSectionHeading>
+          <div className="max-w-[720px]">
+            <ClinicParagraphs items={S.doctors.paragraphs} />
+            {S.doctors.list.length > 0 && (
+              <ul className="mt-4 list-disc pl-5 space-y-1 text-text-secondary leading-relaxed">
+                {S.doctors.list.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <ClinicDoctorsBySpecialty doctors={data.doctors} price={price} />
+        </Section>
+
+        <Section tone="muted" id="diahnostyka">
+          <div className="max-w-[720px]">
+            <ClinicSectionHeading>{S.diagnostics.title}</ClinicSectionHeading>
+            <ClinicParagraphs items={S.diagnostics.paragraphs} />
+          </div>
+          <ClinicInfoGrid items={S.diagnostics.items} />
+        </Section>
+
+        <Section tone="white" width="read" id="profilaktyka">
+          <ClinicSectionHeading>{S.team.title}</ClinicSectionHeading>
+          {S.team.items.map((it) => (
+            <ClinicFounder key={it.title} name={it.title} role={it.fields['посада']} paragraphs={it.paragraphs} />
+          ))}
+        </Section>
+
+        <Section tone="muted" width="read" id="yak-prokhodyt">
+          <ClinicSectionHeading>{S.steps.title}</ClinicSectionHeading>
+          <StageScale
+            items={S.steps.items.map((it, i) => [
+              String(i + 1),
+              <span key={it.title}>
+                <span className="font-semibold">{it.title}.</span> {it.paragraphs.join(' ')}
+              </span>,
+            ])}
+          />
+        </Section>
+
+        <GeoBlock tone="white" paragraphs={[`${branch.title}, Рівне`]} addresses={[branch.fields['адреса']]} />
+
+        <CtaBanner id="zapys" h2={S.form.title} cta={<BookCta sourceCta="clinic_form" label="Записатися на консультацію" className="w-full sm:w-auto" />} />
+      </main>
+      <SiteFooter city={null} />
+      {/* Закріплена панель на телефоні (ui-kit v1.25 §6.12а): після hero; схована, поки на екрані програми або форма. */}
+      <StickyMobileCta
+        programNameShort={`${data.programs.length} програми, ціна від`}
+        price={Math.min(...data.programs.map((p) => p.price))}
+        sourceCta="clinic_sticky"
+        revealAfterId="hero"
+        hideWhenVisibleId={['prohramy', 'zapys']}
+        labels={{ book: 'Обрати програму' }}
+      />
+      <BookingFlow programs={bookingPrograms} branches={[]} clinicId={CLINIC_ID} clinicSlug={CLINIC_SLUG} city={CITY} />
+    </div>
+  );
+}

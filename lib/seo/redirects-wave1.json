@@ -56,12 +56,276 @@
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/online/doctors"
   },
   {
+    "source": "/ukr/impulsemedical/tproduct/845848456-282418028462-petrvska-ganna-sergvna",
+    "destination": "/ukr/doctors/petrivska-hanna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Петрівська Ганна Сергіївна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-201898994364-cherednchenko-marina-vasilvna",
+    "destination": "/ukr/doctors/cherednichenko-maryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чередніченко Марина Василівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-941514003102-kornnko-lyudmila-romanvna",
+    "destination": "/ukr/doctors/korniienko-liudmyla",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Корнієнко Людмила Романівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-725105931362-bormot-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/bormot-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бормот Тетяна Володимирівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-175976354382-romanenko-rina-mihailvna",
+    "destination": "/ukr/doctors/romanenko-iryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Романенко Ірина Михайлівна, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-307443054072-zenzura-sergi-dmitrovich",
+    "destination": "/ukr/doctors/zenzura-serhii",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Зензура Сергій Дмитрович, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/impulsemedical/tproduct/845848456-601823932912-yakimchuk-sergi-petrovich",
+    "destination": "/ukr/doctors/yakymchuk-serhii",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Якимчук Сергій Петрович, Impulse Medical – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-749526261882-shturba-olena-dmitrvna",
+    "destination": "/ukr/doctors/shturba-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Штурба Олена Дмитрівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-862713611472-sirotkna-olena-borisvna",
+    "destination": "/ukr/doctors/syrotkina-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Сироткіна Олена Борисівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-559384159342-lebedinets-oksana-volodimirvna",
+    "destination": "/ukr/doctors/lebedynets-oksana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лебединець Оксана Володимирівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-339690249122-tssarzh-olena-oleksandrvna",
+    "destination": "/ukr/doctors/tsisarzh-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Цісарж Олена Олександрівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-694822556322-varchenko-lesya-mihailvna",
+    "destination": "/ukr/doctors/varchenko-lesia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Варченко Леся Михайлівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-948277072412-ansmova-ksenya-fedorvna",
+    "destination": "/ukr/doctors/anisimova-kseniia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Анісімова Ксенія Федорівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-268428800992-fomchenko-svtlana-pavlvna",
+    "destination": "/ukr/doctors/fomchenko-svitlana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Фомченко Світлана Павлівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-404576937382-kubrak-tetyana-volodimirvna",
+    "destination": "/ukr/doctors/kubrak-tetiana",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кубрак Тетяна Володимирівна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-192050154912-panasevich-llya-anatolvna",
+    "destination": "/ukr/doctors/panasevych-liliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Панасевич Лілія Анатоліївна, Healthy & Happy – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/healthyandhappy/tproduct/750423432-109702869692-vataga-gor-oleksiovich",
+    "destination": "/ukr/healthyandhappy",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ватага Ігор Олексійович, Healthy & Happy – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-693975764891-timofva-natalya-olegvna",
+    "destination": "/ukr/doctors/tymofieieva-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Тимофєєва Наталія Олегівна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-321012004981-chernova-olena-vtalvna",
+    "destination": "/ukr/doctors/chernova-olena",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чернова Олена Віталіївна, Клініка Доброго Доктора – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/klinika-dobrogo-doktora/tproduct/519382150-595840708771-sarzhina-olesya-vktorvna",
+    "destination": "/ukr/klinika-dobrogo-doktora",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Саржина Олеся Вікторівна, Клініка Доброго Доктора – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-423567836591-gorzov-anton-antonovich",
+    "destination": "/ukr/outre-clinic",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Горзов Антон Антонович, OUTRÉ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-136889956631-zdolnk-nna-oleksandrvna",
+    "destination": "/ukr/doctors/zdolnik-inna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Здольнік Інна Олександрівна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-211227240311-scherbak-marya-oleksandrvna",
+    "destination": "/ukr/outre-clinic",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Щербак Марія Олександрівна, OUTRÉ – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-898117297991-nikonets-anna-vtavna",
+    "destination": "/ukr/doctors/nykonets-anna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Никонець Анна Віталіївна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/kyiv/tproduct/799027467-340491418841-kovalchuk-yulya-andrvna",
+    "destination": "/ukr/doctors/kovalchuk-yuliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Ковальчук Юлія Андріївна, OUTRÉ – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-457449123241-savchenko-rina-stanslavvna",
+    "destination": "/ukr/doctors/savchenko-iryna",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Савченко Ірина Станіславівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-149211332701-deineko-tetyana-sergvna",
+    "destination": "/ukr/reproduktyvna-klinika-lita",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дейнеко Тетяна Сергіївна, LITA – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/likar-vladykina-nataliya-volodymyrivna",
+    "destination": "/ukr/doctors/vladykina-nataliia",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Владикіна Наталія Володимірівна, LITA – стара картка Tilda → сторінка лікаря (Ігор 23.12, «Так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/reproduktyvna-klinika-lita/tproduct/525052942-104266605201-petruk-svtlana-valentinvna",
+    "destination": "/ukr/reproduktyvna-klinika-lita",
+    "class": "tproduct-doctor",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Петрук Світлана Валентинівна, LITA – стара картка Tilda → сторінка клініки: лікаря немає на сайті клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/adonis",
+    "destination": "/ukr/adonis",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
+  },
+  {
+    "source": "/lancet-clinic",
+    "destination": "/ukr/lancet-clinic",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
+  },
+  {
+    "source": "/viva-clinic",
+    "destination": "/ukr/viva-clinic",
+    "class": "tilda-clinic-ru",
+    "city": "kiev",
+    "match": "path",
+    "note": "Російська сторінка клініки → українська (Ігор 23.12: ru-версія клінік лишається лише для ОН Клінік)"
+  },
+  {
     "source": "/ukr/doctors/kharkiv/tproduct/1573357831-755610071681-volyanskii-andri-yuriovich",
     "destination": "/ukr/doctors/volianskyi-andrii",
     "class": "tproduct-doctor",
     "city": "kharkiv",
     "match": "tproduct-id",
     "note": "Картка лікаря AV-1 (Волянський), каталог /ukr/doctors/kharkiv (блок rec1573357831)"
+  },
+  {
+    "source": "/ru/online/doctors/tproduct/780130873-755610071681-volyanskii-andri-yuriovich",
+    "destination": "/ru/doctors/volianskyi-andrii",
+    "class": "tproduct-doctor",
+    "city": "all",
+    "match": "tproduct-id",
+    "note": "Картка лікаря AV-1 (Волянський), каталог /ru/online/doctors (блок rec780130873) → російська версія сторінки (рішення Ігоря 12.12.2026)"
   },
   {
     "source": "/ukr/vrach-genetik-turova-lyudmila",
@@ -86,5 +350,813 @@
     "city": "uzhgorod",
     "match": "tproduct-id",
     "note": "Картка лікаря Рубіш Н.В., сторінка клініки /ukr/credoclinic (блок rec1583314261)"
+  },
+  {
+    "source": "/ukr/covid-19/post-covid/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/ukr/covid-19/post-covid/lviv",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "lviv",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kiev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kharkov",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kharkov",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/dnepr",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "dnepr",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/odessa",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "odessa",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/poltava",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "poltava",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/nikolaev",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "nikolaev",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/cherkassy",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "cherkassy",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/chernigov",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "chernigov",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/covid-19/post-covid/kropivnickij",
+    "destination": "/ukr/postkovidnyi-syndrom",
+    "class": "tilda-thematic-hub",
+    "city": "kropivnickij",
+    "match": "path-and-children",
+    "note": "Програми Post-Covid №1–3 (Tilda, 2021) → хаб постковідного стану (Ігор 11.12)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-334978363801-check-up-zhnki-do-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up жінки до 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-514074494602-maks-chek-ap-dlya-zhnki-vd-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Максі чек-ап для жінки від 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-250314348731-check-up-cholovka-do-40-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up чоловіка до 40 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-878975520211-check-up-cholovka-40-50-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Check-up чоловіка 40-50 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-891241015722-maks-chek-ap-dlya-cholovka-vd-50-rokv",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Максі чек-ап для чоловіка від 50 років, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/top-clinic-denis/tproduct/794296911-294974615732-kolonoskopya-v-top-clinic-denis",
+    "destination": "/ukr/top-clinic-denis",
+    "class": "tproduct-program",
+    "city": "kiev",
+    "match": "tproduct-id",
+    "note": "Колоноскопія в TOP CLINIC DENIS, TOP Clinic DENIS – картка програми Tilda → сторінка клініки (Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-664071269651-schorchnii-chek-ap-dlya-zhnok-vkom-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для жінок віком 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-248643186471-schorchnii-chek-ap-dlya-cholovkv-45-v-me",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек ап для чоловіків 45+ в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/811870387-544234524991-schorchnii-chek-ap-dlya-cholovkv-do-45-v",
+    "destination": "/ukr/medok",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Щорічний чек-ап для чоловіків до 45 в MED OK – картка програми Tilda → сторінка клініки (за зразком DENIS, Ігор 20.12, 12А)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-903019987172-bondarchuk-zhanna-gennadvna",
+    "destination": "/ukr/doctors/bondarchuk-zhanna",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бондарчук Жанна Геннадіївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-325230011852-bondar-vktorya-oleksandrvna",
+    "destination": "/ukr/doctors/bondar-viktoriia",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бондар Вікторія Олександрівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-141006802352-korenyuk-rina-anatolvna",
+    "destination": "/ukr/medok",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коренюк І.А., MED OK – приймала лише на Вишеньці, філію прибрано (Ігор 21.12) → сторінка клініки"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-222075684572-demchishin-yaroslav-mihailovich",
+    "destination": "/ukr/doctors/demchyshyn-yaroslav",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Демчишин Ярослав Михайлович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-774505088582-korobko-yuri-vgeniovich",
+    "destination": "/ukr/doctors/korobko-yurii",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коробко Юрій Євгенійович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-957532759752-lavrova-oksana-gorvna",
+    "destination": "/ukr/doctors/lavrova-oksana",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лаврова Оксана Ігорівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-291849593162-leta-oleksi-vanovich",
+    "destination": "/ukr/doctors/leta-oleksii",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Лета Олексій Іванович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-342157559772-romanchuk-katerina-yurvna",
+    "destination": "/ukr/doctors/romanchuk-kateryna",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Романчук Катерина Юріївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-559390101612-bedri-natalya-mikolavna",
+    "destination": "/ukr/doctors/bedrii-nataliia",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бедрій Наталія Миколаївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-137621249862-kornnko-olena-petrvna",
+    "destination": "/ukr/doctors/korniienko-olena",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Корнієнко Олена Петрівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-645772934212-chizhevska-alna-vasilvna",
+    "destination": "/ukr/doctors/chyzhevska-alina",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чижевська Аліна Василівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-426107226422-voznyuk-tetyana-olegvna",
+    "destination": "/ukr/doctors/vozniuk-tetiana",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Вознюк Тетяна Олегівна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-194602650552-kolsnik-gor-stanslavovich",
+    "destination": "/ukr/doctors/kolisnyk-ihor",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Колісник Ігор Станіславович, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/medok/tproduct/814160841-990208687342-gutsal-olena-anatolvna",
+    "destination": "/ukr/doctors/hutsal-olena",
+    "class": "tproduct-doctor",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гуцал Олена Анатоліївна, MED OK – стара картка Tilda → сторінка лікаря (Ігор 21.12, 23б)"
+  },
+  {
+    "source": "/ukr/biomed",
+    "destination": "/ukr/lviv",
+    "class": "tilda-clinic-removed",
+    "city": "lviv",
+    "match": "path-and-children",
+    "note": "Біомед (Львів) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/helyos",
+    "destination": "/ukr/dnipro",
+    "class": "tilda-clinic-removed",
+    "city": "dnipro",
+    "match": "path-and-children",
+    "note": "Геліос (Дніпро) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/ubi-clinic",
+    "destination": "/ukr/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "ЮБІАЙ (Глеваха, Київ) – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/kmkl4",
+    "destination": "/ukr/kiev",
+    "class": "tilda-clinic-removed",
+    "city": "kiev",
+    "match": "path-and-children",
+    "note": "КМКЛ №4 (Київ), адреса вже 404 – клініку прибрано з партнерів → хаб міста (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), хаб – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/female-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для жінок – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/male-checkup/volyn",
+    "destination": "/ukr",
+    "class": "tilda-clinic-removed",
+    "city": "volyn",
+    "match": "path-and-children",
+    "note": "Володимир (Кардіолайн), сторінка для чоловіків – клініки вже немає, хабу міста немає → головна (Ігор 21.12, «26а»)"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-705598427991-check-up-medium-dlya-zhnok-v-on-klnk-che",
+    "destination": "/ukr/female-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Medium для жінок в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-857320726881-check-up-minimum-dlya-zhnok-v-on-klnk-ch",
+    "destination": "/ukr/female-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Minimum для жінок в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-854309695221-check-up-medium-dlya-cholovkv-v-on-klnk",
+    "destination": "/ukr/male-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Medium для чоловіків в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy/tproduct/1207120981-944419116441-check-up-minimum-dlya-cholovkv-v-on-klnk",
+    "destination": "/ukr/male-checkup/cherkasy",
+    "class": "tproduct-program",
+    "city": "cherkasy",
+    "match": "tproduct-id",
+    "note": "Check-up Minimum для чоловіків в ОН Клінік Черкаси – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-614988607131-gnekologchnii-onko-skrinng-v-on-klnk-kro",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-362111071432-endokrinologchnii-onko-skrinng-dlya-zhno",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для жінок в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/kropyvnytskyi/tproduct/1212074076-461285475252-check-up-gormonalne-zdorovya-zhnki-v-on",
+    "destination": "/ukr/female-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гормональне здоров'я жінки\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-114411675462-urologchnii-onko-skrinng-v-on-klnk-kropi",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Урологічний онко-скринінг\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-792871588952-endokrinologchnii-onko-skrinng-dlya-chol",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для чоловіків в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi/tproduct/1251280911-474227807852-check-up-gormonalne-zdorovya-cholovka-v",
+    "destination": "/ukr/male-checkup/kropyvnytskyi",
+    "class": "tproduct-program",
+    "city": "kropyvnytskyi",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гормональне здоров'я чоловіка\" в ОН Клінік Кропивницький – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-777028655442-check-up-gnekologchnii-v-on-klnk-bla-tse",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Гінекологічний\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-809982797212-skrinng-shiiki-matki-vpl-tsitologya-v-on",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Скринінг шийки матки (ВПЛ + цитологія)\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-733376603362-gnekologchnii-onko-skrinng-v-on-klnk-bla",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-665839776922-gnekologchnii-onko-skrinng-rozshirenii-v",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Гінекологічний онко-скринінг (розширений)\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-149717099522-endokrinologchnii-onko-skrinng-dlya-zhno",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для жінок в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/bila-tserkva/tproduct/1224666821-816038673632-check-up-reproduktologya-zhnocha-v-on-kl",
+    "destination": "/ukr/female-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Репродуктологія жіноча\" в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-bila-tserkva/tproduct/1276353951-684146500162-endokrinologchnii-onko-skrinng-dlya-chol",
+    "destination": "/ukr/male-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "\"Ендокринологічний онко-скринінг\" для чоловіків в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-bila-tserkva/tproduct/1276353951-153076112002-check-up-reproduktologya-dlya-cholovkv-v",
+    "destination": "/ukr/male-checkup/bila-tserkva",
+    "class": "tproduct-program",
+    "city": "bila-tserkva",
+    "match": "tproduct-id",
+    "note": "Check-up \"Репродуктологія\" для чоловіків в ОН Клінік Біла Церква – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-chernigiv/tproduct/1305944261-274787302392-check-up-zdorova-zhnka-velikii-v-on-klnk",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здорова жінка великий» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/chernigiv/tproduct/1304663071-225235476622-check-up-zdorovii-organzm-v-on-klnk-cher",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоровий організм» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/female-checkup/chernigiv/tproduct/1304663071-339499556512-check-up-zdorovya-zhnki-v-on-klnk-cherng",
+    "destination": "/ukr/female-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоров'я жінки» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-chernigiv/tproduct/1305944261-663699253082-check-up-zdorovii-organzm-cholovchii-v-o",
+    "destination": "/ukr/male-checkup/chernigiv",
+    "class": "tproduct-program",
+    "city": "chernigiv",
+    "match": "tproduct-id",
+    "note": "Check-up «Здоровий організм чоловічий» в ОН Клінік Чернігів – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-522746309812-check-up-zhnochi-minimum-v-on-klnk-sumi",
+    "destination": "/ukr/female-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up жіночій Minimum в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-497802707902-check-up-zhnochi-medium-v-on-klnk-sumi",
+    "destination": "/ukr/female-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up жіночій Medium в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-964309680512-check-up-cholovchii-medium-v-on-klnk-sum",
+    "destination": "/ukr/male-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up чоловічий Medium в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-946278094362-check-up-cholovchii-minimum-v-on-klnk-su",
+    "destination": "/ukr/male-checkup/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Check-up чоловічий Minimum в ОН Клінік Суми – картка програми Tilda → сторінка статі"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-680377977712-gastroenterologchnii-check-up-v-on-klnk",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Гастроентерологічний Check-up в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-802589640852-proktologchnii-check-up-v-on-klnk-sumi",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Проктологічний Check-up в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/onclinic-sumy/tproduct/1401035921-573347467762-skrnng-schitovidno-zalozi-v-on-klnk-sumi",
+    "destination": "/ukr/sumy",
+    "class": "tproduct-program",
+    "city": "sumy",
+    "match": "tproduct-id",
+    "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
+  },
+  {
+    "source": "/ukr/screening/kolonoskopiya",
+    "destination": "/ukr/kolonoskopiya",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Старий гайд колоноскопії → хаб послуги (рішення Ігоря 25.12.2026, 1А)"
+  },
+  {
+    "source": "/ukr/doctors/lviv/tproduct/848740769-297541755131-tomich-mikola-vasilovich",
+    "destination": "/ukr/doctors/tomych-mykola",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Томич Микола Васильович (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-297541755131-tomich-mikola-vasilovich",
+    "destination": "/ukr/doctors/tomych-mykola",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Томич Микола Васильович (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/doctors/lviv/tproduct/848740769-690992559651-povh-markyan-yuriovich",
+    "destination": "/ukr/doctors/povkh-markiian",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Повх Маркіян Юрійович (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-690992559651-povh-markyan-yuriovich",
+    "destination": "/ukr/doctors/povkh-markiian",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Повх Маркіян Юрійович (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-574280422701-galko-vktorya-stepanvna",
+    "destination": "/ukr/doctors/halko-viktoriia",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Галько Вікторія Степанівна (Lviv Medical Center) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-909865602741-kudril-yulya-petrvna",
+    "destination": "/ukr/doctors/kudryl-yuliia",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Кудриль Юлія Петрівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-103961178921-melnik-zoryana-stepanvna",
+    "destination": "/ukr/doctors/melnyk-zoriana",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Мельник Зоряна Степанівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-129018251921-borisovskii-volodimir-gorovich",
+    "destination": "/ukr/doctors/borysovskyi-volodymyr",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Борисовський Володимир Ігорович (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-931967429171-borisovska-maryana-stepanvna",
+    "destination": "/ukr/doctors/borysovska-mariana",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Борисовська Мар'яна Степанівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-253531140631-melnik-llya-volodimirvna",
+    "destination": "/ukr/doctors/melnyk-liliia",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Мельник Лілія Володимирівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-768274365881-mihaskv-yaroslava-vanvna",
+    "destination": "/ukr/doctors/mykhaskiv-yaroslava",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Михаськів Ярослава Іванівна (Перший сімейний) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-876697860922-blinska-ldya-mihailvna",
+    "destination": "/ukr/doctors/bilynska-lidiia",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Білинська Лідія Михайлівна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-692318768962-pechenik-sergi-olegovich",
+    "destination": "/ukr/doctors/pechenyk-serhii",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Печеник Сергій Олегович (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-558720281352-gnatishin-natalya-mihailvna",
+    "destination": "/ukr/doctors/hnatyshyn-nataliia",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гнатишин Наталія Михайлівна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-551774536342-bokotei-vanna-andrvna",
+    "destination": "/ukr/doctors/bokotei-ivanna",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Бокотей Іванна Андріївна (CenterUP) → профіль lite (Ігор 23.12, «так на групи клінік»)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-578611005161-zhovnrchak-svtlana-pavlvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жовнірчак Світлана Павлівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/online/doctors/tproduct/564327524-859864999381-vankv-yarina-tarasvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-859864999381-vankv-yarina-tarasvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Іванків Ярина Тарасівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/lviv-medical-center/tproduct/519253126-974248422651-feita-yulya-ruslanvna",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Фейта Юлія Русланівна (Lviv Medical Center) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-360886327441-shmigelska-marya-tarasvna",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Шмигельска Марія Тарасівна (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-416078714211-denisyuk-yanna-sergvna",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Денисюк Яніна Сергіївна (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/1simeinyi/tproduct/682684170-807657371801-chikerechko-mihailo-andriovich",
+    "destination": "/ukr/1simeinyi",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Чикеречко Михайло Андрійович (Перший сімейний) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-548490811052-habak-llya-andrvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Хабак Лілія Андріївна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-166628119352-yuhimenko-olena-mihailvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Юхименко Олена Михайлівна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-773707923342-kapustinska-oksana-stepanvna",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Капустинська Оксана Степанівна (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/medicalcenterup/tproduct/840796176-814376414072-ri-bogdan-grigorovich",
+    "destination": "/ukr/medicalcenterup",
+    "class": "tproduct-doctor",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Рій Богдан Григорович (CenterUP) – лікаря немає на сайті клініки (звірка Дуета 23.12, рішення Ігоря «3») → сторінка клініки (Ігор 23.12)"
+  },
+  {
+    "source": "/ukr/female-checkup/first-checkup-over-50",
+    "destination": "/ukr/female-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/female-checkup/regular-checkup-over-50",
+    "destination": "/ukr/female-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/male-checkup/first-checkup-over-50",
+    "destination": "/ukr/male-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/male-checkup/regular-checkup-over-50",
+    "destination": "/ukr/male-checkup/vid-50-rokiv",
+    "class": "hub",
+    "city": "all",
+    "match": "path",
+    "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
   }
 ]

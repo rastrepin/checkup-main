@@ -6,20 +6,23 @@ import type { OfferBranch, OfferClinic, OfferProgram } from '@/lib/programs/clin
 import { priceDiscount, type PriceDiscount } from '@/lib/programs/price';
 import { programMatchesAge, CATALOG_AGES } from '@/lib/programs/catalog-age';
 import type { AgeSegment, PlanGender } from '@/lib/plan/age-groups';
+import { withoutHiddenCheckupBranches } from '@/lib/clinics/checkup-branches';
 
 // Каталог програм клінік на хабі статі (gender-hub v0.1 §3–§7; задача НОРМАТИВ 26.11).
 //
 // ПРАВИЛО (рішення Ігоря 26.11, 3А; DATABASE.md, Р39): програма клініки – лише рядок checkup_programs з
 //   program_type = 'clinic', is_active = true, gender = стать сторінки, is_specialized = false.
+//   Загальна сторінка статі (scope 'hub', рішення Ігоря 21.12, скасовує правило 13.12): усі програми статі,
+//   з фільтрами каталогу («Вік», «Берег»), і програми без статі, зокрема спеціалізовані.
 // Рядки program_type = 'standard' («Повне обстеження…», «Регулярне обстеження…») – заморожені сервісні програми,
 // їх ніколи не показують як програми клініки (їх замінює «Мій план»).
 // Читання – лише через цю функцію: прямих запитів до checkup_programs у сторінках і компонентах немає.
 // Запит фільтрує program_type = 'clinic', і кожен рядок ще раз перевіряється перед поверненням: рядок з іншим
 // program_type – помилка (throw, збірка падає), не тиха фільтрація.
 //
-// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти) і в неї вказано Telegram-чат
-// (clinics.telegram_chat_id не порожній; рішення Ігоря 26.11). Значення chat_id тут лише перевіряється на
-// «не порожній» і далі не передається: у результаті його немає.
+// Клініка потрапляє в каталог, коли вона є в конфігурації міста (порядок – звідти). Канал заявок не потрібен
+// (рішення Ігоря 20.12, «А», змінює правило PR #221): заявки клініки без clinics.telegram_chat_id і notify_email
+// йдуть у контрольний чат, як для Файної; маршрут клінік з каналом не змінено.
 
 export interface CatalogProgram {
   /** `${clinicSlug}-${programSlug}` – ключ і якір рамки (#clinic-{clinicSlug}-{programSlug}). */
@@ -30,7 +33,7 @@ export interface CatalogProgram {
   clinicShortName: string;
   branches: OfferBranch[];
   composition: ProgramComposition;
-  /** checkup_programs.age_group: do-30, 30-40, 40-50, 50+, any, after-40 (або null). */
+  /** checkup_programs.age_group: do-30, 30-40, 40-50, 50+, any, after-40, групи клінік 30-45, 45+, do-45 (або null). */
   ageGroup: string | null;
   /** Ціна до сплати: price_discount, а якщо порожня – price_regular (gender-hub §4.2). null – ціни немає. */
   payable: number | null;
@@ -63,27 +66,19 @@ export function discountOf(p: { price_discount: number | null; price_regular: nu
   return payable === null ? null : priceDiscount(p.price_regular, payable);
 }
 
-async function loadRows(city: CheckupCity, gender: PlanGender) {
+/** Де показується каталог: 'hub' – загальна сторінка статі (без віку), 'age' – вікова сторінка статі. */
+export type CatalogScope = 'hub' | 'age';
+
+async function loadRows(city: CheckupCity, gender: PlanGender, scope: CatalogScope) {
   try {
     const sb = db() as any;
     const out: { shortName: string; clinic: OfferClinic; branches: OfferBranch[]; rows: OfferProgram[] }[] = [];
     for (const cfg of city.clinics) {
-      const { data: c } = await sb.from('clinics').select('id, name, slug, website, telegram_chat_id').eq('slug', cfg.slug).maybeSingle();
+      const { data: c } = await sb.from('clinics').select('id, name, slug, website').eq('slug', cfg.slug).maybeSingle();
       if (!c?.id) continue;
-      // Лише «не порожній»: значення далі не використовується і не повертається.
-      const hasChat = typeof c.telegram_chat_id === 'string' && c.telegram_chat_id.trim() !== '';
-      if (!hasChat) continue;
       const [{ data: branches }, { data: rows }] = await Promise.all([
-        sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua').eq('clinic_id', c.id).order('sort_order', { ascending: true }),
-        sb
-          .from('checkup_programs')
-          .select('*')
-          .eq('clinic_id', c.id)
-          .eq('program_type', 'clinic')
-          .eq('is_active', true)
-          .eq('gender', gender)
-          .eq('is_specialized', false)
-          .order('sort_order', { ascending: true }),
+        withoutHiddenCheckupBranches(sb.from('clinic_branches').select('id, name_ua, address_ua, metro_ua, name_ru, address_ru, metro_ru').eq('clinic_id', c.id)).order('sort_order', { ascending: true }),
+        programsQuery(sb, c.id, gender, scope),
       ]);
       out.push({
         shortName: cfg.shortName,
@@ -98,9 +93,24 @@ async function loadRows(city: CheckupCity, gender: PlanGender) {
   }
 }
 
+/** Запит програм клініки.
+ *  'age' (вікова сторінка): програми статі сторінки, не спеціалізовані – як було з 26.11.
+ *  'hub' (загальна сторінка статі, рішення Ігоря 21.12): усі програми статі сторінки з будь-якою віковою групою
+ *  (вибір віку – фільтр «Вік» каталогу) і програми без статі (gender порожній), зокрема спеціалізовані.
+ *  Програми статі сторінки зі спеціалізацією теж показуються (напр. урологічний – на чоловічій). */
+function programsQuery(sb: any, clinicId: string, gender: PlanGender, scope: CatalogScope) {
+  let q = sb.from('checkup_programs').select('*').eq('clinic_id', clinicId).eq('program_type', 'clinic').eq('is_active', true);
+  if (scope === 'age') {
+    q = q.eq('gender', gender).eq('is_specialized', false);
+  } else {
+    q = q.or(`gender.eq.${gender},gender.is.null`);
+  }
+  return q.order('sort_order', { ascending: true });
+}
+
 /** Каталог програм клінік міста для сторінки статі. Немає даних (база недоступна, програм немає) – порожній каталог. */
-export const fetchGenderCatalog = cache(async (city: CheckupCity, gender: PlanGender): Promise<GenderCatalog> => {
-  const loaded = await loadRows(city, gender);
+export const fetchGenderCatalog = cache(async (city: CheckupCity, gender: PlanGender, scope: CatalogScope = 'age'): Promise<GenderCatalog> => {
+  const loaded = await loadRows(city, gender, scope);
   if (!loaded) return EMPTY;
 
   // Запобіжник: кожен рядок ще раз перевіряється; чужий program_type – помилка збірки.

@@ -57,7 +57,7 @@ export const planEvents = {
  *  Це параметри подій аналітики, не поля ліда: у лід каталог передає entry_point 'page' (маршрут заявок не змінюється). */
 export const CATALOG_EVENT_BASE = { variant: 3, entry_point: 'gender-hub' } as const;
 export const catalogEvents = {
-  listFilter: (p: { filter: 'age'; value: string; source: 'link' | 'manual' }) => track('list_filter', { ...p, ...CATALOG_EVENT_BASE }),
+  listFilter: (p: { filter: 'age' | 'bank'; value: string; source: 'link' | 'manual' }) => track('list_filter', { ...p, ...CATALOG_EVENT_BASE }),
   listSort: (p: { value: string }) => track('list_sort', { ...p, ...CATALOG_EVENT_BASE }),
   listMore: (p: { shown: number; total: number }) => track('list_more', { ...p, ...CATALOG_EVENT_BASE }),
   clinicOpen: (p: { clinic: string; program: string; position: number; sort: string; filters: string; has_discount: boolean }) =>
@@ -69,4 +69,11 @@ export const catalogEvents = {
  */
 export const programEvents = {
   catalogLinkClick: (p: { filter_age: string; programs_count: number }) => track('catalog_link_click', p),
+};
+
+/** Події маршруту пацієнта (ui-kit §6.15 п.8, 12). route – id сторінки; даних про людину немає. */
+export const routeEvents = {
+  position: (p: { route: string; position: string }) => track('route_position', p),
+  stageOpen: (p: { route: string; stage: string }) => track('route_stage_open', p),
+  share: (p: { route: string; method: 'share' | 'copy' }) => track('route_share', p),
 };

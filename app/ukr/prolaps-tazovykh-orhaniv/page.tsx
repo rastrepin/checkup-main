@@ -566,7 +566,7 @@ export default async function ProlapsHubPage() {
                 Опубліковано: {PUBLISHED_LABEL} · Оновлено: {UPDATED_LABEL}
               </p>
               <p className="text-sm text-gray-500">
-                check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік і лікарів-партнерів. Це не впливає
+                check-up.in.ua є медичним маркетплейсом. Ми отримуємо комісію від клінік-партнерів. Це не впливає
                 на медичний зміст сторінки.
               </p>
               <p className="text-sm text-gray-500">

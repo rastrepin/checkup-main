@@ -1,6 +1,7 @@
 import { db } from '@/lib/supabase';
 import type { BranchLite } from '@/components/city/BookingFlow';
 import type { CheckupProgram } from '@/lib/types';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 export interface Type5aBranch extends BranchLite {
   name_ua: string;
@@ -45,6 +46,7 @@ export async function fetchType5aData(checkupProgramSlug: string): Promise<Type5
         .from('clinic_branches')
         .select('id, name_ua, address_ua, metro_ua')
         .eq('clinic_id', clinic.id)
+        .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
         .order('sort_order', { ascending: true }),
     ]);
 
@@ -60,13 +62,14 @@ export async function fetchType5aData(checkupProgramSlug: string): Promise<Type5
 
 /** Позначка свіжості ціни (Р27): старша 2 місяців → текст-застереження. Сторінка
  *  обчислює це ДО рендеру ProgramSidebar — сам компонент дату не рахує (§3). */
-export function priceDateNotice(priceDate: string | null): string | undefined {
+export function priceDateNotice(priceDate: string | null, lang: 'uk' | 'ru' = 'uk'): string | undefined {
   if (!priceDate) return undefined;
   const date = new Date(priceDate);
   const twoMonthsAgo = new Date();
   twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
   if (date < twoMonthsAgo) {
-    const label = date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+    const label = date.toLocaleDateString(lang === 'ru' ? 'ru-UA' : 'uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (lang === 'ru') return `Цена уточнена ${label}, может отличаться, менеджер подтвердит при записи.`;
     return `Ціну уточнено ${label}, може відрізнятися, менеджер підтвердить під час запису.`;
   }
   return undefined;

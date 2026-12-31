@@ -23,5 +23,270 @@
     "uid": "376129941182",
     "destination": "https://symbiotyka.check-up.in.ua/lviv/doctors/serhiienko-viktoriia",
     "note": "Сергієнко В.О., картка Tilda /ukr/symbiotyka/likari"
+  },
+  {
+    "source": "/ukr/rokl",
+    "destination": "https://rokl.check-up.in.ua/",
+    "note": "Сторінка клініки РОКЛ на Tilda → головна піддомену (одна сторінка для чекапів і хірургії, Ігор 13.12)"
+  },
+  {
+    "uid": "606772854262",
+    "destination": "https://rokl.check-up.in.ua/checkup/universalnyi-zhinochyi",
+    "note": "РОКЛ, програма «Універсальний жіночий check-up» (/ukr/rokl/tproduct/854986950-606772854262-…), 13.12.2026"
+  },
+  {
+    "uid": "448802475262",
+    "destination": "https://rokl.check-up.in.ua/checkup/universalnyi-cholovichyi",
+    "note": "РОКЛ, програма «Універсальний чоловічий check-up» (/ukr/rokl/tproduct/854986950-448802475262-…), 13.12.2026"
+  },
+  {
+    "uid": "544190594652",
+    "destination": "https://rokl.check-up.in.ua/checkup/kardiologichnyi",
+    "note": "РОКЛ, програма «Кардіологічний check-up» (/ukr/rokl/tproduct/854986950-544190594652-…), 13.12.2026"
+  },
+  {
+    "uid": "304952791882",
+    "destination": "https://rokl.check-up.in.ua/checkup/urologichnyi",
+    "note": "РОКЛ, програма «Урологічний check-up» (/ukr/rokl/tproduct/854986950-304952791882-…), 13.12.2026"
+  },
+  {
+    "uid": "565983547962",
+    "destination": "https://rokl.check-up.in.ua/doctors/banatskyi-mykhailo",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-565983547962-…), 13.12.2026"
+  },
+  {
+    "uid": "830938480102",
+    "destination": "https://rokl.check-up.in.ua/doctors/bulchak-vadym",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-830938480102-…), 13.12.2026"
+  },
+  {
+    "uid": "521799213732",
+    "destination": "https://rokl.check-up.in.ua/doctors/danylkiv-hanna",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-521799213732-…), 13.12.2026"
+  },
+  {
+    "uid": "647641831842",
+    "destination": "https://rokl.check-up.in.ua/doctors/dumanovska-ivanna",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-647641831842-…), 13.12.2026"
+  },
+  {
+    "uid": "541382096982",
+    "destination": "https://rokl.check-up.in.ua/doctors/fedorova-olha",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-541382096982-…), 13.12.2026"
+  },
+  {
+    "uid": "227662918642",
+    "destination": "https://rokl.check-up.in.ua/doctors/filonchuk-liudmyla",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-227662918642-…), 13.12.2026"
+  },
+  {
+    "uid": "572284849982",
+    "destination": "https://rokl.check-up.in.ua/doctors/horbatiuk-natalia",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-572284849982-…), 13.12.2026"
+  },
+  {
+    "uid": "670590820202",
+    "destination": "https://rokl.check-up.in.ua/doctors/kuryshko-iryna",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-670590820202-…), 13.12.2026"
+  },
+  {
+    "uid": "838149799912",
+    "destination": "https://rokl.check-up.in.ua/doctors/mokryk-inna",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-838149799912-…), 13.12.2026"
+  },
+  {
+    "uid": "939367155792",
+    "destination": "https://rokl.check-up.in.ua/doctors/potapenko-vasyl",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-939367155792-…), 13.12.2026"
+  },
+  {
+    "uid": "177025603522",
+    "destination": "https://rokl.check-up.in.ua/doctors/ryeutova-olena",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-177025603522-…), 13.12.2026"
+  },
+  {
+    "uid": "607171386282",
+    "destination": "https://rokl.check-up.in.ua/doctors/tkachuk-nadiia",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-607171386282-…), 13.12.2026"
+  },
+  {
+    "uid": "373318888942",
+    "destination": "https://rokl.check-up.in.ua/doctors/trokhymovych-ruslana",
+    "note": "РОКЛ, лікар (/ukr/rokl/tproduct/854986947-373318888942-…), 13.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-kharkiv",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, сторінка клініки, 22.12.2026"
+  },
+  {
+    "source": "/onclinic/kharkov",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, сторінка клініки (ru), 22.12.2026"
+  },
+  {
+    "uid": "561566619031",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «жіночий після 40», 22.12.2026"
+  },
+  {
+    "uid": "158941752681",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «жіночий профілактичний», 22.12.2026"
+  },
+  {
+    "uid": "846321270601",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «чоловічий після 40», 22.12.2026"
+  },
+  {
+    "uid": "386972639501",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «чоловічий профілактичний», 22.12.2026"
+  },
+  {
+    "uid": "696798429752",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «метаболічний», 22.12.2026"
+  },
+  {
+    "uid": "698263903472",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «кардіологічний», 22.12.2026"
+  },
+  {
+    "uid": "480914438282",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «судинний», 22.12.2026"
+  },
+  {
+    "uid": "768664232602",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «дефіцит ваги», 22.12.2026"
+  },
+  {
+    "uid": "259758604042",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «надлишкова вага», 22.12.2026"
+  },
+  {
+    "uid": "445561770732",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «ковідний», 22.12.2026"
+  },
+  {
+    "uid": "169233465092",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv",
+    "note": "ОН Клінік Харків, програма «баланс харчування», 22.12.2026"
+  },
+  {
+    "uid": "113369569131",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/litvinova-liliia",
+    "note": "ОН Клінік Харків, лікар Літвінова Лілія Володимирівна, 22.12.2026"
+  },
+  {
+    "uid": "996397467001",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/horbachova-olena",
+    "note": "ОН Клінік Харків, лікар Горбачова Олена Володимирівна, 22.12.2026"
+  },
+  {
+    "uid": "643905457142",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/orlova-olena",
+    "note": "ОН Клінік Харків, лікар Орлова Олена Миколаївна, 22.12.2026"
+  },
+  {
+    "uid": "823563382462",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/melnyk-yuliia",
+    "note": "ОН Клінік Харків, лікар Мельник Юлія Валеріївна, 22.12.2026"
+  },
+  {
+    "uid": "634403937942",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/manhusheva-viktoriia",
+    "note": "ОН Клінік Харків, лікар Мангушева Вікторія Юріївна, 22.12.2026"
+  },
+  {
+    "uid": "906647373412",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/titova-yuliia",
+    "note": "ОН Клінік Харків, лікар Тітова Юлія Олександрівна, 22.12.2026"
+  },
+  {
+    "uid": "935958231512",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/syrotkina-olha",
+    "note": "ОН Клінік Харків, лікар Сироткіна Ольга Євгенівна, 22.12.2026"
+  },
+  {
+    "uid": "125781238022",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/plutenko-inna",
+    "note": "ОН Клінік Харків, лікар Плутенко Інна Михайлівна, 22.12.2026"
+  },
+  {
+    "uid": "760009060282",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/shevchenko-nataliia",
+    "note": "ОН Клінік Харків, лікар Шевченко Наталія Олексіївна, 22.12.2026"
+  },
+  {
+    "uid": "606877286982",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/korotkykh-olha",
+    "note": "ОН Клінік Харків, лікар Коротких Ольга Сергіївна, 22.12.2026"
+  },
+  {
+    "uid": "468432673502",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/selivanova-larysa",
+    "note": "ОН Клінік Харків, лікар Селіванова Лариса Ігорівна, 22.12.2026"
+  },
+  {
+    "uid": "944014106502",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/slonov-stanislav",
+    "note": "ОН Клінік Харків, лікар Слонов Станіслав Геннадійович, 22.12.2026"
+  },
+  {
+    "uid": "146215809502",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/stepanchenko-kostiantyn",
+    "note": "ОН Клінік Харків, лікар Степанченко Костянтин Анатолійович, 22.12.2026"
+  },
+  {
+    "uid": "439774481292",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/strutynska-hanna",
+    "note": "ОН Клінік Харків, лікар Струтинська Ганна В'ячеславівна, 22.12.2026"
+  },
+  {
+    "uid": "395272234672",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/udovychenko-olena",
+    "note": "ОН Клінік Харків, лікар Удовиченко Олена Олександрівна, 22.12.2026"
+  },
+  {
+    "uid": "904924021522",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/lyzohub-yuliana",
+    "note": "ОН Клінік Харків, лікар Лизогуб Юліана Костянтинівна, 22.12.2026"
+  },
+  {
+    "uid": "692569438092",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/buravel-bohdana",
+    "note": "ОН Клінік Харків, лікар Буравель Богдана Олександрівна, 22.12.2026"
+  },
+  {
+    "uid": "359056996842",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/diuldieva-tetiana",
+    "note": "ОН Клінік Харків, лікар Дюльдєва Тетяна Анатоліївна, 22.12.2026"
+  },
+  {
+    "uid": "359830338982",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/trubeko-serhii",
+    "note": "ОН Клінік Харків, лікар Трубеко Сергій Миколайович, 22.12.2026"
+  },
+  {
+    "uid": "176746822722",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/kocherovskyi-oleksandr",
+    "note": "ОН Клінік Харків, лікар Кочеровський Олександр Ігорович, 22.12.2026"
+  },
+  {
+    "uid": "276046514462",
+    "destination": "https://onclinic.check-up.in.ua/kharkiv/doctors/striukov",
+    "note": "ОН Клінік Харків, лікар Стрюков Дмитро Владиславович, 22.12.2026"
+  },
+  {
+    "uid": "718239902302",
+    "destination": "https://bondaruk.com.ua/",
+    "note": "КМЦРПМ, лікар Бондарук Володимир Петрович → власний сайт лікаря, 22.12.2026"
   }
 ]

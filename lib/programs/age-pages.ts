@@ -27,6 +27,17 @@ export const AGE_STEP_PAGES: AgeStepPage[] = [
   { gender: 'male', ageStepLabel: 'Після 50', href: '/ukr/male-checkup/vid-50-rokiv/kharkiv' },
 ];
 
+const LABELS_RU: Record<string, string> = { 'До 30 років': 'До 30 лет', '30-40 років': '30-40 лет', '40-50 років': '40-50 лет', 'Після 50': 'После 50' };
+
+/** Вікові сторінки російською (/{female,male}-checkup/{вік}/{ruSlug}) – для міст з ruAgePages. */
+export function ageStepPagesRu(ruSlug: string): AgeStepPage[] {
+  return AGE_STEP_PAGES.map((p) => ({
+    ...p,
+    ageStepLabel: LABELS_RU[p.ageStepLabel] ?? p.ageStepLabel,
+    href: p.href.replace(/^\/ukr/, '').replace(/\/kharkiv$/, `/${ruSlug}`),
+  }));
+}
+
 /** Ті самі вікові кроки для іншого міста: слаг міста замість kharkiv у кінці адреси (конвеєр міграції, 30.10.2026). */
 export function ageStepPagesFor(citySlug: string): AgeStepPage[] {
   return AGE_STEP_PAGES.map((p) => ({ ...p, href: p.href.replace(/\/kharkiv$/, `/${citySlug}`) }));

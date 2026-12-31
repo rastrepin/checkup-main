@@ -22,13 +22,12 @@ import {
 } from '@/components/city/HubBlocks';
 import { faqItems, loadCityMdSections, resolvedBlocks, sectionHeading, sectionText, type CityMdSection, type MdBlock } from '@/lib/content/city-md';
 import { getCheckupCity, type CheckupCity } from '@/lib/cities/checkup-cities';
-import { cityVariant, fetchCityClinics, SITE } from '@/lib/cities/hub-data';
+import { cityVariant, clinicsForLang, fetchCityClinics, SITE } from '@/lib/cities/hub-data';
+import { cityForLang, clinicNameFor, genderHubPath, HUB_UI, hubPath, programNameFor, reviewerForLang, type HubLang } from '@/lib/i18n/hub-ui';
 import ProgramCatalogBlock from '@/components/city/ProgramCatalogBlock';
 import { catalogTexts } from '@/lib/content/age-page-texts';
-import { countForAge, fetchGenderCatalog } from '@/lib/programs/catalog';
-import { CATALOG_AGES, isCatalogAge } from '@/lib/programs/catalog-age';
-import type { AgeSegment } from '@/lib/plan/age-groups';
-import { fillLabel } from '@/lib/format/labels';
+import { fetchGenderCatalog } from '@/lib/programs/catalog';
+import { otherClinicFaqForCount } from '@/lib/programs/age-page-shared';
 import { HUB_REVIEWERS } from '@/lib/cities/hub-reviewers';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -58,18 +57,30 @@ const G: Record<HubGender, { crumb: string }> = {
   },
 };
 
-function pageCity(gender: HubGender, citySlug: string) {
-  const city = getCheckupCity(citySlug);
-  if (!city) notFound();
-  const PAGE_PATH = `/ukr/${gender}-checkup/${city.slug}`;
+// RU-версія (Київ, Ігор 19.12; Харків, 22.12): /{female,male}-checkup/{ruSlug}, тексти {gender}-checkup.ru.md, підписи lib/i18n/hub-ui.ts.
+function pageCity(gender: HubGender, citySlug: string, lang: HubLang = 'uk') {
+  const base = getCheckupCity(citySlug);
+  if (!base || (lang === 'ru' && !base.ru)) notFound();
+  const city = cityForLang(base, lang);
+  const PAGE_PATH = genderHubPath(gender, city, lang);
   return { city, PAGE_PATH, PAGE_URL: `${SITE}${PAGE_PATH}` };
 }
 
-async function loadGenderHub(gender: HubGender, city: CheckupCity) {
+/** hreflang uk/ru – лише для міст з RU-версією на Next.js (city.ru). */
+function genderAlternates(gender: HubGender, city: CheckupCity, PAGE_URL: string): Metadata['alternates'] {
+  if (!city.ru) return { canonical: PAGE_URL };
+  return {
+    canonical: PAGE_URL,
+    languages: { uk: `${SITE}${genderHubPath(gender, city, 'uk')}`, ru: `${SITE}${genderHubPath(gender, city, 'ru')}` },
+  };
+}
+
+async function loadGenderHub(gender: HubGender, city: CheckupCity, lang: HubLang = 'uk') {
   // {min_price} у meta і в шапці каталогу – одне число: найменша ціна до сплати серед програм каталогу (gender-hub §3.1).
-  const [clinics, catalog] = await Promise.all([fetchCityClinics(city), fetchGenderCatalog(city, gender)]);
-  const vars = hubVars(city, clinics, catalog.minPrice, { shortNames: true });
-  const doc = loadCityMdSections(city.contentDir, `${gender}-checkup`, vars);
+  const [rawClinics, catalog] = await Promise.all([fetchCityClinics(city), fetchGenderCatalog(city, gender, 'hub')]);
+  const clinics = clinicsForLang(rawClinics, lang);
+  const vars = hubVars(city, clinics, catalog.minPrice, { shortNames: true, lang });
+  const doc = loadCityMdSections(city.contentDir, lang === 'ru' ? `${gender}-checkup.ru` : `${gender}-checkup`, vars);
   return { clinics, vars, doc, catalog };
 }
 
@@ -78,8 +89,8 @@ function ageCardsLead(section: CityMdSection | undefined): MdBlock | null {
   for (const b of resolvedBlocks(section)) {
     if (b.type !== 'p') continue;
     const first = b.content[0];
-    if (first?.type !== 'text' || !/^Лід:\s*/.test(first.text)) continue;
-    const text = first.text.replace(/^Лід:\s*/, '');
+    if (first?.type !== 'text' || !/^(Лід|Лид):\s*/.test(first.text)) continue;
+    const text = first.text.replace(/^(Лід|Лид):\s*/, '');
     const content = text ? [{ ...first, text }, ...b.content.slice(1)] : b.content.slice(1);
     return content.length > 0 ? { type: 'p', content } : null;
   }
@@ -95,25 +106,26 @@ function metaKeys(city: CheckupCity, catalog: { programs: unknown[] }): string[]
   return [`meta_${variant}`, 'meta_noprice'];
 }
 
-export async function genderHubMetadataFor(gender: HubGender, citySlug: string): Promise<Metadata> {
-  const { city, PAGE_URL } = pageCity(gender, citySlug);
-  const { doc, catalog } = await loadGenderHub(gender, city);
+export async function genderHubMetadataFor(gender: HubGender, citySlug: string, lang: HubLang = 'uk'): Promise<Metadata> {
+  const { city, PAGE_URL } = pageCity(gender, citySlug, lang);
+  const { doc, catalog } = await loadGenderHub(gender, city, lang);
   const title = docText(doc, 'title') ?? undefined;
   const description = docMeta(doc, metaKeys(city, catalog));
   return {
     title: title ? { absolute: title } : undefined,
     description,
     robots: INDEX_ROBOTS,
-    alternates: { canonical: PAGE_URL },
+    alternates: genderAlternates(gender, city, PAGE_URL),
     openGraph: { title, description, url: PAGE_URL, type: 'website' },
   };
 }
 
-export default async function GenderHubPage({ gender, citySlug }: { gender: HubGender; citySlug: string }) {
-  const { city, PAGE_URL } = pageCity(gender, citySlug);
-  const { clinics, vars, doc, catalog } = await loadGenderHub(gender, city);
+export default async function GenderHubPage({ gender, citySlug, lang = 'uk' }: { gender: HubGender; citySlug: string; lang?: HubLang }) {
+  const { city, PAGE_URL } = pageCity(gender, citySlug, lang);
+  const { clinics, vars, doc, catalog } = await loadGenderHub(gender, city, lang);
   if (!doc) notFound();
-  const g = G[gender];
+  const g = lang === 'ru' ? { crumb: HUB_UI.ru.crumbs[gender] } : G[gender];
+  const cityHref = hubPath(city, lang);
   const variant = cityVariant(city);
   const s = doc.sections;
   const h1 = sectionText(s.h1) ?? '';
@@ -121,13 +133,18 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
   const cards = linkItems(s.age_cards);
   const ageLead = ageCardsLead(s.age_cards);
   const cross = firstLink(s.cross);
-  const faq = faqItems(s.faq);
-  const reviewer = HUB_REVIEWERS[gender];
+  // Ігор 28.12: 2+ клініки на сторінці (каталог або GEO) – інше формулювання питання «не в цій клініці».
+  const clinicCount = new Set([...catalog.programs.map((p) => p.clinic.slug), ...clinics.map((c) => c.slug)]).size;
+  const faq = otherClinicFaqForCount(faqItems(s.faq), clinicCount, lang);
+  const reviewer = reviewerForLang(HUB_REVIEWERS[gender], lang);
   const showCatalog = catalog.programs.length > 0;
   const showGeo = geoHasContent(city, clinics);
   const texts = catalogTexts(doc.raw.catalog ?? null, vars, catalog.minPrice);
 
-  const order = ['cards', showCatalog && 'catalog', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
+  // Блок «план за віком» після каталогу (Ігор 15.12 «1а»): хто долистав довгий каталог, бачить вхід на вікові сторінки ще раз.
+  const agePlanHeading = sectionHeading(s.age_plan);
+  const showAgePlan = showCatalog && Boolean(agePlanHeading) && cards.length > 0;
+  const order = ['cards', showCatalog && 'catalog', showAgePlan && 'agePlan', 'changes', 'faq', 'author', showGeo && 'geo'].filter((k): k is string => Boolean(k));
   const tone = (k: string): 'white' | 'muted' => (order.indexOf(k) % 2 === 0 ? 'white' : 'muted');
 
   const jsonLd = hubJsonLd({
@@ -138,29 +155,31 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
     reviewer,
     breadcrumbs: [
       { name: 'check-up.in.ua', item: SITE },
-      { name: city.name, item: `${SITE}/ukr/${city.slug}` },
+      { name: city.name, item: `${SITE}${cityHref}` },
       { name: g.crumb, item: PAGE_URL },
     ],
     // ItemList – лише програми каталогу, що є в серверному HTML (gender-hub §7): назва програми, ціна до сплати, UAH.
     itemList: catalog.programs.map((p) => ({
-      name: p.program.name_ua,
+      name: programNameFor(p.program, lang),
       url: `${PAGE_URL}#clinic-${p.key}`,
       price: p.payable,
-      clinic: p.clinic.name,
+      clinic: clinicNameFor(p, city, lang),
     })),
     faq,
+    lang,
   });
 
   return (
     <>
-      <Header city={city.slug} section={gender} tone="dark" />
-      <main className="text-ink">
+      <Header city={city.slug} section={gender} tone="dark" lang={lang} />
+      <main className="text-ink" lang={lang === 'ru' ? 'ru' : undefined}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         <HubHero
-          breadcrumbs={[{ label: 'check-up.in.ua', href: '/' }, { label: city.name, href: `/ukr/${city.slug}` }, { label: g.crumb }]}
+          breadcrumbs={[{ label: 'check-up.in.ua', href: '/' }, { label: city.name, href: cityHref }, { label: g.crumb }]}
           h1={h1}
           lead={sectionText(s[`lead_${variant}`])}
+          lang={lang}
         />
 
         {/* Вікові картки */}
@@ -173,34 +192,18 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
             </div>
           )}
           <div className="mt-6 grid grid-cols-1 gap-[var(--space-grid)] md:grid-cols-2">
-            {/* Картка віку: назва – посилання на вікову сторінку (перелінковка), опис, рядок-вхід у фільтр каталогу (gender-hub §2).
-                Картка не є одним великим посиланням: у ній два посилання з різною дією. */}
-            {cards.map((c) => {
-              const seg = CATALOG_AGES.find((a) => c.href.includes(`/${a}/`)) as AgeSegment | undefined;
-              const n = showCatalog && seg ? countForAge(catalog, seg) : 0;
-              return (
-                <div
-                  key={c.href}
-                  className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
-                >
-                  <h3 className="text-[20px] font-semibold leading-[1.3] text-ink">
-                    <a href={c.href} className="hover:text-link">
-                      {c.label} →
-                    </a>
-                  </h3>
-                  {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
-                  {seg && isCatalogAge(seg) && n > 0 && texts.ageCardLink && (
-                    <a
-                      href={`#age=${seg}`}
-                      data-catalog-age={seg}
-                      className="mt-auto pt-3 inline-flex items-center min-h-[44px] text-[15px] font-semibold text-link hover:underline underline-offset-[3px]"
-                    >
-                      {fillLabel(texts.ageCardLink, { n })}
-                    </a>
-                  )}
-                </div>
-              );
-            })}
+            {/* Картка віку – одне посилання на вікову сторінку (Ігор 16.12 «А»: два посилання в одній картці плутали).
+                Фільтр програм за віком – у самому каталозі нижче. */}
+            {cards.map((c) => (
+              <a
+                key={c.href}
+                href={c.href}
+                className="group flex flex-col h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--space-card)] hover:border-[var(--border-strong)]"
+              >
+                <h3 className="text-[20px] font-semibold leading-[1.3] text-ink group-hover:text-link">{c.label} →</h3>
+                {c.line && <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{c.line}</p>}
+              </a>
+            ))}
           </div>
           {cross && (
             <p className="mt-6 text-[15px]">
@@ -212,7 +215,31 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
         </Section>
 
         {/* Каталог програм клінік (gender-hub §1 блок 4): перший блок після вікових карток, до «Як обрати свій чекап». */}
-        {showCatalog && <ProgramCatalogBlock catalog={catalog} texts={texts} city={city} gender={gender} tone={tone('catalog')} />}
+        {showCatalog && <ProgramCatalogBlock catalog={catalog} texts={texts} city={city} gender={gender} tone={tone('catalog')} lang={lang} />}
+
+        {/* План за віком після каталогу: H2 і лід – `## age_plan`, посилання – ті самі, що у вікових картках (`## age_cards`). */}
+        {showAgePlan && (
+          <Section tone={tone('agePlan')} id="plan-za-vikom">
+            <H2>{agePlanHeading}</H2>
+            {ageCardsLead(s.age_plan) && (
+              <div className="max-w-[720px] [&>p:first-child]:mt-3">
+                <CityMdBlocks blocks={[ageCardsLead(s.age_plan)!]} />
+              </div>
+            )}
+            <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {cards.map((c) => (
+                <li key={c.href}>
+                  <a
+                    href={c.href}
+                    className="flex items-center min-h-[44px] h-full bg-white border border-[var(--border)] rounded-[var(--radius-lg)] px-4 py-3 text-[16px] font-semibold text-link hover:border-[var(--border-strong)]"
+                  >
+                    {c.label} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         {/* Що змінюється з віком – v0 без змін */}
         <Section tone={tone('changes')} width="read" id="shcho-zminiuietsia">
@@ -220,7 +247,7 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
         </Section>
 
         {/* 8. FAQ і рядок медичного рецензента */}
-        <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={reviewer} tone={tone('faq')} />
+        <FaqBlock heading={sectionHeading(s.faq)} items={faq} reviewer={reviewer} tone={tone('faq')} lang={lang} />
 
         {/* 10. Автор: текст v0, рядок автора, рейтинг Google; джерела */}
         <Section tone={tone('author')} width="read" id="avtor">
@@ -228,14 +255,14 @@ export default async function GenderHubPage({ gender, citySlug }: { gender: HubG
             <CityMdBlocks blocks={resolvedBlocks(s.author)} />
           </div>
           <AuthorAndRating doc={doc} />
-          <SourcesList section={s.sources} />
+          <SourcesList section={s.sources} lang={lang} />
         </Section>
 
         {/* 11. GEO – без H2, статичний текст з даних */}
         {showGeo && <GeoBlock doc={doc} city={city} clinics={clinics} vars={vars} shortNames tone={tone('geo')} />}
       </main>
       {/* Відступ під закріпленою панеллю mobile каталогу (§5.1). */}
-      <SiteFooter city={city.slug} stickyPad={showCatalog} />
+      <SiteFooter city={city.slug} stickyPad={showCatalog} lang={lang} />
     </>
   );
 }

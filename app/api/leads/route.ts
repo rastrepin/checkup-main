@@ -86,7 +86,7 @@ function notifyTelegram(lead: LeadPayload, warning?: string, extra: string[] = [
     lead.selected_date_label ? `Бажаний день: ${lead.selected_date_label}` : null,
     lead.comment ? lead.comment : null,
     ...extra,
-    `Сторінка: ${lead.source_page}`,
+    `Сторінка: https://check-up.in.ua${lead.source_page.startsWith('/') ? '' : '/'}${lead.source_page}`,
     lead.source_cta ? `CTA: ${lead.source_cta}` : null,
   ].filter(Boolean);
 
@@ -154,7 +154,7 @@ function notifyTest(lead: LeadPayload, services: ResolvedService[]): Promise<voi
 }
 
 /** Передає заявку платформі для доставки клініці; при збої — запасна копія в контрольний чат. */
-async function deliverToClinic(leadId: string, lead: LeadPayload): Promise<void> {
+async function deliverToClinic(leadId: string, lead: LeadPayload, clientIp: string | null): Promise<void> {
   // Превʼю і локальна розробка не пишуть у групу клініки: тестові заявки — лише в контрольний чат.
   if (process.env.VERCEL_ENV !== 'production') {
     await notifyTelegram(lead, '🧪 Тест (превʼю): клініці не надсилалось');
@@ -163,7 +163,8 @@ async function deliverToClinic(leadId: string, lead: LeadPayload): Promise<void>
   try {
     const res = await fetch(`${PLATFORM_ORIGIN}/api/leads/checkup`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // Адреса відвідувача – для карантину зайвих заявок на платформі (там зберігається лише її хеш).
+      headers: { 'Content-Type': 'application/json', ...(clientIp ? { 'x-lead-client-ip': clientIp } : {}) },
       body: JSON.stringify({ lead_id: leadId }),
       cache: 'no-store',
     });
@@ -284,6 +285,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  after(() => deliverToClinic(leadId, body));
+  const clientIp = req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for');
+  after(() => deliverToClinic(leadId, body, clientIp));
   return NextResponse.json({ ok: true });
 }

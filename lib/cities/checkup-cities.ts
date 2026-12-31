@@ -1,3 +1,4 @@
+import type { ClinicBank } from '@/lib/cities/banks';
 // Міста вікових сторінок чекапу (тип 5a) – конвеєр міграції сторінок з Tilda, 30.10.2026.
 // Шаблон кожної вікової сторінки – app/ukr/{female,male}-checkup/{вік}/city-page.tsx; сторінка міста –
 // тонка обгортка {вік}/{slug}/page.tsx (буквальна папка, як вимагає scripts/check-routes.mjs).
@@ -19,6 +20,14 @@ export interface CityClinic {
   /** Коротка назва клініки в текстах хабу міста ({clinic}, {clinic_names}, {clinic_links}), у картці і GEO хабу:
    *  «ОН Клінік», «Кредоклінік» (CITY-HUB-TEXTS v1.9, рішення 21). clinics.name у базі не змінюється. */
   shortName: string;
+  /** Показати в картці клініки «Сторінка клініки →» (clinics.website). Лише коли сторінка клініки закриває чекапи
+   *  (РОКЛ: одна сторінка для чекапів і хірургії на піддомені, Ігор 13.12). Інакше посилання немає (рішення Ігоря 13.11). */
+  pageLink?: boolean;
+  /** Сторінка клініки на основному домені (Next.js, напр. /ukr/lviv-medical-center): картка веде на неї
+   *  «Сторінка клініки →» замість clinics.website. Львів, 26.12. */
+  pagePath?: string;
+  /** Коротка назва російською для RU-сторінок міста (city.ru); немає – shortName. */
+  shortNameRu?: string;
 }
 
 /** Тематичні сторінки міста, що лишаються на Tilda, – блок «Інші послуги в {city_loc}» хабу міста
@@ -42,6 +51,15 @@ export interface CheckupCity {
   clinicSlug: string;
   /** Клініки вікових сторінок у порядку показу, коли їх кілька (перша – clinicSlug). Немає – лише clinicSlug. */
   ageClinicSlugs?: string[];
+  /** Вікові сторінки: картки всіх програм першої клініки (до 3 разом), а не лише першої. Немає – одна програма першої клініки.
+   *  Ігор 15.12: Львів (Symbiotyka, 3–5 програм на вік). Інші міста – окремим рішенням. */
+  ageAllClinicOffers?: boolean;
+  /** Вікові сторінки: картки всіх клінік (ageClinicSlugs) і всіх їхніх програм, без межі MAX_AGE_CARDS.
+   *  Ігор 19.12 «1Б»: Київ – усі клініки 1 етапу списком. Інші міста – межа 3 картки, як було. */
+  ageCardsUnlimited?: boolean;
+  /** Берег Дніпра філії клініки для фільтра «Лівий / Правий берег» на хабі (Ігор 12.12, Київ). Ключ – clinics.slug.
+   *  Тимчасово в конфігу: поля в clinic_branches ще немає (задача Data registry); після неї – читати з бази. */
+  clinicBanks?: Record<string, ClinicBank>;
   /** Клініки-партнери міста для хабу і сторінок статі в порядку показу. Одна – варіант А, кілька – варіант Б
    *  (CITY-HUB-TEXTS: Ужгород – Б). */
   clinics: CityClinic[];
@@ -51,9 +69,14 @@ export interface CheckupCity {
    *  Хвиля 1 (Харків, Дніпро, Одеса, Ужгород) – 'city-template': тексти хабу міста – CITY-HUB-TEXTS v1.9 дослівно,
    *  з плейсхолдерами. Старі v0-тексти Харкова в content/kharkiv/ шаблони більше не читають. */
   contentDir: 'city-template';
-  /** Слаг російськомовних сторінок Tilda («kharkov» → /kharkov). Довідково: hreflang у хвилі 1 не виводиться
-   *  (SEO-MIGRATION §4), RU-сторінки не змінюються (рішення 1А). */
+  /** Слаг російськомовних сторінок («kharkov» → /kharkov), як на Tilda. Є ru – з нього будуються адреси RU-версії
+   *  на Next.js; немає ru – довідково (RU-сторінки міста лишаються на Tilda). */
   ruSlug: string | null;
+  /** RU-версія хабу і сторінок статі на Next.js (/{ruSlug}, /{female,male}-checkup/{ruSlug}): Київ – Ігор 19.12, Харків – 22.12.
+   *  Назва і відмінки російською для текстів .ru.md; немає – RU-сторінок на Next.js немає. */
+  ru?: { name: string; loc: string; inCity: string };
+  /** RU-версія 8 вікових сторінок (/{female,male}-checkup/{вік}/{ruSlug}): Харків – Ігор 22.12 «1а». Немає – RU-хаби ведуть на українські. */
+  ruAgePages?: boolean;
 }
 
 export const CHECKUP_CITIES: Record<string, CheckupCity> = {
@@ -63,10 +86,13 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Харкові',
     inCity: 'у Харкові',
     clinicSlug: 'onclinic-kharkiv',
-    clinics: [{ slug: 'onclinic-kharkiv', tildaPath: '/ukr/onclinic-kharkiv', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-kharkiv', tildaPath: '/ukr/onclinic-kharkiv', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'kharkov',
+    // RU-версія – /kharkov, /female-checkup/kharkov, /male-checkup/kharkov, ті самі адреси Tilda (Ігор 22.12), як Київ.
+    ru: { name: 'Харьков', loc: 'Харькове', inCity: 'в Харькове' },
+    ruAgePages: true,
   },
   // Дніпро й Одеса (31.10.2026): клініка – ОН Клінік міста (clinics.slug перевірено в базі і в
   // checkup-tilda-content/{dnipro,odesa}.json → clinics[].db_slug).
@@ -110,30 +136,42 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     contentDir: 'city-template',
     ruSlug: null,
   },
-  // Рівне (02.11.2026): РОКЛ ім. Юрія Семенюка (clinics.slug rokl, 2 філії). «100% життя» (100zhyttya-rivne)
-  // записано в базу 02.11.2026, але в хвилі 1 місто показує одну клініку (рішення Ігоря 07.11.2026).
+  // Рівне (02.11.2026): РОКЛ ім. Юрія Семенюка (clinics.slug rokl) і «100% життя» (100zhyttya-rivne), варіант Б з 22.12.2026
+  // (Ігор 21.12 «25а»; до того місто показувало одну клініку, рішення 07.11). На вікових – 2 програми РОКЛ + 1 «100% життя»
+  // (межа 3 картки), решта – у каталозі сторінки статі. «100% життя» не має послуг «Мого плану» в базі – у плані лише РОКЛ.
   rivne: {
     slug: 'rivne',
     name: 'Рівне',
     loc: 'Рівному',
     inCity: 'у Рівному',
     clinicSlug: 'rokl',
-    clinics: [{ slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ' }],
+    ageClinicSlugs: ['rokl', '100zhyttya-rivne'],
+    ageAllClinicOffers: true,
+    clinics: [
+      { slug: 'rokl', tildaPath: '/ukr/rokl', shortName: 'РОКЛ', pageLink: true },
+      // Окремої сторінки клініки на Tilda немає – запасна адреса хаб міста (посилання в картці не показується).
+      { slug: '100zhyttya-rivne', tildaPath: '/ukr/rivne', shortName: '«100% життя»' },
+    ],
     otherServices: {},
     contentDir: 'city-template',
     // /rovno на Tilda – 404 (02.11.2026).
     ruSlug: null,
   },
-  // Полтава: лише ОН Клінік Полтава (onclinic-poltava) – запуск без ЦМСД (рішення Ігоря 22.11.2026).
-  // ЦМСД (cmsd-poltava) і «100% життя» (100zhyttya-poltava) є в базі, але на сторінках міста не показуються.
+  // Полтава: ОН Клінік, ЦМСД (cmsd-poltava) і «100% життя» (100zhyttya-poltava), варіант Б з 22.12.2026 (Ігор 21.12 «25а»;
+  // запуск 22.11 був лише з ОН Клінік). На вікових – до 3 карток: ОН Клінік 1 + ЦМСД 2. У «100% життя» одна програма
+  // (чоловіки до 30), тому на вікових вона стоїть перед ЦМСД – інакше її відрізала б межа 3 картки.
   poltava: {
     slug: 'poltava',
     name: 'Полтава',
     loc: 'Полтаві',
     inCity: 'у Полтаві',
     clinicSlug: 'onclinic-poltava',
+    ageClinicSlugs: ['onclinic-poltava', '100zhyttya-poltava', 'cmsd-poltava'],
     clinics: [
       { slug: 'onclinic-poltava', tildaPath: '/ukr/onclinic-poltava', shortName: 'ОН Клінік' },
+      { slug: 'cmsd-poltava', tildaPath: '/ukr/cmsd', shortName: 'ЦМСД' },
+      // Окремої сторінки клініки на Tilda немає – запасна адреса хаб міста (посилання в картці не показується).
+      { slug: '100zhyttya-poltava', tildaPath: '/ukr/poltava', shortName: '«100% життя»' },
     ],
     otherServices: {},
     contentDir: 'city-template',
@@ -150,6 +188,144 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'cherkassy',
+  },
+  // Миколаїв (12.12.2026): ОН Клінік Миколаїв (clinics.slug onclinic-mykolaiv), варіант А. 4 програми записано 12.12
+  // (ціни сайту onclinic.ua, рішення Ігоря «Б»). Для чекапу – філія Велика Морська (рішення 28.11, 02.12).
+  mykolaiv: {
+    slug: 'mykolaiv',
+    name: 'Миколаїв',
+    loc: 'Миколаєві',
+    inCity: 'у Миколаєві',
+    clinicSlug: 'onclinic-mykolaiv',
+    clinics: [{ slug: 'onclinic-mykolaiv', tildaPath: '/ukr/onclinic-mykolaiv', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'nikolaev',
+  },
+  // Кропивницький, Біла Церква, Чернігів, Суми (21.12.2026, хвиля 1): ОН Клінік міста, варіант А, як Миколаїв.
+  // Слаги – як на Tilda (chernigiv, не chernihiv) і в clinics.slug.
+  kropyvnytskyi: {
+    slug: 'kropyvnytskyi',
+    name: 'Кропивницький',
+    loc: 'Кропивницькому',
+    inCity: 'у Кропивницькому',
+    clinicSlug: 'onclinic-kropyvnytskyi',
+    clinics: [{ slug: 'onclinic-kropyvnytskyi', tildaPath: '/ukr/onclinic-kropyvnytskyi', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  'bila-tserkva': {
+    slug: 'bila-tserkva',
+    name: 'Біла Церква',
+    loc: 'Білій Церкві',
+    inCity: 'у Білій Церкві',
+    clinicSlug: 'onclinic-bila-tserkva',
+    clinics: [{ slug: 'onclinic-bila-tserkva', tildaPath: '/ukr/onclinic-bila-tserkva', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  chernigiv: {
+    slug: 'chernigiv',
+    name: 'Чернігів',
+    loc: 'Чернігові',
+    inCity: 'у Чернігові',
+    clinicSlug: 'onclinic-chernigiv',
+    clinics: [{ slug: 'onclinic-chernigiv', tildaPath: '/ukr/onclinic-chernigiv', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'chernigov',
+  },
+  sumy: {
+    slug: 'sumy',
+    name: 'Суми',
+    loc: 'Сумах',
+    inCity: 'у Сумах',
+    clinicSlug: 'onclinic-sumy',
+    clinics: [{ slug: 'onclinic-sumy', tildaPath: '/ukr/onclinic-sumy', shortName: 'ОН Клінік' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  // Вінниця (21.12.2026): MED OK (clinics.slug medok), варіант А. 5 програм з сайту medok.vn.ua (ціни 20.12),
+  // записав Дует 21.12. МЦ «Статус» з Tilda поки не мігруємо (Ігор 20.12). На вікових – до 3 карток клініки:
+  // у 40–50 перетинаються дві програми («до 45» і «45+»), тому ageAllClinicOffers, як Львів.
+  vinnytsia: {
+    slug: 'vinnytsia',
+    name: 'Вінниця',
+    loc: 'Вінниці',
+    inCity: 'у Вінниці',
+    clinicSlug: 'medok',
+    ageAllClinicOffers: true,
+    clinics: [{ slug: 'medok', tildaPath: '/ukr/medok', shortName: 'MED OK' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'vinnytsia',
+  },
+  // Львів (14.12.2026): Symbiotyka і Оксфорд Медікал Львів (clinics.slug symbiotyka, oxfordmed), варіант Б
+  // (рішення Ігоря 14.12). Інші 5 клінік Tilda Львова у базі не записані – на нових сторінках їх немає.
+  // Обидві клініки мають піддомен, але сторінки чекапу там ще немає – посилання «Сторінка клініки» не показуємо.
+  lviv: {
+    slug: 'lviv',
+    name: 'Львів',
+    loc: 'Львові',
+    inCity: 'у Львові',
+    clinicSlug: 'symbiotyka',
+    ageClinicSlugs: ['symbiotyka', 'oxfordmed'],
+    ageAllClinicOffers: true,
+    clinics: [
+      { slug: 'symbiotyka', tildaPath: '/ukr/symbiotyka', shortName: 'Symbiotyka' },
+      { slug: 'oxfordmed', tildaPath: '/ukr/lviv', shortName: 'Оксфорд Медікал' },
+      // 26.12 (Ігор «Б»): усі 4 клініки з власною сторінкою на основному домені; картка веде на неї.
+      { slug: 'lviv-medical-center', tildaPath: '/ukr/lviv-medical-center', shortName: 'Lviv Medical Center', pagePath: '/ukr/lviv-medical-center' },
+      { slug: 'likarnia-ekspert', tildaPath: '/ukr/experthospital', shortName: 'Лікарня Експерт', pagePath: '/ukr/experthospital' },
+      { slug: 'pershyi-simeinyi', tildaPath: '/ukr/1simeinyi', shortName: 'Перший сімейний', pagePath: '/ukr/1simeinyi' },
+      { slug: 'center-up', tildaPath: '/ukr/medicalcenterup', shortName: 'CenterUP', pagePath: '/ukr/medicalcenterup' },
+    ],
+    otherServices: {},
+    contentDir: 'city-template',
+    // RU-сторінки Львова в sitemap Tilda немає (14.12.2026).
+    ruSlug: null,
+  },
+  // Київ (19.12.2026): 1 етап – DENIS, R+, Mediland, Медіан Поділ і Троєщина, Клініка Дубровського (Ігор 19.12).
+  // Адреси – як на Tilda (kiev, не kyiv). Вікові – усі клініки списком (Ігор «1Б»). Стандартні програми Tilda не переносимо («2А»).
+  // RU-версія – паралельно (Ігор 19.12 «3»), за прецедентом /turkey.
+  kiev: {
+    slug: 'kiev',
+    name: 'Київ',
+    loc: 'Києві',
+    inCity: 'у Києві',
+    clinicSlug: 'denis',
+    ageClinicSlugs: ['denis', 'r-plus', 'mediland', 'median-podil', 'median-troieshchyna', 'kl-dubrovskogo', 'healthy-happy', 'fayna-klinika'],
+    ageAllClinicOffers: true,
+    ageCardsUnlimited: true,
+    clinics: [
+      { slug: 'denis', tildaPath: '/ukr/top-clinic-denis', shortName: 'DENIS' },
+      { slug: 'r-plus', tildaPath: '/ukr/rplus', shortName: 'R+' },
+      { slug: 'mediland', tildaPath: '/ukr/mediland', shortName: 'Mediland' },
+      { slug: 'median-podil', tildaPath: '/ukr/median', shortName: 'Медіан Поділ', shortNameRu: 'Медиан Подол' },
+      { slug: 'median-troieshchyna', tildaPath: '/ukr/median', shortName: 'Медіан Троєщина', shortNameRu: 'Медиан Троещина' },
+      { slug: 'kl-dubrovskogo', tildaPath: '/ukr/clinics/kiev', shortName: 'Клініка Дубровського', shortNameRu: 'Клиника Дубровского' },
+      { slug: 'healthy-happy', tildaPath: '/ukr/healthyandhappy', shortName: 'Healthy & Happy' },
+      { slug: 'fayna-klinika', tildaPath: '/ukr/fajna-clinic', shortName: 'Файна клініка', shortNameRu: 'Файна клиника' },
+    ],
+    clinicBanks: {
+      denis: 'right',
+      'r-plus': 'right',
+      mediland: 'right',
+      'median-podil': 'right',
+      'kl-dubrovskogo': 'right',
+      'median-troieshchyna': 'left',
+      // Healthy & Happy: Саксаганського 39А і Берестейський 65 – обидві філії правий берег (20.12).
+      'healthy-happy': 'right',
+      // Файна: Крістерів і Олеся (Виноградар) – правий; Воскресенка і Харківська (Ревуцького) – лівий (20.12).
+      'fayna-klinika': 'both',
+    },
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: 'kiev',
+    ru: { name: 'Киев', loc: 'Киеве', inCity: 'в Киеве' },
   },
 };
 

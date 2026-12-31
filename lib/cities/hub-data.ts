@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { db } from '@/lib/supabase';
 import { fetchClinicOffers, type ClinicOffersData } from '@/lib/programs/clinic-offer';
 import type { CheckupCity, CityClinic } from '@/lib/cities/checkup-cities';
+import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 // Дані хабу міста і сторінок статі (тип 5, хвиля 1, 01.11.2026): картки клінік-партнерів (ClinicCard),
 // GEO-рядки і мінімальна ціна «Програми від {min_price} грн».
@@ -15,6 +16,9 @@ export interface HubBranch {
   name_ua: string;
   address_ua: string;
   metro_ua: string | null;
+  /** RU-версія адреси і метро (clinic_branches.address_ru, metro_ru); null – немає. */
+  address_ru?: string | null;
+  metro_ru?: string | null;
   schedule: Record<string, string> | null;
 }
 
@@ -30,6 +34,8 @@ export interface HubClinic {
   license: string | null;
   /** «Сторінка клініки →»: субдомен клініки (clinics.website), інакше сторінка клініки на Tilda (абсолютна адреса). */
   url: string;
+  /** Показувати «Сторінка клініки →» (CityClinic.pageLink). */
+  showPageLink: boolean;
   branches: HubBranch[];
 }
 
@@ -48,8 +54,9 @@ export const fetchHubClinic = cache(async (slug: string, tildaPath: string): Pro
     if (error || !clinic?.id || !textOrNull(clinic.name)) return null;
     const { data: branches } = await sb
       .from('clinic_branches')
-      .select('id, name_ua, address_ua, metro_ua, schedule')
+      .select('id, name_ua, address_ua, metro_ua, address_ru, metro_ru, schedule')
       .eq('clinic_id', clinic.id)
+      .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
       .order('sort_order', { ascending: true });
     return {
       slug,
@@ -58,6 +65,7 @@ export const fetchHubClinic = cache(async (slug: string, tildaPath: string): Pro
       facilityType: textOrNull(clinic.facility_type),
       license: textOrNull(clinic.license),
       url: textOrNull(clinic.website) ?? `${SITE}${tildaPath}`,
+      showPageLink: false,
       branches: ((branches ?? []) as HubBranch[]).filter((b) => textOrNull(b.address_ua)),
     };
   } catch {
@@ -70,10 +78,27 @@ export async function fetchCityClinics(city: CheckupCity): Promise<HubClinic[]> 
   const rows = await Promise.all(
     city.clinics.map(async (c: CityClinic) => {
       const row = await fetchHubClinic(c.slug, c.tildaPath);
-      return row ? { ...row, shortName: c.shortName } : null;
+      if (!row) return null;
+      return c.pagePath
+        ? { ...row, shortName: c.shortName, url: `${SITE}${c.pagePath}`, showPageLink: true }
+        : { ...row, shortName: c.shortName, showPageLink: Boolean(c.pageLink) };
     }),
   );
   return rows.filter((c): c is HubClinic => c !== null);
+}
+
+/** Клініки мовою сторінки: ru – адреса і метро філій з address_ru / metro_ru (немає – українські). Поля *_ua
+ *  підміняються, щоб картки, GEO і плейсхолдери не знали про мову. */
+export function clinicsForLang(clinics: HubClinic[], lang: 'uk' | 'ru'): HubClinic[] {
+  if (lang !== 'ru') return clinics;
+  return clinics.map((c) => ({
+    ...c,
+    branches: c.branches.map((b) => ({
+      ...b,
+      address_ua: textOrNull(b.address_ru) ?? b.address_ua,
+      metro_ua: b.address_ru ? (textOrNull(b.metro_ru) ?? null) : b.metro_ua,
+    })),
+  }));
 }
 
 /** Варіант текстів: А – одна клініка в конфігурації міста, Б – кілька (CITY-HUB-TEXTS). */

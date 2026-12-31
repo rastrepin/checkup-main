@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Header from '@/components/frame/Header';
 import SiteFooter from '@/components/frame/SiteFooter';
+import { LEGAL_OWNER } from '@/lib/config/legal-owner';
 import { GOOGLE_PROFILE, googleRatingText } from '@/lib/config/google-profile';
 import { jetbrainsMono, onest, unbounded } from './fonts';
 import AboutTabs from './AboutTabs';
@@ -132,7 +133,7 @@ const Patients = (
         <div className={s.row}>Не призначаю обстежень і не лікую.</div>
         <div className={s.row}>Не поширюю міфів про здоров'я.</div>
         <div className={s.row}>Не зберігаю результатів обстежень. Зберігаю лише вашу заявку.</div>
-        <div className={s.row}>Вашу заявку бачу я і клініка, яку ви обрали. Більше нікому її не передаю.</div>
+        <div className={s.row}>Вашу заявку отримую я і клініка, яку ви обрали. Як ми працюємо з даними – у <a href="/ukr/policy" className="text-link underline underline-offset-[3px]">Політиці конфіденційності</a>.</div>
       </div>
     </div>
 
@@ -291,7 +292,7 @@ export default function AboutPage() {
             </div>
             <div className={s.reqCol}>
               <div className={s.reqLabel}>07 · Реквізити</div>
-              <div className={s.reqLine}>ФОП Растрепін Ігор Анатолійович, з 12.10.2020</div>
+              <div className={s.reqLine}>{LEGAL_OWNER.name}, з 12.10.2020</div>
               <div className={s.reqLine}>Пишіть на <a href="mailto:ceo@check-up.in.ua">ceo@check-up.in.ua</a></div>
               {rating != null && reviews != null && (
                 <div className={s.reqLine}><a href={googleUrl}>{googleRatingText(rating)} у Google – {reviews} відгуків</a></div>

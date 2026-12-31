@@ -1,5 +1,6 @@
 'use client';
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuiz, type PreferredContact } from './QuizContext';
@@ -200,9 +201,9 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
           {consentGiven && <IconCheck size={14} />}
         </div>
         <span className="text-xs text-gray-500 leading-relaxed">
-          Я даю згоду на обробку персональних даних відповідно до{' '}
-          <a href="/ukr/policy" className="text-[#005485] underline" target="_blank" rel="noopener">
-            Політики конфіденційності
+          {CONSENT.uk.before}{' '}
+          <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
+            {CONSENT.uk.link}
           </a>
         </span>
       </label>

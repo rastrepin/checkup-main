@@ -14,11 +14,11 @@ export interface LocationBranch {
   schedule?: string | null;
 }
 
-function branchesWord(n: number) {
+function branchesWord(n: number, [one, few, many]: [string, string, string] = ['філія', 'філії', 'філій']) {
   const m10 = n % 10, m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return 'філія';
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'філії';
-  return 'філій';
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
 }
 
 export default function ProgramLocation({
@@ -28,6 +28,8 @@ export default function ProgramLocation({
   branches,
   moreLabel,
   footer,
+  branchWords,
+  metroLabel = 'Станції метро',
 }: {
   kicker: string;
   name: string;
@@ -37,6 +39,10 @@ export default function ProgramLocation({
   moreLabel: string;
   /** Посилання на сторінку клініки – під адресами. Телефонів на основному домені немає (PLATFORM-LINE 5). */
   footer?: ReactNode;
+  /** Форми слова «філія» [one, few, many] мовою сторінки; немає – українські. */
+  branchWords?: [string, string, string];
+  /** Підпис переліку станцій для екранних читачів. */
+  metroLabel?: string;
 }) {
   const metro = branches.map((b) => b.metro?.replace(/^м\.\s*/, '')).filter((m): m is string => Boolean(m));
   return (
@@ -45,11 +51,11 @@ export default function ProgramLocation({
       <p className="mt-1 text-[20px] font-bold text-ink leading-snug">{name}</p>
       {branches.length > 0 && (
         <p className="mt-0.5 text-[15px] text-text-secondary">
-          {branches.length} {branchesWord(branches.length)} {city}
+          {branches.length} {branchesWord(branches.length, branchWords)} {city}
         </p>
       )}
       {metro.length > 0 && (
-        <ul className="mt-3.5 mb-3 flex flex-wrap gap-2" aria-label="Станції метро">
+        <ul className="mt-3.5 mb-3 flex flex-wrap gap-2" aria-label={metroLabel}>
           {metro.map((m) => (
             <li key={m} className="inline-flex items-center gap-1.5 text-[14px] text-ink bg-[var(--zone-program-bg)] rounded-[var(--radius-pill)] pl-1.5 pr-3 py-1.5">
               <span aria-hidden="true" className="w-[18px] h-[18px] rounded-full bg-[var(--brand-primary)] text-[var(--brand-primary-text)] text-[11px] font-bold leading-[18px] text-center">
