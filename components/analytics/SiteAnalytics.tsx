@@ -19,8 +19,8 @@ import { Analytics } from '@vercel/analytics/next'
  * 3. PostHog (проба 2 тижні, Ігор 30–31.12.2026) – лише check-up.in.ua.
  *    Хмара ЄС (eu.i.posthog.com), без cookie: стан сесії в sessionStorage вкладки.
  *    Профілі людей не створюються (identified_only, ми нікого не ідентифікуємо).
- *    Запис сесій: усі поля форм приховані (maskAllInputs), плюс будь-який
- *    елемент з data-ph-mask. Бібліотека вантажиться окремим чанком після load
+ *    Запис сесій: усі поля форм і весь текст сторінки приховані (як Strict
+ *    у Clarity); у подіях кліків текст і атрибути елементів не зберігаються. Бібліотека вантажиться окремим чанком після load
  *    і в момент простою – як Clarity, на перший показ не впливає.
  *    Ключ phc_… публічний (його бачить кожен браузер), тому запасне значення в коді.
  *
@@ -31,6 +31,8 @@ const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID
 const CLARITY_EXCLUDED_HOSTS = ['pl.check-up.in.ua']
 
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_v29iXdNr4YYpSBDPKDXJy8PD9ZaTwdgu5nitHV7WyGxg'
+// Вимикач без зміни коду: NEXT_PUBLIC_POSTHOG_OFF=1 у Vercel + redeploy.
+const POSTHOG_OFF = process.env.NEXT_PUBLIC_POSTHOG_OFF === '1'
 const POSTHOG_HOST = 'https://eu.i.posthog.com'
 const POSTHOG_HOSTS = ['check-up.in.ua', 'www.check-up.in.ua']
 
@@ -63,7 +65,7 @@ function loadClarity(id: string) {
 }
 
 async function loadPostHog() {
-  if (!POSTHOG_KEY) return
+  if (POSTHOG_OFF || !POSTHOG_KEY) return
   if (!POSTHOG_HOSTS.includes(window.location.hostname)) return
   if (isDisabled()) return
   const { default: posthog } = await import('posthog-js')
@@ -74,9 +76,12 @@ async function loadPostHog() {
     person_profiles: 'identified_only',
     capture_pageview: 'history_change',
     capture_pageleave: true,
+    // Медичний сайт: у кліках не зберігаємо текст і атрибути елементів.
+    mask_all_text: true,
+    mask_all_element_attributes: true,
     session_recording: {
       maskAllInputs: true,
-      maskTextSelector: '[data-ph-mask]',
+      maskTextSelector: '*',
     },
   })
 }
