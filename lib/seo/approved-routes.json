@@ -292,5 +292,14 @@
   "/ukr/male-checkup/do-30-rokiv/sumy",
   "/ukr/male-checkup/do-40-rokiv/sumy",
   "/ukr/male-checkup/40-50-rokiv/sumy",
-  "/ukr/male-checkup/vid-50-rokiv/sumy"
+  "/ukr/male-checkup/vid-50-rokiv/sumy",
+  "/cherkassy",
+  "/female-checkup/cherkassy",
+  "/male-checkup/cherkassy",
+  "/kropivnickij",
+  "/female-checkup/kropivnickij",
+  "/male-checkup/kropivnickij",
+  "/chernigov",
+  "/female-checkup/chernigov",
+  "/male-checkup/chernigov"
 ]

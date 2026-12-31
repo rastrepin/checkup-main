@@ -184,10 +184,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Черкасах',
     inCity: 'у Черкасах',
     clinicSlug: 'onclinic-cherkasy',
-    clinics: [{ slug: 'onclinic-cherkasy', tildaPath: '/ukr/onclinic-cherkasy', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-cherkasy', tildaPath: '/ukr/onclinic-cherkasy', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'cherkassy',
+    // RU-версія – /cherkassy, /female-checkup/cherkassy, /male-checkup/cherkassy, ті самі адреси Tilda (Ігор 23.12: російська версія – для ОН Клінік).
+    ru: { name: 'Черкассы', loc: 'Черкассах', inCity: 'в Черкассах' },
   },
   // Миколаїв (12.12.2026): ОН Клінік Миколаїв (clinics.slug onclinic-mykolaiv), варіант А. 4 програми записано 12.12
   // (ціни сайту onclinic.ua, рішення Ігоря «Б»). Для чекапу – філія Велика Морська (рішення 28.11, 02.12).
@@ -210,10 +212,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Кропивницькому',
     inCity: 'у Кропивницькому',
     clinicSlug: 'onclinic-kropyvnytskyi',
-    clinics: [{ slug: 'onclinic-kropyvnytskyi', tildaPath: '/ukr/onclinic-kropyvnytskyi', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-kropyvnytskyi', tildaPath: '/ukr/onclinic-kropyvnytskyi', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
-    ruSlug: null,
+    ruSlug: 'kropivnickij',
+    // RU-версія – /kropivnickij, /female-checkup/kropivnickij, /male-checkup/kropivnickij, ті самі адреси Tilda (Ігор 23.12: російська версія – для ОН Клінік).
+    ru: { name: 'Кропивницкий', loc: 'Кропивницком', inCity: 'в Кропивницком' },
   },
   'bila-tserkva': {
     slug: 'bila-tserkva',
@@ -232,10 +236,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Чернігові',
     inCity: 'у Чернігові',
     clinicSlug: 'onclinic-chernigiv',
-    clinics: [{ slug: 'onclinic-chernigiv', tildaPath: '/ukr/onclinic-chernigiv', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-chernigiv', tildaPath: '/ukr/onclinic-chernigiv', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'chernigov',
+    // RU-версія – /chernigov, /female-checkup/chernigov, /male-checkup/chernigov, ті самі адреси Tilda (Ігор 23.12: російська версія – для ОН Клінік).
+    ru: { name: 'Чернигов', loc: 'Чернигове', inCity: 'в Чернигове' },
   },
   sumy: {
     slug: 'sumy',
