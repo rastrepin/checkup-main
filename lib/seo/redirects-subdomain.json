@@ -288,5 +288,760 @@
     "uid": "718239902302",
     "destination": "https://bondaruk.com.ua/",
     "note": "КМЦРПМ, лікар Бондарук Володимир Петрович → власний сайт лікаря, 22.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-mykolaiv",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "611286055032",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, лікар Скрипник Аліна Миколаївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "181658192802",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/valkovska-mariia",
+    "note": "ОН Клінік Миколаїв, лікар Вальковська Марія Григоріївна, 23.12.2026"
+  },
+  {
+    "uid": "670243182232",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/kuryliak-tetiana",
+    "note": "ОН Клінік Миколаїв, лікар Куриляк Тетяна Миколаївна, 23.12.2026"
+  },
+  {
+    "uid": "499178971152",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/rashtyna-natalia",
+    "note": "ОН Клінік Миколаїв, лікар Раштина Наталя Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "480302779412",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/kovalenko-viktoriia",
+    "note": "ОН Клінік Миколаїв, лікар Коваленко Вікторія Юріївна, 23.12.2026"
+  },
+  {
+    "uid": "158909771972",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/baranova-olesia",
+    "note": "ОН Клінік Миколаїв, лікар Баранова Олеся Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "813756285432",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/kireichuk-oksana",
+    "note": "ОН Клінік Миколаїв, лікар Кірейчук Оксана Олегівна, 23.12.2026"
+  },
+  {
+    "uid": "705503080482",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/kokhanenko-dmytro",
+    "note": "ОН Клінік Миколаїв, лікар Коханенко Дмитро Миколайович, 23.12.2026"
+  },
+  {
+    "uid": "851159634272",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/markov-denys",
+    "note": "ОН Клінік Миколаїв, лікар Марков Денис Олегович, 23.12.2026"
+  },
+  {
+    "uid": "623881282032",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv/doctors/irzhytska-nataliia",
+    "note": "ОН Клінік Миколаїв, лікар Іржицька Наталія Яківна, 23.12.2026"
+  },
+  {
+    "uid": "979770164731",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, програма «Check-up Medium для жінок в ОН Клінік Миколаїв», 23.12.2026"
+  },
+  {
+    "uid": "482221063241",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, програма «Check-up Medium для чоловіків в ОН Клінік Миколаїв», 23.12.2026"
+  },
+  {
+    "uid": "245790618441",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, програма «Check-up Minimum для чоловіків в ОН Клінік Миколаїв», 23.12.2026"
+  },
+  {
+    "uid": "606722132851",
+    "destination": "https://onclinic.check-up.in.ua/mykolaiv",
+    "note": "ОН Клінік Миколаїв, програма «Check-up Minimum для жінок в ОН Клінік Миколаїв», 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-odesa",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "584133855011",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/serbina-liliana",
+    "note": "ОН Клінік Одеса, лікар Сербіна Ліліана Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "774879076442",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/shliakhtina-liudmyla",
+    "note": "ОН Клінік Одеса, лікар Шляхтіна Людмила Петрівна, 23.12.2026"
+  },
+  {
+    "uid": "356885763002",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, лікар Ющенко Тетяна Олександрівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "661145144632",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/hreilikh-denys",
+    "note": "ОН Клінік Одеса, лікар Грейліх Денис Андрійович, 23.12.2026"
+  },
+  {
+    "uid": "963265853472",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/plastun-nataliia",
+    "note": "ОН Клінік Одеса, лікар Пластун Наталія Василівна, 23.12.2026"
+  },
+  {
+    "uid": "882070382042",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/nazarov-vladyslav",
+    "note": "ОН Клінік Одеса, лікар Назаров Владислав Віталійович, 23.12.2026"
+  },
+  {
+    "uid": "836995831462",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/krasovska-iryna",
+    "note": "ОН Клінік Одеса, лікар Красовська Ірина Григорівна, 23.12.2026"
+  },
+  {
+    "uid": "304173144092",
+    "destination": "https://onclinic.check-up.in.ua/odesa/doctors/balaban-olha",
+    "note": "ОН Клінік Одеса, лікар Балабан Ольга Михайлівна, 23.12.2026"
+  },
+  {
+    "uid": "453897643172",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, програма «Check-up Minimum для жінок в ОН Клінік Одеса», 23.12.2026"
+  },
+  {
+    "uid": "214747219852",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, програма «Check-up Medium для жінок в ОН Клінік Одеса», 23.12.2026"
+  },
+  {
+    "uid": "529337636832",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, програма «Check-up Medium для чоловіків в ОН Клінік Одеса», 23.12.2026"
+  },
+  {
+    "uid": "984612380262",
+    "destination": "https://onclinic.check-up.in.ua/odesa",
+    "note": "ОН Клінік Одеса, програма «Check-up Minimum для чоловіків в ОН Клінік Одеса», 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-dnipro",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "329756733381",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/palyvoda-larysa",
+    "note": "ОН Клінік Дніпро, лікар Паливода Лариса Володимирівна, 23.12.2026"
+  },
+  {
+    "uid": "783182802801",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/mandziak-tetiana",
+    "note": "ОН Клінік Дніпро, лікар Мандзяк Тетяна Ігорівна, 23.12.2026"
+  },
+  {
+    "uid": "827996741602",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/ostapenko-hanna",
+    "note": "ОН Клінік Дніпро, лікар Остапенко Ганна Андріївна, 23.12.2026"
+  },
+  {
+    "uid": "323988059371",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Тягній Любов Михайлівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "203999184121",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/haponova-iryna",
+    "note": "ОН Клінік Дніпро, лікар Гапонова Ірина Василівна, 23.12.2026"
+  },
+  {
+    "uid": "933044617811",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Пугач Тетяна Олександрівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "492111344911",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/luchinin-mykhailo",
+    "note": "ОН Клінік Дніпро, лікар Лучінін Михайло Якович, 23.12.2026"
+  },
+  {
+    "uid": "128844181091",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/orlov-stanislav",
+    "note": "ОН Клінік Дніпро, лікар Орлов Станіслав Юрійович, 23.12.2026"
+  },
+  {
+    "uid": "411835092901",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/bondarenko-denis",
+    "note": "ОН Клінік Дніпро, лікар Бондаренко Денис Олегович, 23.12.2026"
+  },
+  {
+    "uid": "408211865461",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/tsarova-kolisnyk-olena",
+    "note": "ОН Клінік Дніпро, лікар Царьова-Колісник Олена Геннадіївна, 23.12.2026"
+  },
+  {
+    "uid": "958658733342",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Кравченко Олена Миколаївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "731079598612",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/simonova-olena",
+    "note": "ОН Клінік Дніпро, лікар Сімонова Олена Віталіївна, 23.12.2026"
+  },
+  {
+    "uid": "360858140471",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/lutytska-lidiia",
+    "note": "ОН Клінік Дніпро, лікар Лутицька Лідія Ігорівна, 23.12.2026"
+  },
+  {
+    "uid": "650143843601",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Махота Наталя Григорівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "759523814771",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Шевченко Дар'я Юріївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "988337399221",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/brezytska-iryna",
+    "note": "ОН Клінік Дніпро, лікар Брезицька Ірина Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "139635955681",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/zabudska-kateryna",
+    "note": "ОН Клінік Дніпро, лікар Забудська Катерина Олександрівна, 23.12.2026"
+  },
+  {
+    "uid": "285050435431",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, лікар Басараб Надія Антонівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "191509612861",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/rufanova-anna",
+    "note": "ОН Клінік Дніпро, лікар Руфанова Анна Анатоліївна, 23.12.2026"
+  },
+  {
+    "uid": "699971989601",
+    "destination": "https://onclinic.check-up.in.ua/dnipro/doctors/ohanezova-siuzanna",
+    "note": "ОН Клінік Дніпро, лікар Оганезова Сюзанна Ованесівна, 23.12.2026"
+  },
+  {
+    "uid": "442106228161",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Check-up Medium для жінок в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "412308912191",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Check-up Minimum для жінок в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "755249965731",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Check-up Medium для чоловіків в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "580179468941",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Check-up Minimum для чоловіків в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "984318567392",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Гастроентерологічний Check-up MAX в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "639697726812",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Кардіологічний Check-up Full в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "709136976372",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Кардіологічний Check-up МІНІ в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "206055917512",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Неврологічний Check-up в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "911674742272",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Гастроентерологічний Check-up МІНІ в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "uid": "870285846642",
+    "destination": "https://onclinic.check-up.in.ua/dnipro",
+    "note": "ОН Клінік Дніпро, програма «Скринінг щитовидної залози в ОН Клінік Дніпро», 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-poltava",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "375381401191",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/farazhalla-olha",
+    "note": "ОН Клінік Полтава, лікар Фаражалла Ольга Володимирівна, 23.12.2026"
+  },
+  {
+    "uid": "778059326471",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, лікар Ступар Наталія Миколаївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "685249307781",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/yeroshenko-ihor",
+    "note": "ОН Клінік Полтава, лікар Єрошенко Ігор Олександрович, 23.12.2026"
+  },
+  {
+    "uid": "621703444741",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/vlasiuk-stanislav",
+    "note": "ОН Клінік Полтава, лікар Власюк Станіслав Володимирович, 23.12.2026"
+  },
+  {
+    "uid": "345399353861",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/korotkevych-iryna",
+    "note": "ОН Клінік Полтава, лікар Короткевич Ірина Іванівна, 23.12.2026"
+  },
+  {
+    "uid": "917922657201",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/dadonova-olena",
+    "note": "ОН Клінік Полтава, лікар Дадонова Олена Миколаївна, 23.12.2026"
+  },
+  {
+    "uid": "980256941791",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/prykhodko-nataliia",
+    "note": "ОН Клінік Полтава, лікар Приходько Наталія Петрівна, 23.12.2026"
+  },
+  {
+    "uid": "728059592481",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/khrystofor-vasyl",
+    "note": "ОН Клінік Полтава, лікар Христофор Василь Олексійович, 23.12.2026"
+  },
+  {
+    "uid": "234125813671",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, лікар Ковальова Валентина Олександрівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "167935613251",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, лікар Бойко Ірина Вікторівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "406085320491",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, лікар Полтавець Катерина Олександрівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "232667025431",
+    "destination": "https://onclinic.check-up.in.ua/poltava/doctors/hasiuk-nataliia",
+    "note": "ОН Клінік Полтава, лікар Гасюк Наталія Іванівна, 23.12.2026"
+  },
+  {
+    "uid": "119419851901",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, програма «Check-up Medium для жінок в ОН Клінік Полтава», 23.12.2026"
+  },
+  {
+    "uid": "510238132431",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, програма «Check-up Minimum для жінок в ОН Клінік Полтава», 23.12.2026"
+  },
+  {
+    "uid": "730588050091",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, програма «Check-up Medium для чоловіків в ОН Клінік Полтава», 23.12.2026"
+  },
+  {
+    "uid": "925840214471",
+    "destination": "https://onclinic.check-up.in.ua/poltava",
+    "note": "ОН Клінік Полтава, програма «Check-up Minimum для чоловіків в ОН Клінік Полтава», 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-uzhgorod",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "422722389592",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/shcherbei-alla",
+    "note": "ОН Клінік Ужгород, лікар Щербей Алла Юріївна, 23.12.2026"
+  },
+  {
+    "uid": "797322675912",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/shmarhovych-nadiia",
+    "note": "ОН Клінік Ужгород, лікар Шмаргович Надія Степанівна, 23.12.2026"
+  },
+  {
+    "uid": "630152237252",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/cheban-oleksandr",
+    "note": "ОН Клінік Ужгород, лікар Чебан Олександр Леонідович, 23.12.2026"
+  },
+  {
+    "uid": "752113635792",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, лікар Шамаєв Юрій Євгенович (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "140517657322",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, лікар Пузако Наталія Геннадіївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "826075978922",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/harchar-maiia",
+    "note": "ОН Клінік Ужгород, лікар Гарчар Майя Павлівна, 23.12.2026"
+  },
+  {
+    "uid": "291451839072",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/vaida-alla",
+    "note": "ОН Клінік Ужгород, лікар Вайда Алла Вікентіївна, 23.12.2026"
+  },
+  {
+    "uid": "204927076592",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/tomynets-oksana",
+    "note": "ОН Клінік Ужгород, лікар Томінець Оксана Василівна, 23.12.2026"
+  },
+  {
+    "uid": "768116421242",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod/doctors/kurpas-tetiana",
+    "note": "ОН Клінік Ужгород, лікар Курпас Тетяна Леонідівна, 23.12.2026"
+  },
+  {
+    "uid": "406297965142",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, лікар Кіш Оксана Володимирівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "599145131512",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Basic для жінок 25+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "222362782262",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Medium для жінок 35+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "402540012602",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Premium Exclusive для жінок 45+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "349937987832",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Basic для чоловіків 25+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "477919929692",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Medium для чоловіків 35+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "159667182182",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Check-up Premium для чоловіків 45+ в ОН Клінік», 23.12.2026"
+  },
+  {
+    "uid": "743357337672",
+    "destination": "https://onclinic.check-up.in.ua/uzhgorod",
+    "note": "ОН Клінік Ужгород, програма «Кардіологічний Check-up в ОН Клінік», 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-cherkasy",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy",
+    "note": "ОН Клінік Черкаси, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "764345630542",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/petrusha-maksym",
+    "note": "ОН Клінік Черкаси, лікар Петруша Максим Олександрович, 23.12.2026"
+  },
+  {
+    "uid": "706504154662",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/dzhumelia-svitlana",
+    "note": "ОН Клінік Черкаси, лікар Джумеля Світлана Валентинівна, 23.12.2026"
+  },
+  {
+    "uid": "538662258052",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/zhuk-svitlana",
+    "note": "ОН Клінік Черкаси, лікар Жук Світлана Іванівна, 23.12.2026"
+  },
+  {
+    "uid": "426487116642",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/zaloznyi-andrii",
+    "note": "ОН Клінік Черкаси, лікар Залозний Андрій Сергійович, 23.12.2026"
+  },
+  {
+    "uid": "551164535192",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy",
+    "note": "ОН Клінік Черкаси, лікар Мальована Юлія Валентинівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "155570376812",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/andrushchenko-yuliia",
+    "note": "ОН Клінік Черкаси, лікар Андрущенко Юлія Василівна, 23.12.2026"
+  },
+  {
+    "uid": "599978580562",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/kan-olena",
+    "note": "ОН Клінік Черкаси, лікар Кан Олена Олександрівна, 23.12.2026"
+  },
+  {
+    "uid": "199601197392",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/frolova-elina",
+    "note": "ОН Клінік Черкаси, лікар Фролова Еліна Юріївна, 23.12.2026"
+  },
+  {
+    "uid": "817657054372",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy",
+    "note": "ОН Клінік Черкаси, лікар Бондар Олена Павлівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "664050964522",
+    "destination": "https://onclinic.check-up.in.ua/cherkasy/doctors/fedotkin-vadym",
+    "note": "ОН Клінік Черкаси, лікар Федоткін Вадим Борисович, 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-kropyvnytskyi",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi",
+    "note": "ОН Клінік Кропивницький, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "769452861132",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/kuzmych-kateryna",
+    "note": "ОН Клінік Кропивницький, лікар Кузьмич Катерина Миколаївна, 23.12.2026"
+  },
+  {
+    "uid": "994208717962",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/kyryliuk-nataliia",
+    "note": "ОН Клінік Кропивницький, лікар Кирилюк Наталія Станіславівна, 23.12.2026"
+  },
+  {
+    "uid": "917069938012",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/hlieba-marharyta",
+    "note": "ОН Клінік Кропивницький, лікар Глєба Маргарита Ярославівна, 23.12.2026"
+  },
+  {
+    "uid": "861028765152",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/basenko-valentyn",
+    "note": "ОН Клінік Кропивницький, лікар Басенко Валентин Валентинович, 23.12.2026"
+  },
+  {
+    "uid": "455831240902",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/sarkisian-kostiantyn",
+    "note": "ОН Клінік Кропивницький, лікар Саркісян Костянтин Ігорович, 23.12.2026"
+  },
+  {
+    "uid": "922719926942",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/klymovytskyi-fedir",
+    "note": "ОН Клінік Кропивницький, лікар Климовицький Федір Володимирович, 23.12.2026"
+  },
+  {
+    "uid": "198551416812",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/vitsynska-olena",
+    "note": "ОН Клінік Кропивницький, лікар Віцинська Олена Ігорівна, 23.12.2026"
+  },
+  {
+    "uid": "989232741682",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/rusina-iryna",
+    "note": "ОН Клінік Кропивницький, лікар Русіна Ірина Олександрівна, 23.12.2026"
+  },
+  {
+    "uid": "513593196012",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/lopatenko-dmytro",
+    "note": "ОН Клінік Кропивницький, лікар Лопатенко Дмитро Едуардович, 23.12.2026"
+  },
+  {
+    "uid": "752734719942",
+    "destination": "https://onclinic.check-up.in.ua/kropyvnytskyi/doctors/parkhomenko-serhii",
+    "note": "ОН Клінік Кропивницький, лікар Пархоменко Сергій Іванович, 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-bila-tserkva",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva",
+    "note": "ОН Клінік Біла Церква, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "496930893502",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/ralko-andrii",
+    "note": "ОН Клінік Біла Церква, лікар Ралко Андрій Григорович, 23.12.2026"
+  },
+  {
+    "uid": "316702018582",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/lazariev-yurii",
+    "note": "ОН Клінік Біла Церква, лікар Лазарєв Юрій Олександрович, 23.12.2026"
+  },
+  {
+    "uid": "613243895832",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/naumova-kateryna",
+    "note": "ОН Клінік Біла Церква, лікар Наумова Катерина Михайлівна, 23.12.2026"
+  },
+  {
+    "uid": "181646686792",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/davydiants-olha",
+    "note": "ОН Клінік Біла Церква, лікар Давидянц Ольга Ярославівна, 23.12.2026"
+  },
+  {
+    "uid": "726208079892",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/babak-mykola",
+    "note": "ОН Клінік Біла Церква, лікар Бабак Микола Володимирович, 23.12.2026"
+  },
+  {
+    "uid": "377292037422",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/lehenchuk-yuliia",
+    "note": "ОН Клінік Біла Церква, лікар Легенчук Юлія Василівна, 23.12.2026"
+  },
+  {
+    "uid": "240527895152",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/cherniavska-maryna",
+    "note": "ОН Клінік Біла Церква, лікар Чернявська Марина Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "918405586522",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/kas-viktoriia",
+    "note": "ОН Клінік Біла Церква, лікар Кас Вікторія Юріївна, 23.12.2026"
+  },
+  {
+    "uid": "549639272372",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva",
+    "note": "ОН Клінік Біла Церква, лікар Мірошник Тетяна Валеріївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "594796505372",
+    "destination": "https://onclinic.check-up.in.ua/bila-tserkva/doctors/klymenko-svitlana",
+    "note": "ОН Клінік Біла Церква, лікар Клименко Світлана Володимирівна, 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-chernigiv",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv",
+    "note": "ОН Клінік Чернігів, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "356062023012",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv/doctors/melnyk-kateryna",
+    "note": "ОН Клінік Чернігів, лікар Мельник Катерина Владиславівна, 23.12.2026"
+  },
+  {
+    "uid": "453996127882",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv/doctors/mokhonko-olena",
+    "note": "ОН Клінік Чернігів, лікар Мохонько Олена Миколаївна, 23.12.2026"
+  },
+  {
+    "uid": "557048914762",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv/doctors/holieva-nadiia",
+    "note": "ОН Клінік Чернігів, лікар Голєва Надія Іванівна, 23.12.2026"
+  },
+  {
+    "uid": "678503391312",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv/doctors/slushnyi-yaroslav",
+    "note": "ОН Клінік Чернігів, лікар Слушний Ярослав Володимирович, 23.12.2026"
+  },
+  {
+    "uid": "292394855002",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv",
+    "note": "ОН Клінік Чернігів, лікар Павленко Вячеслав Григорович (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "283703406882",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv/doctors/lappo-andrii",
+    "note": "ОН Клінік Чернігів, лікар Лаппо Андрій Олександрович, 23.12.2026"
+  },
+  {
+    "source": "/ukr/onclinic-sumy",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, сторінка клініки, 23.12.2026"
+  },
+  {
+    "uid": "414571139801",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Ліщінська Тетяна Вілховна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "296864637631",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Кравченко Вікторія Анатоліївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "288662384091",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Двоєглазова Ірина Юріївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "408445552421",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/barannik-halyna",
+    "note": "ОН Клінік Суми, лікар Бараннік Галина Анатоліївна, 23.12.2026"
+  },
+  {
+    "uid": "107330605651",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Меркулова Діана Олексіївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "283060872801",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/usyk-kateryna",
+    "note": "ОН Клінік Суми, лікар Усик Катерина Володимирівна, 23.12.2026"
+  },
+  {
+    "uid": "200865269411",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Черняк Анна Володимирівна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "376081332761",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Березний Тарас Владиславович (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "779745416881",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Бабич Іван Михайлович (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "639140532781",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Грешило Олександр Володимирович (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "545604760121",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/petrov-serhii",
+    "note": "ОН Клінік Суми, лікар Петров Сергій Володимирович, 23.12.2026"
+  },
+  {
+    "uid": "508268451851",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/smolovyi-oleksandr",
+    "note": "ОН Клінік Суми, лікар Смоловий Олександр Валерійович, 23.12.2026"
+  },
+  {
+    "uid": "230406261911",
+    "destination": "https://onclinic.check-up.in.ua/sumy",
+    "note": "ОН Клінік Суми, лікар Коболєва Анастасія Євгеніївна (немає на сайті клініки), 23.12.2026"
+  },
+  {
+    "uid": "914247618061",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/smolovyi-valerii",
+    "note": "ОН Клінік Суми, лікар Смоловий Валерій Васильович, 23.12.2026"
+  },
+  {
+    "uid": "540164172261",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/rozhkova-nataliia",
+    "note": "ОН Клінік Суми, лікар Рожкова Наталія Вікторівна, 23.12.2026"
+  },
+  {
+    "uid": "179495872111",
+    "destination": "https://onclinic.check-up.in.ua/sumy/doctors/cherniak-nataliia",
+    "note": "ОН Клінік Суми, лікар Черняк Наталія Олександрівна, 23.12.2026"
   }
 ]
