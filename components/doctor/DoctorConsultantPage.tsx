@@ -29,7 +29,7 @@ import DoctorStickyCta from './DoctorStickyCta';
 import DoctorServiceTiles from './DoctorServiceTiles';
 import FormatsTable, { type FormatRow } from './FormatsTable';
 import ExpertiseBlock from './ExpertiseBlock';
-import { byFormatOrder, type DoctorContent, type TextBlock } from '@/lib/doctors/content';
+import { byFormatOrder, readDoctor, type DoctorContent, type DoctorLocation, type TextBlock } from '@/lib/doctors/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { DOCTOR_UI, type DoctorLang } from '@/lib/doctors/ui';
 
@@ -78,6 +78,9 @@ function Block({ b, className = '', clamped = false }: { b: TextBlock; className
   );
 }
 
+/** «Харків – Медичний центр «Your Family», вул. Кооперативна, 30» – місце прийому одним рядком. */
+const placeLine = (l: DoctorLocation) => [l.city, [l.name, l.address].filter(Boolean).join(', ')].filter(Boolean).join(' – ');
+
 /** «1 500 грн» → 1500; не число – null. */
 const priceNumber = (s: string) => {
   const n = Number(s.replace(/[^\d]/g, ''));
@@ -123,13 +126,26 @@ export default function DoctorConsultantPage({
 
   // Кілька місць в одному місті (Київ – дві адреси): у формі підпис з назвою місця, id – унікальний.
   const cityCount = (city: string) => locations.filter((x) => x.city === city).length;
+  // Заявка клініці – завжди українською: з неукраїнської сторінки беремо ПІБ, місце і послугу з {slug}.md.
+  // Пари – за порядком рядків (переклад повторює оригінал); кількість не збігається – іде текст сторінки.
+  const ukDoc = lang === 'uk' ? null : readDoctor(front.slug);
+  const ukLocations = ukDoc?.locations?.length === locations.length ? ukDoc.locations : null;
+  const ukServices = ukDoc?.services?.length === doc.services?.length ? ukDoc?.services : null;
+  const leadServices = ukServices && doc.services
+    ? Object.fromEntries(doc.services.map((s, i) => [s.name, ukServices[i].name]))
+    : undefined;
+  const leadAddressOf = (l: DoctorLocation) => {
+    const uk = ukLocations?.[doc.locations?.indexOf(l) ?? -1];
+    return uk ? placeLine(uk) : undefined;
+  };
   const formats: DoctorBookingFormat[] = locations.map((l, i) => {
     const p = priceOf(l.city);
     return {
       id: `${CITY_SLUG[l.city] ?? l.city.toLowerCase()}-${i}`,
       value: CITY_SLUG[l.city] ?? l.city.toLowerCase(),
       label: cityCount(l.city) > 1 && !l.online ? `${l.city} – ${l.name}` : l.city,
-      address: [l.city, [l.name, l.address].filter(Boolean).join(', ')].filter(Boolean).join(' – '),
+      address: placeLine(l),
+      leadAddress: leadAddressOf(l),
       price: p ? priceNumber(p.price) : null,
       hint: p ? [p.price, p.duration].filter(Boolean).join(' · ') : undefined,
       ...(!l.online && l.address ? { street: l.address } : {}),
@@ -512,6 +528,8 @@ export default function DoctorConsultantPage({
       <DoctorStickyCta bookLabel={t.bookShort} navLabel={t.nav.contents} revealAfterId="hero" hideWhenVisibleId={ID.cta} navId={nav.length > 0 ? ID.nav : undefined} />
       <DoctorBookingFlow
         doctorName={front.h1}
+        leadDoctorName={ukDoc?.front.h1}
+        leadServices={leadServices}
         clinicSlug={leadsClinicSlug}
         formats={formats}
         // v2.6+: пише асистент лікаря – у месенджер або дзвонить, як обере пацієнт.
