@@ -226,6 +226,30 @@ export const HEADER_NAV_RU: Record<string, HeaderNav> = {
       ABOUT_RU,
     ],
   },
+  odesa: {
+    logoHref: '/odessa',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/odessa', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/odessa', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  dnipro: {
+    logoHref: '/dnepr',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/dnepr', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/dnepr', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  mykolaiv: {
+    logoHref: '/nikolaev',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/nikolaev', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/nikolaev', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
   kiev: {
     logoHref: '/kiev',
     items: [

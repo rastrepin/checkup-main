@@ -102,10 +102,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Дніпрі',
     inCity: 'у Дніпрі',
     clinicSlug: 'onclinic-dnipro',
-    clinics: [{ slug: 'onclinic-dnipro', tildaPath: '/ukr/onclinic-dnipro', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-dnipro', tildaPath: '/ukr/onclinic-dnipro', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
-    ruSlug: null,
+    ruSlug: 'dnepr',
+    // RU-версія – /dnepr, /female-checkup/dnepr, /male-checkup/dnepr, ті самі адреси Tilda (Ігор 01.01.2027, питання 32).
+    ru: { name: 'Днепр', loc: 'Днепре', inCity: 'в Днепре' },
   },
   odesa: {
     slug: 'odesa',
@@ -113,10 +115,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Одесі',
     inCity: 'в Одесі',
     clinicSlug: 'onclinic-odesa',
-    clinics: [{ slug: 'onclinic-odesa', tildaPath: '/ukr/onclinic-odesa', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-odesa', tildaPath: '/ukr/onclinic-odesa', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
-    ruSlug: null,
+    ruSlug: 'odessa',
+    // RU-версія – /odessa, /female-checkup/odessa, /male-checkup/odessa, ті самі адреси Tilda (Ігор 01.01.2027, питання 32).
+    ru: { name: 'Одесса', loc: 'Одессе', inCity: 'в Одессе' },
   },
   // Ужгород (01.11.2026, хвиля 1): варіант Б – ОН Клінік Ужгород і Кредоклінік (CITY-HUB-TEXTS v1.9, SEO-MIGRATION §0).
   // Обидві клініки є в базі (clinics, clinic_branches – по одній філії; перевірено 02.11.2026).
@@ -199,10 +203,12 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     loc: 'Миколаєві',
     inCity: 'у Миколаєві',
     clinicSlug: 'onclinic-mykolaiv',
-    clinics: [{ slug: 'onclinic-mykolaiv', tildaPath: '/ukr/onclinic-mykolaiv', shortName: 'ОН Клінік' }],
+    clinics: [{ slug: 'onclinic-mykolaiv', tildaPath: '/ukr/onclinic-mykolaiv', shortName: 'ОН Клінік', shortNameRu: 'ОН Клиник' }],
     otherServices: {},
     contentDir: 'city-template',
     ruSlug: 'nikolaev',
+    // RU-версія – /nikolaev, /female-checkup/nikolaev, /male-checkup/nikolaev, ті самі адреси Tilda (Ігор 01.01.2027, питання 32).
+    ru: { name: 'Николаев', loc: 'Николаеве', inCity: 'в Николаеве' },
   },
   // Кропивницький, Біла Церква, Чернігів, Суми (21.12.2026, хвиля 1): ОН Клінік міста, варіант А, як Миколаїв.
   // Слаги – як на Tilda (chernigiv, не chernihiv) і в clinics.slug.
