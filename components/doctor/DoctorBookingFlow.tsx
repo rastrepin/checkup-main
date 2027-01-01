@@ -17,7 +17,8 @@ import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
 import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
@@ -175,6 +176,7 @@ export default function DoctorBookingFlow({
   const [inPersonOnly, setInPersonOnly] = useState(false);
   const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].id : '');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [messenger, setMessenger] = useState<Messenger>(contactOptions[0] ?? 'telegram');
   const [comment, setComment] = useState('');
@@ -219,7 +221,10 @@ export default function DoctorBookingFlow({
   const chosen = shown.find((f) => f.id === format) ?? (shown.length === 1 ? shown[0] : null);
   const phoneDigits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(clinicSlug);
-  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
+  // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(clinicSlug);
+  const birthdateOk = !birthdateRequired || isBirthdateValid(birthdate);
+  const canSubmit = isNameValid(name, clinicSlug) && birthdateOk && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
   const close = () => setOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -235,6 +240,7 @@ export default function DoctorBookingFlow({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: messenger,
           city: chosen.value,
@@ -334,6 +340,12 @@ export default function DoctorBookingFlow({
               <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} style={{ fontSize: 16 }} />
               {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
+
+            {birthdateRequired && (
+              <div className="mt-4">
+                <BirthdateField id="doctor-booking-birthdate" value={birthdate} onChange={setBirthdate} labelClassName={LABEL} inputClassName={FIELD} />
+              </div>
+            )}
 
             <div className="mt-4">
               <label htmlFor="doctor-booking-phone" className={LABEL}>{L.phoneLabel}</label>

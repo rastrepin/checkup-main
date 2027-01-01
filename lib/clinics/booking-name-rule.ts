@@ -25,3 +25,25 @@ export function isFullName(value: string): boolean {
 export function isNameValid(value: string, clinicSlug: string | null | undefined): boolean {
   return requiresFullName(clinicSlug) ? isFullName(value) : value.trim().length >= 2;
 }
+
+/**
+ * Обов'язкова дата народження – вимога клініки (РОКЛ, Ігор 01.01.2027: без дати лікарня не знаходить
+ * пацієнта у звірках). Та сама логіка, що в checkup-platform. Інші клініки поля не бачать.
+ */
+const BIRTHDATE_REQUIRED_CLINICS = new Set<string>(['rokl']);
+
+export function requiresBirthdate(clinicSlug: string | null | undefined): boolean {
+  return !!clinicSlug && BIRTHDATE_REQUIRED_CLINICS.has(clinicSlug);
+}
+
+/** Дата з поля type=date (YYYY-MM-DD): рік 1900..поточний, не в майбутньому. */
+export function isBirthdateValid(value: string): boolean {
+  const m = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const year = Number(m[1]);
+  if (year < 1900) return false;
+  // Справжня дата календаря: 2000-02-30 чи 1990-13-45 база не прийме.
+  const d = new Date(Date.UTC(year, Number(m[2]) - 1, Number(m[3])));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== Number(m[2]) - 1 || d.getUTCDate() !== Number(m[3])) return false;
+  return value <= new Date().toISOString().slice(0, 10);
+}

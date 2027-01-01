@@ -12,7 +12,8 @@ import { countText } from '@/components/frame/ProgramCard';
 import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, mergeLabels, type PluralForms } from '@/lib/format/labels';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
 import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
@@ -230,6 +231,7 @@ export default function BookingFlow({
   const [branchId, setBranchId] = useState<string>(branches[0]?.id ?? '');
   const [dateLabel, setDateLabel] = useState('');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [contact, setContact] = useState<Contact>('call');
   const [consent, setConsent] = useState(false);
@@ -278,7 +280,10 @@ export default function BookingFlow({
 
   const phoneDigits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(clinicSlug);
-  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && !submitting;
+  // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(clinicSlug);
+  const birthdateOk = !birthdateRequired || isBirthdateValid(birthdate);
+  const canSubmit = isNameValid(name, clinicSlug) && birthdateOk && phoneDigits.length >= 12 && consent && !submitting;
 
   const close = () => setOpen(false);
 
@@ -300,6 +305,7 @@ export default function BookingFlow({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: contact,
           city,
@@ -527,6 +533,12 @@ export default function BookingFlow({
                   />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
+
+                {birthdateRequired && (
+                  <div className="mb-4">
+                    <BirthdateField id="bf-birthdate" value={birthdate} onChange={setBirthdate} labelClassName="block text-sm font-semibold text-[#0b1a24] mb-2" inputClassName="w-full border border-gray-300 rounded-[10px] px-4 py-3" />
+                  </div>
+                )}
 
                 <div className="mb-4">
                   <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.phoneLabel}</label>
