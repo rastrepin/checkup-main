@@ -17,7 +17,7 @@ import type { ClinicItem } from '@/lib/clinics/content';
 import { serviceBookingLabels } from '@/lib/services/booking';
 import { clinicOf, loadServiceClinics, readService, servicePath, serviceRobots, type ServiceBranch } from '@/lib/services/content';
 import { HEADER_NAV } from '@/lib/nav/header';
-import { SITE_URL } from '@/lib/seo/approved-routes';
+import { isApprovedRoute, SITE_URL } from '@/lib/seo/approved-routes';
 
 // Послуга в місті, де клініка-партнер одна і не має піддомену (SEO-INTENT-MAP §4б; рішення Ігоря 22.12.2026
 // «На основному домені»). Клініка погодить піддомен – 301 туди. Формат – lib/services/content.ts.
@@ -48,8 +48,8 @@ export default async function ServiceCityPage({ service, city }: { service: stri
   const clinic = clinicOf(await loadServiceClinics([front.clinic_slug]), front.clinic_slug);
   const hubPath = servicePath(service);
   const url = `${SITE_URL}${servicePath(service, city)}`;
-  // Меню міста – лише там, де в міста є хаб на основному домені.
-  const navCity = HEADER_NAV[city] ? city : null;
+  // Меню міста – лише там, де хаб міста вже випущено на основному домені (чернетка хабу меню не вмикає).
+  const navCity = HEADER_NAV[city] && isApprovedRoute(`/ukr/${city}`) ? city : null;
 
   const priceNote = S.prices.items.find((i) => i.title === 'note');
   const priceGroups = S.prices.items.filter((i) => i !== priceNote);
