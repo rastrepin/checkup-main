@@ -5,7 +5,7 @@ import Hero from '@/components/frame/Hero';
 import Section from '@/components/frame/Section';
 import CityMdBlocks, { MD_LINK } from '@/components/city/CityMdBlocks';
 import { AuthorAndRating, FaqBlock, H2, LinkRows, MdSectionBody, docText, firstLink, linkItems } from '@/components/city/HubBlocks';
-import { faqItems, loadCityMdSections, resolvedBlocks, sectionHeading, type CityMdVars } from '@/lib/content/city-md';
+import { faqItems, inlineText, loadCityMdSections, resolvedBlocks, sectionHeading, type CityMdSection, type CityMdVars, type MdInline } from '@/lib/content/city-md';
 import { GOOGLE_PROFILE, googleRatingText } from '@/lib/config/google-profile';
 import type { HubReviewer } from '@/lib/cities/hub-reviewers';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -101,6 +101,114 @@ function SectionKicker({ children }: { children: string | null }) {
   return <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-link">{children}</p>;
 }
 
+/** Таблетка міста (ui-kit §6.13б): посилання ≥ 44px, рамка --border-strong, без ціни і стрілки. */
+function CityPill({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex items-center min-h-11 px-4 rounded-[var(--radius-pill)] border border-border-strong bg-white text-[15px] font-semibold text-ink hover:border-link hover:text-link hover:bg-brand-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)]"
+    >
+      {label}
+    </a>
+  );
+}
+
+type NeedDoctor = { label: string; href: string; line: string | null; help: string | null };
+type NeedGroup = { need: string; specialty: string | null; doctors: NeedDoctor[]; guide: { label: string; href: string } | null };
+
+/** Лікарі за потребою людини (рішення Ігоря 01.01.2027): «### потреба», абзац – спеціальність, список – лікарі,
+ *  абзац з одним посиланням – розділ сайту про цю потребу. owned – блоки, що належать групам (не показуються окремо). */
+function needGroups(section: CityMdSection | undefined) {
+  const groups: NeedGroup[] = [];
+  const owned = new Set<unknown>();
+  for (const b of resolvedBlocks(section)) {
+    if (b.type === 'h3') {
+      groups.push({ need: inlineText(b.content).trim(), specialty: null, doctors: [], guide: null });
+      owned.add(b);
+      continue;
+    }
+    const g = groups[groups.length - 1];
+    if (!g) continue;
+    if (b.type === 'p') {
+      const link = b.content.length === 1 && b.content[0].type === 'link' ? (b.content[0] as Extract<MdInline, { type: 'link' }>) : null;
+      // Абзаци після останньої групи, що не є спеціальністю чи посиланням, – текст розділу (напр. «Кого обрати…»).
+      if (link && !g.guide) g.guide = { label: link.text, href: link.href };
+      else if (!link && g.specialty === null && g.doctors.length === 0) g.specialty = inlineText(b.content).trim();
+      else continue;
+      owned.add(b);
+      continue;
+    }
+    for (const d of linkItems({ heading: null, eyebrow: null, blocks: [b] })) {
+      const [line, help] = (d.line ?? '').split('|').map((x) => x.trim());
+      g.doctors.push({ label: d.label, href: d.href, line: line || null, help: help || null });
+    }
+  }
+  return { groups: groups.filter((g) => g.doctors.length > 0), owned };
+}
+
+function doctorsWord(n: number) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'лікар';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'лікарі';
+  return 'лікарів';
+}
+
+/** Акордеон напрямків – розмітка як у ClinicDoctorsBySpecialty (ui-kit §6.12а): рядок <details>, лікарі в HTML завжди. */
+function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: string | null }) {
+  return (
+    <div className="mt-6 border-t border-section-border">
+      {groups.map((g) => (
+        <details key={g.need} className="group border-b border-section-border">
+          <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer min-h-14 py-3 flex items-center gap-3">
+            <span className="flex-1 min-w-0">
+              <h3 className="text-[17px] font-bold text-ink leading-snug">{g.need}</h3>
+              {g.specialty && <span className="block text-[14px] text-text-secondary leading-snug">{g.specialty}</span>}
+            </span>
+            {/* Кількість – лише коли лікарів 2 і більше (як на сторінках клінік, Ігор 21.12). */}
+            {g.doctors.length > 1 && (
+              <span className="text-[14px] text-text-secondary whitespace-nowrap">
+                {g.doctors.length} {doctorsWord(g.doctors.length)}
+              </span>
+            )}
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-link transition-transform duration-200 group-open:rotate-180">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <ul className="pb-3 space-y-1">
+            {g.doctors.map((d) => (
+              <li key={d.href}>
+                <a href={d.href} className="group/doc flex items-center gap-3 p-2 -mx-2 rounded-[var(--radius-lg)] hover:bg-bg-subtle">
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[16px] font-semibold text-ink leading-snug group-hover/doc:text-link">{d.label}</span>
+                    {d.line && <span className="block mt-0.5 text-[14px] text-text-secondary leading-snug">{d.line}</span>}
+                    {d.help && (
+                      <span className="block mt-1 text-[14px] text-text-primary leading-snug">
+                        {helpLabel && <span className="font-semibold">{helpLabel} </span>}
+                        {d.help}
+                      </span>
+                    )}
+                  </span>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-link">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {g.guide && (
+            <p className="pb-4">
+              <a href={g.guide.href} className={MD_LINK}>
+                {g.guide.label}
+              </a>
+            </p>
+          )}
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const doc = loadDoc();
   const s = doc.sections;
@@ -111,14 +219,14 @@ export default function HomePage() {
   const disclaimer = docText(doc, 'disclaimer');
   const labels = (docText(doc, 'door_labels') ?? 'Для кого | Що всередині').split('|').map((x) => x.trim()) as [string, string];
 
-  const cities = linkItems(s.checkups);
+  const cities = linkItems(s.checkups).map((c) => ({ ...c, top: c.line === '*' }));
+  const topCities = cities.filter((c) => c.top);
+  const restCities = cities.filter((c) => !c.top);
+  const [moreLabel, lessLabel] = (docText(doc, 'cities_more') ?? 'Усі міста | Згорнути').split('|').map((x) => x.trim());
   const abroad = linkItems(s.abroad)[0] ?? null;
   const steps = resolvedBlocks(tpl?.sections.how_a).filter((b) => b.type === 'ol' || b.type === 'ul');
-  const doctors = linkItems(s.doctors).map((d) => {
-    const [line, help] = (d.line ?? '').split('|').map((x) => x.trim());
-    return { ...d, line: line || null, help: help || null };
-  });
-  const doctorsParas = resolvedBlocks(s.doctors).filter((b) => b.type === 'p');
+  const needs = needGroups(s.doctors);
+  const doctorsParas = resolvedBlocks(s.doctors).filter((b) => b.type === 'p' && !needs.owned.has(b));
   const helpLabel = docText(doc, 'doctors_help_label');
   const surgery = linkItems(s.surgery);
   const faq = faqItems(s.faq);
@@ -203,21 +311,31 @@ export default function HomePage() {
 
         <Section tone="white" id="chekapy" className="border-t-4 !border-t-[var(--link)]">
           <div className="max-w-[720px]">
-            <SectionKicker>{docText(doc, 'door1_title')}</SectionKicker>
             <MdSectionBody section={s.checkups} paragraphsOnly />
           </div>
-          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-section-border">
-            {cities.map((c) => (
-              <li key={c.href} className="border-b border-section-border">
-                <a href={c.href} className="group flex items-center justify-between gap-4 min-h-14 py-3">
-                  <span className="text-[16px] font-semibold text-ink group-hover:text-link">{c.label}</span>
-                  <span aria-hidden="true" className="shrink-0 text-link text-[18px]">
-                    →
-                  </span>
-                </a>
-              </li>
+          {/* Таблетки міст (ui-kit §6.13б): 6 міст на виду, решта – у <details>, у HTML завжди. */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {topCities.map((c) => (
+              <CityPill key={c.href} href={c.href} label={c.label} />
             ))}
-          </ul>
+          </div>
+          {restCities.length > 0 && (
+            <details className="group mt-2">
+              <summary className="list-none [&::-webkit-details-marker]:hidden inline-flex items-center min-h-11 cursor-pointer text-[15px] font-semibold text-link">
+                <span className="group-open:hidden">
+                  {moreLabel} ({cities.length}) <span aria-hidden="true">↓</span>
+                </span>
+                <span className="hidden group-open:inline">
+                  {lessLabel} <span aria-hidden="true">↑</span>
+                </span>
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {restCities.map((c) => (
+                  <CityPill key={c.href} href={c.href} label={c.label} />
+                ))}
+              </div>
+            </details>
+          )}
           {abroad && (
             <a
               href={abroad.href}
@@ -245,27 +363,7 @@ export default function HomePage() {
           <SectionKicker>{docText(doc, 'door2_title')}</SectionKicker>
           {sectionHeading(s.doctors) && <H2>{sectionHeading(s.doctors)}</H2>}
           <CityMdBlocks blocks={doctorsParas.slice(0, 1)} />
-          <ul className="mt-6 border-t border-section-border">
-            {doctors.map((d) => (
-              <li key={d.href} className="border-b border-section-border">
-                <a href={d.href} className="group flex items-center justify-between gap-4 min-h-14 py-3">
-                  <span>
-                    <span className="block text-[16px] font-semibold text-ink group-hover:text-link">{d.label}</span>
-                    {d.line && <span className="block mt-0.5 text-[14px] text-text-secondary">{d.line}</span>}
-                    {d.help && (
-                      <span className="block mt-1 text-[14px] text-text-primary">
-                        {helpLabel && <span className="font-semibold">{helpLabel} </span>}
-                        {d.help}
-                      </span>
-                    )}
-                  </span>
-                  <span aria-hidden="true" className="shrink-0 text-link text-[18px]">
-                    →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <DoctorsByNeed groups={needs.groups} helpLabel={helpLabel} />
           <CityMdBlocks blocks={doctorsParas.slice(1)} />
         </Section>
 
