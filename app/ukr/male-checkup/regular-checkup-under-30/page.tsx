@@ -1,15 +1,11 @@
-import { Metadata } from 'next';
-import ProgramPage from '@/components/program-page/ProgramPage';
-import { maleRegularDo30 } from '@/lib/programs/data';
+import InfoPage, { infoMetadata } from '@/components/info/InfoPage';
 
-export const revalidate = 3600;
-
-export const metadata: Metadata = {
-  title: `${maleRegularDo30.title}`,
-  description: maleRegularDo30.description,
-  robots: { index: false, follow: false }, // freeze 09.08.2026 (Ihor) — старий Program Page, поза Типом 5/5a
-};
+// Перенесено з Tilda дослівно (Ігор 01.01.2027, 279-1 А): content/info/male-regular-under-30.md
+export const metadata = infoMetadata('male-regular-under-30', {
+  uk: '/ukr/male-checkup/regular-checkup-under-30',
+  ru: '/ru/male-checkup/regular-checkup-under-30',
+});
 
 export default function Page() {
-  return <ProgramPage program={maleRegularDo30} basePath="male-checkup" />;
+  return <InfoPage slug="male-regular-under-30" tone="dark" crumbs={[{ name: 'Check-Up Центр', href: '/ukr' }]} />;
 }
