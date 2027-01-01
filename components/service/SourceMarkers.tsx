@@ -5,7 +5,8 @@ export type Cite = (text: string) => ReactNode;
 
 /**
  * Маркери джерел [n] у тексті хабу: посилання на джерело з common.md у новій вкладці, назва джерела – при наведенні.
- * Рядок списку джерел: «[n] назва | адреса». Маркер без джерела лишається текстом.
+ * Рядок списку джерел: «[n] назва | адреса» або «[n] назва» для джерела без адреси (маркер тоді – текст з назвою при наведенні).
+ * Маркер без джерела лишається текстом.
  */
 export function citeWith(sources: string[]): Cite {
   const byNumber = new Map(
@@ -21,6 +22,14 @@ export function citeWith(sources: string[]): Cite {
       const source = n && byNumber.get(n);
       if (!source) return part;
       const label = `Джерело ${n}: ${source.name}`;
+      if (!source.href) {
+        return (
+          <Fragment key={i}>
+            {'\u00a0'}
+            <span title={label} aria-label={label} className="whitespace-nowrap text-[0.85em] font-semibold text-text-secondary">[{n}]</span>
+          </Fragment>
+        );
+      }
       return (
         <Fragment key={i}>
           {'\u00a0'}

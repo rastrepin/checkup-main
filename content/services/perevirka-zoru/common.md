@@ -1,6 +1,6 @@
 ---
 slug: common
-source: Джерела хабу, v0.1 від 01.01.2027. Номери у списку відповідають маркерам [n] у hub.md: порядок не міняти.
+source: Джерела хабу, v0.2 від 01.01.2027 ([12] – книга Mayo, рішення Ігоря «2А» 01.01.2027). Номери у списку відповідають маркерам [n] у hub.md: порядок не міняти.
 ---
 
 ## sources: Джерела
@@ -15,3 +15,4 @@ source: Джерела хабу, v0.1 від 01.01.2027. Номери у спи�
 - [9] American Academy of Ophthalmology. What is a Slit Lamp? | https://www.aao.org/eye-health/treatments/what-is-slit-lamp
 - [10] NHS. Diabetic retinopathy | https://www.nhs.uk/conditions/diabetic-retinopathy/
 - [11] Cleveland Clinic. How Often Should You Get an Eye Exam? | https://health.clevelandclinic.org/how-often-should-you-get-an-eye-exam
+- [12] Mayo Clinic Family Health Book, видання 2018 року. Розділ «Eyes and Vision» (друковане видання)

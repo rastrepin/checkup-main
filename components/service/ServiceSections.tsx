@@ -37,8 +37,26 @@ export function ServiceSubsection({ item, cite }: { item: ClinicItem; cite: Cite
   );
 }
 
-/** «Коли звернутися терміново», «Телефонуйте 103»: один вигляд на всій сторінці. */
-export function ServiceDangerBlock({ title, item, cite }: { title: string; item: ClinicItem; cite: Cite }) {
+/**
+ * «Коли звернутися терміново», «Телефонуйте 103»: один вигляд на всій сторінці.
+ * collapsed (urgent_collapsed: так у hub.md, рішення Ігоря 01.01.2027 для хабу зору): видно рамку і заголовок,
+ * перелік ознак відкривається за кліком. Закритий <details>: вміст завжди в HTML.
+ */
+export function ServiceDangerBlock({ title, item, cite, collapsed }: { title: string; item: ClinicItem; cite: Cite; collapsed?: boolean }) {
+  if (collapsed) {
+    return (
+      <details className="group mt-[var(--space-block)] max-w-[720px] bg-[var(--danger-bg)] border-[1.5px] border-[var(--danger)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
+        <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-3 list-none [&::-webkit-details-marker]:hidden">
+          <h3 className="text-[18px] font-bold text-[var(--danger-text)] leading-snug">{cite(title)}</h3>
+          <span aria-hidden="true" className="shrink-0 pt-0.5 text-[15px] font-bold text-[var(--danger-text)]">
+            <span className="group-open:hidden">Детальніше</span>
+            <span className="hidden group-open:inline">Згорнути</span>
+          </span>
+        </summary>
+        <ItemBody item={item} cite={cite} className="mt-2 text-text-secondary leading-relaxed" />
+      </details>
+    );
+  }
   return (
     <div className="mt-[var(--space-block)] max-w-[720px] bg-[var(--danger-bg)] border-[1.5px] border-[var(--danger)] rounded-[var(--radius-lg)] p-[var(--space-card)]">
       <h3 className="text-[18px] font-bold text-[var(--danger-text)] leading-snug">{cite(title)}</h3>
