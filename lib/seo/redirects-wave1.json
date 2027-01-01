@@ -1158,5 +1158,29 @@
     "city": "all",
     "match": "path",
     "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/ukr/perevirka-zoru/kiev",
+    "destination": "/ukr/perevirka-zoru",
+    "class": "hub",
+    "city": "kyiv",
+    "match": "path-and-children",
+    "note": "Стара сторінка Tilda «Перевірка зору» (Київ) разом з картками лікарів → хаб без міста; діє, коли /ukr/perevirka-zoru у approved-routes"
+  },
+  {
+    "source": "/ukr/perevirka-zoru/kharkiv",
+    "destination": "/ukr/perevirka-zoru",
+    "class": "hub",
+    "city": "kharkiv",
+    "match": "path-and-children",
+    "note": "Стара сторінка Tilda «Перевірка зору» (Харків) разом з картками лікарів → хаб без міста; діє, коли /ukr/perevirka-zoru у approved-routes"
+  },
+  {
+    "source": "/ukr/perevirka-zoru/lviv",
+    "destination": "/ukr/perevirka-zoru",
+    "class": "hub",
+    "city": "lviv",
+    "match": "path-and-children",
+    "note": "Стара сторінка Tilda «Перевірка зору» (Львів) разом з картками лікарів → хаб без міста; діє, коли /ukr/perevirka-zoru у approved-routes"
   }
 ]
