@@ -151,6 +151,7 @@ const nextConfig: NextConfig = {
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
+    '/ukr/status': ['./content/clinics/*'],
     '/ukr/dubrovskyi': ['./content/clinics/*'],
     '/ukr/impulsemedical': ['./content/clinics/*'],
     '/ukr/healthyandhappy': ['./content/clinics/*'],
