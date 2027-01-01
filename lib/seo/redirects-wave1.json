@@ -1208,6 +1208,86 @@
     "note": "Скрінінг Щитовидної залози в ОН Клінік Суми – картка програми Tilda → хаб міста"
   },
   {
+    "source": "/poltava",
+    "destination": "/ukr/poltava",
+    "class": "hub",
+    "city": "poltava",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/female-checkup/poltava",
+    "destination": "/ukr/female-checkup/poltava",
+    "class": "hub",
+    "city": "poltava",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/male-checkup/poltava",
+    "destination": "/ukr/male-checkup/poltava",
+    "class": "hub",
+    "city": "poltava",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/vinnytsia",
+    "destination": "/ukr/vinnytsia",
+    "class": "hub",
+    "city": "vinnytsia",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/female-checkup/vinnytsia",
+    "destination": "/ukr/female-checkup/vinnytsia",
+    "class": "hub",
+    "city": "vinnytsia",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/male-checkup/vinnytsia",
+    "destination": "/ukr/male-checkup/vinnytsia",
+    "class": "hub",
+    "city": "vinnytsia",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/khmelnytskyi",
+    "destination": "/ukr/khmelnytskyi",
+    "class": "hub",
+    "city": "khmelnytskyi",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/female-checkup/khmelnytskyi",
+    "destination": "/ukr/female-checkup/khmelnytskyi",
+    "class": "hub",
+    "city": "khmelnytskyi",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/male-checkup/khmelnytskyi",
+    "destination": "/ukr/male-checkup/khmelnytskyi",
+    "class": "hub",
+    "city": "khmelnytskyi",
+    "match": "path",
+    "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/female-checkup/vinnytsia/tproduct/822533637-113058174941-schorchnii-chek-ap-dlya-zhnok-do-45-v-me",
+    "destination": "/ukr/female-checkup/vinnytsia",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Російська картка програми MED OK (жіночий чекап до 45) → українська жіноча сторінка Вінниці (Ігор 01.01, питання 32)"
+  },
+  {
     "source": "/ukr/profimed/tproduct/521819714-853697575861-koval-rina-ruslanvna",
     "destination": "/ukr/doctors/koval-iryna",
     "class": "tproduct-doctor",
