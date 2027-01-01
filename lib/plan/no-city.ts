@@ -7,7 +7,7 @@ import { fetchMyPlan, type PlanExam, type PlanRiskFactor } from './data';
 // «Мій план» без міста (my-plan v0.10 §13): рядки плану – з .md сторінки, з бази – лише «Додати дослідження» і ризик-флоу.
 
 /** Міста за населенням: перші 6 видно одразу, решта – «Ще N міст» (§13.3). */
-const CITY_ORDER = ['kiev', 'kharkiv', 'odesa', 'dnipro', 'lviv', 'mykolaiv', 'vinnytsia', 'poltava', 'chernigiv', 'cherkasy', 'sumy', 'kropyvnytskyi', 'rivne', 'bila-tserkva', 'uzhgorod'];
+const CITY_ORDER = ['kiev', 'kharkiv', 'odesa', 'dnipro', 'lviv', 'mykolaiv', 'vinnytsia', 'poltava', 'chernigiv', 'cherkasy', 'khmelnytskyi', 'sumy', 'zhytomyr', 'kropyvnytskyi', 'rivne', 'bila-tserkva', 'uzhgorod', 'uman'];
 
 export interface PlanCity {
   name: string;

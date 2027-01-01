@@ -78,7 +78,7 @@ async function loadHub(city: CheckupCity, lang: HubLang = 'uk') {
 /** meta description: варіант А / Б з ціною; без ціни – тимчасовий текст з MD (SEO-MIGRATION 2А). */
 function metaFor(doc: CityMdDoc | null, city: CheckupCity, clinics: HubClinic[]): string | undefined {
   if (cityVariant(city) === 'b') return docMeta(doc, ['meta_b', 'meta_b_noprice']);
-  return clinics.length ? docMeta(doc, ['meta_a', 'meta_a_noprice']) : docMeta(doc, ['meta_noclinic']);
+  return clinics.length && !city.noClinicPrograms ? docMeta(doc, ['meta_a', 'meta_a_noprice']) : docMeta(doc, ['meta_noclinic']);
 }
 
 export async function cityHubMetadata(citySlug: string, lang: HubLang = 'uk'): Promise<Metadata> {
