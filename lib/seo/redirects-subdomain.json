@@ -955,6 +955,11 @@
     "note": "ОН Клінік Біла Церква, лікар Клименко Світлана Володимирівна, 23.12.2026"
   },
   {
+    "source": "/doctorpro-chernigov",
+    "destination": "https://onclinic.check-up.in.ua/chernigiv",
+    "note": "ДокторПРО Чернігів – з 01.09.2021 це ОН Клінік Чернігів (та сама адреса), стара російська сторінка клініки, 01.01.2027"
+  },
+  {
     "source": "/ukr/onclinic-chernigiv",
     "destination": "https://onclinic.check-up.in.ua/chernigiv",
     "note": "ОН Клінік Чернігів, сторінка клініки, 23.12.2026"
