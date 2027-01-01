@@ -3,7 +3,7 @@ import ClinicPage, { clinicMetadata, type ClinicPageConfig } from '@/components/
 
 // Медичний центр Rishon, Харків.
 // Лайт українською за старою адресою Tilda (Ігор 01.01.2027, 34Б): без лікарів. Тексти – content/clinics/rishon.md,
-// програми – content/clinics/rishon.data.json. Ціни Tilda старі й не підтверджені – hidePrices; клініки в базі немає (id null).
+// програми – content/clinics/rishon.data.json. Ціни в файлі старі, з Tilda (на сайті клініки їх немає) – hidePrices. Клініки в базі немає (id null).
 
 export const revalidate = 3600;
 
@@ -18,6 +18,7 @@ const CFG: ClinicPageConfig = {
   hidePrices: true,
   sections: ['about', 'programs', 'steps', 'directions', 'branches'],
   geo: { street: 'вул. Піщана, 11' },
+  openingHours: ['Mo-Fr 08:00-18:00', 'Sa 08:30-16:00'],
   links: [
     { href: '/ukr/kharkiv', label: 'Усі чекапи в Харкові' },
   ],
