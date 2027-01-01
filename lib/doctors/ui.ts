@@ -2,6 +2,7 @@
 // Тексти лікаря – з content/doctors/{slug}.md і {slug}.ru.md; тут лише підписи інтерфейсу (заголовки блоків, кнопки, форма).
 // Російські підписи форми – як у docs/turkey/ui-ru.json (BookingFlow), решта – переклад (рішення Ігоря 12.12.2026: російська версія сторінки).
 
+import { CONSENT } from '@/lib/i18n/consent';
 import type { DoctorBookingLabels } from '@/components/doctor/DoctorBookingFlow';
 
 export type DoctorLang = 'uk' | 'ru';
@@ -123,7 +124,7 @@ const UK: DoctorUi = {
     messengerLabel: "Як з вами зв'язатися",
     successText: "Асистент лікаря зв'яжеться з вами зручним способом.",
   },
-  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Онлайн: 'online' },
+  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Львів: 'lviv', Онлайн: 'online' },
 };
 
 const RU: DoctorUi = {
@@ -187,9 +188,8 @@ const RU: DoctorUi = {
     messengerLabel: 'Мессенджер',
     commentLabel: 'Комментарий',
     commentOptional: '(необязательно)',
-    consentBefore: 'Соглашаюсь на',
-    consentLink: 'обработку персональных данных',
-    consentAfter: 'для записи на консультацию',
+    consentBefore: CONSENT.ru.before,
+    consentLink: CONSENT.ru.link,
     submit: 'Оставить заявку',
     submitting: 'Отправляем…',
     error: 'Не удалось отправить. Попробуйте еще раз.',
@@ -203,7 +203,7 @@ const RU: DoctorUi = {
     messengerLabel: 'Как с вами связаться',
     successText: 'Ассистент врача свяжется с вами удобным способом.',
   },
-  citySlug: { Киев: 'kyiv', Харьков: 'kharkiv', Онлайн: 'online' },
+  citySlug: { Киев: 'kyiv', Харьков: 'kharkiv', Львов: 'lviv', Онлайн: 'online' },
 };
 
 export const DOCTOR_UI: Record<DoctorLang, DoctorUi> = { uk: UK, ru: RU };

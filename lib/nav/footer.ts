@@ -36,14 +36,15 @@ const CONTACTS: FooterColumn = {
   links: [{ label: 'info@check-up.in.ua', href: 'mailto:info@check-up.in.ua' }],
 };
 
-// RU-варіант (Ігор 19.12): ті самі колонки російською; адреси – російські сторінки Tilda (/about, /policy).
+// RU-варіант (Ігор 19.12): ті самі колонки російською; адреси – російська сторінка Tilda (/about);
+// політика – українська /ukr/policy: російської версії немає, /policy веде туди 301 (23.12).
 // «Сотрудничество с клиниками» – українська сторінка /ukr/about#partneram: російської вкладки на Tilda немає.
 const ABOUT_RU: FooterColumn = {
   title: 'О сервисе',
   links: [
     { label: 'О сервисе', href: '/about' },
     { label: 'Сотрудничество с клиниками', href: '/ukr/about#partneram' },
-    { label: 'Политика конфиденциальности', href: '/policy' },
+    { label: 'Политика конфиденциальности', href: '/ukr/policy' },
   ],
 };
 

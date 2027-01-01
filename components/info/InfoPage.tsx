@@ -1,5 +1,5 @@
 // Інформаційна сторінка без даних клінік (міграція з Tilda, крок 1): вигляд – каркас components/frame,
-// тексти – content/info/<slug>.md (lib/info/content.ts). Лікарів і телефонів немає; ціни – лише «від N грн» біля міст (cityPrices, з бази).
+// тексти – content/info/<slug>.md (lib/info/content.ts). Лікарів, цін і телефонів немає.
 // Програми чекапів – темний hero, решта – світлий (ui-kit §5.1).
 
 import type { Metadata } from 'next';
@@ -12,7 +12,6 @@ import Section from '@/components/frame/Section';
 import SiteFooter from '@/components/frame/SiteFooter';
 import { InfoCard } from '@/components/frame/TextBlocks';
 import CertificateForm from '@/components/info/CertificateForm';
-import { priceText } from '@/lib/cities/hub-data';
 import { readInfo, type InfoBlock, type InfoSection } from '@/lib/info/content';
 import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
@@ -68,7 +67,7 @@ function Blocks({ blocks }: { blocks: InfoBlock[] }) {
   );
 }
 
-function SectionBody({ section, cityPrices }: { section: InfoSection; cityPrices?: Record<string, number> }) {
+function SectionBody({ section }: { section: InfoSection }) {
   const { kind, items } = section;
   if (kind === 'cities') {
     const links = section.blocks.flatMap((b) => (b.type === 'ul' ? b.items : []));
@@ -76,11 +75,10 @@ function SectionBody({ section, cityPrices }: { section: InfoSection; cityPrices
       <ul className="flex flex-wrap gap-3">
         {links.map((l) => {
           const [, name, href] = l.match(/^\[([^\]]+)\]\(([^)]+)\)$/) ?? [];
-          const price = cityPrices?.[href];
           return (
             <li key={l}>
               <ButtonLink href={href} variant="secondary" size="md">
-                {price ? `${name} – від ${priceText(price)} грн` : name}
+                {name}
               </ButtonLink>
             </li>
           );
@@ -135,13 +133,10 @@ export default function InfoPage({
   slug,
   tone,
   crumbs,
-  cityPrices,
 }: {
   slug: string;
   tone: HeroTone;
   crumbs: InfoCrumb[];
-  /** Мінімальна ціна за адресою міста з розділу «cities»: «Місто – від N грн». */
-  cityPrices?: Record<string, number>;
 }) {
   const { front, sections } = readInfo(slug);
   const city = front.city ?? null;
@@ -187,7 +182,7 @@ export default function InfoPage({
               {s.title && (
                 <h2 className="font-display font-bold text-ink text-[24px] lg:text-[30px] leading-[1.2] mb-5">{s.title}</h2>
               )}
-              <SectionBody section={s} cityPrices={cityPrices} />
+              <SectionBody section={s} />
             </>
           );
           return (

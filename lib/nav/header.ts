@@ -135,6 +135,39 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
       ABOUT,
     ],
   },
+  // Кропивницький, Біла Церква, Чернігів, Суми (21.12.2026) – як Миколаїв: сторінок лікарів міста на Tilda немає, без «Лікарі».
+  kropyvnytskyi: {
+    logoHref: '/ukr/kropyvnytskyi',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/kropyvnytskyi', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/kropyvnytskyi', section: 'female' },
+      ABOUT,
+    ],
+  },
+  'bila-tserkva': {
+    logoHref: '/ukr/bila-tserkva',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/bila-tserkva', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/bila-tserkva', section: 'female' },
+      ABOUT,
+    ],
+  },
+  chernigiv: {
+    logoHref: '/ukr/chernigiv',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/chernigiv', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/chernigiv', section: 'female' },
+      ABOUT,
+    ],
+  },
+  sumy: {
+    logoHref: '/ukr/sumy',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/sumy', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/sumy', section: 'female' },
+      ABOUT,
+    ],
+  },
   // Вінниця – зі сторінки Tilda /ukr/vinnytsia (21.12.2026). Сторінки лікарів міста на Tilda немає – без «Лікарі»,
   // як у Миколаєві. «Дітям», «Материнство», «Сертифікат» лишаються на Tilda.
   vinnytsia: {
@@ -166,6 +199,30 @@ export const HEADER_NAV_RU: Record<string, HeaderNav> = {
     items: [
       { label: 'Мужчинам', href: '/male-checkup/kharkov', section: 'male' },
       { label: 'Женщинам', href: '/female-checkup/kharkov', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  cherkasy: {
+    logoHref: '/cherkassy',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/cherkassy', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/cherkassy', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  kropyvnytskyi: {
+    logoHref: '/kropivnickij',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/kropivnickij', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/kropivnickij', section: 'female' },
+      ABOUT_RU,
+    ],
+  },
+  chernigiv: {
+    logoHref: '/chernigov',
+    items: [
+      { label: 'Мужчинам', href: '/male-checkup/chernigov', section: 'male' },
+      { label: 'Женщинам', href: '/female-checkup/chernigov', section: 'female' },
       ABOUT_RU,
     ],
   },

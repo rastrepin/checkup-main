@@ -3,6 +3,9 @@
 // сторінки верстають блоки самі (рішення спринту: без нових спільних компонентів).
 // Віковий зміст (назва розділу переліку, вік сторінки, підмет GEO) передається параметрами.
 
+import { HUB_UI, branchWordFor, type HubLang } from '@/lib/i18n/hub-ui';
+import { countText } from '@/components/frame/ProgramCard';
+
 /** «A і B», «A, B і C». */
 export function joinWithAnd(items: string[]): string {
   if (items.length <= 1) return items.join('');
@@ -22,26 +25,29 @@ export function programMinAge(programName: string): number | null {
 }
 
 /** Речення про вік програми: лише якщо нижня межа програми менша за нижню межу віку сторінки. */
-export function programAgeSentence(programName: string | null | undefined, pageMinAge: number, audience = 'жінок'): string | null {
+export function programAgeSentence(programName: string | null | undefined, pageMinAge: number, audience = 'жінок', lang: HubLang = 'uk'): string | null {
   if (!programName) return null;
   const age = programMinAge(programName);
   if (age === null || age >= pageMinAge) return null;
+  if (lang === 'ru') return `Программа рассчитана на ${HUB_UI.ru.genderGen?.female} от ${age} лет, и её состав подходит также после ${pageMinAge}.`;
   return `Програма розрахована на ${audience} від ${age} років, і її склад підходить також після ${pageMinAge}.`;
 }
 
 /** Коротка форма для рядка картки програми (задача v2, блок 1b): «Програма розрахована на жінок від 40 років».
  *  Правило те саме, що й у programAgeSentence: лише якщо нижня межа програми менша за нижню межу сторінки. */
-export function programAgeShort(programName: string | null | undefined, pageMinAge: number, audience = 'жінок'): string | null {
+export function programAgeShort(programName: string | null | undefined, pageMinAge: number, audience = 'жінок', lang: HubLang = 'uk'): string | null {
   if (!programName) return null;
   const age = programMinAge(programName);
   if (age === null || age >= pageMinAge) return null;
+  if (lang === 'ru') return `Для ${HUB_UI.ru.genderGen?.female} от ${age} лет, подходит после ${pageMinAge}`;
   return `Для ${audience} від ${age} років, підходить після ${pageMinAge}`;
 }
 
 const VISIT_COUNT_WORDS: Record<number, string> = { 1: 'один', 2: 'два', 3: 'три', 4: 'чотири' };
 
 /** «два візити», «один візит»: кількість словом (задача v2, блоки 1b і 7). */
-export function visitsText(n: number): string {
+export function visitsText(n: number, lang: HubLang = 'uk'): string {
+  if (lang === 'ru') return countText(n, HUB_UI.ru.program.visits).replace(/^\d+/, (d) => HUB_UI.ru.program.visitNumbers[n - 1] ?? d);
   const word = VISIT_COUNT_WORDS[n] ?? String(n);
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -90,6 +96,21 @@ export function preparationItems(items: { name: string }[]): string[] {
     out.push('за 24–48 годин до візиту: без статевих контактів, спринцювань, вагінальних свічок, таблеток і кремів');
   }
   return out;
+}
+
+const OTHER_CLINIC_Q = 'Чи можна пройти перелік не в цій клініці?';
+
+/** Ігор 28.12: на сторінці з 2+ клініками питання «не в цій клініці» змінюємо (FAQ на сторінці і FAQPage – з одного масиву).
+ *  Одна клініка або російська версія – текст без змін. */
+export function otherClinicFaqForCount<T extends { q: string; a: string }>(items: T[], clinicCount: number, lang: string = 'uk'): T[] {
+  if (clinicCount < 2 || lang !== 'uk') return items;
+  const q = 'Чи можна пройти перелік в іншій клініці, якої немає на сторінці?';
+  const a = 'Так. Рекомендації складені за клінічними настановами, а не за прайсом клініки, тому пройти їх можна в будь-якому закладі. Якщо вам підходить одна з клінік на цій сторінці, ми допоможемо записатися.';
+  return items.map((f) => {
+    if (f.q.trim() !== OTHER_CLINIC_Q) return f;
+    // FAQ хабу статі (CityFaqItem) показує абзаци з `answer` – міняємо і їх, щоб сторінка й FAQPage збігались.
+    return 'answer' in f ? { ...f, q, a, answer: [[{ type: 'text' as const, text: a }]] } : { ...f, q, a };
+  });
 }
 
 /** Спільні FAQ: «перелік не в цій клініці» і «чого немає в програмі». */
@@ -178,13 +199,18 @@ export function reviewerDetails(r: typeof REVIEWER): string {
 }
 
 /** Латка 3, п. 3: рядок дат. Порожній published – фрагмент «Опубліковано: … ·» не виводиться. Дати – ДД.ММ.РРРР. */
-export function pageDatesText(publishedLabel: string, updatedLabel: string): string {
+export function pageDatesText(publishedLabel: string, updatedLabel: string, lang: HubLang = 'uk'): string {
+  if (lang === 'ru') return publishedLabel ? `Опубликовано: ${publishedLabel} · Обновлено: ${updatedLabel}` : `Обновлено: ${updatedLabel}`;
   return publishedLabel ? `Опубліковано: ${publishedLabel} · Оновлено: ${updatedLabel}` : `Оновлено: ${updatedLabel}`;
 }
 
 /** Кількість філій словом, узгоджена з «філія / філії / філій». */
 const BRANCH_COUNT_WORDS: Record<number, string> = {
   1: 'одна', 2: 'дві', 3: 'три', 4: 'чотири', 5: "п'ять", 6: 'шість', 7: 'сім', 8: 'вісім', 9: "дев'ять", 10: 'десять',
+};
+
+const BRANCH_COUNT_WORDS_RU: Record<number, string> = {
+  1: 'один', 2: 'два', 3: 'три', 4: 'четыре', 5: 'пять', 6: 'шесть', 7: 'семь', 8: 'восемь', 9: 'девять', 10: 'десять',
 };
 
 /** «три філії»: кількість словом і узгоджене слово. */
@@ -213,10 +239,15 @@ export function geoText(params: {
   branches: { address_ua: string; metro_ua: string | null }[];
   programName?: string | null;
   missingText?: string | null;
+  lang?: HubLang;
 }): string {
   const { subject, cityIn = 'у Харкові', clinicName, branches, programName, missingText } = params;
   const count = BRANCH_COUNT_WORDS[branches.length] ?? String(branches.length);
   const list = branches.map((b) => `${b.address_ua}${b.metro_ua ? ` (${b.metro_ua})` : ''}`).join('; ');
+  if (params.lang === 'ru') {
+    const headRu = branches.length > 1 ? `${BRANCH_COUNT_WORDS_RU[branches.length] ?? branches.length} ${branchWordFor(branches.length, 'ru')}, ` : '';
+    return `${subject} ${cityIn} можно пройти в ${clinicName}: ${headRu}${list}.${programName ? ` Программа клиники: «${programName}».` : ''}`;
+  }
   // Одна філія – лише адреса, без «одна філія, » (Ігор 20.12); кілька – «три філії, …».
   const head = branches.length > 1 ? `${count} ${branchesWord(branches.length)}, ` : '';
   let text = `${subject} ${cityIn} можна пройти в ${clinicName}: ${head}${list}.`;

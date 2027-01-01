@@ -1,6 +1,8 @@
 import { db } from '@/lib/supabase';
 import type { CheckupProgram } from '@/lib/types';
-import { fetchProgramComposition, type ProgramComposition } from '@/lib/programs/composition';
+import { CHECKUP_CITIES } from '@/lib/cities/checkup-cities';
+import type { SiteLang } from '@/lib/nav/header';
+import { compositionForLang, fetchProgramComposition, type ProgramComposition } from '@/lib/programs/composition';
 import { CHECKUP_HIDDEN_BRANCH_SLUGS } from '@/lib/clinics/checkup-branches';
 
 // Вибір програми клініки для вікових сторінок міста (SPRINT-KHARKIV-v0, розділ 6).
@@ -64,7 +66,7 @@ export interface ClinicOffersData {
 
 const EMPTY: ClinicOffersData = { clinic: null, branches: [], clinicServiceNames: [], offers: [] };
 
-async function fetchClinicAndBranches(sb: any, clinicSlug: string) {
+async function fetchClinicAndBranches(sb: any, clinicSlug: string, lang: SiteLang) {
   const { data: clinic } = await sb
     .from('clinics')
     .select('id, name, slug, website')
@@ -74,7 +76,7 @@ async function fetchClinicAndBranches(sb: any, clinicSlug: string) {
   const [{ data: branches }, { data: services }] = await Promise.all([
     sb
       .from('clinic_branches')
-      .select('id, name_ua, address_ua, metro_ua')
+      .select(lang === 'ru' ? 'id, name_ua, address_ua, metro_ua, name_ru, address_ru, metro_ru' : 'id, name_ua, address_ua, metro_ua')
       .eq('clinic_id', clinic.id)
       .not('slug', 'in', `(${CHECKUP_HIDDEN_BRANCH_SLUGS.join(',')})`)
       .order('sort_order', { ascending: true }),
@@ -87,6 +89,27 @@ async function fetchClinicAndBranches(sb: any, clinicSlug: string) {
   };
 }
 
+/** Дані клініки для RU-сторінки: назви, адреси і склад російською в тих самих полях, як clinicsForLang хабу (lib/cities/hub-data.ts).
+ *  Перекладу в базі, конфігурації або словнику немає – українське значення. */
+function offersRu(data: ClinicOffersData): ClinicOffersData {
+  const clinicRu = Object.values(CHECKUP_CITIES).flatMap((c) => c.clinics).find((c) => c.slug === data.clinic?.slug)?.shortNameRu;
+  return {
+    ...data,
+    clinic: data.clinic && { ...data.clinic, name: clinicRu ?? data.clinic.name },
+    branches: data.branches.map((b) => ({
+      ...b,
+      name_ua: b.name_ru?.trim() || b.name_ua,
+      address_ua: b.address_ru?.trim() || b.address_ua,
+      metro_ua: b.address_ru?.trim() ? b.metro_ru?.trim() || null : b.metro_ua,
+    })),
+    offers: data.offers.map((o) => ({
+      ...o,
+      program: { ...o.program, name_ua: o.program.name_ru?.trim() || o.program.name_ua },
+      composition: compositionForLang(o.composition, o.program.composition, 'ru'),
+    })),
+  };
+}
+
 /**
  * Програми клініки для набору платформних програм (напр. ['female-checkup-40-50']).
  * Кілька платформних програм – для сторінки статі в місті; дублікати програм
@@ -95,10 +118,16 @@ async function fetchClinicAndBranches(sb: any, clinicSlug: string) {
 export async function fetchClinicOffers(
   platformProgramSlugs: string[],
   clinicSlug: string,
+  lang: SiteLang = 'uk',
 ): Promise<ClinicOffersData> {
+  const data = await loadClinicOffers(platformProgramSlugs, clinicSlug, lang);
+  return lang === 'ru' ? offersRu(data) : data;
+}
+
+async function loadClinicOffers(platformProgramSlugs: string[], clinicSlug: string, lang: SiteLang): Promise<ClinicOffersData> {
   try {
     const sb = db() as any;
-    const { clinic, branches, clinicServiceNames } = await fetchClinicAndBranches(sb, clinicSlug);
+    const { clinic, branches, clinicServiceNames } = await fetchClinicAndBranches(sb, clinicSlug, lang);
     if (!clinic) return EMPTY;
 
     const { data: platformPrograms } = await sb

@@ -69,6 +69,9 @@ export function hubVars(
     city_slug: city.slug,
     // Слаг RU-сторінок міста (kharkov) – лише для посилань у .ru.md; українські вікові сторінки – {slug}.
     ru_slug: ruSlugOf(city),
+    // Вікові сторінки в .ru.md: {age_base}/female-checkup/do-30-rokiv/{age_slug} – російські, якщо вони є в міста (ruAgePages), інакше українські.
+    age_base: city.ruAgePages ? '' : '/ukr',
+    age_slug: city.ruAgePages ? ruSlugOf(city) : city.slug,
   };
   if (minPrice !== null) vars.min_price = priceText(minPrice);
   if (clinics.length > 0) {

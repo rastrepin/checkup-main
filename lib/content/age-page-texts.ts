@@ -6,7 +6,9 @@
 
 import type { CheckupCity } from '@/lib/cities/checkup-cities';
 import { fillPlaceholders, loadCityMdSections, type CityMdVars } from '@/lib/content/city-md';
-import { GENDER_GEN, groupGen, type AgeSegment, type PlanGender } from '@/lib/plan/age-groups';
+import { ageTx } from '@/lib/i18n/age-ru';
+import { genderHubPath, HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
+import { GENDER_GEN, groupGen, groupGenRu, type AgeSegment, type PlanGender } from '@/lib/plan/age-groups';
 
 /** Тека з .md вікових сторінок: шаблони однакові для всіх міст, тексти – з цих файлів. */
 export const AGE_MD_DIR = 'kharkiv';
@@ -14,7 +16,7 @@ export const AGE_MD_DIR = 'kharkiv';
 const UNRESOLVED = /\{[A-Za-z_0-9]+\}/;
 
 /** Значення плейсхолдерів: camelCase з .md + старі snake_case, які ще є в інших ключах файлу. */
-export function ageMdVars(city: CheckupCity, gender: PlanGender, seg: AgeSegment): CityMdVars {
+export function ageMdVars(city: CheckupCity, gender: PlanGender, seg: AgeSegment, lang: HubLang = 'uk'): CityMdVars {
   return {
     city: city.name,
     city_loc: city.loc,
@@ -22,8 +24,8 @@ export function ageMdVars(city: CheckupCity, gender: PlanGender, seg: AgeSegment
     in_city: city.inCity,
     cityLoc: city.loc,
     inCity: city.inCity,
-    genderGen: GENDER_GEN[gender],
-    groupGen: groupGen(gender, seg),
+    genderGen: HUB_UI[lang].genderGen?.[gender] ?? GENDER_GEN[gender],
+    groupGen: lang === 'ru' ? groupGenRu(gender, seg) : groupGen(gender, seg),
   };
 }
 
@@ -34,14 +36,14 @@ export function loadAgeSection(gender: PlanGender, seg: AgeSegment, section: str
 }
 
 /** `key: "текст"` → текст з підставленими плейсхолдерами; null – ключа немає, він порожній або з незаповненим плейсхолдером. */
-export function mdString(raw: string | null, key: string, vars: CityMdVars): string | null {
+export function mdString(raw: string | null, key: string, vars: CityMdVars, lang: HubLang = 'uk'): string | null {
   const m = raw?.match(new RegExp(`^${key}:\\s*"(.*)"\\s*$`, 'm'));
-  const text = m ? fillPlaceholders(m[1], vars).trim() : '';
+  const text = m ? fillPlaceholders(ageTx(lang)(m[1]), vars).trim() : '';
   return text && !UNRESOLVED.test(text) ? text : null;
 }
 
 /** `key: ["a", "b"]` → пункти без порожніх і без незаповнених плейсхолдерів. */
-export function mdList(raw: string | null, key: string, vars: CityMdVars): string[] {
+export function mdList(raw: string | null, key: string, vars: CityMdVars, lang: HubLang = 'uk'): string[] {
   const m = raw?.match(new RegExp(`^${key}:\\s*(\\[.*\\])\\s*$`, 'm'));
   if (!m) return [];
   try {
@@ -49,7 +51,7 @@ export function mdList(raw: string | null, key: string, vars: CityMdVars): strin
     if (!Array.isArray(arr)) return [];
     return arr
       .filter((x): x is string => typeof x === 'string')
-      .map((x) => fillPlaceholders(x, vars).trim())
+      .map((x) => fillPlaceholders(ageTx(lang)(x), vars).trim())
       .filter((x) => x && !UNRESOLVED.test(x));
   } catch {
     return [];
@@ -67,16 +69,16 @@ export interface ClinicZoneTexts {
   catalogNote: string | null;
 }
 
-export function clinicZoneTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment, programsCount: number): ClinicZoneTexts {
+export function clinicZoneTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment, programsCount: number, lang: HubLang = 'uk'): ClinicZoneTexts {
   const raw = loadAgeSection(gender, seg, '6c_clinic_zone');
-  const vars = ageMdVars(city, gender, seg);
+  const vars = ageMdVars(city, gender, seg, lang);
   return {
-    h2: mdString(raw, 'h2', vars),
-    sub: mdString(raw, 'sub', vars),
-    nature: mdString(raw, 'nature', vars),
-    catalogMore: mdString(raw, 'catalog_more', { ...vars, n: programsCount }),
-    catalogAll: mdString(raw, 'catalog_all', vars),
-    catalogNote: mdString(raw, 'catalog_note', vars),
+    h2: mdString(raw, 'h2', vars, lang),
+    sub: mdString(raw, 'sub', vars, lang),
+    nature: mdString(raw, 'nature', vars, lang),
+    catalogMore: mdString(raw, 'catalog_more', { ...vars, n: programsCount }, lang),
+    catalogAll: mdString(raw, 'catalog_all', vars, lang),
+    catalogNote: mdString(raw, 'catalog_note', vars, lang),
   };
 }
 
@@ -90,23 +92,23 @@ export interface PlanTexts {
   disclaimer: string | null;
 }
 
-export function planTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment): PlanTexts {
+export function planTexts(city: CheckupCity, gender: PlanGender, seg: AgeSegment, lang: HubLang = 'uk'): PlanTexts {
   const raw = loadAgeSection(gender, seg, '4p_plan');
-  const vars = ageMdVars(city, gender, seg);
+  const vars = ageMdVars(city, gender, seg, lang);
   return {
-    eyebrow: mdString(raw, 'eyebrow', vars),
-    h2: mdString(raw, 'h2', vars),
-    lead: mdString(raw, 'lead', vars),
-    why: mdList(raw, 'why', vars).slice(0, 3),
-    saveNote: mdString(raw, 'save_note', vars),
-    disclaimer: mdString(raw, 'disclaimer', vars),
+    eyebrow: mdString(raw, 'eyebrow', vars, lang),
+    h2: mdString(raw, 'h2', vars, lang),
+    lead: mdString(raw, 'lead', vars, lang),
+    why: mdList(raw, 'why', vars, lang).slice(0, 3),
+    saveNote: mdString(raw, 'save_note', vars, lang),
+    disclaimer: mdString(raw, 'disclaimer', vars, lang),
   };
 }
 
 /** Адреса каталогу хабу статі з фільтром за віком: фрагмент `#age={вік}`, параметр адреси не вживається
  *  (age-page-zones v0.9.2 §2.4), напр. /ukr/female-checkup/kharkiv#age=40-50-rokiv. */
-export function catalogHref(gender: PlanGender, seg: AgeSegment, city: CheckupCity): string {
-  return `/ukr/${gender}-checkup/${city.slug}#age=${seg}`;
+export function catalogHref(gender: PlanGender, seg: AgeSegment, city: CheckupCity, lang: HubLang = 'uk'): string {
+  return `${genderHubPath(gender, city, lang)}#age=${seg}`;
 }
 
 // ─── Каталог програм клінік на хабі статі (content/{contentDir}/{стать}-checkup.md, розділ `## catalog`) ──────────

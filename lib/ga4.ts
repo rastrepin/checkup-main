@@ -70,3 +70,10 @@ export const catalogEvents = {
 export const programEvents = {
   catalogLinkClick: (p: { filter_age: string; programs_count: number }) => track('catalog_link_click', p),
 };
+
+/** Події маршруту пацієнта (ui-kit §6.15 п.8, 12). route – id сторінки; даних про людину немає. */
+export const routeEvents = {
+  position: (p: { route: string; position: string }) => track('route_position', p),
+  stageOpen: (p: { route: string; stage: string }) => track('route_stage_open', p),
+  share: (p: { route: string; method: 'share' | 'copy' }) => track('route_share', p),
+};

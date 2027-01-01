@@ -4,10 +4,13 @@
 // Окремо від BookingFlow: там – програма клініки з ціною і філії однієї клініки, тут – без програми й ціни,
 // а людина обирає місто, потім клініку й адресу в ньому. Маршрут заявки той самий – POST /api/leads.
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
-import { formatPhone, getSessionId } from '@/components/city/BookingFlow';
+import { getSessionId } from '@/components/city/BookingFlow';
+import { formatPhone } from '@/lib/format/phone';
 import { ga4 } from '@/lib/ga4';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 const EVENT = 'open-screening-request';
 
@@ -115,7 +118,8 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   const place = places.find((p) => p.key === placeKey) ?? null;
   const cities = [...new Map(places.map((p) => [p.citySlug, p.cityName]))];
   const cityPlaces = places.filter((p) => p.citySlug === citySlug);
-  const ready = place !== null && name.trim().length >= 2 && phone.replace(/\D/g, '').length >= 12 && consent && state !== 'sending';
+  const fullNameRequired = requiresFullName(place?.clinicSlug);
+  const ready = place !== null && isNameValid(name, place?.clinicSlug) && phone.replace(/\D/g, '').length >= 12 && consent && state !== 'sending';
 
   const onCity = (slug: string) => {
     const inCity = places.filter((p) => p.citySlug === slug);
@@ -230,8 +234,9 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             )}
 
             <div className="mb-4">
-              <label htmlFor="sr-name" className={LABEL}>Ім&apos;я</label>
-              <input id="sr-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={FIELD} />
+              <label htmlFor="sr-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : <>Ім&apos;я</>}</label>
+              <input id="sr-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} />
+              {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
 
             <div className="mb-4">
@@ -261,9 +266,10 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             <label className="flex items-start gap-3 mb-5 py-1 cursor-pointer">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0" />
               <span className="text-[14px] text-text-secondary">
-                Погоджуюся на{' '}
-                <a href="/ukr/policy" target="_blank" rel="noopener" className="text-link underline">обробку персональних даних</a>{' '}
-                для запису на обстеження
+                {CONSENT.uk.before}{' '}
+                <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
+                  {CONSENT.uk.link}
+                </a>
               </span>
             </label>
 
