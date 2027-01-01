@@ -16,7 +16,8 @@ import type { PlanBranch } from '@/lib/plan/data';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import type { SiteLang } from '@/lib/nav/header';
 import { fmtUah, planBookingT } from '@/lib/plan/texts';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 
 type Contact = 'call' | 'telegram' | 'viber';
 
@@ -50,6 +51,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const [branchId, setBranchId] = useState<string>(request.branches[0]?.id ?? '');
   const [dateLabel, setDateLabel] = useState('');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [contact, setContact] = useState<Contact>('call');
   const [consent, setConsent] = useState(false);
@@ -73,7 +75,10 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const branch = request.branches.find((b) => b.id === branchId) ?? null;
   const digits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(request.clinicSlug);
-  const canSubmit = isNameValid(name, request.clinicSlug) && digits.length >= 12 && consent && !submitting;
+  // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(request.clinicSlug);
+  const birthdateOk = !birthdateRequired || isBirthdateValid(birthdate);
+  const canSubmit = isNameValid(name, request.clinicSlug) && birthdateOk && digits.length >= 12 && consent && !submitting;
 
   const submit = async () => {
     if (!canSubmit || website !== '') return;
@@ -86,6 +91,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: contact,
           city,
@@ -189,6 +195,11 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                   <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={field} />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
+                {birthdateRequired && (
+                  <div className="mb-4">
+                    <BirthdateField id="pb-birthdate" value={birthdate} onChange={setBirthdate} labelClassName={label} inputClassName={field} />
+                  </div>
+                )}
                 <div className="mb-4">
                   <label htmlFor="pb-phone" className={label}>{T.phone}</label>
                   <input
