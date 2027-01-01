@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { db } from '@/lib/supabase';
+import { requiresBirthdate, isBirthdateValid } from '@/lib/clinics/booking-name-rule';
 
 export const runtime = 'nodejs';
 
@@ -34,6 +35,8 @@ interface ResolvedService {
 
 interface LeadPayload {
   name: string;
+  /** YYYY-MM-DD; форма надсилає лише для клінік, що її вимагають (РОКЛ, lib/clinics/booking-name-rule.ts). */
+  birthdate?: string | null;
   phone: string;
   preferred_contact?: 'call' | 'telegram' | 'viber';
   city: string;
@@ -77,6 +80,7 @@ function notifyTelegram(lead: LeadPayload, warning?: string, extra: string[] = [
     warning ?? null,
     '🟢 Нова заявка (check-up.in.ua)',
     `Ім'я: ${lead.name}`,
+    lead.birthdate ? `Дата народження: ${lead.birthdate.split('-').reverse().join('.')}` : null,
     `Телефон: ${lead.phone}`,
     lead.preferred_contact ? `Зв'язок: ${lead.preferred_contact}` : null,
     lead.program_name ? `Програма: ${lead.program_name}` : null,
@@ -219,6 +223,13 @@ export async function POST(req: NextRequest) {
     ? [...new Set(body.added_service_ids.filter((id) => typeof id === 'string' && UUID.test(id)))].slice(0, 50)
     : [];
 
+  // Дата народження: лише коректна YYYY-MM-DD (1900..сьогодні), інакше null. Заявку без дати не відкидаємо:
+  // стара сторінка в кеші не мала поля, а втрачена заявка гірша (дату клініка уточнить дзвінком).
+  const birthdate = typeof body.birthdate === 'string' && isBirthdateValid(body.birthdate) ? body.birthdate : null;
+  if (!birthdate && requiresBirthdate(body.clinic_slug)) {
+    console.warn('[leads] birthdate_missing', body.clinic_slug);
+  }
+
   // id генеруємо тут: anon-ключ має право лише на INSERT, повернути id з бази не може.
   const leadId = crypto.randomUUID();
   const isTest = phoneDigits === QA_TEST_PHONE_DIGITS;
@@ -227,6 +238,7 @@ export async function POST(req: NextRequest) {
     const { error } = await (db() as any).from('leads').insert({
       id: leadId,
       name,
+      birthdate,
       phone: `+${phoneDigits}`,
       preferred_contact: body.preferred_contact ?? 'call',
       city: body.city,
@@ -260,7 +272,7 @@ export async function POST(req: NextRequest) {
   if (isTest) {
     const services = await resolveServices(addedServiceIds);
     // У контрольний чат – лише приклади; решта тестових заявок тільки в базі.
-    if (name.toLowerCase().includes(QA_SAMPLE_MARK)) after(() => notifyTest(body, services));
+    if (name.toLowerCase().includes(QA_SAMPLE_MARK)) after(() => notifyTest({ ...body, birthdate }, services));
     return NextResponse.json({
       ok: true,
       test: true,
@@ -286,6 +298,7 @@ export async function POST(req: NextRequest) {
   }
 
   const clientIp = req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for');
-  after(() => deliverToClinic(leadId, body, clientIp));
+  // У запасне повідомлення – лише перевірена дата (або жодної).
+  after(() => deliverToClinic(leadId, { ...body, birthdate }, clientIp));
   return NextResponse.json({ ok: true });
 }
