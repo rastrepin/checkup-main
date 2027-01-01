@@ -37,6 +37,8 @@ export function parseScenarioMap(section: ClinicSection): ScenarioMapData {
     };
     need(Boolean(kind), 'невідомий тип блоку');
     need(!item.more, '«Далі:» тут не підтримується');
+    // readService чистить позначки в абзацах і переліках, а рядки «назва: текст» – ні.
+    need(!details.some(([, v]) => v.includes('[УТОЧНИТИ')), 'позначка [УТОЧНИТИ] у рядку розкриття');
     if (kind !== 'start') need(paragraphs.length === (kind === 'turn' ? 2 : 1) && list.length === 0, 'не та кількість абзаців або зайвий перелік');
     if (kind !== 'case') need(details.length === 0, 'рядок «назва: текст» можливий лише в case');
     if (kind === 'start') {
