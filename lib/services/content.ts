@@ -105,6 +105,8 @@ export function priceLabel(raw: string): string {
 /** Рядок .md «назва | значення». */
 export function pair(line: string): [string, string] {
   const i = line.lastIndexOf(' | ');
+  // Рядок без « | » (джерело без адреси, наприклад друкована книга): уся назва, адреса порожня.
+  if (i < 0) return [line, ''];
   return [line.slice(0, i), line.slice(i + 3)];
 }
 
@@ -206,7 +208,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       check: label(f['перевірка']),
       visit: label(f['огляд']),
       visitDermoscopy: label(f['з дерматоскопією']),
-      addresses: branches.length ? branches.map((b) => b.address_ua) : own,
+      addresses: [...new Set(branches.length ? branches.map((b) => b.address_ua) : own)],
       branches: branches.length === 1 ? branches : [],
       page: linkablePage(i, servicePath(service)),
       plan: parseOfferPlan(i, front),
