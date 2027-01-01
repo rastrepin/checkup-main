@@ -105,6 +105,8 @@ export function priceLabel(raw: string): string {
 /** Рядок .md «назва | значення». */
 export function pair(line: string): [string, string] {
   const i = line.lastIndexOf(' | ');
+  // Рядок без « | » (джерело без адреси, наприклад друкована книга): уся назва, адреса порожня.
+  if (i < 0) return [line, ''];
   return [line.slice(0, i), line.slice(i + 3)];
 }
 
