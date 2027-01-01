@@ -1158,5 +1158,37 @@
     "city": "all",
     "match": "path",
     "note": "Стара сторінка Tilda «після 50» → сторінка без міста (рішення Ігоря 26.12.2026)"
+  },
+  {
+    "source": "/teslacenter",
+    "destination": "/ukr/chernigiv",
+    "class": "tilda-clinic-removed",
+    "city": "chernigiv",
+    "match": "path-and-children",
+    "note": "Клініка Тесла (Чернігів) – прибрати (Ігор 23.12, «так» на групи); хаб Чернігова на Next з 29.12"
+  },
+  {
+    "source": "/ukr/female-checkup/lviv/tproduct/843092837-696102870922-gnekologchnii-check-up-v-lvv-medkal-tsen",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-program",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка програми «Гінекологічний check-up» LMC – стара картка Tilda → сторінка клініки (сторінка на Next з 26.12)"
+  },
+  {
+    "source": "/ukr/male-checkup/lviv/tproduct/843793159-542458127862-check-up-cholovchii-bez-turbot-365-dnv-v",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-program",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка програми «Check-up чоловічий Без турбот 365 днів» LMC → сторінка клініки"
+  },
+  {
+    "source": "/ukr/male-checkup/lviv/tproduct/843793159-565397531192-urologchnii-check-up-v-lvv-medkal-tsentr",
+    "destination": "/ukr/lviv-medical-center",
+    "class": "tproduct-program",
+    "city": "lviv",
+    "match": "tproduct-id",
+    "note": "Картка програми «Урологічний check-up» LMC → сторінка клініки"
   }
 ]
