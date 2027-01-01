@@ -34,7 +34,6 @@ h1: Базовый чек-ап для подростков
 
 - [Винница](/ru/child-checkup/vinnytsia#basic-14)
 - [Киев](/child-checkup/kiev#basic-14)
-- [Львов](/ukr/child-checkup/lviv#basic-14)
 - [Николаев](/child-checkup/nikolaev#basic-14)
 - [Полтава](/child-checkup/poltava#basic-14)
 - [Ужгород](/ukr/child-checkup/uzhgorod#basic-14)
@@ -87,3 +86,25 @@ h1: Базовый чек-ап для подростков
 ### Когда будут готовы результаты обследований?
 
 Обычно большинство результатов доступны уже на следующий день, а все результаты вы получите в течение 2-3 рабочих дня.
+
+## text:
+
+- [Повний чекап для чоловіка до 30](/ukr/male-checkup/first-checkup-under-30)
+- [Регулярний чекап для чоловіка до 30](/ukr/male-checkup/regular-checkup-under-30)
+- [Повний чекап для чоловіка 30–40](/ukr/male-checkup/first-checkup-30-40)
+- [Регулярний чекап для чоловіка 30–40](/ukr/male-checkup/regular-checkup-30-40)
+- [Повний чекап для чоловіка 40–50](/ukr/male-checkup/first-checkup-40-50)
+- [Регулярний чекап для чоловіка 40–50](/ukr/male-checkup/regular-checkup-40-50)
+- [Повний чекап для чоловіка після 50](/ukr/male-checkup/vid-50-rokiv)
+- [Регулярний чекап для чоловіка після 50](/ukr/male-checkup/vid-50-rokiv)
+
+## text:
+
+- [Повний чекап для жінки до 30](/ukr/female-checkup/first-checkup-under-30)
+- [Регулярний чекап для жінки до 30](/ukr/female-checkup/regular-checkup-under-30)
+- [Повний чекап для жінки 30–40](/ukr/female-checkup/first-checkup-30-40)
+- [Регулярний чекап для жінки 30–40](/ukr/female-checkup/regular-checkup-30-40)
+- [Повний чекап для жінки 40–50](/ukr/female-checkup/first-checkup-40-50)
+- [Регулярний чекап для жінки 40–50](/ukr/female-checkup/regular-checkup-40-50)
+- [Повний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)
+- [Регулярний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)
