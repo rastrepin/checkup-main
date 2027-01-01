@@ -137,8 +137,8 @@ H2: Лікарі, до яких записує сервіс
 
 Кардіохірург
 
-- [Мишаківський Олексій Анатолійович](https://check-up.in.ua/ukr/symbiotyka/likari/tproduct/1752004661-383132788832-mishakvskii-oleksi-anatoliovich) – Львів · Symbiotyka | Порушення ритму серця, кардіостимулятор, операція на серці
-- [Рудик Тарас Богданович](https://check-up.in.ua/ukr/symbiotyka/likari/tproduct/1752004661-377288650822-rudik-taras-bogdanovich) – Львів · Symbiotyka | Шунтування, заміна або пластика клапана серця, вади серця
+- [Мишаківський Олексій Анатолійович](https://symbiotyka.check-up.in.ua/lviv/doctors/myshakivskyi-oleksii) – Львів · Symbiotyka | Порушення ритму серця, кардіостимулятор, операція на серці
+- [Рудик Тарас Богданович](https://symbiotyka.check-up.in.ua/lviv/doctors/rudyk-taras) – Львів · Symbiotyka | Шунтування, заміна або пластика клапана серця, вади серця
 
 ### Дитина часто хворіє
 
@@ -162,7 +162,7 @@ H2: Лікарі, до яких записує сервіс
 
 Ендокринолог
 
-- [Абліцов Юрій В'ячеславович](https://check-up.in.ua/ukr/symbiotyka/likari/tproduct/1752004661-391385704692-abltsov-yuri-vyacheslavovich) – Львів · Symbiotyka | Щитоподібна залоза, цукровий діабет, зайва вага, гормональні збої
+- [Абліцов Юрій В'ячеславович](https://symbiotyka.check-up.in.ua/lviv/doctors/ablitsov-yurii) – Львів · Symbiotyka | Щитоподібна залоза, цукровий діабет, зайва вага, гормональні збої
 
 ### Ущільнення чи вузол у грудях
 
