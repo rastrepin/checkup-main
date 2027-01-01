@@ -301,5 +301,14 @@
   "/male-checkup/kropivnickij",
   "/chernigov",
   "/female-checkup/chernigov",
-  "/male-checkup/chernigov"
+  "/male-checkup/chernigov",
+  "/odessa",
+  "/female-checkup/odessa",
+  "/male-checkup/odessa",
+  "/dnepr",
+  "/female-checkup/dnepr",
+  "/male-checkup/dnepr",
+  "/nikolaev",
+  "/female-checkup/nikolaev",
+  "/male-checkup/nikolaev"
 ]
