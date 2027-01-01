@@ -1,5 +1,6 @@
 'use client';
 
+import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useState, useEffect } from 'react';
 import { supabase, resolveClinicName } from '@/lib/supabase';
 
@@ -285,9 +286,9 @@ export default function BookingModal({
                   )}
                 </button>
                 <span className="text-xs text-gray-500 leading-relaxed">
-                  Погоджуюсь з{' '}
-                  <a href="/ukr/policy" className="text-[#005485] underline" target="_blank" rel="noopener">
-                    Політикою конфіденційності
+                  {CONSENT.uk.before}{' '}
+                  <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
+                    {CONSENT.uk.link}
                   </a>
                 </span>
               </label>

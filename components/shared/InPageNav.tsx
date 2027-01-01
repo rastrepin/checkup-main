@@ -25,7 +25,7 @@ export interface InPageNavItem {
 // на mobile меню прокручується разом зі сторінкою, закріплена тільки кнопка запису знизу.
 // ОНОВЛЕНО 05.11.2026 («Мій план» v0.5, п. 6): пункт, якого на сторінці немає (блок «Мій план» без даних міста),
 // ховається після завантаження – меню не веде на порожній якір.
-export default function InPageNav({ items }: { items: InPageNavItem[] }) {
+export default function InPageNav({ items, label = 'Зміст сторінки' }: { items: InPageNavItem[]; label?: string }) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null);
   const [missing, setMissing] = useState<string[]>([]);
 
@@ -63,7 +63,8 @@ export default function InPageNav({ items }: { items: InPageNavItem[] }) {
 
   return (
     <nav
-      aria-label="Зміст сторінки"
+      aria-label={label}
+      data-in-page-nav=""
       className="lg:sticky lg:top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 text-sm"
     >
       <div className="max-w-[1200px] mx-auto flex gap-2 overflow-x-auto px-5 sm:px-6 lg:px-14 py-3 [scrollbar-width:none]">

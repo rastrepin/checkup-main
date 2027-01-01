@@ -7,24 +7,18 @@
 // з правила суми), price (сума), variant = 2, entry_point, філія, бажаний день. Назви плану, прибраних рядків і
 // факторів ризику в заявці немає (PLATFORM-LINE 7.1).
 
+import { POLICY_HREF } from '@/lib/i18n/consent';
+import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { countText } from '@/components/frame/ProgramCard';
 import type { PlanBranch } from '@/lib/plan/data';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
-import { fmtUah } from '@/lib/plan/texts';
+import type { SiteLang } from '@/lib/nav/header';
+import { fmtUah, planBookingT } from '@/lib/plan/texts';
+import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
 
 type Contact = 'call' | 'telegram' | 'viber';
-
-function formatPhone(value: string): string {
-  const d = value.replace(/\D/g, '');
-  if (d.length === 0) return '';
-  if (d.length <= 2) return `+${d}`;
-  if (d.length <= 5) return `+${d.slice(0, 2)} ${d.slice(2)}`;
-  if (d.length <= 8) return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;
-  if (d.length <= 10) return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)}`;
-  return `+${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10, 12)}`;
-}
 
 function sessionId(): string {
   try {
@@ -50,7 +44,8 @@ export interface PlanBookingRequest {
   items: number;
 }
 
-export default function PlanBooking({ city, request, onClose }: { city: string; request: PlanBookingRequest; onClose: () => void }) {
+export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { city: string; request: PlanBookingRequest; onClose: () => void; lang?: SiteLang }) {
+  const T = planBookingT(lang);
   const [step, setStep] = useState<1 | 2>(1);
   const [branchId, setBranchId] = useState<string>(request.branches[0]?.id ?? '');
   const [dateLabel, setDateLabel] = useState('');
@@ -77,7 +72,8 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
 
   const branch = request.branches.find((b) => b.id === branchId) ?? null;
   const digits = phone.replace(/\D/g, '');
-  const canSubmit = name.trim().length >= 2 && digits.length >= 12 && consent && !submitting;
+  const fullNameRequired = requiresFullName(request.clinicSlug);
+  const canSubmit = isNameValid(name, request.clinicSlug) && digits.length >= 12 && consent && !submitting;
 
   const submit = async () => {
     if (!canSubmit || website !== '') return;
@@ -115,7 +111,7 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
       if (!res.ok) throw new Error('submit failed');
       setSubmitted(true);
     } catch {
-      setError('Не вдалося надіслати. Спробуйте ще раз.');
+      setError(T.error);
     } finally {
       setSubmitting(false);
     }
@@ -128,28 +124,28 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
     <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="plan-booking-title">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
       <div className="relative w-full sm:max-w-md bg-white rounded-t-[var(--radius-xl)] sm:rounded-[var(--radius-xl)] p-6 max-h-[92vh] overflow-y-auto">
-        <button type="button" onClick={onClose} aria-label="Закрити" className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center text-text-secondary hover:text-ink">
+        <button type="button" onClick={onClose} aria-label={T.close} className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center text-text-secondary hover:text-ink">
           ✕
         </button>
         {submitted ? (
           <div className="text-center py-8">
             <h3 id="plan-booking-title" ref={title} tabIndex={-1} className="text-lg font-bold text-ink mb-2 outline-none">
-              ЗАЯВКУ НАДІСЛАНО
+              {T.successTitle}
             </h3>
-            <p className="text-sm text-text-secondary">Менеджер зв&apos;яжеться з вами найближчим часом і запише на зручний час.</p>
+            <p className="text-sm text-text-secondary">{T.successText}</p>
             <button type="button" onClick={onClose} className={`${buttonClass({ variant: 'secondary', size: 'md' })} mt-6`}>
-              Закрити
+              {T.close}
             </button>
           </div>
         ) : (
           <>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-1">Крок {step} з 2</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-1">{T.step(step)}</p>
             {/* Підсумок: клініка, кількість досліджень, сума (§8в) */}
             <div className="bg-bg-muted border border-[var(--border)] rounded-[var(--radius-md)] p-4 mb-5">
               <h3 id="plan-booking-title" ref={title} tabIndex={-1} className="text-[17px] font-bold text-ink outline-none">
                 {request.clinicName}
               </h3>
-              <p className="mt-1 text-[14px] text-text-secondary">{countText(request.items, ['дослідження', 'дослідження', 'досліджень'])}</p>
+              <p className="mt-1 text-[14px] text-text-secondary">{countText(request.items, T.exams)}</p>
               <p className="mt-1 text-[17px] font-bold text-ink">{fmtUah(request.price)}</p>
             </div>
 
@@ -157,7 +153,7 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
               <>
                 {request.branches.length > 0 && (
                   <fieldset className="mb-4">
-                    <legend className={label}>Філія</legend>
+                    <legend className={label}>{T.branch}</legend>
                     <div className="space-y-2">
                       {request.branches.map((b) => (
                         <label
@@ -178,22 +174,23 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
                 )}
                 <div className="mb-5">
                   <label htmlFor="pb-date" className={label}>
-                    Бажаний день <span className="font-normal text-text-secondary">(опційно)</span>
+                    {T.date} <span className="font-normal text-text-secondary">{T.optional}</span>
                   </label>
-                  <input id="pb-date" type="text" value={dateLabel} onChange={(e) => setDateLabel(e.target.value)} placeholder="Напр., субота вранці" className={field} />
+                  <input id="pb-date" type="text" value={dateLabel} onChange={(e) => setDateLabel(e.target.value)} placeholder={T.datePlaceholder} className={field} />
                 </div>
                 <button type="button" onClick={() => setStep(2)} className={buttonClass({ variant: 'structural', size: 'lg', fullWidth: true })}>
-                  Далі →
+                  {T.next}
                 </button>
               </>
             ) : (
               <>
                 <div className="mb-4">
-                  <label htmlFor="pb-name" className={label}>Ім&apos;я</label>
-                  <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={field} />
+                  <label htmlFor="pb-name" className={label}>{fullNameRequired ? FULL_NAME_LABEL : T.name}</label>
+                  <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={field} />
+                  {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
                 <div className="mb-4">
-                  <label htmlFor="pb-phone" className={label}>Телефон</label>
+                  <label htmlFor="pb-phone" className={label}>{T.phone}</label>
                   <input
                     id="pb-phone"
                     type="tel"
@@ -220,7 +217,7 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
                   className="absolute opacity-0 pointer-events-none h-0 w-0"
                 />
                 <fieldset className="mb-4">
-                  <legend className={label}>Спосіб зв&apos;язку</legend>
+                  <legend className={label}>{T.contact}</legend>
                   <div className="flex gap-2">
                     {(['call', 'telegram', 'viber'] as Contact[]).map((opt) => (
                       <button
@@ -232,7 +229,7 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
                           contact === opt ? 'border-link bg-brand-primary-soft text-link' : 'border-[var(--border)] text-text-secondary'
                         }`}
                       >
-                        {opt === 'call' ? 'Дзвінок' : opt === 'telegram' ? 'Telegram' : 'Viber'}
+                        {opt === 'call' ? T.call : opt === 'telegram' ? 'Telegram' : 'Viber'}
                       </button>
                     ))}
                   </div>
@@ -240,11 +237,10 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
                 <label className="flex items-start gap-3 mb-5 cursor-pointer">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-text-secondary">
-                    Погоджуюся на{' '}
-                    <a href="/ukr/policy" target="_blank" rel="noopener" className="text-link underline">
-                      обробку персональних даних
-                    </a>{' '}
-                    для запису на обстеження
+                    {T.consentBefore}{' '}
+                    <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
+                      {T.consentLink}
+                    </a>
                   </span>
                 </label>
                 {error && (
@@ -253,10 +249,10 @@ export default function PlanBooking({ city, request, onClose }: { city: string; 
                   </p>
                 )}
                 <button type="button" onClick={submit} disabled={!canSubmit} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
-                  {submitting ? 'Надсилаємо…' : 'Залишити заявку'}
+                  {submitting ? T.submitting : T.submit}
                 </button>
                 <button type="button" onClick={() => setStep(1)} className="mt-3 w-full min-h-11 text-sm font-semibold text-link underline">
-                  ← Назад
+                  {T.back}
                 </button>
               </>
             )}

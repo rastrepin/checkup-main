@@ -103,11 +103,14 @@ export async function POST(req: NextRequest) {
     referrer: body.referrer ?? null,
   };
 
+  const clientIp = req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for');
   try {
     const res = await fetch(`${PLATFORM_ORIGIN}/api/leads/onclinic`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        // Адреса відвідувача – для карантину зайвих заявок на платформі (там зберігається лише її хеш).
+        ...(clientIp ? { 'x-lead-client-ip': clientIp } : {}),
         'User-Agent': req.headers.get('user-agent') ?? 'check-up.in.ua hub',
       },
       body: JSON.stringify(payload),

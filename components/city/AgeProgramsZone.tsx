@@ -15,11 +15,13 @@ import { mergeLabels } from '@/lib/format/labels';
 import {
   AgeProgramCard,
   AGE_PROGRAMS_ZONE_LABELS,
+  AGE_PROGRAMS_ZONE_LABELS_RU,
   visitsMeta,
   type AgeProgramsZoneLabels,
   type AgeZoneCard,
 } from '@/components/city/AgeProgramCard';
 import type { Currency } from '@/lib/format/price';
+import { HUB_UI, type HubLang } from '@/lib/i18n/hub-ui';
 
 // AgeProgramCard і підписи живуть у AgeProgramCard.tsx; тут – re-export, щоб шаблони сторінок не міняли імпорти.
 export { AgeProgramCard, AGE_PROGRAMS_ZONE_LABELS, visitsMeta };
@@ -52,6 +54,7 @@ export default function AgeProgramsZone({
   catalogLink = null,
   maxCards = MAX_AGE_CARDS,
   banks,
+  lang = 'uk',
 }: {
   cards: AgeZoneCard[];
   cityLoc: string;
@@ -70,8 +73,10 @@ export default function AgeProgramsZone({
   maxCards?: number | null;
   /** Берег клініки за clinics.slug (city.clinicBanks, Київ). Фільтр «Берег» – лише коли серед карток є обидва береги (Ігор 20.12). */
   banks?: Record<string, ClinicBank>;
+  /** Мова підписів зони і карток. */
+  lang?: HubLang;
 }) {
-  const L = mergeLabels(AGE_PROGRAMS_ZONE_LABELS, labels);
+  const L = mergeLabels(lang === 'ru' ? AGE_PROGRAMS_ZONE_LABELS_RU : AGE_PROGRAMS_ZONE_LABELS, labels);
   const shown = maxCards === null ? cards : cards.slice(0, maxCards);
   const multi = shown.length > 1;
   const bankMode = hasBothBanks(shown.map((c) => banks?.[c.clinic.slug]));
@@ -88,14 +93,15 @@ export default function AgeProgramsZone({
             items={shown.map((card, i) => ({
               key: card.key,
               bank: banks?.[card.clinic.slug] ?? null,
-              node: <AgeProgramCard card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />,
+              node: <AgeProgramCard card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} lang={lang} />,
             }))}
             after={multi ? <p className="mt-4 text-[13px] leading-snug text-text-secondary">{L.orderNote}</p> : null}
             catalogLink={link}
+            labels={HUB_UI[lang].bank}
           />
         ) : (
           shown.map((card, i) => (
-            <AgeProgramCard key={card.key} card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} />
+            <AgeProgramCard key={card.key} card={card} index={i} cityLoc={cityLoc} sourceCta={sourceCta} multi={multi} currency={currency} labels={L} lang={lang} />
           ))
         )}
         {!bankMode && multi && <p className="text-[13px] leading-snug text-text-secondary">{L.orderNote}</p>}
