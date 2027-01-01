@@ -20,7 +20,7 @@ reasons:
   - Вакцинація дорослих
 
 experience: |
-  Стаж з 2018 року.
+  Стаж з 2019 року.
 
 credentials:
   - Терапевт | specialization
@@ -44,6 +44,8 @@ author: Автор: Ігор Растрепін, засновник check-up.in.
 ## Джерела
 - Картка Tilda https://check-up.in.ua/ukr/profimed/tproduct/521819714-853697575861-koval-rina-ruslanvna (store part 223621462281, uid 853697575861), прочитана 23.12.2026.
 - Лікар є на profimed.com.ua або family.profimed.com.ua 23.12.2026; адреса прийому – звідти ж.
+
+- Стаж – family.profimed.com.ua 01.01.2027: університет закінчила 2019 (на Tilda було «з 2018»).
 
 ## Відкрито (крок 2)
 - Фото – з картки Tilda (мале для hero).

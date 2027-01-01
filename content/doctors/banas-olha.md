@@ -22,7 +22,7 @@ experience: |
 
 credentials:
   - Педіатр І категорії | specialization
-  - Чернівецький державний медичний університет | education
+  - Буковинський державний медичний університет | education
 
 prices:
   - Консультація | 600 грн | | 01.2027
@@ -42,6 +42,8 @@ author: Автор: Ігор Растрепін, засновник check-up.in.
 ## Джерела
 - Картка Tilda https://check-up.in.ua/ukr/profimed/tproduct/521819714-194598730251-banas-olga-sergvna (store part 223621462281, uid 194598730251), прочитана 23.12.2026.
 - Лікар є на profimed.com.ua або family.profimed.com.ua 23.12.2026; адреса прийому – звідти ж.
+
+- Освіта – сторінка лікаря на family.profimed.com.ua 01.01.2027.
 
 ## Відкрито (крок 2)
 - Фото – з картки Tilda (мале для hero).
