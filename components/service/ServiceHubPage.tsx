@@ -238,6 +238,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               priceNone={offersFront.price_none}
               methodLabel={offersFront.method_label}
               anesthesiaLabel={offersFront.anesthesia_label}
+              visitLabel={offersFront.visit_label}
               overviewTitle={offersFront.overview_title}
               plan={plan}
             />

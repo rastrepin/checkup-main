@@ -206,7 +206,7 @@ export async function loadServiceOffers(service: string): Promise<ServiceOffer[]
       check: label(f['перевірка']),
       visit: label(f['огляд']),
       visitDermoscopy: label(f['з дерматоскопією']),
-      addresses: branches.length ? branches.map((b) => b.address_ua) : own,
+      addresses: [...new Set(branches.length ? branches.map((b) => b.address_ua) : own)],
       branches: branches.length === 1 ? branches : [],
       page: linkablePage(i, servicePath(service)),
       plan: parseOfferPlan(i, front),
