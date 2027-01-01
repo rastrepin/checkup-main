@@ -12,6 +12,7 @@ import { ClinicSectionHeading } from '@/components/clinic/ClinicText';
 import InPageNav from '@/components/shared/InPageNav';
 import StickyMobileCta from '@/components/program-page/StickyMobileCta';
 import { PlanParts } from '@/components/service/ServicePlan';
+import ScenarioMap from '@/components/service/ScenarioMap';
 import ServiceOffers from '@/components/service/ServiceOffers';
 import SourcesAccordion from '@/components/service/SourcesAccordion';
 import { citeWith, type Cite } from '@/components/service/SourceMarkers';
@@ -19,6 +20,7 @@ import { PatientRoute } from '@/components/hub/patient-route';
 import ServiceQuiz from '@/components/service/ServiceQuiz';
 import { ServiceDangerBlock, ServiceForks, ServiceMore, ServiceParagraphs, ServiceStages, ServiceSteps, ServiceSubsection, ServiceTable } from '@/components/service/ServiceSections';
 import { loadServiceOffers, readService, relatedLink, serviceFill, serviceOffers, servicePath, serviceReviewer, serviceRobots } from '@/lib/services/content';
+import { parseScenarioMap } from '@/lib/services/map';
 import { parsePlanTexts } from '@/lib/services/plan';
 import { parseQuiz } from '@/lib/services/quiz';
 import { parseRoute } from '@/lib/services/route';
@@ -26,9 +28,10 @@ import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
 // Тексти – content/services/<послуга>/hub.md, ціни і клініки – offers.md, джерела – common.md.
-// Необов'язкові розділи (ui-kit §6.17): prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
+// Необов'язкові розділи (ui-kit §6.17): map, what, prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
 
 const OFFERS_ID = 'kliniky';
+const MAP_ID = 'stsenarii';
 
 export function serviceHubMetadata(service: string): Metadata {
   const { front } = readService(service, 'hub');
@@ -83,6 +86,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
   const tone = (i: number) => (i % 2 ? 'white' : 'muted');
   const extraTone = (key: string) => tone(extras.indexOf(key));
   const itemTitle = (t: string) => t.slice(t.indexOf(':') + 1).trim();
+  const map = S.map ? parseScenarioMap(S.map) : undefined;
   const route = S.route ? parseRoute(S.route, front.route_kind) : undefined;
   // Відповідь FAQ уже згорнута, друге розкриття всередині не показуємо.
   if (S.faq.items.some((q) => q.more)) throw new Error(`${service}: «Далі:» у FAQ не підтримується`);
@@ -142,7 +146,16 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           eyebrow={front.eyebrow}
           h1={S.hero.title}
           lead={S.hero.paragraphs.length > 1 ? S.hero.paragraphs.map((p, i) => <p key={p} className={i ? 'mt-3' : ''}>{p}</p>) : S.hero.paragraphs[0]}
-          cta={<ButtonLink href={`#${OFFERS_ID}`} variant="structural" size="lg">Обрати місто</ButtonLink>}
+          cta={
+            map ? (
+              <>
+                <ButtonLink href={`#${MAP_ID}`} variant="structural" size="lg">{front.map_cta}</ButtonLink>
+                <a href={`#${OFFERS_ID}`} className="inline-flex min-h-11 items-center font-semibold text-link hover:underline">Обрати місто</a>
+              </>
+            ) : (
+              <ButtonLink href={`#${OFFERS_ID}`} variant="structural" size="lg">Обрати місто</ButtonLink>
+            )
+          }
           reassurance={
             reviewer ? (
               <>
@@ -156,6 +169,25 @@ export default async function ServiceHubPage({ service }: { service: string }) {
             )
           }
         />
+
+        {map && (
+          <Section tone="white" id={MAP_ID}>
+            <ScenarioMap
+              map={map}
+              startLabel={front.map_start}
+              results={S.results && { title: S.results.title, href: '#rezultaty' }}
+              cite={cite}
+            />
+          </Section>
+        )}
+
+        {S.what && (
+          <Section tone="muted" width="read" id="shcho-tse">
+            <ClinicSectionHeading>{S.what.title}</ClinicSectionHeading>
+            <ServiceParagraphs cite={cite} items={S.what.paragraphs} />
+            <ServiceMore cite={cite} more={S.what.more} />
+          </Section>
+        )}
 
         <InPageNav
           // Не більше 6 пунктів (§6.17 п.3): з маршрутом «Результати» випадають: про них його останній етап.
