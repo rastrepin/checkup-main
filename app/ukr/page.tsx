@@ -148,7 +148,7 @@ function needGroups(section: CityMdSection | undefined) {
 
 type HubGroup = { title: string | null; paras: ReturnType<typeof resolvedBlocks>; links: { label: string; href: string; line: string | null }[] };
 
-/** Блок хабів (Ігор 12.12, 2А): «### Операції» / «### Стани», у групі – абзаци і список хабів. Порожня група не рендериться. */
+/** Блок хабів (Ігор 12.12, 2А): «### Операції» / «### Стани», у групі – абзаци і список хабів. Група без тексту і посилань не рендериться. */
 function hubGroups(section: CityMdSection | undefined) {
   const groups: HubGroup[] = [];
   for (const b of resolvedBlocks(section)) {
@@ -161,7 +161,7 @@ function hubGroups(section: CityMdSection | undefined) {
     if (b.type === 'p') g.paras.push(b);
     else g.links.push(...linkItems({ heading: null, eyebrow: null, blocks: [b] }));
   }
-  return groups.filter((g) => g.links.length > 0);
+  return groups.filter((g) => g.links.length > 0 || g.paras.length > 0);
 }
 
 function doctorsWord(n: number) {
@@ -393,13 +393,13 @@ export default function HomePage() {
             {docText(doc, 'path2_text') && <p className="mt-4 text-[18px] text-ink">{docText(doc, 'path2_text')}</p>}
             {hubs.map((g) => (
               <div key={g.title ?? ''} className="mt-8">
-                {hubs.length > 1 && g.title && <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>}
+                {hubs.filter((x) => x.links.length > 0).length > 1 && g.title && <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>}
                 {g.paras.length > 0 && (
                   <div className="mt-3">
                     <CityMdBlocks blocks={g.paras} />
                   </div>
                 )}
-                <LinkRows items={g.links} />
+                {g.links.length > 0 && <LinkRows items={g.links} />}
               </div>
             ))}
           </Section>
