@@ -12,7 +12,7 @@ import { INDEX_ROBOTS } from '@/lib/seo/robots';
 
 // Головна /ukr – версія 3 (тред «Запустити нову головну», 05.12.2026).
 // Усі тексти – у content/home/ukr.md: правка тексту не потребує зміни коду. Тут – лише вигляд і порядок блоків.
-// Склад (ui-kit §5.7, §6.13б): темний hero з H1 (без eyebrow – правка Ігоря 05.12 «чистіший hero»), лідом і двома «дверима» → два шляхи до консультації → чекап у місті → як пройти чекап →
+// Склад (ui-kit §5.7, §6.13б): темний hero з H1 (без eyebrow – правка Ігоря 05.12 «чистіший hero»), лідом і двома «дверима» → чекап у місті → як пройти чекап →
 // лікарі → хірургія → FAQ → клінікам і лікарям → хто веде сервіс. Форм, кнопок запису і телефонів немає.
 // Двері – рамка з верхньою смугою і підписами «Для кого / Що всередині» (рішення Ігоря 05.12); варіант до перевірки чату UX.
 
@@ -146,55 +146,22 @@ function needGroups(section: CityMdSection | undefined) {
   return { groups: groups.filter((g) => g.doctors.length > 0), owned };
 }
 
-type PathGroup = { title: string; text: string | null; action: { label: string; href: string } | null; links: { label: string; href: string }[] };
+type HubGroup = { title: string | null; paras: ReturnType<typeof resolvedBlocks>; links: { label: string; href: string; line: string | null }[] };
 
-/** Два шляхи до консультації (Ігор 01.01.2027): «### шлях», абзац – опис, абзац з одним посиланням – дія, список – куди веде. */
-function pathGroups(section: CityMdSection | undefined) {
-  const groups: PathGroup[] = [];
+/** Блок хабів (Ігор 12.12, 2А): «### Операції» / «### Стани», у групі – абзаци і список хабів. Порожня група не рендериться. */
+function hubGroups(section: CityMdSection | undefined) {
+  const groups: HubGroup[] = [];
   for (const b of resolvedBlocks(section)) {
     if (b.type === 'h3') {
-      groups.push({ title: inlineText(b.content).trim(), text: null, action: null, links: [] });
+      groups.push({ title: inlineText(b.content).trim(), paras: [], links: [] });
       continue;
     }
+    if (!groups.length) groups.push({ title: null, paras: [], links: [] });
     const g = groups[groups.length - 1];
-    if (!g) continue;
-    if (b.type === 'p') {
-      const link = b.content.length === 1 && b.content[0].type === 'link' ? (b.content[0] as Extract<MdInline, { type: 'link' }>) : null;
-      if (link) g.action = { label: link.text, href: link.href };
-      else g.text = [g.text, inlineText(b.content).trim()].filter(Boolean).join(' ');
-      continue;
-    }
-    for (const l of linkItems({ heading: null, eyebrow: null, blocks: [b] })) g.links.push({ label: l.label, href: l.href });
+    if (b.type === 'p') g.paras.push(b);
+    else g.links.push(...linkItems({ heading: null, eyebrow: null, blocks: [b] }));
   }
-  return groups.filter((g) => g.action || g.links.length > 0);
-}
-
-/** Картка шляху: рамка як у карток розділів, смуга --link зверху; дія або перелік розділів сайту. */
-function PathCard({ g }: { g: PathGroup }) {
-  return (
-    <div className="flex flex-col rounded-[var(--radius-lg)] border border-section-border border-t-4 border-t-[var(--link)] bg-white p-6 md:p-8">
-      <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>
-      {g.text && <p className="mt-2 text-[16px] text-text-secondary">{g.text}</p>}
-      {g.links.length > 0 && (
-        <ul className="mt-4 space-y-2">
-          {g.links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className={MD_LINK}>
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {g.action && (
-        <p className="mt-auto pt-6">
-          <a href={g.action.href} className={`${MD_LINK} font-semibold`}>
-            {g.action.label}
-          </a>
-        </p>
-      )}
-    </div>
-  );
+  return groups.filter((g) => g.links.length > 0);
 }
 
 function doctorsWord(n: number) {
@@ -270,7 +237,6 @@ export default function HomePage() {
   const disclaimer = docText(doc, 'disclaimer');
   const labels = (docText(doc, 'door_labels') ?? 'Для кого | Що всередині').split('|').map((x) => x.trim()) as [string, string];
 
-  const paths = pathGroups(s.paths);
   const cities = linkItems(s.checkups).map((c) => ({ ...c, top: c.line === '*' }));
   const topCities = cities.filter((c) => c.top);
   const restCities = cities.filter((c) => !c.top);
@@ -280,7 +246,7 @@ export default function HomePage() {
   const needs = needGroups(s.doctors);
   const doctorsParas = resolvedBlocks(s.doctors).filter((b) => b.type === 'p' && !needs.owned.has(b));
   const helpLabel = docText(doc, 'doctors_help_label');
-  const surgery = linkItems(s.surgery);
+  const hubs = hubGroups(s.surgery);
   const faq = faqItems(s.faq);
   const partnersLink = firstLink(s.partners);
   const teamLink = firstLink(s.team);
@@ -361,17 +327,6 @@ export default function HomePage() {
           }
         />
 
-        {paths.length > 0 && (
-          <Section tone="muted" id="shliakhy">
-            {sectionHeading(s.paths) && <H2>{sectionHeading(s.paths)}</H2>}
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-              {paths.map((g) => (
-                <PathCard key={g.title} g={g} />
-              ))}
-            </div>
-          </Section>
-        )}
-
         <Section tone="white" id="chekapy" className="border-t-4 !border-t-[var(--link)]">
           <div className="max-w-[720px]">
             <MdSectionBody section={s.checkups} paragraphsOnly />
@@ -423,17 +378,30 @@ export default function HomePage() {
         )}
 
         <Section tone="white" width="read" id="likari" className="border-t-4 !border-t-[var(--link)]">
-          <SectionKicker>{docText(doc, 'door2_title')}</SectionKicker>
+          <SectionKicker>{docText(doc, 'path1_title')}</SectionKicker>
           {sectionHeading(s.doctors) && <H2>{sectionHeading(s.doctors)}</H2>}
+          {docText(doc, 'path1_text') && <p className="mt-4 text-[18px] text-ink">{docText(doc, 'path1_text')}</p>}
           <CityMdBlocks blocks={doctorsParas.slice(0, 1)} />
           <DoctorsByNeed groups={needs.groups} helpLabel={helpLabel} />
           <CityMdBlocks blocks={doctorsParas.slice(1)} />
         </Section>
 
-        {surgery.length > 0 && (
-          <Section tone="muted" width="read" id="khirurhiia">
-            <MdSectionBody section={s.surgery} paragraphsOnly />
-            <LinkRows items={surgery} />
+        {hubs.length > 0 && (
+          <Section tone="muted" width="read" id="khirurhiia" className="border-t-4 !border-t-[var(--link)]">
+            <SectionKicker>{docText(doc, 'path2_title')}</SectionKicker>
+            {sectionHeading(s.surgery) && <H2>{sectionHeading(s.surgery)}</H2>}
+            {docText(doc, 'path2_text') && <p className="mt-4 text-[18px] text-ink">{docText(doc, 'path2_text')}</p>}
+            {hubs.map((g) => (
+              <div key={g.title ?? ''} className="mt-8">
+                {hubs.length > 1 && g.title && <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>}
+                {g.paras.length > 0 && (
+                  <div className="mt-3">
+                    <CityMdBlocks blocks={g.paras} />
+                  </div>
+                )}
+                <LinkRows items={g.links} />
+              </div>
+            ))}
           </Section>
         )}
 
