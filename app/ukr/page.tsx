@@ -172,7 +172,7 @@ function pathGroups(section: CityMdSection | undefined) {
 /** Картка шляху: рамка як у карток розділів, смуга --link зверху; дія або перелік розділів сайту. */
 function PathCard({ g }: { g: PathGroup }) {
   return (
-    <div className="flex flex-col rounded-[12px] border border-section-border border-t-4 border-t-[var(--link)] bg-white p-6 md:p-8">
+    <div className="flex flex-col rounded-[var(--radius-lg)] border border-section-border border-t-4 border-t-[var(--link)] bg-white p-6 md:p-8">
       <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>
       {g.text && <p className="mt-2 text-[16px] text-text-secondary">{g.text}</p>}
       {g.links.length > 0 && (
