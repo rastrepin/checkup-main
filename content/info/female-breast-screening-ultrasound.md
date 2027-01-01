@@ -50,3 +50,14 @@ h1: Скринінг молочних залоз до 40 років
 ⚠️ Важливо: оптимальний час для обстеження - 5-12 день менструального циклу
 
 Візьміть з собою результати попередніх обстежень молочних залоз.
+
+## text:
+
+- [Повний чекап для жінки до 30](/ukr/female-checkup/first-checkup-under-30)
+- [Регулярний чекап для жінки до 30](/ukr/female-checkup/regular-checkup-under-30)
+- [Повний чекап для жінки 30–40](/ukr/female-checkup/first-checkup-30-40)
+- [Регулярний чекап для жінки 30–40](/ukr/female-checkup/regular-checkup-30-40)
+- [Повний чекап для жінки 40–50](/ukr/female-checkup/first-checkup-40-50)
+- [Регулярний чекап для жінки 40–50](/ukr/female-checkup/regular-checkup-40-50)
+- [Повний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)
+- [Регулярний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)

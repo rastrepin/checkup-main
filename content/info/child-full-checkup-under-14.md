@@ -43,7 +43,6 @@ h1: Чек-ап для дітей до 14 років
 - [Дніпро](/ukr/child-checkup/dnipro#first-4)
 - [Житомир](/ukr/child-checkup/zhytomyr#first-4)
 - [Київ](/ukr/child-checkup/kiev#first-4)
-- [Львів](/ukr/child-checkup/lviv#first-4)
 - [Миколаїв](/ukr/child-checkup/mykolaiv#first-4)
 - [Полтава](/ukr/child-checkup/poltava#first-4)
 - [Рівне](/ukr/child-checkup/rivne#first-4)
@@ -142,3 +141,25 @@ h1: Чек-ап для дітей до 14 років
 ### Коли будуть готові результати обстежень?
 
 Зазвичай, більшість результатів доступні вже наступного дня, а всі результати ви отримаєте протягом 2-3 робочих днів.
+
+## text:
+
+- [Повний чекап для чоловіка до 30](/ukr/male-checkup/first-checkup-under-30)
+- [Регулярний чекап для чоловіка до 30](/ukr/male-checkup/regular-checkup-under-30)
+- [Повний чекап для чоловіка 30–40](/ukr/male-checkup/first-checkup-30-40)
+- [Регулярний чекап для чоловіка 30–40](/ukr/male-checkup/regular-checkup-30-40)
+- [Повний чекап для чоловіка 40–50](/ukr/male-checkup/first-checkup-40-50)
+- [Регулярний чекап для чоловіка 40–50](/ukr/male-checkup/regular-checkup-40-50)
+- [Повний чекап для чоловіка після 50](/ukr/male-checkup/vid-50-rokiv)
+- [Регулярний чекап для чоловіка після 50](/ukr/male-checkup/vid-50-rokiv)
+
+## text:
+
+- [Повний чекап для жінки до 30](/ukr/female-checkup/first-checkup-under-30)
+- [Регулярний чекап для жінки до 30](/ukr/female-checkup/regular-checkup-under-30)
+- [Повний чекап для жінки 30–40](/ukr/female-checkup/first-checkup-30-40)
+- [Регулярний чекап для жінки 30–40](/ukr/female-checkup/regular-checkup-30-40)
+- [Повний чекап для жінки 40–50](/ukr/female-checkup/first-checkup-40-50)
+- [Регулярний чекап для жінки 40–50](/ukr/female-checkup/regular-checkup-40-50)
+- [Повний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)
+- [Регулярний чекап для жінки після 50](/ukr/female-checkup/vid-50-rokiv)
