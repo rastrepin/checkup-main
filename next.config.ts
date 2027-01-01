@@ -166,6 +166,11 @@ const nextConfig: NextConfig = {
     '/ukr/1simeinyi': ['./content/clinics/*'],
     '/ukr/medicalcenterup': ['./content/clinics/*'],
     '/ukr/experthospital': ['./content/clinics/*'],
+    // Лайт-сторінки клінік Харкова за старими адресами Tilda (34Б, 01.01.2027).
+    '/klinika-rishon': ['./content/clinics/*'],
+    '/doctor-kharkov': ['./content/clinics/*'],
+    '/female-checkup/doctor-kharkov': ['./content/clinics/*'],
+    '/male-checkup/doctor-kharkov': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
     // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev), Харкова (…/kharkov), Черкас, Кропивницького, Чернігова – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],

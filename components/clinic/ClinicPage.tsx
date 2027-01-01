@@ -34,21 +34,34 @@ import { SITE_URL } from '@/lib/seo/approved-routes';
 import { INDEX_ROBOTS } from '@/lib/seo/robots';
 import type { CheckupProgram } from '@/lib/types';
 
+/** Місто клініки: підписи, посилання на хаб і місто заявки. */
+const CITIES = {
+  kyiv: { name: 'Київ', hub: '/ukr/kiev', hubLabel: 'Check-up в Києві', nav: 'kiev', eyebrow: 'Клініка в Києві' },
+  kharkiv: { name: 'Харків', hub: '/ukr/kharkiv', hubLabel: 'Check-up у Харкові', nav: 'kharkiv', eyebrow: undefined },
+} as const;
+
 export interface ClinicPageConfig {
   /** Адреса сторінки: /ukr/<slug>. */
   slug: string;
+  /** Інша адреса сторінки (стара ru-адреса Tilda без /ukr, питання 34Б). Немає – /ukr/<slug>. */
+  path?: string;
+  /** Місто, дефолт 'kyiv'. */
+  city?: keyof typeof CITIES;
+  /** Ціни в data.json не підтверджені клінікою: на сторінці, у формі, в заявці й у розмітці їх немає. */
+  hidePrices?: boolean;
   /** Ім'я файлів у content/clinics. */
   file: string;
   /** clinics.id; null – клініки ще немає в базі (заявка йде без clinic_id). */
   id: string | null;
   name: string;
-  hero: ClinicPhoto;
+  /** Фото hero; немає – hero без фото. */
+  hero?: ClinicPhoto;
   sections: string[];
   dbPrograms?: boolean;
   /** Для JSON-LD, коли адреса одна. Кілька філій – department з розділу branches. */
-  geo?: { street: string; lat: number; lng: number };
+  geo?: { street: string; lat?: number; lng?: number };
   openingHours?: string[];
-  /** Посилання під текстом hero-розділу: чекапи Києва (лайт). */
+  /** Посилання під текстом hero-розділу: чекапи міста або інші сторінки клініки (лайт). */
   links?: { href: string; label: string }[];
 }
 
@@ -57,9 +70,11 @@ interface Item {
   booking: CheckupProgram;
 }
 
+const pageUrl = (cfg: ClinicPageConfig) => `${SITE_URL}${cfg.path ?? `/ukr/${cfg.slug}`}`;
+
 export function clinicMetadata(cfg: ClinicPageConfig): Metadata {
   const { front } = readClinic(cfg.file);
-  const url = `${SITE_URL}/ukr/${cfg.slug}`;
+  const url = pageUrl(cfg);
   return {
     title: { absolute: front.title },
     description: front.description,
@@ -71,7 +86,7 @@ export function clinicMetadata(cfg: ClinicPageConfig): Metadata {
       url,
       locale: 'uk_UA',
       type: 'website',
-      images: [{ url: `${SITE_URL}${cfg.hero.src}`, width: cfg.hero.w, height: cfg.hero.h }],
+      ...(cfg.hero ? { images: [{ url: `${SITE_URL}${cfg.hero.src}`, width: cfg.hero.w, height: cfg.hero.h }] } : {}),
     },
   };
 }
@@ -87,8 +102,9 @@ function programsFromData(cfg: ClinicPageConfig, list: ClinicProgram[]): Item[] 
       name_ru: p.title,
       gender: null,
       age_group: null,
-      price_regular: p.price_old ?? p.price,
-      price_discount: p.price,
+      // 0 – ціна не підтверджена: BookingFlow її не показує і не пише в заявку.
+      price_regular: cfg.hidePrices ? 0 : p.price_old ?? p.price,
+      price_discount: cfg.hidePrices ? 0 : p.price,
       consultations_count: null,
       analyses_count: null,
       diagnostics_count: null,
@@ -101,8 +117,8 @@ function programsFromData(cfg: ClinicPageConfig, list: ClinicProgram[]): Item[] 
       slug: p.uid,
       title: p.title,
       points: p.blocks.flatMap((b) => ('list' in b ? b.list : [])),
-      price: p.price,
-      priceOld: p.price_old ?? null,
+      price: cfg.hidePrices ? null : p.price,
+      priceOld: cfg.hidePrices ? null : p.price_old ?? null,
     },
   }));
 }
@@ -110,7 +126,8 @@ function programsFromData(cfg: ClinicPageConfig, list: ClinicProgram[]): Item[] 
 export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
   const { front, sections: S } = readClinic(cfg.file);
   const data = readClinicData(cfg.file);
-  const url = `${SITE_URL}/ukr/${cfg.slug}`;
+  const city = CITIES[cfg.city ?? 'kyiv'];
+  const url = pageUrl(cfg);
   const bookingBranches = cfg.id ? await loadCheckupBranches(cfg.id) : [];
   const programs = cfg.dbPrograms ? await loadDbPrograms(cfg.id, cfg.name) : programsFromData(cfg, data.programs);
   const prices = programs.map((p) => p.item.price).filter((n): n is number => n != null);
@@ -127,11 +144,13 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
         name: cfg.name,
         url,
         description: front.description,
-        image: `${SITE_URL}${cfg.hero.src}`,
+        ...(cfg.hero ? { image: `${SITE_URL}${cfg.hero.src}` } : {}),
         ...(cfg.geo
           ? {
-              address: { '@type': 'PostalAddress', streetAddress: cfg.geo.street, addressLocality: 'Київ', addressCountry: 'UA' },
-              geo: { '@type': 'GeoCoordinates', latitude: cfg.geo.lat, longitude: cfg.geo.lng },
+              address: { '@type': 'PostalAddress', streetAddress: cfg.geo.street, addressLocality: city.name, addressCountry: 'UA' },
+              ...(cfg.geo.lat != null && cfg.geo.lng != null
+                ? { geo: { '@type': 'GeoCoordinates', latitude: cfg.geo.lat, longitude: cfg.geo.lng } }
+                : {}),
             }
           : {}),
         ...(cfg.openingHours ? { openingHours: cfg.openingHours } : {}),
@@ -140,7 +159,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
               department: branches.map((b) => ({
                 '@type': 'MedicalClinic',
                 name: b.title,
-                address: { '@type': 'PostalAddress', streetAddress: b.fields['адреса'], addressLocality: 'Київ', addressCountry: 'UA' },
+                address: { '@type': 'PostalAddress', streetAddress: b.fields['адреса'], addressLocality: city.name, addressCountry: 'UA' },
               })),
             }
           : {}),
@@ -164,7 +183,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Check-up в Києві', item: `${SITE_URL}/ukr/kiev` },
+          { '@type': 'ListItem', position: 1, name: city.hubLabel, item: `${SITE_URL}${city.hub}` },
           { '@type': 'ListItem', position: 2, name: cfg.name, item: url },
         ],
       },
@@ -222,7 +241,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
 
   return (
     <div>
-      <Header city="kiev" tone="dark" />
+      <Header city={city.nav} tone="dark" />
       <main className="text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Hero
@@ -230,12 +249,12 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
           tone="dark"
           breadcrumbs={
             <nav aria-label="Breadcrumb">
-              <a href="/ukr/kiev">Check-up в Києві</a>
+              <a href={city.hub}>{city.hubLabel}</a>
               <span className="mx-1.5">/</span>
               <span aria-current="page">{cfg.name}</span>
             </nav>
           }
-          eyebrow="Клініка в Києві"
+          eyebrow={city.eyebrow}
           h1={S.hero.title}
           lead={S.hero.paragraphs[0]}
           cta={
@@ -245,7 +264,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
               <BookCta sourceCta="clinic_hero" label="Записатися" variant="hero" className="w-full lg:w-auto" />
             )
           }
-          aside={
+          aside={cfg.hero && (
             <Image
               src={cfg.hero.src}
               alt={cfg.hero.alt}
@@ -255,7 +274,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
               sizes="(min-width: 1024px) 520px, 100vw"
               className="hidden lg:block w-full h-auto rounded-[var(--radius-lg)]"
             />
-          }
+          )}
         />
 
         {rendered.map(({ key, s, id, wide, node }, i) => (
@@ -270,7 +289,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
         ))}
 
         {cfg.links && (
-          <Section tone={tone(rendered.length)} width="read" id="chekapy-kyiv">
+          <Section tone={tone(rendered.length)} width="read" id={`chekapy-${cfg.city ?? 'kyiv'}`}>
             <ClinicSectionHeading>{S.links.title}</ClinicSectionHeading>
             <ul className="mt-4">
               {cfg.links.map((l) => (
@@ -284,7 +303,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
           </Section>
         )}
 
-        <GeoBlock tone={tone(rendered.length + (cfg.links ? 1 : 0))} paragraphs={[`${cfg.name}, Київ`]} addresses={addresses} />
+        <GeoBlock tone={tone(rendered.length + (cfg.links ? 1 : 0))} paragraphs={[`${cfg.name}, ${city.name}`]} addresses={addresses} />
 
         <CtaBanner
           id="zapys"
@@ -293,7 +312,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
           cta={<BookCta sourceCta="clinic_form" label={data.doctors.length > 0 ? 'Записатися на консультацію' : 'Записатися'} className="w-full sm:w-auto" />}
         />
       </main>
-      <SiteFooter city="kiev" />
+      <SiteFooter city={city.nav} />
       <StickyMobileCta
         programNameShort={prices.length > 0 ? 'Програма, ціна' : cfg.name}
         price={prices.length > 0 ? Math.min(...prices) : undefined}
@@ -302,7 +321,7 @@ export default async function ClinicPage({ cfg }: { cfg: ClinicPageConfig }) {
         hideWhenVisibleId={['prohramy', 'zapys']}
         labels={programs.length > 0 ? { book: 'Обрати програму' } : undefined}
       />
-      <BookingFlow programs={programs.map((p) => p.booking)} branches={bookingBranches} clinicId={cfg.id ?? ''} clinicSlug={front.clinic_slug} city="kyiv" />
+      <BookingFlow programs={programs.map((p) => p.booking)} branches={bookingBranches} clinicId={cfg.id ?? ''} clinicSlug={front.clinic_slug} city={cfg.city ?? 'kyiv'} />
     </div>
   );
 }

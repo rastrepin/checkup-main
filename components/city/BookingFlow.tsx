@@ -308,7 +308,7 @@ export default function BookingFlow({
           clinic_slug: clinicSlug || null,
           selected_program_slug: program?.slug ?? null,
           program_name: program ? programName(program) : null,
-          price: program?.price_discount ?? null,
+          price: program?.price_discount || null,
           selected_branch_id: branchId || null,
           branch_address: branch ? branchAddress(branch) : null,
           selected_date_label: dateLabel || null,
@@ -395,7 +395,8 @@ export default function BookingFlow({
                 <>
                   <div className="text-sm font-bold text-[#0b1a24]">{programName(program)}</div>
                   {/* Закреслена ціна і «−N%» – лише коли ціна в клініці більша за ціну до сплати (lib/programs/price.ts, А.1). */}
-                  <div className="text-sm text-[#005485] font-semibold mt-0.5">
+                  {/* price_discount 0 – ціна не підтверджена клінікою (ClinicPage hidePrices): рядка ціни немає. */}
+                  {program.price_discount > 0 && <div className="text-sm text-[#005485] font-semibold mt-0.5">
                     {formatPrice(program.price_discount, currency)}
                     {(() => {
                       const disc = priceDiscount(program.price_regular, program.price_discount);
@@ -407,7 +408,7 @@ export default function BookingFlow({
                         </>
                       ) : null;
                     })()}
-                  </div>
+                  </div>}
                   <div className="text-xs text-gray-500 mt-1">
                     {(() => {
                       const live = programsComposition?.[program.slug];
@@ -448,7 +449,7 @@ export default function BookingFlow({
                           className="w-full text-left border border-gray-200 rounded-[10px] px-4 py-3 text-sm hover:border-[#005485] min-h-11"
                         >
                           <span className="font-semibold">{programName(p)}</span>
-                          <span className="text-gray-500"> · {formatPrice(p.price_discount, currency)}</span>
+                          {p.price_discount > 0 && <span className="text-gray-500"> · {formatPrice(p.price_discount, currency)}</span>}
                         </button>
                       ))}
                       <button
