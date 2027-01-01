@@ -84,7 +84,7 @@ export default function ScenarioMap({
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-[var(--radius-lg)] p-[var(--space-card)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--link)] [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">
                     <h3 className={TITLE}>{c.title}</h3>
-                    <span className={`block ${TEXT}`}>{c.text}</span>
+                    <span className={`block ${TEXT}`}>{cite(c.text)}</span>
                   </span>
                   <svg
                     className="h-5 w-5 shrink-0 text-link transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
