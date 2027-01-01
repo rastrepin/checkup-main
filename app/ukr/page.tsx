@@ -114,16 +114,24 @@ function CityPill({ href, label }: { href: string; label: string }) {
 }
 
 type NeedDoctor = { label: string; href: string; line: string | null; help: string | null };
-type NeedGroup = { need: string; specialty: string | null; doctors: NeedDoctor[]; guide: { label: string; href: string } | null };
+type NeedGroup = { category: string | null; need: string; specialty: string | null; doctors: NeedDoctor[]; guide: { label: string; href: string } | null };
 
 /** Лікарі за потребою людини (рішення Ігоря 01.01.2027): «### потреба», абзац – спеціальність, список – лікарі,
  *  абзац з одним посиланням – розділ сайту про цю потребу. owned – блоки, що належать групам (не показуються окремо). */
 function needGroups(section: CityMdSection | undefined) {
   const groups: NeedGroup[] = [];
   const owned = new Set<unknown>();
+  let category: string | null = null;
   for (const b of resolvedBlocks(section)) {
+    // «Група: Жінкам» – перший рівень над потребами (Ігор 01.01.2027).
+    const cat = b.type === 'p' ? /^Група:\s*(.+)$/.exec(inlineText(b.content).trim()) : null;
+    if (cat) {
+      category = cat[1].trim();
+      owned.add(b);
+      continue;
+    }
     if (b.type === 'h3') {
-      groups.push({ need: inlineText(b.content).trim(), specialty: null, doctors: [], guide: null });
+      groups.push({ category, need: inlineText(b.content).trim(), specialty: null, doctors: [], guide: null });
       owned.add(b);
       continue;
     }
@@ -174,13 +182,35 @@ function doctorsWord(n: number) {
 
 /** Акордеон напрямків – розмітка як у ClinicDoctorsBySpecialty (ui-kit §6.12а): рядок <details>, лікарі в HTML завжди. */
 function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: string | null }) {
+  const cats: { name: string | null; groups: NeedGroup[] }[] = [];
+  for (const g of groups) {
+    const last = cats[cats.length - 1];
+    if (last && last.name === g.category) last.groups.push(g);
+    else cats.push({ name: g.category, groups: [g] });
+  }
+  if (cats.length === 1 && cats[0].name === null) return <NeedRows groups={groups} helpLabel={helpLabel} needTag="h3" />;
+  // Три рівні, як у маршруті: група (рамка) → потреба (рядок) → лікарі (відкрита картка).
   return (
-    <div className="mt-6 border-t border-section-border">
+    <div className="mt-6 space-y-5">
+      {cats.map((c) => (
+        <div key={c.name ?? ''} className="rounded-[var(--radius-lg)] border border-section-border px-4 md:px-6 pt-4">
+          {c.name && <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{c.name}</h3>}
+          <NeedRows groups={c.groups} helpLabel={helpLabel} needTag="h4" last />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NeedRows({ groups, helpLabel, needTag, last = false }: { groups: NeedGroup[]; helpLabel: string | null; needTag: 'h3' | 'h4'; last?: boolean }) {
+  const Need = needTag;
+  return (
+    <div className={last ? 'mt-2 [&>details:last-child]:border-b-0' : 'mt-6 border-t border-section-border'}>
       {groups.map((g) => (
         <details key={g.need} className="group border-b border-section-border">
           <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer min-h-14 py-3 flex items-center gap-3">
             <span className="flex-1 min-w-0">
-              <h3 className="text-[17px] font-bold text-ink leading-snug">{g.need}</h3>
+              <Need className="text-[17px] font-bold text-ink leading-snug">{g.need}</Need>
               {g.specialty && <span className="block text-[14px] text-text-secondary leading-snug">{g.specialty}</span>}
             </span>
             {/* Кількість – лише коли лікарів 2 і більше (як на сторінках клінік, Ігор 21.12). */}
