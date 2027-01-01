@@ -34,9 +34,6 @@ export const TILDA_HUBS: readonly TildaHubEntry[] = [
   { key: 'kolonoskopiya--odesa', path: '/ukr/kolonoskopiya/odesa', kind: 'colonoscopy', dbCity: 'odesa', headerCity: 'odesa' },
   { key: 'kolonoskopiya--poltava', path: '/ukr/kolonoskopiya/poltava', kind: 'colonoscopy', dbCity: 'poltava', headerCity: 'poltava' },
   { key: 'screening--kolonoskopiya', path: '/ukr/screening/kolonoskopiya', kind: 'colonoscopy-guide', dbCity: null, headerCity: null },
-  { key: 'perevirka-zoru--kiev', path: '/ukr/perevirka-zoru/kiev', kind: 'vision', dbCity: 'kyiv', headerCity: 'kiev' },
-  { key: 'perevirka-zoru--lviv', path: '/ukr/perevirka-zoru/lviv', kind: 'vision', dbCity: 'lviv', headerCity: 'lviv' },
-  { key: 'perevirka-zoru--kharkiv', path: '/ukr/perevirka-zoru/kharkiv', kind: 'vision', dbCity: 'kharkiv', headerCity: 'kharkiv' },
 ];
 
 export function tildaHub(key: string): TildaHubEntry {
