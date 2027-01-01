@@ -177,7 +177,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <ServiceMore cite={cite} more={S.signs.more} />
           {S.signs.list.length > 0 && <CheckList items={S.signs.list.map((l, i) => <Fragment key={i}>{cite(l)}</Fragment>)} />}
           {plain('signs').map((i) => <ServiceSubsection cite={cite} key={i.title} item={i} />)}
-          {urgent && <ServiceDangerBlock cite={cite} title={itemTitle(urgent.title)} item={urgent} />}
+          {urgent && <ServiceDangerBlock cite={cite} title={itemTitle(urgent.title)} item={urgent} collapsed={front.urgent_collapsed === 'так'} />}
         </Section>
 
         {route && (
@@ -238,6 +238,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
               priceNone={offersFront.price_none}
               methodLabel={offersFront.method_label}
               anesthesiaLabel={offersFront.anesthesia_label}
+              visitLabel={offersFront.visit_label}
               overviewTitle={offersFront.overview_title}
               plan={plan}
             />
@@ -344,7 +345,7 @@ export default async function ServiceHubPage({ service }: { service: string }) {
           <ClinicSectionHeading>{S.after.title}</ClinicSectionHeading>
           <ServiceParagraphs cite={cite} items={S.after.paragraphs} />
           <ServiceMore cite={cite} more={S.after.more} />
-          {urgentAfter && <ServiceDangerBlock cite={cite} title={itemTitle(urgentAfter.title)} item={urgentAfter} />}
+          {urgentAfter && <ServiceDangerBlock cite={cite} title={itemTitle(urgentAfter.title)} item={urgentAfter} collapsed={front.urgent_collapsed === 'так'} />}
           {related && <RelatedLink {...related} />}
         </Section>
 

@@ -27,6 +27,8 @@ interface Props {
   methodLabel?: string;
   /** Назва рядка другої ціни (offers.md, anesthesia_label); немає – рядка немає. */
   anesthesiaLabel?: string;
+  /** Назва рядка ціни огляду лікаря (offers.md, visit_label); за замовчуванням – дерматолог, як у хабах родимок. */
+  visitLabel?: string;
   /** Заголовок огляду цін до вибору міста (offers.md, overview_title); немає – огляду немає. */
   overviewTitle?: string;
   /** Хаб-план (hub.md, «## scenarios:»): сценарії і бюджет замість цін. Тоді склад має бути в кожної клініки. */
@@ -42,6 +44,7 @@ export default function ServiceOffers({
   priceNone = 'після огляду',
   methodLabel = 'Спосіб',
   anesthesiaLabel,
+  visitLabel = 'Огляд дерматолога',
   overviewTitle,
   plan,
 }: Props) {
@@ -94,7 +97,7 @@ export default function ServiceOffers({
           {checkLabel && (o.check || !o.visitDermoscopy) && (
             <OfferRow label={checkLabel} value={o.check ?? 'уточнюйте'} strong={o.check !== null} />
           )}
-          {o.visit && <OfferRow label="Огляд дерматолога" value={o.visit} strong />}
+          {o.visit && <OfferRow label={visitLabel} value={o.visit} strong />}
           {o.visitDermoscopy && <OfferRow label="Огляд з дерматоскопією" value={o.visitDermoscopy} strong />}
         </dl>
       )}
