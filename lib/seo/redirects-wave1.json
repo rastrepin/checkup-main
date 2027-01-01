@@ -1278,5 +1278,13 @@
     "city": "khmelnytskyi",
     "match": "path",
     "note": "Російська сторінка міста на Tilda → українська (рішення Ігоря 01.01.2027, питання 32: ru-версія лише для Одеси, Дніпра, Миколаєва, Запоріжжя)"
+  },
+  {
+    "source": "/ru/female-checkup/vinnytsia/tproduct/822533637-113058174941-schorchnii-chek-ap-dlya-zhnok-do-45-v-me",
+    "destination": "/ukr/female-checkup/vinnytsia",
+    "class": "tproduct-program",
+    "city": "vinnytsia",
+    "match": "tproduct-id",
+    "note": "Російська картка програми MED OK (жіночий чекап до 45) → українська жіноча сторінка Вінниці (Ігор 01.01, питання 32)"
   }
 ]
