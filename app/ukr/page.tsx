@@ -193,7 +193,7 @@ function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: 
   return (
     <div className="mt-6 space-y-5">
       {cats.map((c) => (
-        <div key={c.name ?? ''} className="rounded-[var(--radius-lg)] border border-section-border px-3 md:px-6 pt-4">
+        <div key={c.name ?? ''} className="rounded-[var(--radius-lg)] border border-section-border px-3 md:px-4 pt-4">
           {c.name && <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{c.name}</h3>}
           <NeedRows groups={c.groups} helpLabel={helpLabel} needTag="h4" last />
         </div>
