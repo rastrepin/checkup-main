@@ -1358,5 +1358,157 @@
     "city": "khmelnytskyi",
     "match": "tproduct-id",
     "note": "Картка лікаря Слюсарь Валентина Анатоліївна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути)"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-853697575861-koval-rina-ruslanvna",
+    "destination": "/ukr/doctors/koval-iryna",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Коваль Ірина Русланівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-264102801211-gora-olga-vanvna",
+    "destination": "/ukr/doctors/hora-olha",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гора Ольга Іванівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-890973462651-dzoba-lyudmila-olegvna",
+    "destination": "/ukr/doctors/dzoba-liudmyla",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дзьоба Людмила Олегівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-307454704871-karpenko-valentina-petrvna",
+    "destination": "/ukr/doctors/karpenko-valentyna",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Карпенко Валентина Петрівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-194598730251-banas-olga-sergvna",
+    "destination": "/ukr/doctors/banas-olha",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Банас Ольга Сергіївна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-670264460351-broyak-bogdana-leondvna",
+    "destination": "/ukr/doctors/broiak-bohdana",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Брояк Богдана Леонідівна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-973211721761-senyuk-larisa-sergvna",
+    "destination": "/ukr/doctors/seniuk-larysa",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Сенюк Лариса Сергіївна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-214897085001-vasilenko-krisyuk-katerina-mikolavna",
+    "destination": "/ukr/doctors/vasylenko-krysiuk-kateryna",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Василенко-Крисюк Катерина Миколаївна, ПрофіМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-839231003971-palagnyuk-boris-leondovich",
+    "destination": "/ukr/doctors/palahniuk-borys",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Палагнюк Борис Леонідович, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-941000802031-goncharuk-oksana-anatolvna",
+    "destination": "/ukr/doctors/honcharuk-oksana",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Гончарук Оксана Анатоліївна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-940619225701-onufrichuk-yuri-petrovich",
+    "destination": "/ukr/doctors/onufriichuk-yurii",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Онуфрійчук Юрій Петрович, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-929621417491-devyatkna-margarita-volodimirvna",
+    "destination": "/ukr/doctors/deviatkina-marharyta",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дев’яткіна Маргарита Володимирівна, БоМед – стара картка Tilda → сторінка лікаря (Ігор 23.12, типова сторінка); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/profimed/tproduct/521819714-467416672791-yatsyuk-oleksandr-mikolaiovich",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Яцюк Олександр Миколайович, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-540988600681-zhadan-mikola-mikolaiovich",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Жадан Микола Миколайович, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-893336812791-dyak-alna-vyacheslavvna",
+    "destination": "/ukr/profimed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Дяк Аліна Вячеславівна, ПрофіМед – лікаря немає на сайті клініки (profimed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-346389807541-rizhak-anna-vladislavvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Рижак Анна Владиславівна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/female-checkup/khmelnytskyi/tproduct/653467742-365778739351-troparchuk-miroslava-olegvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Тропарчук Мирослава Олегівна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-456331882211-kopanva-natalya-vtalvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Копанєва Наталія Віталіївна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
+  },
+  {
+    "source": "/ukr/bomed/tproduct/727878494-358690719801-slyusar-valentina-anatolvna",
+    "destination": "/ukr/bomed",
+    "class": "tproduct-doctor",
+    "city": "khmelnytskyi",
+    "match": "tproduct-id",
+    "note": "Картка лікаря Слюсарь Валентина Анатоліївна, БоМед – лікаря немає на сайті клініки (www.bomed.com.ua, 23.12) → сторінка клініки (Ігор 24.12: таких лікарів на платформі не має бути); друга адреса тієї самої картки"
   }
 ]
