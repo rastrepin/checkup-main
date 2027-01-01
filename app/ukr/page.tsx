@@ -193,7 +193,9 @@ function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: 
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <ul className="pb-3 space-y-1">
+          {/* Відкрита картка – окрема рамка, щоб лікарі не зливалися з рядками напрямків (Ігор 01.01.2027). */}
+          <div className="mb-4 rounded-[var(--radius-lg)] border border-border-strong px-4 py-2">
+          <ul className="space-y-1">
             {g.doctors.map((d) => (
               <li key={d.href}>
                 <a href={d.href} className="group/doc flex items-center gap-3 p-2 -mx-2 rounded-[var(--radius-lg)] hover:bg-bg-subtle">
@@ -215,12 +217,13 @@ function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: 
             ))}
           </ul>
           {g.guide && (
-            <p className="pb-4">
+            <p className="mt-2 border-t border-section-border pt-3 pb-2">
               <a href={g.guide.href} className={MD_LINK}>
                 {g.guide.label}
               </a>
             </p>
           )}
+          </div>
         </details>
       ))}
     </div>
