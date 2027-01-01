@@ -1,15 +1,11 @@
-import { Metadata } from 'next';
-import ProgramPage from '@/components/program-page/ProgramPage';
-import { maleFullThirtyForty } from '@/lib/programs/data';
+import InfoPage, { infoMetadata } from '@/components/info/InfoPage';
 
-export const revalidate = 3600;
-
-export const metadata: Metadata = {
-  title: `${maleFullThirtyForty.title}`,
-  description: maleFullThirtyForty.description,
-  robots: { index: false, follow: false }, // freeze 09.08.2026 (Ihor) — старий Program Page, поза Типом 5/5a
-};
+// Перенесено з Tilda дослівно (Ігор 01.01.2027, 279-1 А): content/info/male-first-30-40.md
+export const metadata = infoMetadata('male-first-30-40', {
+  uk: '/ukr/male-checkup/first-checkup-30-40',
+  ru: '/ru/male-checkup/first-checkup-30-40',
+});
 
 export default function Page() {
-  return <ProgramPage program={maleFullThirtyForty} basePath="male-checkup" />;
+  return <InfoPage slug="male-first-30-40" tone="dark" crumbs={[{ name: 'Check-Up Центр', href: '/ukr' }]} />;
 }

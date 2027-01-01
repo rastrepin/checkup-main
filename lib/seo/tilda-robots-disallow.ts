@@ -83,7 +83,6 @@ export const TILDA_ROBOTS_DISALLOW: string[] = [
   '/page34612388.html',
   '/ukr/konsultaciya-vracha-genetika',
   '/page32895295.html',
-  '/ukr/corporate/',
   '/page33914833.html',
   '/ukr/thanks/kharkiv',
   '/page34136813.html',

@@ -10,6 +10,7 @@ import { isApprovedRoute, normalizePath } from './approved-routes';
 //   class 'tilda-clinic-removed' – сторінка клініки, з якою не співпрацюємо, разом з картками під нею → хаб міста; міста
 //                                 без партнерів (Володимир) → головна /ukr (21.12.2026).
 //   class 'tilda-clinic-ru'     – російська сторінка клініки на Tilda → українська (23.12.2026).
+//   class 'tilda-national-page' – загальні сторінки Tilda без клінік: дублі, застарілі, ru без префікса → найближча сторінка.
 // Рішення Ігоря 07.11.2026: «старі сторінки на Тільді не чіпаємо поки не зробимо заміну для них» – правила
 // 'thematic-no-traffic' (корпоративні, перевірка зору) прибрано з JSON; клас лишився в типі на майбутнє.
 // match: 'path-and-children' – адреса і все під нею (товари тематичної сторінки йдуть разом з нею, SEO-MIGRATION §3);
@@ -23,7 +24,7 @@ import { isApprovedRoute, normalizePath } from './approved-routes';
 export interface Wave1Redirect {
   source: string;
   destination: string;
-  class: 'thematic-no-traffic' | 'tproduct-program' | 'tproduct-doctor' | 'tilda-doctor-page' | 'tilda-thematic-hub' | 'tilda-clinic-removed' | 'tilda-clinic-ru';
+  class: 'thematic-no-traffic' | 'tproduct-program' | 'tproduct-doctor' | 'tilda-doctor-page' | 'tilda-thematic-hub' | 'tilda-clinic-removed' | 'tilda-clinic-ru' | 'tilda-national-page';
   city: string;
   match: 'path-and-children' | 'path' | 'tproduct-id';
   note?: string;
