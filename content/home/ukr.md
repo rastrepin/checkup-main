@@ -84,6 +84,7 @@ H2: Чекап організму у вашому місті
 - [Суми](/ukr/sumy)
 - [Ужгород](/ukr/uzhgorod)
 - [Харків](/ukr/kharkiv)
+- [Хмельницький](/ukr/khmelnytskyi)
 - [Черкаси](/ukr/cherkasy)
 - [Чернігів](/ukr/chernigiv)
 
