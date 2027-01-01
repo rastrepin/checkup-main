@@ -1,7 +1,8 @@
 import type { ClinicSection } from '@/lib/clinics/content';
 
 // Карта сценаріїв хабу послуги: «## map: Заголовок» у hub.md, стоїть одразу під hero. Перший абзац – вступ.
-//   «### start: …» – з чим людина прийшла: перелік варіантів, абзац під ним – примітка;
+//   «### start: …» – з чим людина прийшла: перелік варіантів, абзац – примітка під ним;
+//     абзац, що починається з «Телефонуйте 103», має вигляд застереження;
 //   «### step: …» – крок до розвилки: один абзац;
 //   «### turn: …» – крок, на якому видно сценарій: абзац і фраза про розвилку;
 //   «### case: …» – сценарій: один видимий абзац, рядки «- назва: текст» – розкриття;
@@ -11,7 +12,7 @@ import type { ClinicSection } from '@/lib/clinics/content';
 export interface ScenarioMapData {
   title: string;
   intro: string[];
-  starts: { title: string; options: string[]; notes: string[] }[];
+  starts: { title: string; urgent: string[]; options: string[]; notes: string[] }[];
   steps: { title: string; text: string }[];
   turn: { title: string; text: string; question: string };
   cases: { title: string; text: string; details: [string, string][] }[];
@@ -43,7 +44,8 @@ export function parseScenarioMap(section: ClinicSection): ScenarioMapData {
     if (kind !== 'case') need(details.length === 0, 'рядок «назва: текст» можливий лише в case');
     if (kind === 'start') {
       need(list.length > 0, 'немає варіантів');
-      map.starts.push({ title, options: list, notes: paragraphs });
+      const isUrgent = (p: string) => p.startsWith('Телефонуйте 103');
+      map.starts.push({ title, urgent: paragraphs.filter(isUrgent), options: list, notes: paragraphs.filter((p) => !isUrgent(p)) });
     } else if (kind === 'step') map.steps.push({ title, text: paragraphs[0] });
     else if (kind === 'turn') map.turn = { title, text: paragraphs[0], question: paragraphs[1] };
     else if (kind === 'case') {

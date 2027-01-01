@@ -28,7 +28,7 @@ import { SITE_URL } from '@/lib/seo/approved-routes';
 
 // Хаб послуги без міста (SEO-INTENT-MAP §2 «метод без міста»; формат – lib/services/content.ts).
 // Тексти – content/services/<послуга>/hub.md, ціни і клініки – offers.md, джерела – common.md.
-// Необов'язкові розділи (ui-kit §6.17): map, prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
+// Необов'язкові розділи (ui-kit §6.17): map, what, prep, process, results, risks, alternatives, розвилки маршруту – є в hub.md, тоді є й на сторінці.
 
 const OFFERS_ID = 'kliniky';
 const MAP_ID = 'stsenarii';
@@ -171,8 +171,21 @@ export default async function ServiceHubPage({ service }: { service: string }) {
         />
 
         {map && (
-          <Section tone="muted" id={MAP_ID}>
-            <ScenarioMap map={map} startLabel={front.map_start} cite={cite} />
+          <Section tone="white" id={MAP_ID}>
+            <ScenarioMap
+              map={map}
+              startLabel={front.map_start}
+              results={S.results && { title: S.results.title, href: '#rezultaty' }}
+              cite={cite}
+            />
+          </Section>
+        )}
+
+        {S.what && (
+          <Section tone="muted" width="read" id="shcho-tse">
+            <ClinicSectionHeading>{S.what.title}</ClinicSectionHeading>
+            <ServiceParagraphs cite={cite} items={S.what.paragraphs} />
+            <ServiceMore cite={cite} more={S.what.more} />
           </Section>
         )}
 

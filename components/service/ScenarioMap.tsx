@@ -14,7 +14,19 @@ const LINE = 'bg-[var(--border-strong)]';
 
 const Connector = () => <div aria-hidden="true" className={`mx-auto h-8 w-0.5 ${LINE}`} />;
 
-export default function ScenarioMap({ map, startLabel, cite }: { map: ScenarioMapData; startLabel: string; cite: Cite }) {
+export default function ScenarioMap({
+  map,
+  startLabel,
+  results,
+  cite,
+}: {
+  map: ScenarioMapData;
+  startLabel: string;
+  /** Розділ результатів: його назва в лапках у завершенні карти стає посиланням. */
+  results?: { title: string; href: string };
+  cite: Cite;
+}) {
+  const [endBefore, endAfter] = results ? map.end.text.split(`«${results.title}»`) : [map.end.text];
   return (
     <>
       <ClinicSectionHeading>{map.title}</ClinicSectionHeading>
@@ -30,6 +42,9 @@ export default function ScenarioMap({ map, startLabel, cite }: { map: ScenarioMa
                 <li key={o} className="rounded-[var(--radius-md)] bg-[var(--brand-primary-soft)] px-3 py-2.5 text-[15px] leading-snug">{cite(o)}</li>
               ))}
             </ul>
+            {s.urgent.map((u) => (
+              <p key={u} className="mt-3 rounded-[var(--radius-md)] bg-[var(--danger-bg)] px-3 py-2.5 text-[15px] leading-relaxed text-[var(--danger-text)]">{cite(u)}</p>
+            ))}
             {s.notes.map((n) => <p key={n} className="mt-3 text-[15px] leading-relaxed text-text-secondary">{cite(n)}</p>)}
           </div>
         ))}
@@ -46,7 +61,7 @@ export default function ScenarioMap({ map, startLabel, cite }: { map: ScenarioMa
           </Fragment>
         ))}
         <Connector />
-        <div className="rounded-[var(--radius-lg)] bg-brand-primary p-[var(--space-card)] text-brand-primary-text">
+        <div className="rounded-[var(--radius-lg)] bg-brand-primary p-[var(--space-card)] text-brand-primary-text [&_a]:text-current">
           <h3 className={TITLE}>{map.turn.title}</h3>
           <p className="mt-1 text-[15px] leading-relaxed">{cite(map.turn.text)}</p>
           <p className="mt-3 border-t border-current/30 pt-3 font-semibold leading-snug">{cite(map.turn.question)}</p>
@@ -98,7 +113,11 @@ export default function ScenarioMap({ map, startLabel, cite }: { map: ScenarioMa
 
       <div className="mt-6 rounded-[var(--radius-lg)] bg-[var(--brand-primary-soft)] p-[var(--space-card)] lg:text-center">
         <h3 className={TITLE}>{map.end.title}</h3>
-        <p className={TEXT}>{cite(map.end.text)}</p>
+        <p className={TEXT}>
+          {cite(endBefore)}
+          {endAfter !== undefined && <a href={results?.href} className="text-link underline">«{results?.title}»</a>}
+          {endAfter && cite(endAfter)}
+        </p>
       </div>
     </>
   );
