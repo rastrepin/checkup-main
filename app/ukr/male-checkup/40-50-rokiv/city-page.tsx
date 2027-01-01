@@ -303,7 +303,10 @@ export default async function MaleAge4050CityPage({ citySlug, lang = 'uk' }: { c
               >
                 {tx('Чекап для чоловіків 40–50 років – що перевіряти і де пройти в ')}{city.loc}
               </h1>
-              <p className="text-lg text-gray-700 leading-relaxed mt-2">{tx('Сторінка для чоловіків 40–50 років без скарг. Спочатку перелік за клінічними настановами, потім готова програма клініки в ')}{city.loc}.</p>
+              {/* Лід обіцяє готову програму клініки: у місті без програм його немає. */}
+              {!city.noClinicPrograms && (
+                <p className="text-lg text-gray-700 leading-relaxed mt-2">{tx('Сторінка для чоловіків 40–50 років без скарг. Спочатку перелік за клінічними настановами, потім готова програма клініки в ')}{city.loc}.</p>
+              )}
               {/* Hero без якорів (age-page-zones v0.7.1 §2, ui-kit §5.6). */}
               {/* Аудит Ужгорода S1 №2: медичне застереження під лідом, ui-kit §5.3. */}
               <p className="text-sm text-gray-600 leading-relaxed mt-4">{tx(HERO_DISCLAIMER)}</p>

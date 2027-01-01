@@ -157,11 +157,12 @@ export function countForAge(catalog: GenderCatalog, seg: AgeSegment): number {
 }
 
 /** Клініки міста мають програми для статі (каталог сторінки статі не порожній), але жодної саме для цього віку.
- *  Обидва каталоги порожні – даних немає (напр. база недоступна), тоді false. */
+ *  Обидва каталоги порожні – даних немає (напр. база недоступна), тоді false; виняток – місто без програм узагалі
+ *  (city.noClinicPrograms). */
 export async function noProgramsForAge(city: CheckupCity, gender: PlanGender, seg: AgeSegment): Promise<boolean> {
   const age = await fetchGenderCatalog(city, gender);
   if (age.programs.some((p) => p.ageGroup && programMatchesAge(p.ageGroup, seg))) return false;
-  return (await fetchGenderCatalog(city, gender, 'hub')).programs.length > 0;
+  return Boolean(city.noClinicPrograms) || (await fetchGenderCatalog(city, gender, 'hub')).programs.length > 0;
 }
 
 export { CATALOG_AGES };
