@@ -54,6 +54,10 @@ export interface CheckupCity {
   /** Вікові сторінки: картки всіх програм першої клініки (до 3 разом), а не лише першої. Немає – одна програма першої клініки.
    *  Ігор 15.12: Львів (Symbiotyka, 3–5 програм на вік). Інші міста – окремим рішенням. */
   ageAllClinicOffers?: boolean;
+  /** Клініки міста не мають власних програм чекапу з ціною: на сторінках лише «Мій план». Вікові – без розділу програм
+   *  замість «Дані про програму … недоступні», meta хабу – без «програма клініки». Програма з'явилась у базі – її картка
+   *  показується; тоді прибрати прапорець. Житомир, Умань (01.01.2027). */
+  noClinicPrograms?: boolean;
   /** Вікові сторінки: картки всіх клінік (ageClinicSlugs) і всіх їхніх програм, без межі MAX_AGE_CARDS.
    *  Ігор 19.12 «1Б»: Київ – усі клініки 1 етапу списком. Інші міста – межа 3 картки, як було. */
   ageCardsUnlimited?: boolean;
@@ -292,6 +296,55 @@ export const CHECKUP_CITIES: Record<string, CheckupCity> = {
     otherServices: {},
     contentDir: 'city-template',
     // RU-сторінки Львова в sitemap Tilda немає (14.12.2026).
+    ruSlug: null,
+  },
+  // Хмельницький, Житомир, Умань (Ігор 01.01.2027, питання 30 «А»): клініки зі сторінок Tilda. «Повне» і «Регулярне»
+  // обстеження Tilda не переносимо (їх замінює «Мій план»); програми – лише власні з сайту клініки.
+  // Хмельницький: програми має БоМед (bomed.com.ua), тому він перший; ПрофіМед – «Мій план»; Призма ОН цін не публікує –
+  // лише картка на хабі. Сторінки БоМеду і ПрофіМеду – в коді (01.01.2027), /ukr/prizmaon поки на Tilda, адреси ті самі.
+  khmelnytskyi: {
+    slug: 'khmelnytskyi',
+    name: 'Хмельницький',
+    loc: 'Хмельницькому',
+    inCity: 'у Хмельницькому',
+    clinicSlug: 'bomed',
+    ageClinicSlugs: ['bomed', 'profimed'],
+    ageAllClinicOffers: true,
+    clinics: [
+      { slug: 'bomed', tildaPath: '/ukr/bomed', shortName: 'БоМед', pagePath: '/ukr/bomed' },
+      { slug: 'profimed', tildaPath: '/ukr/profimed', shortName: 'ПрофіМед', pagePath: '/ukr/profimed' },
+      { slug: 'prizmaon', tildaPath: '/ukr/prizmaon', shortName: 'Призма ОН', pagePath: '/ukr/prizmaon' },
+    ],
+    otherServices: {},
+    contentDir: 'city-template',
+    // /ru/khmelnytskyi – 301 на українську після запуску (Ігор 01.01, питання 32); робить штаб міграції.
+    ruSlug: null,
+  },
+  // Житомир: Медібор. Склад чекапів на medibor.com є, цін немає – програм у базі немає, лише «Мій план».
+  // Окремої сторінки клініки на Tilda немає – запасна адреса хаб міста.
+  zhytomyr: {
+    slug: 'zhytomyr',
+    name: 'Житомир',
+    loc: 'Житомирі',
+    inCity: 'у Житомирі',
+    clinicSlug: 'medibor-zhytomyr',
+    noClinicPrograms: true,
+    clinics: [{ slug: 'medibor-zhytomyr', tildaPath: '/ukr/zhytomyr', shortName: 'Медібор' }],
+    otherServices: {},
+    contentDir: 'city-template',
+    ruSlug: null,
+  },
+  // Умань: Оксфорд Медікал Умань. Власних чекапів і цін на аналізи клініка на сайті не публікує – лише «Мій план».
+  uman: {
+    slug: 'uman',
+    name: 'Умань',
+    loc: 'Умані',
+    inCity: 'в Умані',
+    clinicSlug: 'oxfordmed-uman',
+    noClinicPrograms: true,
+    clinics: [{ slug: 'oxfordmed-uman', tildaPath: '/ukr/uman', shortName: 'Оксфорд Медікал' }],
+    otherServices: {},
+    contentDir: 'city-template',
     ruSlug: null,
   },
   // Київ (19.12.2026): 1 етап – DENIS, R+, Mediland, Медіан Поділ і Троєщина, Клініка Дубровського (Ігор 19.12).

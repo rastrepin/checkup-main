@@ -151,6 +151,7 @@ const nextConfig: NextConfig = {
     // Сторінки лікарів читають content/doctors/{slug}.md (lib/doctors/content.ts).
     '/ukr/doctors/*': ['./content/doctors/*.md'],
     '/ukr/fajna-clinic': ['./content/clinics/*'],
+    '/ukr/status': ['./content/clinics/*'],
     '/ukr/dubrovskyi': ['./content/clinics/*'],
     '/ukr/impulsemedical': ['./content/clinics/*'],
     '/ukr/healthyandhappy': ['./content/clinics/*'],
@@ -167,6 +168,8 @@ const nextConfig: NextConfig = {
     '/ukr/medicalcenterup': ['./content/clinics/*'],
     '/ukr/experthospital': ['./content/clinics/*'],
     '/ukr/medok': ['./content/clinics/*'],
+    '/ukr/profimed': ['./content/clinics/*'],
+    '/ukr/bomed': ['./content/clinics/*'],
     // RU-версії Києва (/kiev, /female-checkup/kiev, /male-checkup/kiev), Харкова (…/kharkov), Черкас, Кропивницького, Чернігова – content/city-template/*.ru.md.
     '/kiev': ['./content/city-template/*.md'],
     '/kharkov': ['./content/city-template/*.md'],

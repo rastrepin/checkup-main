@@ -178,6 +178,31 @@ export const HEADER_NAV: Record<string, HeaderNav> = {
       ABOUT,
     ],
   },
+  // Хмельницький, Житомир, Умань (01.01.2027) – як Вінниця. «Дітям», «Материнство», «Сертифікат» лишаються на Tilda.
+  khmelnytskyi: {
+    logoHref: '/ukr/khmelnytskyi',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/khmelnytskyi', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/khmelnytskyi', section: 'female' },
+      ABOUT,
+    ],
+  },
+  zhytomyr: {
+    logoHref: '/ukr/zhytomyr',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/zhytomyr', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/zhytomyr', section: 'female' },
+      ABOUT,
+    ],
+  },
+  uman: {
+    logoHref: '/ukr/uman',
+    items: [
+      { label: 'Чоловікам', href: '/ukr/male-checkup/uman', section: 'male' },
+      { label: 'Жінкам', href: '/ukr/female-checkup/uman', section: 'female' },
+      ABOUT,
+    ],
+  },
 };
 
 /** Варіант без міста (сторінки /ukr/screening/...): лише «Про сервіс», логотип веде на /ukr. */
