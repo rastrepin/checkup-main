@@ -7,6 +7,7 @@
 // з правила суми), price (сума), variant = 2, entry_point, філія, бажаний день. Назви плану, прибраних рядків і
 // факторів ризику в заявці немає (PLATFORM-LINE 7.1).
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredMark, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useRef, useState } from 'react';
@@ -61,6 +62,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   // Російська сторінка (Харків) лишається зі своїм текстом: клінік цього режиму там немає.
   const emailClinic = lang === 'uk' ? emailLeadClinic(request.clinicSlug) : null;
   const [error, setError] = useState<string | null>(null);
+  const { attempted, check } = useAttempt();
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -77,10 +79,13 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const branch = request.branches.find((b) => b.id === branchId) ?? null;
   const digits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(request.clinicSlug);
-  const canSubmit = isNameValid(name, request.clinicSlug) && digits.length >= 12 && consent && !submitting;
+  const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, request.clinicSlug), id: 'pb-name' };
+  const phoneField: FieldState = { field: 'phone', ok: digits.length >= 12, id: 'pb-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: 'pb-consent' };
+  const fields = [nameField, phoneField, consentField];
 
   const submit = async () => {
-    if (!canSubmit || website !== '') return;
+    if (submitting || !check(fields) || website !== '') return;
     setSubmitting(true);
     setError(null);
     try {
@@ -192,15 +197,17 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
               </>
             ) : (
               <>
+                <RequiredNote lang={lang} className="mb-4" />
                 <div className="mb-4">
-                  <label htmlFor="pb-name" className={label}>{fullNameRequired ? FULL_NAME_LABEL : T.name}</label>
-                  <input id="pb-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={field} />
+                  <label htmlFor="pb-name" className={label}>{fullNameRequired ? FULL_NAME_LABEL : T.name}<RequiredMark /></label>
+                  <input {...invalidProps(attempted, nameField)} type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={`${field} ${INVALID}`} />
+                  <FieldError attempted={attempted} f={nameField} lang={lang} />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
                 <div className="mb-4">
-                  <label htmlFor="pb-phone" className={label}>{T.phone}</label>
+                  <label htmlFor="pb-phone" className={label}>{T.phone}<RequiredMark /></label>
                   <input
-                    id="pb-phone"
+                    {...invalidProps(attempted, phoneField)}
                     type="tel"
                     value={phone}
                     onChange={(e) => {
@@ -211,8 +218,9 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                     placeholder="+38 0__ ___ __ __"
                     autoComplete="tel"
                     inputMode="tel"
-                    className={field}
+                    className={`${field} ${INVALID}`}
                   />
+                  <FieldError attempted={attempted} f={phoneField} lang={lang} filled={phone !== ''} />
                 </div>
                 <input
                   type="text"
@@ -243,20 +251,22 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                   </div>
                 </fieldset>
                 <label className="flex items-start gap-3 mb-5 cursor-pointer">
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
+                  <input {...invalidProps(attempted, consentField)} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-text-secondary">
                     {emailClinic ? emailLeadConsent(emailClinic) : T.consentBefore}{' '}
                     <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
                       {T.consentLink}
                     </a>
+                    <FieldError attempted={attempted} f={consentField} lang={lang} />
                   </span>
                 </label>
+                <MissingSummary attempted={attempted} fields={fields} lang={lang} />
                 {error && (
                   <p role="alert" className="text-sm text-[var(--danger)] mb-3">
                     {error}
                   </p>
                 )}
-                <button type="button" onClick={submit} disabled={!canSubmit} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
+                <button type="button" onClick={submit} disabled={submitting} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
                   {submitting ? T.submitting : T.submit}
                 </button>
                 <button type="button" onClick={() => setStep(1)} className="mt-3 w-full min-h-11 text-sm font-semibold text-link underline">
