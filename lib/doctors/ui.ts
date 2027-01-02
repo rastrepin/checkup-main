@@ -183,6 +183,7 @@ const RU: DoctorUi = {
     doctorLabel: 'Врач',
     serviceLabel: 'Услуга',
     formatLabel: 'Формат',
+    formLang: 'ru',
     nameLabel: 'Имя',
     phoneLabel: 'Номер для мессенджера',
     messengerLabel: 'Мессенджер',

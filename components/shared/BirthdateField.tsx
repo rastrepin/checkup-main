@@ -5,6 +5,7 @@
 // Класи поля й підпису передає форма, щоб поле виглядало як сусідні.
 
 import { isBirthdateValid } from '@/lib/clinics/booking-name-rule';
+import { INVALID, RequiredMark } from '@/components/shared/formMissing';
 
 export function BirthdateField({
   id,
@@ -12,19 +13,23 @@ export function BirthdateField({
   onChange,
   labelClassName,
   inputClassName,
+  attempted = false,
 }: {
   id: string;
   value: string;
   onChange: (value: string) => void;
   labelClassName: string;
   inputClassName: string;
+  /** Людина вже натискала «Надіслати»: порожнє поле показуємо як помилку. */
+  attempted?: boolean;
 }) {
   const today = new Date().toISOString().slice(0, 10);
-  const invalid = value !== '' && !isBirthdateValid(value);
+  const wrong = value !== '' && !isBirthdateValid(value);
+  const invalid = wrong || (attempted && value === '');
   return (
     <>
       <label htmlFor={id} className={labelClassName}>
-        Дата народження <span aria-hidden="true">*</span>
+        Дата народження<RequiredMark />
       </label>
       <input
         id={id}
@@ -33,15 +38,15 @@ export function BirthdateField({
         onChange={(e) => onChange(e.target.value)}
         min="1900-01-01"
         max={today}
-        required
         aria-required
         aria-invalid={invalid || undefined}
+        aria-describedby={`${id}-hint`}
         autoComplete="bday"
-        className={inputClassName}
+        className={`${inputClassName} ${INVALID}`}
         style={{ fontSize: 16 }}
       />
-      <p className="mt-1 text-xs text-gray-500">
-        {invalid ? 'Перевірте дату народження.' : 'Вкажіть дату народження: без неї лікарня не знайде ваш запис.'}
+      <p id={`${id}-hint`} className={`mt-1 text-xs ${invalid ? 'text-danger' : 'text-gray-500'}`}>
+        {wrong ? 'Перевірте дату народження.' : 'Вкажіть дату народження: без неї лікарня не знайде ваш запис.'}
       </p>
     </>
   );

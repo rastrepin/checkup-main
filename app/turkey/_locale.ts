@@ -121,7 +121,7 @@ const RU: TurkeyLocale = {
   lang: 'ru',
   homeHref: '/',
   texts: TURKEY_CONTENT as unknown as TurkeyTexts,
-  bookingLabels: UI_RU.BookingFlow as unknown as Partial<BookingFlowLabels>,
+  bookingLabels: { ...(UI_RU.BookingFlow as unknown as Partial<BookingFlowLabels>), formLang: 'ru' },
   bookCtaLabel: UI_RU.BookCta_label,
   fromPrice: UI_RU.AgeProgramsZone_floating.fromPrice,
   cardLabels: UI_RU.program_card,
