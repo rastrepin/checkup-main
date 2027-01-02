@@ -1,7 +1,8 @@
 'use client';
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredMark, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
-import { useMemo, useState, type FormEvent } from 'react';
+import { useId, useMemo, useState, type FormEvent } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import OfferDoctorCard from '@/components/hub-diagnosis/OfferDoctorCard';
 import {
@@ -46,11 +47,16 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
   const digits = phone.replace(/\D/g, '');
   const phoneOk = (digits.length === 12 && digits.startsWith('380')) || (digits.length === 10 && digits.startsWith('0'));
   const fullNameRequired = requiresFullName(offer.clinicSlug);
-  const valid = isNameValid(name, offer.clinicSlug) && phoneOk && consent;
+  const uid = useId();
+  const { attempted, check } = useAttempt();
+  const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, offer.clinicSlug), id: `${uid}-name` };
+  const phoneField: FieldState = { field: 'phone', ok: phoneOk, id: `${uid}-phone` };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: `${uid}-consent` };
+  const fields = [nameField, phoneField, consentField];
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!valid || loading) return;
+    if (loading || !check(fields)) return;
     setLoading(true);
     setError(false);
     try {
@@ -118,28 +124,33 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
         aria-hidden="true"
       />
 
-      <div className="mt-5 space-y-3">
+      <RequiredNote className="mt-4" />
+      <div className="mt-3 space-y-3">
         <label className="block">
-          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">{fullNameRequired ? FULL_NAME_LABEL : <>Прізвище та ім&apos;я</>}</span>
-          <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={input} />
+          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">{fullNameRequired ? FULL_NAME_LABEL : <>Прізвище та ім&apos;я</>}<RequiredMark /></span>
+          <input {...invalidProps(attempted, nameField)} type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={`${input} ${INVALID}`} />
+          <FieldError attempted={attempted} f={nameField} />
           {fullNameRequired && <span className="mt-1 block text-xs text-gray-500">{FULL_NAME_HINT}</span>}
         </label>
         <label className="block">
-          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">Телефон</span>
+          <span className="block text-[14px] font-semibold text-[#0b1a24] mb-1.5">Телефон<RequiredMark /></span>
           <input
+            {...invalidProps(attempted, phoneField)}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             required
-            className={input}
+            className={`${input} ${INVALID}`}
           />
+          <FieldError attempted={attempted} f={phoneField} filled={digits.length > 3} />
         </label>
       </div>
 
       <label className="flex items-start gap-3 mt-4 cursor-pointer">
         <input
+          {...invalidProps(attempted, consentField)}
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
@@ -150,9 +161,11 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
           <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
             {CONSENT.uk.link}
           </a>
+          <FieldError attempted={attempted} f={consentField} />
         </span>
       </label>
 
+      <div className="mt-4"><MissingSummary attempted={attempted} fields={fields} /></div>
       {error && (
         <p className="mt-4 px-3 py-2 bg-red-50 border border-red-200 rounded-[8px] text-[14px] text-red-700" role="alert">
           Не вдалося надіслати заявку. Спробуйте ще раз.
@@ -161,9 +174,9 @@ function BookingForm({ offer, hub, emergencyNote }: { offer: HubOffer; hub: stri
 
       <button
         type="submit"
-        disabled={!valid || loading}
-        className={`${FOCUS} w-full mt-5 py-4 rounded-[10px] text-[16px] font-semibold transition-colors ${
-          valid && !loading ? 'bg-[#d60242] text-white hover:bg-[#b50139] cursor-pointer' : 'bg-gray-200 text-gray-500 cursor-not-allowed'
+        disabled={loading}
+        className={`${FOCUS} w-full mt-1 py-4 rounded-[10px] text-[16px] font-semibold transition-colors ${
+          !loading ? 'bg-[#d60242] text-white hover:bg-[#b50139] cursor-pointer' : 'bg-gray-200 text-gray-500 cursor-not-allowed'
         }`}
       >
         {loading ? 'Надсилаємо' : 'Записатися'}
