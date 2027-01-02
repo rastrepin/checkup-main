@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { db } from '@/lib/supabase';
 import { compositionNamesRu } from '@/lib/i18n/age-ru';
 import type { SiteLang } from '@/lib/nav/header';
@@ -471,11 +472,19 @@ export async function fetchProgramComposition(
   return parsed ? compositionFromStored(parsed) : fromServices;
 }
 
+/** Чи є в program_services хоч один рядок. Таблиця порожня (02.01.2027, склад береться зі stored), тож без цієї
+ *  перевірки кожна програма робила запит, що нічого не повертає. Один запит на рендер; помилка – не пропускаємо. */
+const hasProgramServices = cache(async (): Promise<boolean> => {
+  const { data, error } = await (db() as any).from('program_services').select('checkup_program_id').limit(1);
+  return Boolean(error) || !data || data.length > 0;
+});
+
 async function fetchServicesComposition(
   checkupProgramId: string,
   context?: CompositionLogContext,
 ): Promise<ProgramComposition> {
   try {
+    if (!(await hasProgramServices())) return EMPTY;
     const sb = db() as any;
     const { data, error } = await sb
       .from('program_services')
