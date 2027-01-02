@@ -4,6 +4,7 @@
 // Окремо від BookingFlow: там – програма клініки з ціною і філії однієї клініки, тут – без програми й ціни,
 // а людина обирає місто, потім клініку й адресу в ньому. Маршрут заявки той самий – POST /api/leads.
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredMark, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useEffect, useRef, useState } from 'react';
 import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
@@ -70,6 +71,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const { attempted, check, reset } = useAttempt();
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -85,6 +87,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
       }
       setSourceCta(d.sourceCta);
       setState('idle');
+      reset();
       setOpen(true);
     };
     window.addEventListener(EVENT, onOpen);
@@ -119,7 +122,12 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   const cities = [...new Map(places.map((p) => [p.citySlug, p.cityName]))];
   const cityPlaces = places.filter((p) => p.citySlug === citySlug);
   const fullNameRequired = requiresFullName(place?.clinicSlug);
-  const ready = place !== null && isNameValid(name, place?.clinicSlug) && phone.replace(/\D/g, '').length >= 12 && consent && state !== 'sending';
+  const cityField: FieldState = { field: 'city', ok: citySlug !== '', id: 'sr-city' };
+  const placeField: FieldState = { field: 'place', ok: citySlug === '' || place !== null, id: 'sr-place' };
+  const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, place?.clinicSlug), id: 'sr-name' };
+  const phoneField: FieldState = { field: 'phone', ok: phone.replace(/\D/g, '').length >= 12, id: 'sr-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: 'sr-consent' };
+  const fields = [cityField, placeField, nameField, phoneField, consentField];
 
   const onCity = (slug: string) => {
     const inCity = places.filter((p) => p.citySlug === slug);
@@ -136,7 +144,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ready || !place || website !== '') return;
+    if (state === 'sending' || !check(fields) || !place || website !== '') return;
     setState('sending');
     try {
       const q = new URLSearchParams(window.location.search);
@@ -203,26 +211,28 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
           <form onSubmit={submit}>
             <p className="mt-3 mb-5 text-[15px] text-text-secondary leading-relaxed">{note}</p>
 
+            <RequiredNote className="mb-4" />
             <div className="mb-4">
-              <label htmlFor="sr-city" className={LABEL}>Місто</label>
-              <select id="sr-city" value={citySlug} onChange={(e) => onCity(e.target.value)} className={FIELD}>
+              <label htmlFor="sr-city" className={LABEL}>Місто<RequiredMark /></label>
+              <select {...invalidProps(attempted, cityField)} value={citySlug} onChange={(e) => onCity(e.target.value)} className={`${FIELD} ${INVALID}`}>
                 <option value="">Оберіть місто</option>
                 {cities.map(([slug, cityName]) => (
                   <option key={slug} value={slug}>{cityName}</option>
                 ))}
               </select>
+              <FieldError attempted={attempted} f={cityField} />
             </div>
 
             {cityPlaces.length > 0 && (
               <fieldset className="mb-4">
-                <legend className={LABEL}>Клініка й адреса</legend>
+                <legend className={LABEL}>Клініка й адреса<RequiredMark /></legend>
                 <div className="flex flex-col gap-2">
-                  {cityPlaces.map((p) => (
+                  {cityPlaces.map((p, i) => (
                     <label
                       key={p.key}
                       className={`flex items-start gap-3 min-h-12 px-4 py-3 rounded-[var(--radius-md)] border cursor-pointer ${placeKey === p.key ? 'border-brand-primary bg-brand-primary-soft' : 'border-[var(--border-strong)]'}`}
                     >
-                      <input type="radio" name="sr-place" value={p.key} checked={placeKey === p.key} onChange={() => setPlaceKey(p.key)} className="mt-0.5 w-5 h-5 shrink-0" />
+                      <input {...(i === 0 ? invalidProps(attempted, placeField) : {})} type="radio" name="sr-place" value={p.key} checked={placeKey === p.key} onChange={() => setPlaceKey(p.key)} className="mt-0.5 w-5 h-5 shrink-0" />
                       <span className="min-w-0">
                         <span className="block text-[16px] font-semibold text-ink">{p.clinicName}</span>
                         <span className="block text-[14px] text-text-secondary">{p.address}</span>
@@ -230,18 +240,21 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
                     </label>
                   ))}
                 </div>
+                <FieldError attempted={attempted} f={placeField} />
               </fieldset>
             )}
 
             <div className="mb-4">
-              <label htmlFor="sr-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : <>Ім&apos;я</>}</label>
-              <input id="sr-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} />
+              <label htmlFor="sr-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : <>Ім&apos;я</>}<RequiredMark /></label>
+              <input {...invalidProps(attempted, nameField)} type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={`${FIELD} ${INVALID}`} />
+              <FieldError attempted={attempted} f={nameField} />
               {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
 
             <div className="mb-4">
-              <label htmlFor="sr-phone" className={LABEL}>Телефон</label>
-              <input id="sr-phone" type="tel" inputMode="tel" value={phone} onChange={(e) => onPhone(e.target.value)} placeholder="+38 0__ ___ __ __" autoComplete="tel" className={FIELD} />
+              <label htmlFor="sr-phone" className={LABEL}>Телефон<RequiredMark /></label>
+              <input {...invalidProps(attempted, phoneField)} type="tel" inputMode="tel" value={phone} onChange={(e) => onPhone(e.target.value)} placeholder="+38 0__ ___ __ __" autoComplete="tel" className={`${FIELD} ${INVALID}`} />
+              <FieldError attempted={attempted} f={phoneField} filled={phone !== ''} />
             </div>
 
             <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 w-0" />
@@ -264,18 +277,20 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             </fieldset>
 
             <label className="flex items-start gap-3 mb-5 py-1 cursor-pointer">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0" />
+              <input {...invalidProps(attempted, consentField)} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0" />
               <span className="text-[14px] text-text-secondary">
                 {CONSENT.uk.before}{' '}
                 <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-link underline">
                   {CONSENT.uk.link}
                 </a>
+                <FieldError attempted={attempted} f={consentField} />
               </span>
             </label>
 
+            <MissingSummary attempted={attempted} fields={fields} />
             {state === 'error' && <p role="alert" className="mb-3 text-[15px] text-[var(--danger-text)]">Не вдалося надіслати. Спробуйте ще раз.</p>}
 
-            <button type="submit" disabled={!ready} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
+            <button type="submit" disabled={state === 'sending'} className={`${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
               {state === 'sending' ? 'Надсилаємо…' : 'Залишити заявку'}
             </button>
           </form>

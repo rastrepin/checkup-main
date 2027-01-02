@@ -11,6 +11,7 @@
 // (рядок clinics.slug = 'doctors-consult', LEADS-TRANSPORT-STANDARD §5); program_name – «Консультація: {ПІБ}»;
 // формат – у city (slug) і branch_address (місто, клініка, адреса). entry_point = 'page'.
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredMark, RequiredNote, INVALID, type FieldState, type FormLang } from '@/components/shared/formMissing';
 import { POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { useEffect, useState } from 'react';
@@ -45,6 +46,8 @@ export interface DoctorBookingLabels {
   doctorLabel: string;
   serviceLabel: string;
   formatLabel: string;
+  /** Мова помилок форми (components/shared/formMissing.tsx), дефолт 'uk'. */
+  formLang?: FormLang;
   nameLabel: string;
   phoneLabel: string;
   phonePlaceholder: string;
@@ -184,6 +187,7 @@ export default function DoctorBookingFlow({
   const [submitted, setSubmitted] = useState(false);
   const emailClinic = emailLeadClinic(clinicSlug);
   const [error, setError] = useState<string | null>(null);
+  const { attempted, check, reset } = useAttempt();
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -196,6 +200,7 @@ export default function DoctorBookingFlow({
       if (only) setFormat((cur) => (formats.find((f) => f.id === cur)?.value === 'online' ? '' : cur));
       setSubmitted(false);
       setError(null);
+      reset();
       setOpen(true);
     };
     window.addEventListener(DOCTOR_BOOKING_EVENT, handler);
@@ -219,12 +224,16 @@ export default function DoctorBookingFlow({
   const chosen = shown.find((f) => f.id === format) ?? (shown.length === 1 ? shown[0] : null);
   const phoneDigits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(clinicSlug);
-  const canSubmit = isNameValid(name, clinicSlug) && phoneDigits.length >= 12 && consent && Boolean(chosen) && !submitting;
+  const formatField: FieldState = { field: 'format', ok: Boolean(chosen), id: 'doctor-booking-format' };
+  const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, clinicSlug), id: 'doctor-booking-name' };
+  const phoneField: FieldState = { field: 'phone', ok: phoneDigits.length >= 12, id: 'doctor-booking-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: 'doctor-booking-consent' };
+  const fields = [formatField, nameField, phoneField, consentField];
   const close = () => setOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit || !chosen) return;
+    if (submitting || !check(fields) || !chosen) return;
     if (website !== '') return;
     setSubmitting(true);
     setError(null);
@@ -311,13 +320,15 @@ export default function DoctorBookingFlow({
               )}
             </div>
 
+            <RequiredNote lang={L.formLang} className="mt-4" />
+
             {shown.length > 1 && (
               <fieldset className="mt-5">
-                <legend className={LABEL}>{L.formatLabel}</legend>
+                <legend className={LABEL}>{L.formatLabel}<RequiredMark /></legend>
                 <div className="space-y-2">
-                  {shown.map((f) => (
+                  {shown.map((f, i) => (
                     <label key={f.id} className={CHOICE(format === f.id)}>
-                      <input type="radio" name="doctor-format" checked={format === f.id} onChange={() => setFormat(f.id)} />
+                      <input {...(i === 0 ? invalidProps(attempted, formatField) : {})} type="radio" name="doctor-format" checked={format === f.id} onChange={() => setFormat(f.id)} />
                       <span className="text-[15px]">
                         <span className="font-semibold text-ink">{f.label}</span>
                         {f.hint && <span className="text-text-secondary"> · {f.hint}</span>}
@@ -326,19 +337,21 @@ export default function DoctorBookingFlow({
                     </label>
                   ))}
                 </div>
+                <FieldError attempted={attempted} f={formatField} lang={L.formLang} />
               </fieldset>
             )}
 
             <div className="mt-5">
-              <label htmlFor="doctor-booking-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}</label>
-              <input id="doctor-booking-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={FIELD} style={{ fontSize: 16 }} />
+              <label htmlFor="doctor-booking-name" className={LABEL}>{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}<RequiredMark /></label>
+              <input {...invalidProps(attempted, nameField)} type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined} className={`${FIELD} ${INVALID}`} style={{ fontSize: 16 }} />
+              <FieldError attempted={attempted} f={nameField} lang={L.formLang} />
               {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
 
             <div className="mt-4">
-              <label htmlFor="doctor-booking-phone" className={LABEL}>{L.phoneLabel}</label>
+              <label htmlFor="doctor-booking-phone" className={LABEL}>{L.phoneLabel}<RequiredMark /></label>
               <input
-                id="doctor-booking-phone"
+                {...invalidProps(attempted, phoneField)}
                 type="tel"
                 value={phone}
                 onChange={(e) => {
@@ -349,9 +362,10 @@ export default function DoctorBookingFlow({
                 placeholder={L.phonePlaceholder}
                 autoComplete="tel"
                 inputMode="tel"
-                className={FIELD}
+                className={`${FIELD} ${INVALID}`}
                 style={{ fontSize: 16 }}
               />
+              <FieldError attempted={attempted} f={phoneField} lang={L.formLang} filled={phone !== ''} />
             </div>
 
             <fieldset className="mt-4">
@@ -387,22 +401,24 @@ export default function DoctorBookingFlow({
             />
 
             <label className="mt-5 flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
+              <input {...invalidProps(attempted, consentField)} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
               <span className="text-[13px] text-text-secondary">
                 {emailClinic ? emailLeadConsent(emailClinic) : L.consentBefore}{' '}
                 <a href={policyHref} target="_blank" rel="noopener" className="text-link underline">
                   {L.consentLink}
                 </a>
+                <FieldError attempted={attempted} f={consentField} lang={L.formLang} />
               </span>
             </label>
 
+            <div className="mt-3"><MissingSummary attempted={attempted} fields={fields} lang={L.formLang} /></div>
             {error && (
               <p role="alert" className="mt-3 text-[14px] text-[var(--danger-text)]">
                 {error}
               </p>
             )}
 
-            <button type="submit" disabled={!canSubmit} className={`mt-5 ${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
+            <button type="submit" disabled={submitting} className={`mt-2 ${buttonClass({ variant: 'booking', size: 'lg', fullWidth: true })} disabled:opacity-50`}>
               {submitting ? L.submitting : L.submit}
             </button>
           </form>

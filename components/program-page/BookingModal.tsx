@@ -1,5 +1,6 @@
 'use client';
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useState, useEffect } from 'react';
 import { supabase, resolveClinicName } from '@/lib/supabase';
@@ -70,9 +71,13 @@ export default function BookingModal({
     return () => { document.body.style.overflow = ''; };
   }, []);
 
+  const { attempted, check } = useAttempt();
   const phoneDigits = phone.replace(/\D/g, '');
   const isPhoneValid = phoneDigits.length >= 12;
-  const canSubmit = name.trim().length > 0 && isPhoneValid && consent && !submitting;
+  const nameField: FieldState = { field: 'name', ok: name.trim().length > 0, id: 'bm-name' };
+  const phoneField: FieldState = { field: 'phone', ok: isPhoneValid, id: 'bm-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: 'bm-consent' };
+  const fields = [nameField, phoneField, consentField];
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let val = e.target.value;
@@ -83,7 +88,7 @@ export default function BookingModal({
   const selectedBranch = branches.find(b => b.id === selectedBranchId);
 
   const handleSubmit = async () => {
-    if (!canSubmit || honeypot) return;
+    if (submitting || !check(fields) || honeypot) return;
     setSubmitting(true);
     try {
       const params = new URLSearchParams(window.location.search);
@@ -217,23 +222,30 @@ export default function BookingModal({
               ) : null}
 
               {/* Name */}
+              <RequiredNote className="mb-2" />
               <input
+                {...invalidProps(attempted, nameField)}
                 type="text"
-                placeholder="Ваше ім'я"
+                aria-label="Ваше ім'я"
+                placeholder="Ваше ім'я *"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full px-3 py-3 border-[1.5px] border-gray-200 rounded-[10px] text-[15px] mb-3 focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+                className={`w-full px-3 py-3 border-[1.5px] border-gray-200 rounded-[10px] text-[15px] focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
               />
+              <FieldError attempted={attempted} f={nameField} />
 
               {/* Phone — min 16px font to prevent iOS zoom */}
               <input
+                {...invalidProps(attempted, phoneField)}
                 type="tel"
-                placeholder="+38 0XX XXX XX XX"
+                aria-label="Номер телефону"
+                placeholder="+38 0XX XXX XX XX *"
                 value={phone}
                 onChange={handlePhoneChange}
                 style={{ fontSize: '16px' }}
-                className="w-full px-3 py-3 border-[1.5px] border-gray-200 rounded-[10px] mb-3 focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+                className={`w-full mt-3 px-3 py-3 border-[1.5px] border-gray-200 rounded-[10px] focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
               />
+              <FieldError attempted={attempted} f={phoneField} filled={phone !== ''} />
 
               {/* Honeypot */}
               <input
@@ -248,7 +260,7 @@ export default function BookingModal({
               />
 
               {/* Preferred contact */}
-              <div className="mb-4">
+              <div className="mt-3 mb-4">
                 <div className="text-sm text-gray-500 mb-2">Як зв&apos;язатися:</div>
                 <div className="flex gap-2">
                   {(['call', 'telegram', 'viber'] as PreferredContact[]).map(opt => (
@@ -271,9 +283,10 @@ export default function BookingModal({
               {/* Consent */}
               <label className="flex items-start gap-2.5 mb-5 cursor-pointer">
                 <button
+                  {...invalidProps(attempted, consentField)}
                   type="button"
                   onClick={() => setConsent(!consent)}
-                  className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                  className={`${INVALID} w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                     consent ? 'bg-[#005485] border-[#005485]' : 'bg-white border-gray-300'
                   }`}
                   aria-checked={consent}
@@ -290,16 +303,18 @@ export default function BookingModal({
                   <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
                     {CONSENT.uk.link}
                   </a>
+                  <FieldError attempted={attempted} f={consentField} />
                 </span>
               </label>
 
               {/* Submit — Crimson, UPPERCASE */}
+              <MissingSummary attempted={attempted} fields={fields} />
               <button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!canSubmit}
+                disabled={submitting}
                 className={`w-full py-4 rounded-[10px] text-sm font-bold tracking-wide transition-colors ${
-                  canSubmit
+                  !submitting
                     ? 'bg-[#d60242] text-white hover:bg-[#b80238] cursor-pointer'
                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                 }`}
