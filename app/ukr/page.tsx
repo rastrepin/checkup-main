@@ -114,16 +114,24 @@ function CityPill({ href, label }: { href: string; label: string }) {
 }
 
 type NeedDoctor = { label: string; href: string; line: string | null; help: string | null };
-type NeedGroup = { need: string; specialty: string | null; doctors: NeedDoctor[]; guide: { label: string; href: string } | null };
+type NeedGroup = { category: string | null; need: string; specialty: string | null; doctors: NeedDoctor[]; guide: { label: string; href: string } | null };
 
 /** Лікарі за потребою людини (рішення Ігоря 01.01.2027): «### потреба», абзац – спеціальність, список – лікарі,
  *  абзац з одним посиланням – розділ сайту про цю потребу. owned – блоки, що належать групам (не показуються окремо). */
 function needGroups(section: CityMdSection | undefined) {
   const groups: NeedGroup[] = [];
   const owned = new Set<unknown>();
+  let category: string | null = null;
   for (const b of resolvedBlocks(section)) {
+    // «Група: Жінкам» – перший рівень над потребами (Ігор 01.01.2027).
+    const cat = b.type === 'p' ? /^Група:\s*(.+)$/.exec(inlineText(b.content).trim()) : null;
+    if (cat) {
+      category = cat[1].trim();
+      owned.add(b);
+      continue;
+    }
     if (b.type === 'h3') {
-      groups.push({ need: inlineText(b.content).trim(), specialty: null, doctors: [], guide: null });
+      groups.push({ category, need: inlineText(b.content).trim(), specialty: null, doctors: [], guide: null });
       owned.add(b);
       continue;
     }
@@ -146,6 +154,24 @@ function needGroups(section: CityMdSection | undefined) {
   return { groups: groups.filter((g) => g.doctors.length > 0), owned };
 }
 
+type HubGroup = { title: string | null; paras: ReturnType<typeof resolvedBlocks>; links: { label: string; href: string; line: string | null }[] };
+
+/** Блок хабів (Ігор 12.12, 2А): «### Операції» / «### Стани», у групі – абзаци і список хабів. Група без тексту і посилань не рендериться. */
+function hubGroups(section: CityMdSection | undefined) {
+  const groups: HubGroup[] = [];
+  for (const b of resolvedBlocks(section)) {
+    if (b.type === 'h3') {
+      groups.push({ title: inlineText(b.content).trim(), paras: [], links: [] });
+      continue;
+    }
+    if (!groups.length) groups.push({ title: null, paras: [], links: [] });
+    const g = groups[groups.length - 1];
+    if (b.type === 'p') g.paras.push(b);
+    else g.links.push(...linkItems({ heading: null, eyebrow: null, blocks: [b] }));
+  }
+  return groups.filter((g) => g.links.length > 0 || g.paras.length > 0);
+}
+
 function doctorsWord(n: number) {
   const m10 = n % 10;
   const m100 = n % 100;
@@ -156,13 +182,35 @@ function doctorsWord(n: number) {
 
 /** Акордеон напрямків – розмітка як у ClinicDoctorsBySpecialty (ui-kit §6.12а): рядок <details>, лікарі в HTML завжди. */
 function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: string | null }) {
+  const cats: { name: string | null; groups: NeedGroup[] }[] = [];
+  for (const g of groups) {
+    const last = cats[cats.length - 1];
+    if (last && last.name === g.category) last.groups.push(g);
+    else cats.push({ name: g.category, groups: [g] });
+  }
+  if (cats.length === 1 && cats[0].name === null) return <NeedRows groups={groups} helpLabel={helpLabel} needTag="h3" />;
+  // Три рівні, як у маршруті: група (рамка) → потреба (рядок) → лікарі (відкрита картка).
   return (
-    <div className="mt-6 border-t border-section-border">
+    <div className="mt-6 space-y-5">
+      {cats.map((c) => (
+        <div key={c.name ?? ''} className="rounded-[var(--radius-lg)] border border-section-border px-3 md:px-4 pt-4">
+          {c.name && <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">{c.name}</h3>}
+          <NeedRows groups={c.groups} helpLabel={helpLabel} needTag="h4" last />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NeedRows({ groups, helpLabel, needTag, last = false }: { groups: NeedGroup[]; helpLabel: string | null; needTag: 'h3' | 'h4'; last?: boolean }) {
+  const Need = needTag;
+  return (
+    <div className={last ? 'mt-2 [&>details:last-child]:border-b-0' : 'mt-6 border-t border-section-border'}>
       {groups.map((g) => (
         <details key={g.need} className="group border-b border-section-border">
           <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer min-h-14 py-3 flex items-center gap-3">
             <span className="flex-1 min-w-0">
-              <h3 className="text-[17px] font-bold text-ink leading-snug">{g.need}</h3>
+              <Need className="text-[17px] font-bold text-ink leading-snug">{g.need}</Need>
               {g.specialty && <span className="block text-[14px] text-text-secondary leading-snug">{g.specialty}</span>}
             </span>
             {/* Кількість – лише коли лікарів 2 і більше (як на сторінках клінік, Ігор 21.12). */}
@@ -175,7 +223,9 @@ function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: 
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <ul className="pb-3 space-y-1">
+          {/* Відкрита картка – окрема рамка, щоб лікарі не зливалися з рядками напрямків (Ігор 01.01.2027). */}
+          <div className="mb-4 rounded-[var(--radius-lg)] border border-border-strong px-2 md:px-4 py-2">
+          <ul className="space-y-1">
             {g.doctors.map((d) => (
               <li key={d.href}>
                 <a href={d.href} className="group/doc flex items-center gap-3 p-2 -mx-2 rounded-[var(--radius-lg)] hover:bg-bg-subtle">
@@ -197,12 +247,13 @@ function DoctorsByNeed({ groups, helpLabel }: { groups: NeedGroup[]; helpLabel: 
             ))}
           </ul>
           {g.guide && (
-            <p className="pb-4">
+            <p className="mt-2 border-t border-section-border pt-3 pb-2">
               <a href={g.guide.href} className={MD_LINK}>
                 {g.guide.label}
               </a>
             </p>
           )}
+          </div>
         </details>
       ))}
     </div>
@@ -228,7 +279,7 @@ export default function HomePage() {
   const needs = needGroups(s.doctors);
   const doctorsParas = resolvedBlocks(s.doctors).filter((b) => b.type === 'p' && !needs.owned.has(b));
   const helpLabel = docText(doc, 'doctors_help_label');
-  const surgery = linkItems(s.surgery);
+  const hubs = hubGroups(s.surgery);
   const faq = faqItems(s.faq);
   const partnersLink = firstLink(s.partners);
   const teamLink = firstLink(s.team);
@@ -360,17 +411,30 @@ export default function HomePage() {
         )}
 
         <Section tone="white" width="read" id="likari" className="border-t-4 !border-t-[var(--link)]">
-          <SectionKicker>{docText(doc, 'door2_title')}</SectionKicker>
+          <SectionKicker>{docText(doc, 'path1_title')}</SectionKicker>
           {sectionHeading(s.doctors) && <H2>{sectionHeading(s.doctors)}</H2>}
+          {docText(doc, 'path1_text') && <p className="mt-4 text-[18px] text-ink">{docText(doc, 'path1_text')}</p>}
           <CityMdBlocks blocks={doctorsParas.slice(0, 1)} />
           <DoctorsByNeed groups={needs.groups} helpLabel={helpLabel} />
           <CityMdBlocks blocks={doctorsParas.slice(1)} />
         </Section>
 
-        {surgery.length > 0 && (
-          <Section tone="muted" width="read" id="khirurhiia">
-            <MdSectionBody section={s.surgery} paragraphsOnly />
-            <LinkRows items={surgery} />
+        {hubs.length > 0 && (
+          <Section tone="muted" width="read" id="khirurhiia" className="border-t-4 !border-t-[var(--link)]">
+            <SectionKicker>{docText(doc, 'path2_title')}</SectionKicker>
+            {sectionHeading(s.surgery) && <H2>{sectionHeading(s.surgery)}</H2>}
+            {docText(doc, 'path2_text') && <p className="mt-4 text-[18px] text-ink">{docText(doc, 'path2_text')}</p>}
+            {hubs.map((g) => (
+              <div key={g.title ?? ''} className="mt-8">
+                {hubs.filter((x) => x.links.length > 0).length > 1 && g.title && <h3 className="text-[20px] font-semibold text-ink">{g.title}</h3>}
+                {g.paras.length > 0 && (
+                  <div className="mt-3">
+                    <CityMdBlocks blocks={g.paras} />
+                  </div>
+                )}
+                {g.links.length > 0 && <LinkRows items={g.links} />}
+              </div>
+            ))}
           </Section>
         )}
 
