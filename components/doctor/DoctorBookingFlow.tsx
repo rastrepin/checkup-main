@@ -18,7 +18,8 @@ import { useEffect, useState } from 'react';
 import { buttonClass } from '@/components/frame/Button';
 import { BOOKING_FLOW_LABELS } from '@/components/city/BookingFlow';
 import { mergeLabels } from '@/lib/format/labels';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
 import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
@@ -178,6 +179,7 @@ export default function DoctorBookingFlow({
   const [inPersonOnly, setInPersonOnly] = useState(false);
   const [format, setFormat] = useState<string>(formats.length === 1 ? formats[0].id : '');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [messenger, setMessenger] = useState<Messenger>(contactOptions[0] ?? 'telegram');
   const [comment, setComment] = useState('');
@@ -228,7 +230,10 @@ export default function DoctorBookingFlow({
   const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, clinicSlug), id: 'doctor-booking-name' };
   const phoneField: FieldState = { field: 'phone', ok: phoneDigits.length >= 12, id: 'doctor-booking-phone' };
   const consentField: FieldState = { field: 'consent', ok: consent, id: 'doctor-booking-consent' };
-  const fields = [formatField, nameField, phoneField, consentField];
+    // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(clinicSlug);
+  const birthdateField: FieldState = { field: 'birthdate', ok: !birthdateRequired || isBirthdateValid(birthdate), id: 'doctor-booking-birthdate' };
+  const fields = [formatField, nameField, birthdateField, phoneField, consentField];
   const close = () => setOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -244,6 +249,7 @@ export default function DoctorBookingFlow({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: messenger,
           city: chosen.value,
@@ -347,6 +353,12 @@ export default function DoctorBookingFlow({
               <FieldError attempted={attempted} f={nameField} lang={L.formLang} />
               {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
+
+            {birthdateRequired && (
+              <div className="mt-4">
+                <BirthdateField id="doctor-booking-birthdate" attempted={attempted} value={birthdate} onChange={setBirthdate} labelClassName={LABEL} inputClassName={FIELD} />
+              </div>
+            )}
 
             <div className="mt-4">
               <label htmlFor="doctor-booking-phone" className={LABEL}>{L.phoneLabel}<RequiredMark /></label>

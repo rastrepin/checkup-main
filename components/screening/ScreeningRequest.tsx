@@ -11,7 +11,8 @@ import { buttonClass, type ButtonVariant } from '@/components/frame/Button';
 import { getSessionId } from '@/components/city/BookingFlow';
 import { formatPhone } from '@/lib/format/phone';
 import { ga4 } from '@/lib/ga4';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 
 const EVENT = 'open-screening-request';
 
@@ -66,6 +67,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   const [placeKey, setPlaceKey] = useState('');
   const [sourceCta, setSourceCta] = useState('');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [contact, setContact] = useState<Contact>('call');
   const [consent, setConsent] = useState(false);
@@ -127,7 +129,10 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
   const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, place?.clinicSlug), id: 'sr-name' };
   const phoneField: FieldState = { field: 'phone', ok: phone.replace(/\D/g, '').length >= 12, id: 'sr-phone' };
   const consentField: FieldState = { field: 'consent', ok: consent, id: 'sr-consent' };
-  const fields = [cityField, placeField, nameField, phoneField, consentField];
+    // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(place?.clinicSlug);
+  const birthdateField: FieldState = { field: 'birthdate', ok: !birthdateRequired || isBirthdateValid(birthdate), id: 'sr-birthdate' };
+  const fields = [cityField, placeField, nameField, birthdateField, phoneField, consentField];
 
   const onCity = (slug: string) => {
     const inCity = places.filter((p) => p.citySlug === slug);
@@ -153,6 +158,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: contact,
           city: place.citySlug,
@@ -208,7 +214,7 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
             </button>
           </div>
         ) : (
-          <form onSubmit={submit}>
+          <form noValidate onSubmit={submit}>
             <p className="mt-3 mb-5 text-[15px] text-text-secondary leading-relaxed">{note}</p>
 
             <RequiredNote className="mb-4" />
@@ -250,6 +256,12 @@ export default function ScreeningRequest({ places, note, leadNote }: { places: S
               <FieldError attempted={attempted} f={nameField} />
               {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
             </div>
+
+            {birthdateRequired && (
+              <div className="mb-4">
+                <BirthdateField id="sr-birthdate" attempted={attempted} value={birthdate} onChange={setBirthdate} labelClassName={LABEL} inputClassName={FIELD} />
+              </div>
+            )}
 
             <div className="mb-4">
               <label htmlFor="sr-phone" className={LABEL}>Телефон<RequiredMark /></label>

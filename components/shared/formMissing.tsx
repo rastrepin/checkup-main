@@ -8,19 +8,20 @@
 import { useState } from 'react';
 
 export type FormLang = 'uk' | 'ru';
-export type MissingField = 'city' | 'place' | 'format' | 'name' | 'fullName' | 'phone' | 'consent';
+export type MissingField = 'city' | 'place' | 'format' | 'name' | 'fullName' | 'birthdate' | 'phone' | 'consent';
 
 const T: Record<FormLang, { required: string; fill: string; label: Record<MissingField, string>; error: Record<MissingField, string>; phoneWrong: string }> = {
   uk: {
     required: "обов'язкові поля",
     fill: 'Заповніть',
-    label: { city: 'місто', place: 'клініка й адреса', format: 'формат', name: "ім'я", fullName: "прізвище, ім'я та по батькові", phone: 'телефон', consent: 'згода на обробку даних' },
+    label: { city: 'місто', place: 'клініка й адреса', format: 'формат', name: "ім'я", fullName: "прізвище, ім'я та по батькові", birthdate: 'дата народження', phone: 'телефон', consent: 'згода на обробку даних' },
     error: {
       city: 'Оберіть місто',
       place: 'Оберіть клініку й адресу',
       format: 'Оберіть формат',
       name: "Введіть ім'я",
       fullName: "Введіть прізвище, ім'я та по батькові повністю",
+      birthdate: 'Вкажіть дату народження',
       phone: 'Вкажіть номер телефону',
       consent: 'Підтвердіть згоду на обробку даних',
     },
@@ -29,13 +30,14 @@ const T: Record<FormLang, { required: string; fill: string; label: Record<Missin
   ru: {
     required: 'обязательные поля',
     fill: 'Заполните',
-    label: { city: 'город', place: 'клиника и адрес', format: 'формат', name: 'имя', fullName: 'фамилия, имя и отчество', phone: 'телефон', consent: 'согласие на обработку данных' },
+    label: { city: 'город', place: 'клиника и адрес', format: 'формат', name: 'имя', fullName: 'фамилия, имя и отчество', birthdate: 'дата рождения', phone: 'телефон', consent: 'согласие на обработку данных' },
     error: {
       city: 'Выберите город',
       place: 'Выберите клинику и адрес',
       format: 'Выберите формат',
       name: 'Введите имя',
       fullName: 'Введите фамилию, имя и отчество полностью',
+      birthdate: 'Укажите дату рождения',
       phone: 'Укажите номер телефона',
       consent: 'Подтвердите согласие на обработку данных',
     },

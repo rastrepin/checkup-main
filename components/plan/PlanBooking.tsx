@@ -17,7 +17,8 @@ import type { PlanBranch } from '@/lib/plan/data';
 import { MY_PLAN_CONFIG } from '@/lib/plan/config';
 import type { SiteLang } from '@/lib/nav/header';
 import { fmtUah, planBookingT } from '@/lib/plan/texts';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
 import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
@@ -53,6 +54,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const [branchId, setBranchId] = useState<string>(request.branches[0]?.id ?? '');
   const [dateLabel, setDateLabel] = useState('');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [contact, setContact] = useState<Contact>('call');
   const [consent, setConsent] = useState(false);
@@ -82,7 +84,10 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
   const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, request.clinicSlug), id: 'pb-name' };
   const phoneField: FieldState = { field: 'phone', ok: digits.length >= 12, id: 'pb-phone' };
   const consentField: FieldState = { field: 'consent', ok: consent, id: 'pb-consent' };
-  const fields = [nameField, phoneField, consentField];
+    // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(request.clinicSlug);
+  const birthdateField: FieldState = { field: 'birthdate', ok: !birthdateRequired || isBirthdateValid(birthdate), id: 'pb-birthdate' };
+  const fields = [nameField, birthdateField, phoneField, consentField];
 
   const submit = async () => {
     if (submitting || !check(fields) || website !== '') return;
@@ -95,6 +100,7 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: contact,
           city,
@@ -204,6 +210,11 @@ export default function PlanBooking({ city, request, onClose, lang = 'uk' }: { c
                   <FieldError attempted={attempted} f={nameField} lang={lang} />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
+                {birthdateRequired && (
+                  <div className="mb-4">
+                    <BirthdateField id="pb-birthdate" attempted={attempted} value={birthdate} onChange={setBirthdate} labelClassName={label} inputClassName={field} />
+                  </div>
+                )}
                 <div className="mb-4">
                   <label htmlFor="pb-phone" className={label}>{T.phone}<RequiredMark /></label>
                   <input

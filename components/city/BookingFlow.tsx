@@ -13,7 +13,8 @@ import { countText } from '@/components/frame/ProgramCard';
 import { formatPrice, type Currency } from '@/lib/format/price';
 import { fillLabel, mergeLabels, type PluralForms } from '@/lib/format/labels';
 import { clinicPaymentNote } from '@/lib/clinics/booking-notes';
-import { requiresFullName, isNameValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { requiresFullName, isNameValid, requiresBirthdate, isBirthdateValid, FULL_NAME_LABEL, FULL_NAME_PLACEHOLDER, FULL_NAME_HINT } from '@/lib/clinics/booking-name-rule';
+import { BirthdateField } from '@/components/shared/BirthdateField';
 import { emailLeadClinic, emailLeadConsent } from '@/lib/clinics/email-leads';
 import EmailLeadSuccess from '@/components/clinic/EmailLeadSuccess';
 
@@ -233,6 +234,7 @@ export default function BookingFlow({
   const [branchId, setBranchId] = useState<string>(branches[0]?.id ?? '');
   const [dateLabel, setDateLabel] = useState('');
   const [name, setName] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [phone, setPhone] = useState('');
   const [contact, setContact] = useState<Contact>('call');
   const [consent, setConsent] = useState(false);
@@ -286,7 +288,10 @@ export default function BookingFlow({
   const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, clinicSlug), id: 'bf-name' };
   const phoneField: FieldState = { field: 'phone', ok: phoneDigits.length >= 12, id: 'bf-phone' };
   const consentField: FieldState = { field: 'consent', ok: consent, id: 'bf-consent' };
-  const fields = [nameField, phoneField, consentField];
+    // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const birthdateRequired = requiresBirthdate(clinicSlug);
+  const birthdateField: FieldState = { field: 'birthdate', ok: !birthdateRequired || isBirthdateValid(birthdate), id: 'bf-birthdate' };
+  const fields = [nameField, birthdateField, phoneField, consentField];
 
   const close = () => setOpen(false);
 
@@ -308,6 +313,7 @@ export default function BookingFlow({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          birthdate: birthdateRequired && birthdate ? birthdate : null,
           phone,
           preferred_contact: contact,
           city,
@@ -538,6 +544,12 @@ export default function BookingFlow({
                   <FieldError attempted={attempted} f={nameField} lang={L.formLang} />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
+
+                {birthdateRequired && (
+                  <div className="mb-4">
+                    <BirthdateField id="bf-birthdate" attempted={attempted} value={birthdate} onChange={setBirthdate} labelClassName="block text-sm font-semibold text-[#0b1a24] mb-2" inputClassName="w-full border border-gray-300 rounded-[10px] px-4 py-3" />
+                  </div>
+                )}
 
                 <div className="mb-4">
                   <label htmlFor={phoneField.id} className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.phoneLabel}<RequiredMark /></label>
