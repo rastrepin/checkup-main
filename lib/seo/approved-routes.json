@@ -136,6 +136,7 @@
   "/ukr/male-checkup/do-40-rokiv/vinnytsia",
   "/ukr/male-checkup/40-50-rokiv/vinnytsia",
   "/ukr/male-checkup/vid-50-rokiv/vinnytsia",
+  "/ukr/status",
   "/ukr/khmelnytskyi",
   "/ukr/female-checkup/khmelnytskyi",
   "/ukr/male-checkup/khmelnytskyi",
@@ -312,5 +313,19 @@
   "/male-checkup/kropivnickij",
   "/chernigov",
   "/female-checkup/chernigov",
-  "/male-checkup/chernigov"
+  "/male-checkup/chernigov",
+  "/ukr/profimed",
+  "/ukr/bomed",
+  "/ukr/doctors/koval-iryna",
+  "/ukr/doctors/hora-olha",
+  "/ukr/doctors/dzoba-liudmyla",
+  "/ukr/doctors/karpenko-valentyna",
+  "/ukr/doctors/banas-olha",
+  "/ukr/doctors/broiak-bohdana",
+  "/ukr/doctors/seniuk-larysa",
+  "/ukr/doctors/vasylenko-krysiuk-kateryna",
+  "/ukr/doctors/honcharuk-oksana",
+  "/ukr/doctors/palahniuk-borys",
+  "/ukr/doctors/onufriichuk-yurii",
+  "/ukr/doctors/deviatkina-marharyta"
 ]

@@ -124,7 +124,7 @@ const UK: DoctorUi = {
     messengerLabel: "Як з вами зв'язатися",
     successText: "Асистент лікаря зв'яжеться з вами зручним способом.",
   },
-  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Львів: 'lviv', Онлайн: 'online' },
+  citySlug: { Київ: 'kyiv', Харків: 'kharkiv', Львів: 'lviv', Хмельницький: 'khmelnytskyi', Онлайн: 'online' },
 };
 
 const RU: DoctorUi = {
@@ -183,6 +183,7 @@ const RU: DoctorUi = {
     doctorLabel: 'Врач',
     serviceLabel: 'Услуга',
     formatLabel: 'Формат',
+    formLang: 'ru',
     nameLabel: 'Имя',
     phoneLabel: 'Номер для мессенджера',
     messengerLabel: 'Мессенджер',

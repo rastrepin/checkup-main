@@ -26,6 +26,7 @@ export const BOOKING_FLOW_LABELS_RU: Partial<BookingFlowLabels> = {
   dateOptional: '(по желанию)',
   datePlaceholder: 'Напр., суббота утром',
   next: 'Далее →',
+  formLang: 'ru',
   nameLabel: 'Имя',
   phoneLabel: 'Телефон',
   contactLabel: 'Способ связи',

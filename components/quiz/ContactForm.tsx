@@ -1,5 +1,6 @@
 'use client';
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -37,12 +38,16 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
 
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const { attempted, check } = useAttempt();
 
   if (phase !== 'contacts') return null;
 
   const phoneDigits = phone.replace(/\D/g, '');
   const isPhoneValid = phoneDigits.length >= 12; // +380XXXXXXXXX
-  const canSubmit = name.trim().length > 0 && isPhoneValid && consentGiven && !submitting;
+  const nameField: FieldState = { field: 'name', ok: name.trim().length > 0, id: 'qz-name' };
+  const phoneField: FieldState = { field: 'phone', ok: isPhoneValid, id: 'qz-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consentGiven, id: 'qz-consent' };
+  const fields = [nameField, phoneField, consentField];
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let val = e.target.value;
@@ -54,7 +59,7 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
   };
 
   const handleSubmit = async () => {
-    if (!canSubmit) return;
+    if (submitting || !check(fields)) return;
     if (honeypot) return; // Bot trap
 
     setSubmitting(true);
@@ -144,22 +149,29 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
       </div>
 
       {/* Name input */}
+      <RequiredNote className="mb-2" />
       <input
+        {...invalidProps(attempted, nameField)}
         type="text"
-        placeholder="Ваше ім'я"
+        aria-label="Ваше ім'я"
+        placeholder="Ваше ім'я *"
         value={name}
         onChange={e => setName(e.target.value)}
-        className="w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] mb-2.5 focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+        className={`w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
       />
+      <FieldError attempted={attempted} f={nameField} />
 
       {/* Phone input */}
       <input
+        {...invalidProps(attempted, phoneField)}
         type="tel"
-        placeholder="+38 0XX XXX XX XX"
+        aria-label="Номер телефону"
+        placeholder="+38 0XX XXX XX XX *"
         value={phone}
         onChange={handlePhoneChange}
-        className="w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] mb-2.5 focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+        className={`w-full mt-2.5 px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
       />
+      <FieldError attempted={attempted} f={phoneField} filled={phone !== ''} />
 
       {/* Honeypot — hidden from users */}
       <input
@@ -173,7 +185,7 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
       />
 
       {/* Preferred contact */}
-      <div className="mb-4">
+      <div className="mt-2.5 mb-4">
         <div className="text-[13px] text-gray-500 mb-2">Як зв'язатися:</div>
         <div className="flex gap-2">
           {contactOptions.map(opt => (
@@ -193,26 +205,32 @@ export default function ContactForm({ sourcePage, clinicSlug, city }: ContactFor
 
       {/* Consent checkbox */}
       <label className="flex items-start gap-2 mb-4 cursor-pointer">
-        <div
+        <button
+          {...invalidProps(attempted, consentField)}
+          type="button"
+          role="checkbox"
+          aria-checked={consentGiven}
           onClick={() => setConsentGiven(!consentGiven)}
-          className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${consentGiven ? 'bg-[#005485] border-[#005485]' : 'bg-white border-gray-300'
+          className={`${INVALID} w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${consentGiven ? 'bg-[#005485] border-[#005485]' : 'bg-white border-gray-300'
             }`}
         >
           {consentGiven && <IconCheck size={14} />}
-        </div>
+        </button>
         <span className="text-xs text-gray-500 leading-relaxed">
           {CONSENT.uk.before}{' '}
           <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
             {CONSENT.uk.link}
           </a>
+          <FieldError attempted={attempted} f={consentField} />
         </span>
       </label>
 
       {/* Submit */}
+      <MissingSummary attempted={attempted} fields={fields} />
       <button
         onClick={handleSubmit}
-        disabled={!canSubmit}
-        className={`w-full py-4 rounded-[10px] text-base font-semibold text-white transition-colors ${canSubmit
+        disabled={submitting}
+        className={`w-full py-4 rounded-[10px] text-base font-semibold text-white transition-colors ${!submitting
           ? 'bg-[#d60242] cursor-pointer hover:bg-[#b80238]'
           : 'bg-[#d1d5db] cursor-default'
           }`}

@@ -1,7 +1,8 @@
 'use client';
 // v2
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredNote, INVALID, type FieldState } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { supabase } from '@/lib/supabase';
 
 export type LeadIntent =
@@ -42,11 +43,16 @@ export default function LeadForm({
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isValid = name.trim().length >= 2 && phone.trim().length >= 10 && consent && website === '';
+  const uid = useId();
+  const { attempted, check } = useAttempt();
+  const nameField: FieldState = { field: 'name', ok: name.trim().length >= 2, id: `${uid}-name` };
+  const phoneField: FieldState = { field: 'phone', ok: phone.trim().length >= 10, id: `${uid}-phone` };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: `${uid}-consent` };
+  const fields = [nameField, phoneField, consentField];
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!isValid) return;
+    if (loading || !check(fields)) return;
     if (website !== '') return; // honeypot triggered
 
     setLoading(true);
@@ -100,7 +106,7 @@ export default function LeadForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`bg-white rounded-[10px] border border-gray-200 p-5 ${className}`}>
+    <form onSubmit={handleSubmit} noValidate className={`bg-white rounded-[10px] border border-gray-200 p-5 ${className}`}>
       {/* Honeypot — прихований */}
       <input
         type="text"
@@ -112,25 +118,34 @@ export default function LeadForm({
         aria-hidden="true"
       />
 
+      <RequiredNote className="mb-2" />
       <div className="space-y-3 mb-4">
+        <div>
         <input
+          {...invalidProps(attempted, nameField)}
           type="text"
-          placeholder="Ваше ім'я"
+          placeholder="Ваше ім'я *"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-          className="w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] font-sans focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+          className={`w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] font-sans focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
           aria-label="Ваше ім'я"
         />
+        <FieldError attempted={attempted} f={nameField} />
+        </div>
+        <div>
         <input
+          {...invalidProps(attempted, phoneField)}
           type="tel"
-          placeholder="Номер телефону"
+          placeholder="Номер телефону *"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           required
-          className="w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] font-sans focus:border-[#005485] focus:outline-none placeholder:text-gray-400"
+          className={`w-full px-3 py-3.5 border-2 border-gray-200 rounded-[10px] text-[15px] font-sans focus:border-[#005485] focus:outline-none placeholder:text-gray-400 ${INVALID}`}
           aria-label="Номер телефону"
         />
+        <FieldError attempted={attempted} f={phoneField} filled={phone !== ''} />
+        </div>
         <input
           type="text"
           placeholder="Ваше місто"
@@ -164,26 +179,32 @@ export default function LeadForm({
 
       {/* Згода */}
       <label className="flex items-start gap-2 mb-4 cursor-pointer">
-        <div
-          className={`w-5 h-5 rounded border-2 shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+        <button
+          {...invalidProps(attempted, consentField)}
+          type="button"
+          role="checkbox"
+          aria-checked={consent}
+          onClick={() => setConsent(!consent)}
+          className={`${INVALID} w-5 h-5 rounded border-2 shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
             consent ? 'bg-[#005485] border-[#005485]' : 'border-gray-300'
           }`}
-          onClick={() => setConsent(!consent)}
         >
           {consent && (
             <svg className="w-3 h-3 text-white" viewBox="0 0 12 12" fill="currentColor">
               <path d="M10 3L5 8.5 2 5.5" stroke="white" strokeWidth="1.5" fill="none" strokeLinecap="round" />
             </svg>
           )}
-        </div>
+        </button>
         <span className="text-[12px] text-gray-500 leading-relaxed">
           {CONSENT.uk.before}{' '}
           <a href={POLICY_HREF} target="_blank" rel="noopener" className="text-[#005485] underline">
             {CONSENT.uk.link}
           </a>
+          <FieldError attempted={attempted} f={consentField} />
         </span>
       </label>
 
+      <MissingSummary attempted={attempted} fields={fields} />
       {error && (
         <div className="mb-3 px-3 py-2 bg-red-50 border border-red-200 rounded-[8px] text-[13px] text-red-700">
           {error}
@@ -192,9 +213,9 @@ export default function LeadForm({
 
       <button
         type="submit"
-        disabled={!isValid || loading}
+        disabled={loading}
         className={`w-full py-4 rounded-[10px] text-[15px] font-semibold transition-colors ${
-          isValid && !loading
+          !loading
             ? 'bg-[#d60242] text-white hover:bg-[#b5003a] cursor-pointer'
             : 'bg-gray-200 text-gray-400 cursor-not-allowed'
         }`}

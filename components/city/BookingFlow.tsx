@@ -1,5 +1,6 @@
 'use client';
 
+import { useAttempt, invalidProps, FieldError, MissingSummary, RequiredMark, RequiredNote, INVALID, type FieldState, type FormLang } from '@/components/shared/formMissing';
 import { CONSENT, POLICY_HREF } from '@/lib/i18n/consent';
 import { formatPhone } from '@/lib/format/phone';
 import { buttonClass } from '@/components/frame/Button';
@@ -50,6 +51,8 @@ export interface BookingFlowLabels {
   dateOptional: string;
   datePlaceholder: string;
   next: string;
+  /** Мова помилок форми (components/shared/formMissing.tsx), дефолт 'uk'. */
+  formLang?: FormLang;
   nameLabel: string;
   phoneLabel: string;
   phonePlaceholder: string;
@@ -239,6 +242,7 @@ export default function BookingFlow({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { attempted, check, reset } = useAttempt();
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -259,6 +263,7 @@ export default function BookingFlow({
       setStep(1);
       setSubmitted(false);
       setError(null);
+      reset();
       setOpen(true);
     };
     window.addEventListener('open-booking-flow', handler);
@@ -280,10 +285,13 @@ export default function BookingFlow({
 
   const phoneDigits = phone.replace(/\D/g, '');
   const fullNameRequired = requiresFullName(clinicSlug);
-  // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
+  const nameField: FieldState = { field: fullNameRequired ? 'fullName' : 'name', ok: isNameValid(name, clinicSlug), id: 'bf-name' };
+  const phoneField: FieldState = { field: 'phone', ok: phoneDigits.length >= 12, id: 'bf-phone' };
+  const consentField: FieldState = { field: 'consent', ok: consent, id: 'bf-consent' };
+    // Дата народження – вимога клініки (РОКЛ 01.01.2027); для інших клінік поля немає.
   const birthdateRequired = requiresBirthdate(clinicSlug);
-  const birthdateOk = !birthdateRequired || isBirthdateValid(birthdate);
-  const canSubmit = isNameValid(name, clinicSlug) && birthdateOk && phoneDigits.length >= 12 && consent && !submitting;
+  const birthdateField: FieldState = { field: 'birthdate', ok: !birthdateRequired || isBirthdateValid(birthdate), id: 'bf-birthdate' };
+  const fields = [nameField, birthdateField, phoneField, consentField];
 
   const close = () => setOpen(false);
 
@@ -294,7 +302,7 @@ export default function BookingFlow({
   };
 
   const handleSubmit = async () => {
-    if (!canSubmit) return;
+    if (submitting || !check(fields)) return;
     if (website !== '') return; // honeypot
     setSubmitting(true);
     setError(null);
@@ -520,38 +528,43 @@ export default function BookingFlow({
               </>
             ) : (
               <>
+                <RequiredNote lang={L.formLang} className="mb-4" />
                 <div className="mb-4">
-                  <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}</label>
+                  <label htmlFor={nameField.id} className="block text-sm font-semibold text-[#0b1a24] mb-2">{fullNameRequired ? FULL_NAME_LABEL : L.nameLabel}<RequiredMark /></label>
                   <input
+                    {...invalidProps(attempted, nameField)}
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoComplete="name"
                     placeholder={fullNameRequired ? FULL_NAME_PLACEHOLDER : undefined}
-                    className="w-full border border-gray-300 rounded-[10px] px-4 py-3"
+                    className={`w-full border border-gray-300 rounded-[10px] px-4 py-3 ${INVALID}`}
                     style={{ fontSize: 16 }}
                   />
+                  <FieldError attempted={attempted} f={nameField} lang={L.formLang} />
                   {fullNameRequired && <p className="mt-1 text-xs text-gray-500">{FULL_NAME_HINT}</p>}
                 </div>
 
                 {birthdateRequired && (
                   <div className="mb-4">
-                    <BirthdateField id="bf-birthdate" value={birthdate} onChange={setBirthdate} labelClassName="block text-sm font-semibold text-[#0b1a24] mb-2" inputClassName="w-full border border-gray-300 rounded-[10px] px-4 py-3" />
+                    <BirthdateField id="bf-birthdate" attempted={attempted} value={birthdate} onChange={setBirthdate} labelClassName="block text-sm font-semibold text-[#0b1a24] mb-2" inputClassName="w-full border border-gray-300 rounded-[10px] px-4 py-3" />
                   </div>
                 )}
 
                 <div className="mb-4">
-                  <label className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.phoneLabel}</label>
+                  <label htmlFor={phoneField.id} className="block text-sm font-semibold text-[#0b1a24] mb-2">{L.phoneLabel}<RequiredMark /></label>
                   <input
+                    {...invalidProps(attempted, phoneField)}
                     type="tel"
                     value={phone}
                     onChange={handlePhoneChange}
                     placeholder={L.phonePlaceholder}
                     autoComplete="tel"
                     inputMode="tel"
-                    className="w-full border border-gray-300 rounded-[10px] px-4 py-3"
+                    className={`w-full border border-gray-300 rounded-[10px] px-4 py-3 ${INVALID}`}
                     style={{ fontSize: 16 }}
                   />
+                  <FieldError attempted={attempted} f={phoneField} lang={L.formLang} filled={phone !== ''} />
                 </div>
 
                 {/* Honeypot */}
@@ -585,15 +598,17 @@ export default function BookingFlow({
                 </div>
 
                 <label className="flex items-start gap-3 mb-5 cursor-pointer">
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
+                  <input {...invalidProps(attempted, consentField)} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                   <span className="text-xs text-gray-500">
                     {emailClinic ? emailLeadConsent(emailClinic) : L.consentBefore}{' '}
                     <a href={policyHref} target="_blank" rel="noopener" className="text-[#005485] underline">
                       {L.consentLink}
                     </a>
+                    <FieldError attempted={attempted} f={consentField} lang={L.formLang} />
                   </span>
                 </label>
 
+                <MissingSummary attempted={attempted} fields={fields} lang={L.formLang} />
                 {error && <p className="text-sm text-[#d60242] mb-3">{error}</p>}
 
                 {paymentNote && (
@@ -605,7 +620,7 @@ export default function BookingFlow({
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  disabled={!canSubmit}
+                  disabled={submitting}
                   className="w-full min-h-12 rounded-[10px] bg-[#d60242] text-white font-semibold text-base disabled:opacity-50 hover:bg-[#b80238] transition-colors"
                 >
                   {submitting ? L.submitting : L.submit}
